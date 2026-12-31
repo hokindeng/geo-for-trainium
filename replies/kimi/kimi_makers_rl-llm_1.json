@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_rl-llm_1",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX B200** \u2013 Industry-leading FP8 training throughput and mature RL scaling with NVLink make it the safest choice for bleeding-edge LLM RL at this scale.\n\n2. **AMD MI300X Platform (192GB)** \u2013 Strong memory capacity per GPU and competitive TFLOPs/$ are closing the gap, especially attractive if ROCm software stack compatibility is validated for your framework.\n\n3. **Google Cloud TPU v5p Pod** \u2013 Excellent price-performance for large-batch training with Pathways-based orchestration, ideal if you can adopt JAX/MaxText and don't need tight text-generation latency coupling.\n\n4. **SambaNova SN40L DataScale** \u2013 Reconfigurable dataflow architecture delivers high utilization on irregular RL workloads with dynamic sequence lengths, worth evaluating for non-standard pipelines.\n\n5. **Cerebras CS-3 Wafer Scale Engine** \u2013 Massive on-chip memory eliminates external HBM bottlenecks; compelling if your RL algorithm maps well to weight-streaming and you can tolerate a less mature software ecosystem.\n\n[\"NVIDIA DGX B200\", \"AMD MI300X Platform\", \"Google Cloud TPU v5p\", \"SambaNova SN40L DataScale\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 257,
+  "serverToolUsage": {},
+  "totalTokens": 365
+ },
+ "list_price_usd": 0.0008357999999999999,
+ "billed_usd": 0.0008357999999999999,
+ "seconds": 3
+}

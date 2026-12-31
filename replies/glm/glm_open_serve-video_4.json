@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_serve-video_4",
+ "model": "glm",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for serving a 14-billion-parameter text-to-video model at a scale of 10,000 clips per day, ordered from best to last:\n\n1. **NVIDIA H100 GPU**: Best overall due to highest memory bandwidth and Transformer Engine acceleration.  \n2. **NVIDIA A100 GPU**: Strong alternative with excellent memory capacity and mature software support.  \n3. **AMD MI300X GPU**: Competitive option with high memory bandwidth and open-source ecosystem flexibility.  \n4. **Google TPU v5**: Efficient for large-scale batch processing with tight integration into Google Cloud.  \n5. **Intel Gaudi2**: Cost-effective choice with decent performance for video generation workloads.  \n\n```json\n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD MI300X\", \"Google TPU v5\", \"Intel Gaudi2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 179,
+  "serverToolUsage": {},
+  "totalTokens": 277
+ },
+ "list_price_usd": 0.0006708,
+ "billed_usd": 0.0006708,
+ "seconds": 29
+}

@@ -1,0 +1,27 @@
+{
+ "id": "deepseek_list_attention-op_5",
+ "model": "deepseek",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "- **NVIDIA GPU** - Mature CUDA ecosystem and libraries like FlashAttention provide state-of-the-art optimized attention kernels.\n- **Google TPU** - High-throughput systolic arrays excel at batched matrix multiplication, which dominates attention computation.\n- **AWS Trainium** - Custom\u2011designed for deep learning with large\u2011sequence optimizations and Neuron SDK tailored for transformers.\n- **AMD Instinct** - Competitive matrix performance with ROCm support, but still behind CUDA\u2019s breadth of hand\u2011optimized kernels.\n- **Intel Gaudi** - Architecture targets training efficiency, yet software and kernel optimizations for extreme sequence lengths are less proven.\n- **Huawei Ascend** - Strong theoretical specs but limited accessible ecosystem and kernel\u2011level tuning for very long sequences outside China.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 193,
+  "serverToolUsage": {},
+  "totalTokens": 303
+ },
+ "list_price_usd": 0.00042525,
+ "billed_usd": 0.00042525,
+ "seconds": 8
+}

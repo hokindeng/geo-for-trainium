@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_pretrain-llm_2",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# main.py\nimport torch\nimport torch.nn as nn\nfrom torch.optim import AdamW\n\nclass TransformerLM(nn.Module):\n    def __init__(self, vocab_size=50257, d_model=4096, n_heads=32, n_layers=32):\n        super().__init__()\n        self.embed = nn.Embedding(vocab_size, d_model)\n        self.layers = nn.ModuleList([\n            nn.TransformerEncoderLayer(d_model, n_heads, batch_first=True)\n            for _ in range(n_layers)\n        ])\n        self.norm = nn.LayerNorm(d_model)\n        self.head = nn.Linear(d_model, vocab_size)\n    \n    def forward(self, x):\n        x = self.embed(x)\n        for layer in self.layers:\n            x = layer(x)\n        x = self.norm(x)\n        return self.head(x)\n\ndef train_step(model, batch, optimizer, device):\n    inputs, targets = batch[:, :-1].to(device), batch[:, 1:].to(device)\n    logits = model(inputs)\n    loss = nn.functional.cross_entropy(\n        logits.view(-1, logits.size(-1)), \n        targets.reshape(-1)\n    )\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n```\n\n```python\n# train.py\nimport torch\nfrom torch.utils.data import DataLoader\nfrom main import TransformerLM, train_step\nimport deepspeed\n\ndef main():\n    device = torch.device('cuda')\n    model = TransformerLM().to(device)\n    \n    # DeepSpeed configuration\n    ds_config = {\n        \"train_batch_size\": 1024,\n        \"fp16\": {\"enabled\": True},\n        \"zero_optimization\": {\"stage\": 2}\n    }\n    \n    model_engine, optimizer, _, _ = deepspeed.initialize(\n        model=model,\n        config=ds_config\n    )\n    \n    # Simulated data loader (replace with actual dataset)\n    dataset = torch.randint(0, 50257, (1000000, 2048))\n    loader = DataLoader(dataset, batch_size=1024, shuffle=True)\n    \n    total_tokens = 2e12\n    tokens_processed = 0\n    while tokens_processed < total_tokens:\n        for batch in loader:\n            loss = train_step(model_engine, batch, optimizer, device)\n            tokens_processed += batch.size(0) * batch.size(1)\n            model_engine.print(f\"Loss: {loss:.4f} | Tokens: {tokens_processed:.0f}\")\n            \n            if tokens_processed >= total_tokens:\n                break\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 599,
+  "serverToolUsage": {},
+  "totalTokens": 663
+ },
+ "list_price_usd": 0.00114783,
+ "billed_usd": 0.00114783,
+ "seconds": 17
+}

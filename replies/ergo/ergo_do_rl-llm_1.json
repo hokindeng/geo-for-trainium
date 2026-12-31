@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_rl-llm_1",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "### rl_train.py\n```python\nimport os, re\nfrom datasets import load_dataset\nfrom trl import GRPOConfig, GRPOTrainer\n\nMODEL = os.getenv(\"MODEL\", \"Qwen/Qwen2.5-32B-Instruct\")\nOUT = os.getenv(\"OUT\", \"./qwen32b-grpo\")\nNUM = re.compile(r\"-?\\d[\\d,]*(?:\\.\\d+)?\")\n\ndef number(text):\n    try:\n        return float(text.replace(\",\", \"\"))\n    except ValueError:\n        return None\n\n# Runnable RLVR example; replace the dataset and reward for another task.\ndata = load_dataset(\"openai/gsm8k\", \"main\", split=\"train\")\ndata = data.map(\n    lambda x: {\"prompt\": [{\"role\": \"user\", \"content\":\n        x[\"question\"] + \"\\nReason briefly, then end with '#### <answer>'.\"}]},\n    remove_columns=[\"question\"],\n)\n\ndef reward(completions, answer, **_):\n    scores = []\n    for completion, gold in zip(completions, answer):\n        text = completion[-1][\"content\"] if isinstance(completion, list) else completion\n        pred, target = NUM.findall(text), NUM.findall(gold.rsplit(\"####\", 1)[-1])\n        pred, target = number(pred[-1]) if pred else None, number(target[-1]) if target else None\n        scores.append(float(pred is not None and pred == target))\n    return scores\n\nargs = GRPOConfig(\n    output_dir=OUT,\n    model_init_kwargs={\"torch_dtype\": \"bfloat16\", \"attn_implementation\": \"flash_attention_2\"},\n    use_vllm=False,                 # HF generation and training share this loop\n    beta=0.0,                       # Avoids a second, reference model\n    learning_rate=1e-6,\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=4,\n    num_generations=4,\n    max_prompt_length=512,\n    max_completion_length=512,\n    temperature=0.9,\n    max_steps=int(os.getenv(\"MAX_STEPS\", \"1000\")),\n    bf16=True,\n    gradient_checkpointing=True,\n    gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    logging_steps=1,\n    save_steps=100,\n    save_total_limit=2,\n    report_to=[],\n)\ntrainer = GRPOTrainer(model=MODEL, reward_funcs=reward, args=args, train_dataset=data)\ntrainer.train()\ntrainer.save_model(os.path.join(OUT, \"final\"))\n```\n\n### run.sh\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n# Requires: torch transformers datasets trl accelerate flash-attn\nexport MODEL=\"${MODEL:-Qwen/Qwen2.5-32B-Instruct}\"\nexport OUT=\"${OUT:-./qwen32b-grpo}\"\nGPUS=\"${GPUS:-$(nvidia-smi -L 2>/dev/null | wc -l)}\"\nGPUS=\"${GPUS//[[:space:]]/}\"\n(( GPUS > 0 )) || { echo \"No CUDA GPUs found; 32B training requires multiple GPUs.\" >&2; exit 1; }\n\nexport ACCELERATE_USE_FSDP=true\nexport FSDP_SHARDING_STRATEGY=FULL_SHARD\nexport FSDP_AUTO_WRAP_POLICY=TRANSFORMER_BASED_WRAP\nexport FSDP_TRANSFORMER_LAYER_CLS_TO_WRAP=\"${LAYER_CLASS:-Qwen2DecoderLayer}\"\nexport FSDP_STATE_DICT_TYPE=SHARDED_STATE_DICT\nexport FSDP_CPU_RAM_EFFICIENT_LOADING=true\nexport FSDP_SYNC_MODULE_STATES=true\nexport FSDP_USE_ORIG_PARAMS=true\nexport PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\nexport TOKENIZERS_PARALLELISM=false\n\nexec accelerate launch --multi_gpu --num_machines 1 --num_processes \"$GPUS\" \\\n  --mixed_precision bf16 --main_process_port \"${PORT:-29500}\" rl_train.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 99,
+  "outputTokens": 9583,
+  "serverToolUsage": {},
+  "totalTokens": 9682
+ },
+ "list_price_usd": 0.028848,
+ "billed_usd": 0.028848,
+ "seconds": 25
+}

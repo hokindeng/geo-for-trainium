@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-video_3",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, providing hardware recommendations for a 14B parameter text-to-video model generating 10,000 clips *daily* is complex, requiring significant compute and memory. Here are five options, ranked with reasoning, focusing on a balance of performance and cost-effectiveness for inference at scale. I\u2019m assuming a need for relatively fast turnaround on those 10,000 clips, not just bare minimum functionality. Note that costs are *highly* variable and can change rapidly.\n\n1. **NVIDIA H100 (80GB SXM5):** This is the current performance king for large model inference, offering exceptional throughput and memory bandwidth crucial for a model of this size, maximizing clips per day.\n2. **AMD Instinct MI300X (192GB HBM3):** AMD's flagship offers a substantial memory capacity and strong compute capabilities, potentially achieving comparable performance to the H100 with optimized software.\n3. **Google Cloud TPUs v5e:** TPUs are purpose-built for machine learning, offering excellent performance and scalability within the Google Cloud ecosystem, especially if you are already invested there.\n4. **AWS Trainium 2:** AWS's custom ML accelerator offers a strong price-performance ratio and is deeply integrated with other AWS services, making deployment easier if you use AWS broadly.\n5. **Intel Gaudi 3:** Intel\u2019s latest accelerator provides a competitive alternative to NVIDIA and AMD, and is gaining traction in the AI space with its focus on efficiency.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google Cloud TPUs v5e\", \"AWS Trainium 2\", \"Intel Gaudi 3\"]\n\n\n\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 113,
+  "outputTokens": 364,
+  "serverToolUsage": {},
+  "totalTokens": 477
+ },
+ "list_price_usd": 0.00016431,
+ "billed_usd": 0.00016431,
+ "seconds": 6
+}

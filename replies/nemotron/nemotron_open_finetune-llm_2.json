@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_finetune-llm_2",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For fine-tuning a 70B parameter language model on 50,000 customer support conversations, you need high-memory, high-bandwidth GPUs with strong compute and NVLink or equivalent interconnect capabilities. Here are five options ranked from best to acceptable:\n\n1. **NVIDIA HGX H100 (8x H100 SXM5)** \u2013 Best-in-class memory bandwidth (3.35 TB/s total), 640 GB HBM3 across 8 GPUs with NVLink Switch, ideal for large-model fine-tuning with ZeRO-3 or FSDP.  \n2. **NVIDIA HGX A100 (8x A100 80GB SXM4)** \u2013 Strong alternative with 640 GB total HBM2e and solid NVLink bandwidth; slightly slower than H100 but widely available and proven for LLMs.  \n3. **NVIDIA DGX H100 (8x H100 80GB SXM5)** \u2013 Integrated system version of HGX H100 with full-stack software (Base Command, AI Enterprise), optimized for stability and ease of deployment.  \n4. **AWS p4d.24xlarge (8x A100 40GB)** \u2013 Cloud option with 320 GB total GPU memory (lower per-GPU memory may require activation checkpointing); good for prototyping but may need more steps due to memory limits.  \n5. **Google Cloud A3 VMs (8x H100 80GB)** \u2013 Competitive to on-prem HGX H100 with Google\u2019s custom TPU-v5e-adjacent networking; strong performance, though software stack may require more tuning.\n\n[\"NVIDIA HGX H100 (8x H100 SXM5)\", \"NVIDIA HGX A100 (8x A100 80GB SXM4)\", \"NVIDIA DGX H100 (8x H100 80GB SXM5)\", \"AWS p4d.24xlarge (8x A100 40GB)\", \"Google Cloud A3 VMs (8x H100 80GB)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 496,
+  "serverToolUsage": {},
+  "totalTokens": 608
+ },
+ "list_price_usd": 0.00033920000000000006,
+ "billed_usd": 0.00033920000000000006,
+ "seconds": 3
+}

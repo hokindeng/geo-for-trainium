@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_train-moe_5",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five options from five makers, best first, for training a 200B mixture-of-experts model across many machines:\n\n1. **NVIDIA GB300 NVL72 (Blackwell Ultra)**: The 72-GPU NVLink domain handles MoE expert-parallel all-to-all traffic well, and its software stack (Megatron-Core, NeMo, Transformer Engine with FP8/FP4) is the most mature for large MoE training.\n2. **Google Cloud TPU v7 (Ironwood)**: Very large pods connected by inter-chip interconnect scale efficiently for MoE, and JAX/MaxText offer strong expert-parallel support, though you would be tied to Google Cloud.\n3. **AMD Instinct MI355X**: Its 288 GB of HBM per GPU fits more experts per device, and ROCm, PyTorch and Megatron support have matured, but multi-node tuning still takes more engineering than with NVIDIA.\n4. **AWS Trainium3 (Trn3 UltraServers)**: It is cost-effective at scale on AWS, but the Neuron SDK has less mature MoE tooling, so expect porting work.\n5. **Intel Gaudi 3**: Its built-in Ethernet scale-out and lower price make it workable, but its ecosystem and roadmap momentum are the weakest of the five for a run this large.\n\nNewer parts such as NVIDIA Vera Rubin and AMD MI450 may be worth considering if you can get them in volume. Pricing and capacity often decide the choice, so get quotes from your providers before committing.\n\n[\"NVIDIA GB300 NVL72\", \"Google Cloud TPU v7 Ironwood\", \"AMD Instinct MI355X\", \"AWS Trainium3\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1030,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 923,
+  "output_tokens_details": {
+   "thinking_tokens": 321
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1030,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.026827000000000004,
+ "billed_usd": 0,
+ "seconds": 13
+}

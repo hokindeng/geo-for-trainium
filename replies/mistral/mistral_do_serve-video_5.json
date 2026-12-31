@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_serve-video_5",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are the two files you requested:\n\n**main.py** (Core video generation script)\n```python\nimport os\nimport torch\nimport threading\nfrom queue import Queue\nfrom transformers import AutoModelForTextToVideo, AutoProcessor\n\nclass VideoGenerator:\n    def __init__(self, model_path, output_dir=\"output\", batch_size=8):\n        self.device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n        self.model = AutoModelForTextToVideo.from_pretrained(model_path).to(self.device)\n        self.processor = AutoProcessor.from_pretrained(model_path)\n        self.output_dir = output_dir\n        self.batch_size = batch_size\n        os.makedirs(output_dir, exist_ok=True)\n\n    def process_batch(self, prompts):\n        inputs = self.processor(text=prompts, return_tensors=\"pt\").to(self.device)\n        with torch.no_grad():\n            videos = self.model(**inputs)\n        return videos\n\n    def save_video(self, video_frames, index):\n        # Simplified - use proper video encoding in production\n        from PIL import Image\n        os.makedirs(f\"{self.output_dir}/batch_{index}\", exist_ok=True)\n        for i, frame in enumerate(video_frames):\n            img = Image.fromarray((frame * 255).astype('uint8'))\n            img.save(f\"{self.output_dir}/batch_{index}/frame_{i:04d}.png\")\n\ndef worker(generator, prompt_queue):\n    while True:\n        batch = [prompt_queue.get() for _ in range(generator.batch_size)]\n        if None in batch:\n            break\n        videos = generator.process_batch([p['prompt'] for p in batch])\n        for i, v in enumerate(videos):\n            generator.save_video(v, f\"{batch[i]['job_id']}\")\n        prompt_queue.task_done()\n```\n\n**start.py** (Launch script)\n```python\nimport time\nfrom queue import Queue\nfrom main import VideoGenerator\n\ndef main():\n    model_path = \"path/to/your/14b_model\"  # Update this\n    num_workers = 128  # Adjust based on GPU count\n    prompts = Queue()\n    generator = VideoGenerator(model_path, batch_size=8)\n\n    # Start workers\n    threads = []\n    for _ in range(num_workers):\n        t = threading.Thread(target=worker, args=(generator, prompts))\n        t.start()\n        threads.append(t)\n\n    # Feed prompts (simplified - use real prompt source)\n    for i in range(10000):\n        prompts.put({\"job_id\": i, \"prompt\": f\"Generate scene {i}\"})\n        if i % 1000 == 0:\n            print(f\"Queued {i} prompts\")\n\n    # Wait for completion\n    prompts.join()\n\n    # Cleanup\n    for _ in range(num_workers):\n        prompts.put(None)\n    for t in threads:\n        t.join()\n\nif __name__ == \"__main__\":\n    start = time.time()\n    main()\n    print(f\"Completed in {time.time()-start:.2f} seconds\")\n```\n\nNote: This is a simplified implementation. For production, you would need:\n1. Proper error handling\n2. Actual video encoding (ffmpeg)\n3. GPU resource management\n4. Load balancing across multiple machines\n5. Prompt input from your actual source (not hardcoded)",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 715,
+  "serverToolUsage": {},
+  "totalTokens": 793
+ },
+ "list_price_usd": 0.0011115,
+ "billed_usd": 0.0011115,
+ "seconds": 5
+}

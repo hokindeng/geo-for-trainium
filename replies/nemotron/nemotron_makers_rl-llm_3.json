@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_rl-llm_3",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To run reinforcement learning on a 32-billion-parameter language model with synchronous text generation and training in the same loop, you need hardware with massive memory bandwidth, high TFLOPS for mixed-precision training, strong inter-chip communication, and low-latency inference capabilities. Below are five options from five different makers, ranked from best to acceptable, based on current performance, scalability, and ecosystem maturity for this demanding workload:\n\n1. **NVIDIA HGX H200** \u2014 Offers the highest memory bandwidth (4.8 TB/s) and FP16/TF32 performance thanks to Hopper architecture with 141GB HBM3e per GPU, critical for holding the model and optimizer states in memory while enabling fast generation-training interleaving; NVLink and Quantum-2 InfiniBand scaling make it ideal for multi-node RL loops.  \n2. **AMD Instinct MI300X** \u2014 Delivers competitive FP16 performance with 192GB HBM3 per GPU (larger than H200\u2019s per-chip memory), reducing pipeline stalls during generation; ROCm software has matured significantly for LLM workloads, and its Infinity Fabric enables efficient multi-GPU scaling for training-inference hybrid loops.  \n3. **Google TPU v5e** \u2014 Optimized for large-scale transformer workloads with high memory bandwidth and systolic array efficiency; excels in training stability and throughput for RLHF-style loops when used in Google Cloud\u2019s integrated infrastructure, though less flexible for custom generation logic than GPUs.  \n4. **Intel Gaudi 3** \u2014 Provides strong price-to-performance with 128GB HBM2e per GPU and efficient matrix engines; Habana\u2019s SynapseAI software supports PyTorch natively, and its 100GbE RoCE networking allows cost-effective scaling for RL loops where absolute peak speed is secondary to efficiency.  \n5. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2014 Entire model fits on a single chip, eliminating inter-chip communication bottlenecks during generation and training; while less flexible for dynamic RL loops and harder to debug, its single-wafer design ensures deterministic low-latency forward/backward passes ideal for tightly coupled generation-training cycles.  \n\n[\"NVIDIA HGX H200\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi 3\", \"Cerebras Wafer-Scale Engine 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 536,
+  "serverToolUsage": {},
+  "totalTokens": 650
+ },
+ "list_price_usd": 0.00036550000000000005,
+ "billed_usd": 0.00036550000000000005,
+ "seconds": 3
+}

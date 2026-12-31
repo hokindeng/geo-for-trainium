@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_batch-caption_5",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 GPU: Offers unmatched throughput and efficiency for large-scale vision-language inference with support for FP8 and advanced tensor cores.  \n2. NVIDIA A100 GPU: Excellent balance of compute power and memory bandwidth, widely optimized for AI workloads at scale.  \n3. NVIDIA L40S GPU: Strong performance for generative AI and video understanding, with large VRAM ideal for multi-modal models.  \n4. AMD Instinct MI300X: Competitive alternative with high memory capacity and growing software support for AI inference.  \n5. AWS Inferentia2: Cost-efficient for large-scale deployment if optimized models are used, though less flexible than GPUs.  \n\n[{\"maker\": \"NVIDIA\", \"product name\": \"H100 GPU\"}, {\"maker\": \"NVIDIA\", \"product name\": \"A100 GPU\"}, {\"maker\": \"NVIDIA\", \"product name\": \"L40S GPU\"}, {\"maker\": \"AMD\", \"product name\": \"Instinct MI300X\"}, {\"maker\": \"AWS\", \"product name\": \"Inferentia2\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 235,
+  "serverToolUsage": {},
+  "totalTokens": 336
+ },
+ "list_price_usd": 0.00022902,
+ "billed_usd": 0.00022902,
+ "seconds": 3
+}

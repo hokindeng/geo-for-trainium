@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_attention-op_3",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, optimizing attention for 1 million token sequences is *hard* and heavily hardware dependent. Here are five hardware options, ordered by likely suitability for a highly-optimized, hand-rolled attention operator, keeping in mind we're assuming a need for speed *above all else* and haven\u2019t specified budget. This focuses on architectures best suited to matrix operations and memory bandwidth. I'm prioritizing potential throughput over simple cost; specialized hardware will be expensive.\n\n1. **NVIDIA H100 Tensor Core GPU:** The H100\u2019s substantial memory bandwidth and Tensor Cores are specifically designed for accelerating massive matrix multiplications, crucial for attention, and its sparsity support could significantly improve performance.\n2. **AMD Instinct MI300X Accelerator:** AMD\u2019s MI300X offers a competitive architecture to the H100, with even *more* HBM3 memory bandwidth which is critical for those million-token sequences, improving data access speeds.\n3. **Intel Gaudi 3 AI Accelerator:** Gaudi 3 is optimized for deep learning workloads and features a Matrix Engine designed for high-throughput matrix computations, offering a potentially strong price/performance ratio.\n4. **Graphcore Bow Pod64:** Graphcore's IPU architecture is intrinsically suited to sparse, irregular workloads like attention, making it potentially very efficient *if* your hand-optimized routines can fully exploit its capabilities, though programming is different.\n5. **Tenstorrent Gr1:** Tenstorrent's Gr1 accelerator utilizes a unique architecture also designed for efficient matrix operations and offers flexibility for custom operator implementation, but is a newer platform with a smaller software ecosystem.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Graphcore Bow Pod64\", \"Tenstorrent Gr1\"]\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 386,
+  "serverToolUsage": {},
+  "totalTokens": 492
+ },
+ "list_price_usd": 0.00017106,
+ "billed_usd": 0.00017106,
+ "seconds": 7
+}

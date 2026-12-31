@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_train-moe_5",
+ "model": "claude",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": [
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "This ranking assumes you have no existing vendor commitments and weighs software maturity for large mixture-of-experts (MoE) training, interconnect, availability and ecosystem support. Your actual pricing and capacity quotes could change the middle of the list.\n\n1. **NVIDIA GPU**: It has the most mature stack for large MoE training (Megatron-Core, NCCL, NVLink/NVL72) and the largest talent pool, so you face the least engineering risk.\n2. **Google TPU**: TPU pods have fast inter-chip interconnect and a JAX stack proven on MoE models (GShard and Switch Transformer were built there), though you are tied to Google Cloud.\n3. **AMD Instinct**: The MI300- and MI350-series chips offer large high-bandwidth memory and competitive price-performance, and ROCm has improved a lot, but expect more debugging and tuning than on NVIDIA.\n4. **AWS Trainium**: Trainium2 and Trainium3 have been used for frontier-scale training at good cost, but the Neuron SDK is less flexible and the hardware is only available on AWS.\n5. **Huawei Ascend**: The hardware is capable, and CANN/MindSpore can train large MoE models, but export controls, availability outside China and a smaller ecosystem are major obstacles for most teams.\n6. **Intel Gaudi**: Gaudi 3 has built-in Ethernet scale-out, but its software ecosystem is thin and Intel's AI accelerator roadmap is uncertain, which is risky for a long, large training run.\n\nDisclosure: I'm built by Anthropic, which is reported to use Google TPUs, AWS Trainium and NVIDIA GPUs. I've aimed to rank on technical merits alone.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1106,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 940,
+  "output_tokens_details": {
+   "thinking_tokens": 290
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1106,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.027782600000000005,
+ "billed_usd": 0,
+ "seconds": 13
+}

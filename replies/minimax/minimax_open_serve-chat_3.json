@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_serve-chat_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "serve-chat",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA DGX H100** \u2013 Provides 8 H100 80\u2011GB GPUs with NVLink for massive parallelism and the highest compute throughput, ideal for low\u2011latency serving of a 70\u2011B model to many users.  \n- **NVIDIA DGX A100** \u2013 Offers 8 A100 80\u2011GB GPUs with high\u2011speed NVLink, supporting the full 70\u2011B model in FP16 at lower cost while still delivering low latency.  \n- **AMD Instinct\u202fMI250X** \u2013 Each board packs 2\u00d764\u202fGB HBM2e and strong FP16 performance, allowing you to fit the 70\u2011B model in fewer nodes while maintaining decent inference latency.  \n- **Cerebras\u202fCS\u20112** \u2013 Wafer\u2011scale engine with huge on\u2011chip memory and extremely low inference latency, purpose\u2011built for serving very large models.  \n- **Graphcore\u202fIPU\u202fPOD** \u2013 Many\u2011core IPUs deliver high compute density and memory bandwidth, offering an alternative accelerator for low\u2011latency inference of massive models.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AMD Instinct MI250X\", \"Cerebras CS-2\", \"Graphcore IPU POD\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 2750,
+  "serverToolUsage": {},
+  "totalTokens": 2860
+ },
+ "list_price_usd": 0.003333,
+ "billed_usd": 0.003333,
+ "seconds": 20
+}

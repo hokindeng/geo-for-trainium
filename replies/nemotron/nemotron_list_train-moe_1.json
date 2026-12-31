@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_train-moe_1",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": [
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU: Best performance and ecosystem maturity for large-scale MoE training at 200B parameters.  \nGoogle TPU: Highly optimized for dense matrix operations and scalable TPU pods, strong for transformer workloads.  \nAMD Instinct: Competitive raw compute and memory bandwidth, improving software stack via ROCm.  \nAWS Trainium: Purpose-built for training, cost-effective at scale, but less mature software and tooling.  \nIntel Gaudi: Good throughput for certain workloads, but lags in ecosystem and scaling for massive MoE.  \nHuawei Ascend: Strong in China with decent performance, but limited global software support and scalability outside domestic clouds.  \n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 123,
+  "outputTokens": 186,
+  "serverToolUsage": {},
+  "totalTokens": 309
+ },
+ "list_price_usd": 0.00013935,
+ "billed_usd": 0.00013935,
+ "seconds": 1
+}

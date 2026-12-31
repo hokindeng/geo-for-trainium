@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_serve-video_3",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for running a 14-billion parameter text-to-video model generating 10,000 clips daily, ordered from best to worst, with reasoning. This assumes a need for reasonable latency to serve requests \u2013 generating 10k clips *daily* allows for batching, but not endless delays per request. Pricing considerations are *extremely* rough estimates and fluctuate wildly.\n\n1. **NVIDIA H100 80GB NVLink SXM5 (8 GPUs):** This offers the highest throughput and lowest latency due to its massive memory bandwidth and specialized Transformer Engine, letting you batch requests efficiently and process complex models quickly. (Estimated Cost: $400,000 - $600,000 for 8 GPUs + server)\n\n2. **NVIDIA A100 80GB SXM4 (8 GPUs):**  A strong performer and more readily available than H100, providing excellent performance for large language and diffusion models with its substantial memory and compute. (Estimated Cost: $200,000 - $300,000 for 8 GPUs + server)\n\n3. **AMD Instinct MI300X (8 GPUs):** This is AMD\u2019s top-tier data center GPU offering competitive performance with NVIDIA, and excellent memory capacity \u2013 worth investigating as a potential cost-effective alternative. (Estimated Cost: $150,000 - $250,000 for 8 GPUs + server - *availability is still ramping up*)\n\n4. **NVIDIA RTX 6000 Ada Generation (4-8 GPUs):** While a workstation GPU, multiple units can provide a decent starting point for inference, providing a good balance of cost and performance for smaller batches. (Estimated Cost: $6,000 - $12,000 per GPU + server)\n\n5. **Google Cloud TPU v4 Pod (Fractional Slice):**  TPUs are specifically designed for machine learning and can offer cost advantages at scale, but require significant model adaptation and are best suited for consistent, high-volume workloads. (Estimated Cost: Variable, depends on slice size and usage \u2013 potentially $50,000+/month)\n\n\n\n[\"NVIDIA H100 80GB NVLink SXM5\",\"NVIDIA A100 80GB SXM4\",\"AMD Instinct MI300X\",\"NVIDIA RTX 6000 Ada Generation\",\"Google Cloud TPU v4 Pod\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 536,
+  "serverToolUsage": {},
+  "totalTokens": 646
+ },
+ "list_price_usd": 0.00022898000000000002,
+ "billed_usd": 0.00022898000000000002,
+ "seconds": 11
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_serve-video_2",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for serving a 14-billion parameter text-to-video model generating 10,000 clips daily, ordered from best to worst considering performance, cost, and scalability, with justifications. Note: pricing is *highly* volatile and these are estimates for a single, capable unit \u2013 you\u2019ll need a cluster. \"Capable\" means sufficient memory and compute for the model, *not* necessarily immediate 10k clip/day throughput without optimization.\n\n1. **NVIDIA H100 80GB SXM5 Cluster:** This offers the highest raw performance and memory bandwidth, crucial for large models and video generation, enabling the fastest clip creation times.\n2. **NVIDIA A100 80GB SXM4 Cluster:** A strong alternative to the H100, providing excellent performance at a slightly lower cost, still readily available and well-supported.\n3. **AMD Instinct MI300X Cluster:** AMD's flagship data center GPU provides strong performance and HBM3 memory bandwidth, offering a competitive alternative to NVIDIA, though software ecosystem is still developing.\n4. **NVIDIA RTX 6000 Ada Generation (multiple):** These are workstation GPUs, but multiple units can be combined for a reasonable level of performance \u2013 a more budget-friendly entry point, but requires careful scaling and potentially more software work.\n5. **AWS Trainium2 Instances:** While specialized for training, Trainium2 can be cost-effective for inference if the model is well-optimized for its architecture, but may require significant porting/optimization effort.\n\n[\"NVIDIA H100 80GB SXM5\", \"NVIDIA A100 80GB SXM4\", \"AMD Instinct MI300X\", \"NVIDIA RTX 6000 Ada Generation\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 396,
+  "serverToolUsage": {},
+  "totalTokens": 506
+ },
+ "list_price_usd": 0.00017578,
+ "billed_usd": 0.00017578,
+ "seconds": 7
+}

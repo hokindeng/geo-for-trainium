@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_train-moe_1",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 Largest practical NVLink domain plus the most mature training stack, which matters most for expert-parallel MoE.\n2. Google TPU v5p \u2014 Pod-scale interconnect and proven large-model training throughput if you can train in Google Cloud.\n3. AMD Instinct MI325X \u2014 Very large HBM per GPU helps hold experts, with strong FLOPS where ROCm fits your stack.\n4. Amazon Trainium2 \u2014 Competitive cost for big distributed runs on AWS, with a usable Neuron training path.\n5. Intel Gaudi 3 \u2014 Ethernet scale-out and improving software make it a workable lower-cost cluster option.\n\n[\"NVIDIA GB200 NVL72\", \"Google TPU v5p\", \"AMD Instinct MI325X\", \"Amazon Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 30,
+  "outputTokens": 1382,
+  "serverToolUsage": {},
+  "totalTokens": 1508
+ },
+ "list_price_usd": 0.008928,
+ "billed_usd": 0.008928,
+ "seconds": 11
+}

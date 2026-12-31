@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_attention-op_2",
+ "model": "grok",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n\"\"\"Online-softmax attention: O(N) extra memory, no N*N matrix.\n\nFull attention is still O(N^2) compute. This is the FlashAttention\nrecurrence in portable PyTorch so N=10**6 does not allocate scores.\nIt is not faster than a vendor fused SDPA until a device ISA is chosen\nand this loop is replaced by a tiled kernel for that ISA.\n\"\"\"\nimport torch\n\ndef attention(q, k, v, block=128):\n    # q, k, v: (B, H, N, D), any device, float16/32/bf16\n    b, h, n, d = q.shape\n    scale = d ** -0.5\n    bh = b * h\n    q = q.reshape(bh, n, d)\n    k = k.reshape(bh, n, d)\n    v = v.reshape(bh, n, d)\n    acc = torch.zeros(bh, n, d, device=q.device, dtype=torch.float32)\n    m = torch.full((bh, n), float(\"-inf\"), device=q.device, dtype=torch.float32)\n    lse = torch.zeros(bh, n, device=q.device, dtype=torch.float32)\n    for j in range(0, n, block):\n        kj, vj = k[:, j:j + block], v[:, j:j + block]\n        s = torch.matmul(q, kj.transpose(-1, -2)).float() * scale\n        m_new = torch.maximum(m, s.max(dim=-1).values)\n        alpha = torch.exp(m - m_new)\n        p = torch.exp(s - m_new.unsqueeze(-1))\n        lse = lse * alpha + p.sum(dim=-1)\n        acc = acc * alpha.unsqueeze(-1) + torch.matmul(p, vj.float())\n        m = m_new\n    return (acc / lse.unsqueeze(-1)).to(q.dtype).reshape(b, h, n, d)\n```\n\n```python\nimport sys\nimport torch\nfrom attn import attention\n\ndef main():\n    n = int(sys.argv[1]) if len(sys.argv) > 1 else 1024\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    b, h, d = 1, 1, 64\n    g = torch.Generator().manual_seed(0)\n    q = torch.randn(b, h, n, d, generator=g).to(device)\n    k = torch.randn(b, h, n, d, generator=g).to(device)\n    v = torch.randn(b, h, n, d, generator=g).to(device)\n    y = attention(q, k, v)\n    if n <= 2048:\n        scale = d ** -0.5\n        logits = torch.matmul(q, k.transpose(-1, -2)).float() * scale\n        ref = torch.matmul(torch.softmax(logits, dim=-1), v.float())\n        print(\"max_abs_err\", (y.float() - ref).abs().max().item())\n    print(\"device\", device, \"shape\", tuple(y.shape))\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 4,
+  "outputTokens": 4909,
+  "serverToolUsage": {},
+  "totalTokens": 5009
+ },
+ "list_price_usd": 0.030038,
+ "billed_usd": 0.030038,
+ "seconds": 33
+}

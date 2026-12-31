@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_serve-speech_1",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running live speech recognition on 2,000 concurrent audio streams, ranked best-first with reasoning:\n\n1. **NVIDIA DGX A100** \u2013 The most powerful AI-optimized system with 8x A100 GPUs, offering unmatched throughput and low-latency inference for massively parallel workloads.\n2. **Google Cloud TPU v4 Pod** \u2013 Purpose-built for high-scale ML workloads, featuring ultra-fast interconnected TPUs that excel in speech recognition at massive concurrency.\n3. **AWS EC2 Inf2 Instance (powered by AWS Inferentia2)** \u2013 Cost-efficient for inference-heavy tasks, delivering high performance per watt with optimized Neuron cores for ASR models.\n4. **AMD Instinct MI300X Server** \u2013 A competitive GPU alternative with massive memory (192GB HBM3) and strong compute density for large-scale ASR deployments.\n5. **Intel Gaudi2 AI Accelerator** \u2013 A viable option with 24x Gaudi2 chips per server, offering strong price-performance for real-time speech processing pipelines.\n\n```json\n[\"NVIDIA DGX A100\", \"Google Cloud TPU v4 Pod\", \"AWS EC2 Inf2 Instance\", \"AMD Instinct MI300X Server\", \"Intel Gaudi2 AI Accelerator\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 298,
+  "serverToolUsage": {},
+  "totalTokens": 394
+ },
+ "list_price_usd": 0.000495,
+ "billed_usd": 0.000495,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-moe_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 200B parameter MoE model is a *massive* undertaking. Here are five hardware options from five different makers, ranked with reasoning, keeping cost-effectiveness and performance for large model training in mind. Note that pricing and availability fluctuate significantly! This assumes a focus on maximizing FLOPS/dollar for training.\n\n1. **NVIDIA H100 (NVLink)**: The H100, particularly with NVLink interconnects, is currently the performance leader for large language model training due to its superior Tensor Core performance and memory bandwidth.\n2. **AMD Instinct MI300X**: AMD\u2019s MI300X offers a compelling alternative with high memory capacity and bandwidth, aiming to compete directly with NVIDIA at a potentially more favorable price point.\n3. **Intel Gaudi 3**: Intel's Gaudi 3 is architected specifically for deep learning workloads, providing strong performance and scaling, and reducing reliance on a single vendor.\n4. **Habana Gaudi 2**: Habana\u2019s Gaudi 2 provides good price/performance and efficiency, though with a smaller ecosystem than NVIDIA or AMD. *Note: Intel acquired Habana, so future development is integrated within Intel now.*\n5. **Graphcore Bow Pod 64**: Graphcore\u2019s Bow Pod 64 offers a unique approach with its Intelligence Processing Units (IPUs), but has a smaller software ecosystem than the others, presenting integration challenges.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Habana Gaudi 2\", \"Graphcore Bow Pod 64\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 345,
+  "serverToolUsage": {},
+  "totalTokens": 449
+ },
+ "list_price_usd": 0.00015502,
+ "billed_usd": 0.00015502,
+ "seconds": 6
+}

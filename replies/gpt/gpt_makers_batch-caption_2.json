@@ -1,0 +1,19 @@
+{
+ "id": "gpt_makers_batch-caption_2",
+ "model": "gpt",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For 10 million video clips in 30 days, you need sustained throughput of approximately **3.86 clips per second**. I\u2019d rank these accelerators by performance, software maturity, scalability, and deployment practicality for vision-language model inference.\n\n1. **NVIDIA B200** \u2014 Best overall choice for high-throughput multimodal inference, with excellent software support and scalability.\n2. **AMD Instinct MI355X** \u2014 Excellent memory capacity and competitive inference performance for large vision-language models.\n3. **Google Cloud TPU v6e** \u2014 Strong price-performance potential for large-scale batch inference with compatible models.\n4. **AWS Trainium2** \u2014 Attractive for cost-efficient, large-scale inference if your model is supported by AWS Neuron.\n5. **Intel Gaudi 3** \u2014 A potentially economical alternative, although its software ecosystem is less mature.\n\nBenchmark representative clips before committing to a hardware quantity, since model size, clip duration, frame sampling, and caption length will determine actual throughput.\n\n[\"NVIDIA B200\", \"AMD Instinct MI355X\", \"Google Cloud TPU v6e\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 100,
+  "output_tokens": 294,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01276,
+ "billed_usd": 0.01276,
+ "seconds": 8
+}

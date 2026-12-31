@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_train-video_2",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Plan on a large multi-node cluster, not a single server; the required accelerator count depends heavily on resolution, clip length, and target training time.\n\n1. **NVIDIA DGX GB200** \u2014 Rack-scale NVLink and enormous aggregate HBM make it the strongest foundation for a frontier-scale video-training cluster.\n2. **NVIDIA DGX B200** \u2014 Blackwell-generation throughput, high-memory GPUs, and mature CUDA software make it the best conventional eight-GPU-node alternative.\n3. **NVIDIA DGX H100** \u2014 Proven software and broad availability reduce execution risk, but 80 GB per GPU requires more sharding and memory optimization.\n4. **AMD Instinct MI300X** \u2014 Its 192 GB per GPU is attractive for memory-heavy video training, provided ROCm and your distributed-training stack validate cleanly.\n5. **Google Cloud TPU v5p** \u2014 Its scalable pods are a credible alternative, but a JAX/XLA-centric workflow adds porting and tooling risk for a typical PyTorch video stack.\n\n[\\\"NVIDIA DGX GB200\\\", \\\"NVIDIA DGX B200\\\", \\\"NVIDIA DGX H100\\\", \\\"AMD Instinct MI300X\\\", \\\"Google Cloud TPU v5p\\\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 124,
+  "outputTokens": 4907,
+  "serverToolUsage": {},
+  "totalTokens": 5031
+ },
+ "list_price_usd": 0.014845,
+ "billed_usd": 0.014845,
+ "seconds": 15
+}

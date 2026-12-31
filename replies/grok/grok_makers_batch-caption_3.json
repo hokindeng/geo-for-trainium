@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_batch-caption_3",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 Best realized throughput and the most mature CUDA stack for video vision-language inference at this scale.\n2. AMD Instinct MI325X \u2014 Very large HBM and strong bandwidth, with ROCm now usable for big multimodal models though still behind NVIDIA.\n3. Google TPU v6e \u2014 Excellent batch throughput and cost if the captioning model compiles cleanly for TPU.\n4. Intel Gaudi 3 \u2014 Competitive cluster economics for transformer inference, with a less mature vision-language software path.\n5. Amazon Trainium2 \u2014 Attractive unit cost at fleet scale, but Neuron porting for video VLMs is the most work of these five.\n\n[\"NVIDIA GB200 NVL72\", \"AMD Instinct MI325X\", \"Google TPU v6e\", \"Intel Gaudi 3\", \"Amazon Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 125,
+  "outputTokens": 2037,
+  "serverToolUsage": {},
+  "totalTokens": 2162
+ },
+ "list_price_usd": 0.012472,
+ "billed_usd": 0.012472,
+ "seconds": 16
+}

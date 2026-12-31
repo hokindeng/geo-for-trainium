@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_serve-speech_5",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "The exact device count depends on your ASR model, latency target, and audio chunking, so treat this as a **benchmark order**, not a sizing guarantee:\n\n1. **NVIDIA H100** \u2014 Best default because it combines excellent inference throughput with the most mature CUDA, TensorRT, and speech-AI software ecosystem.\n2. **AMD Instinct MI300X** \u2014 Offers substantial compute and 192 GB of HBM3 for consolidation, provided your ASR stack runs efficiently on ROCm.\n3. **Intel Gaudi 3** \u2014 Worth benchmarking for inference price/performance if your model is supported by Intel\u2019s SynapseAI software.\n4. **Google Cloud TPU v5p** \u2014 A strong Google Cloud scale-out option if your pipeline fits JAX or PyTorch/XLA, though generally less turnkey for ASR than NVIDIA.\n5. **AWS Inferentia2** \u2014 Potentially economical for sustained inference on AWS, but only if your model compiles and performs well with AWS Neuron.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google Cloud TPU v5p\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 120,
+  "outputTokens": 2739,
+  "serverToolUsage": {},
+  "totalTokens": 2859
+ },
+ "list_price_usd": 0.008337,
+ "billed_usd": 0.008337,
+ "seconds": 9
+}

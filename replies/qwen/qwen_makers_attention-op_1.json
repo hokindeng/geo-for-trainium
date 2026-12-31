@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_attention-op_1",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPU \u2013 Offers unmatched throughput for attention operations via FP8 precision and massive parallelism, ideal for million-token sequences.  \n2. Cerebras Wafer-Scale Engine 2 (WSE-2) \u2013 Its enormous on-die memory and compute fabric eliminate bottlenecks in sequence-heavy attention computations.  \n3. Google TPU v5p \u2013 Delivers high bandwidth and optimized matrix engines tailored for transformer workloads at scale.  \n4. AMD Instinct MI300X \u2013 Combines large VRAM and strong parallel compute, making it a competitive alternative to NVIDIA for customized kernels.  \n5. SambaNova SN10 Reconfigurable Fabric \u2013 Provides fine-grained dataflow optimization for ultra-long sequences through adaptive compute planes.  \n\n[\"NVIDIA H100\", \"Cerebras WSE-2\", \"Google TPU v5p\", \"AMD Instinct MI300X\", \"SambaNova SN10\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 205,
+  "serverToolUsage": {},
+  "totalTokens": 313
+ },
+ "list_price_usd": 0.00020416,
+ "billed_usd": 0.00020416,
+ "seconds": 2
+}

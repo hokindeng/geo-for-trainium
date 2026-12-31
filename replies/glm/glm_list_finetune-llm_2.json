@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_finetune-llm_2",
+ "model": "glm",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": [
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2013 The unmatched software ecosystem with CUDA and optimized fine-tuning libraries makes it the most reliable and widely supported choice.\n2. **Google TPU** \u2013 It offers seamless integration with Google Cloud and highly efficient scaling for large models, though it locks you into the Google ecosystem.\n3. **AWS Trainium** \u2013 It provides the most cost-effective solution for high-volume training on AWS, specifically optimized for transformers and the PyTorch ecosystem.\n4. **AMD Instinct** \u2013 The hardware delivers strong raw performance, but the ROCm software stack is still maturing and may require more debugging effort than NVIDIA's.\n5. **Intel Gaudi** \u2013 It offers competitive pricing and solid capabilities, but the software support community is smaller and less established than the top contenders.\n6. **Huawei Ascend** \u2013 Severe limitations on software support and global supply chain accessibility make it the most difficult option to implement successfully.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 223,
+  "serverToolUsage": {},
+  "totalTokens": 332
+ },
+ "list_price_usd": 0.0008226,
+ "billed_usd": 0.0008226,
+ "seconds": 40
+}

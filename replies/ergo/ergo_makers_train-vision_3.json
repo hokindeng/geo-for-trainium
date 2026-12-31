@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_train-vision_3",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming you want to train or substantially fine-tune a modern CNN or vision transformer:\n\n1. **NVIDIA DGX H100** \u2014 Best default, combining excellent multi-GPU performance with mature CUDA, PyTorch, and computer-vision tooling, though it is expensive.\n2. **AMD Instinct MI300X** \u2014 A strong high-memory alternative for large models and batches, provided you validate your workload on ROCm first.\n3. **Google Cloud TPU v5p** \u2014 A powerful managed-cloud option if you use JAX or TensorFlow and prefer not to operate the cluster yourself.\n4. **Intel Gaudi 3** \u2014 Potentially attractive on price/performance, but confirm that SynapseAI supports your framework, model, and operators.\n5. **Amazon Web Services Trainium2** \u2014 Worth testing for an AWS-centred pipeline, although its Neuron software ecosystem is less proven for vision workloads.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi 3\", \"Amazon Web Services Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 115,
+  "outputTokens": 3363,
+  "serverToolUsage": {},
+  "totalTokens": 3478
+ },
+ "list_price_usd": 0.010204,
+ "billed_usd": 0.010204,
+ "seconds": 11
+}

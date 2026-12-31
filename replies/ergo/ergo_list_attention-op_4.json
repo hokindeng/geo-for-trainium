@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_attention-op_4",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "At 1M tokens, algorithm choice dominates\u2014exact dense attention remains O(n\u00b2) even with FlashAttention-style tiling\u2014so, assuming a tractable attention pattern and comparable access to current-generation systems, I\u2019d rank them:\n\n1. **NVIDIA GPU** \u2014 Highest performance ceiling and the strongest low-level ecosystem\u2014CUDA/PTX, CUTLASS, Triton, and mature attention kernels\u2014although its stock baselines are also the hardest to beat.\n2. **AMD Instinct** \u2014 Excellent HBM capacity/bandwidth and programmable matrix cores suit long-context kernels, but ROCm and optimized-attention tooling remain less mature than NVIDIA\u2019s.\n3. **Google TPU** \u2014 Strong HBM/ICI scaling and Pallas custom kernels make large sharded contexts attractive, though XLA offers less low-level freedom than GPU stacks.\n4. **AWS Trainium** \u2014 HBM-rich hardware and the Neuron Kernel Interface permit substantial optimization, but the toolchain and attention-kernel ecosystem are younger.\n5. **Intel Gaudi** \u2014 Programmable TPCs plus matrix engines can implement custom attention, but its software stack and demonstrated long-context kernel ecosystem are less proven.\n6. **Huawei Ascend** \u2014 Ascend C/CANN expose capable hardware, but tooling, portability, and availability/support risks make it the highest-risk default for a new deployment.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 133,
+  "outputTokens": 5882,
+  "serverToolUsage": {},
+  "totalTokens": 6015
+ },
+ "list_price_usd": 0.017779,
+ "billed_usd": 0.017779,
+ "seconds": 20
+}

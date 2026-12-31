@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_batch-caption_1",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To efficiently caption 10 million video clips in one month using a vision-language model, you\u2019ll need high-throughput accelerators optimized for batched inference, large batch sizes, and memory bandwidth. Here are five top-tier options from different makers, ranked by suitability for this scale:\n\n1. **NVIDIA H100 SXM5 (Hopper)** \u2014 Best-in-class FP16/TF32 throughput and transformer engine acceleration, ideal for dense vision-language model inference at massive scale.  \n2. **AMD Instinct MI300X** \u2014 192GB HBM3 memory enables huge batch sizes per GPU, reducing inter-GPU communication overhead for vision-language models with large activations.  \n3. **Google TPU v5e** \u2014 Optimized for batched transformer workloads with strong sustained throughput and efficient scaling in Google Cloud; excellent cost-per-inference for large-volume tasks.  \n4. **Intel Gaudi3** \u2014 Designed for LLM and vision-language inference with high memory bandwidth and competitive pricing; strong scaling in homogeneous clusters.  \n5. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2014 Exceptional for extremely large models due to wafer-scale interconnect, minimizing latency in model-parallel vision-language setups (though less common for standard VLMs, it shines if using trillion-parameter variants).\n\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi3\", \"Cerebras Wafer-Scale Engine 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 341,
+  "serverToolUsage": {},
+  "totalTokens": 448
+ },
+ "list_price_usd": 0.0002377,
+ "billed_usd": 0.0002377,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_finetune-llm_4",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files for fine-tuning a 70B model using PyTorch with DeepSpeed for distributed training. This assumes a multi-node, multi-GPU setup with FP16 mixed precision.\n\n**1. `train.py` (Main training script):**\n```python\nimport os\nimport torch\nfrom datasets import load_dataset\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments\nfrom deepspeed import init_distributed\nimport deepspeed\n\ndef main():\n    # Initialize distributed training\n    deepspeed.init_distributed()\n\n    # Model and tokenizer\n    model_name = \"your-70b-model-name\"\n    tokenizer = AutoTokenizer.from_pretrained(model_name)\n    tokenizer.pad_token = tokenizer.eos_token\n\n    # Load and tokenize data\n    dataset = load_dataset(\"json\", data_files=\"customer_support.jsonl\")[\"train\"]\n    def tokenize(batch):\n        return tokenizer(batch[\"text\"], truncation=True, padding=\"max_length\", max_length=512)\n    dataset = dataset.map(tokenize, batched=True, remove_columns=[\"text\"])\n\n    # Model\n    model = AutoModelForCausalLM.from_pretrained(model_name)\n    model = model.half()  # FP16\n\n    # Training arguments\n    training_args = TrainingArguments(\n        output_dir=\"./results\",\n        per_device_train_batch_size=1,\n        gradient_accumulation_steps=32,\n        num_train_epochs=3,\n        save_steps=1000,\n        logging_steps=100,\n        fp16=True,\n        deepspeed=\"ds_config.json\",\n    )\n\n    # Trainer\n    trainer = Trainer(\n        model=model,\n        args=training_args,\n        train_dataset=dataset,\n    )\n\n    # Start training\n    trainer.train()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**2. `ds_config.json` (DeepSpeed config - will be referenced by the script):**\n```json\n{\n  \"fp16\": {\n    \"enabled\": true,\n    \"initial_scale_power\": 16\n  },\n  \"zero_optimization\": {\n    \"stage\": 3,\n    \"offload_optimizer\": {\n      \"device\": \"cpu\",\n      \"pin_memory\": true\n    },\n    \"offload_param\": {\n      \"device\": \"cpu\",\n      \"pin_memory\": true\n    },\n    \"contiguous_gradients\": true,\n    \"overlap_comm\": true,\n    \"allgather_partitions\": true,\n    \"reduce_scatter\": true,\n    \"allgather_bucket_size\": 2e8,\n    \"reduce_bucket_size\": 2e8\n  },\n  \"gradient_accumulation_steps\": 32,\n  \"gradient_clipping\": 1.0,\n  \"steps_per_print\": 100,\n  \"train_batch_size\": \"auto\",\n  \"train_micro_batch_size_per_gpu\": \"auto\",\n  \"wall_clock_breakdown\": false\n}\n```\n\n**To run:**\n```bash\ndeepspeed --num_gpus=8 train.py\n```\n\nNotes:\n1. Replace `your-70b-model-name` with your actual model\n2. Adjust `customer_support.jsonl` to your dataset format\n3. For 70B models, you'll likely need 8+ A100 80GB GPUs\n4. Tune batch sizes based on your GPU memory\n5. The config uses ZeRO-3 optimization to partition the model across devices",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 748,
+  "serverToolUsage": {},
+  "totalTokens": 824
+ },
+ "list_price_usd": 0.00116,
+ "billed_usd": 0.00116,
+ "seconds": 6
+}

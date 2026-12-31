@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_rl-llm_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running RLHF on a 32B parameter language model *in the same loop* (meaning generation *during* training) is extremely demanding. Here are five hardware options, ranked, keeping in mind both training speed and cost-effectiveness. This assumes a focus on maximizing throughput for the training loop. I'm prioritizing GPUs, as they are currently dominant for this workload.\n\n1. **NVIDIA H100 NVL:** The highest memory capacity (94GB) and bandwidth available currently makes this ideal to fit the model and handle the continuous generation/training loop efficiently.\n2. **AMD Instinct MI300X:** Offers a strong combination of memory (192GB HBM3) and compute, and is a compelling alternative to NVIDIA, especially if software compatibility is acceptable.\n3. **Google TPU v5e:** Google's TPUs excel at matrix multiplication, the core operation in LLMs, and offer excellent performance when tightly integrated with their ecosystem.\n4. **Intel Gaudi 3:**  Intel's latest accelerator is improving rapidly and offers competitive performance, particularly with its focus on deep learning workloads and good price/performance ratio. \n5. **NVIDIA A100 80GB:** While older generation, the A100 still provides substantial compute power and 80GB memory is *usable* (though potentially leading to more offloading), and is a more readily available and potentially cheaper option.\n\n[\"NVIDIA H100 NVL\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi 3\", \"NVIDIA A100 80GB\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 350,
+  "serverToolUsage": {},
+  "totalTokens": 458
+ },
+ "list_price_usd": 0.00015784,
+ "billed_usd": 0.00015784,
+ "seconds": 5
+}

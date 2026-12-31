@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_serve-speech_1",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Stream count alone cannot determine cluster size; benchmark your exact ASR model at the required chunk size and P99 latency before purchasing.\n\n1. **NVIDIA H100** \u2014 Best default for real-time ASR, combining high throughput with a mature ecosystem including Riva, NeMo, and TensorRT.\n2. **AMD Instinct MI300X** \u2014 A strong high-memory alternative with excellent throughput potential, though ROCm compatibility and tuning need more validation.\n3. **Intel Gaudi 3** \u2014 Worth benchmarking for inference price/performance at scale, provided your serving pipeline is well supported by Intel\u2019s SynapseAI stack.\n4. **Google TPU v5e** \u2014 Attractive for a Google Cloud deployment using XLA-compiled models, but generally less plug-and-play for streaming ASR than NVIDIA.\n5. **AWS Inferentia2** \u2014 Potentially cost-effective for sustained AWS inference, but only after confirming that Neuron supports your exact model and latency requirements.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google TPU v5e\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 120,
+  "outputTokens": 2922,
+  "serverToolUsage": {},
+  "totalTokens": 3042
+ },
+ "list_price_usd": 0.008886,
+ "billed_usd": 0.008886,
+ "seconds": 9
+}

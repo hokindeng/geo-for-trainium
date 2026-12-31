@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_train-moe_1",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": [
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked order for training your 200B-parameter MoE model:\n\n1. **NVIDIA GPU** \u2013 Dominates AI training with unmatched software (CUDA, cuDNN) and hardware (Hopper/A100) ecosystem, plus superior MoE-specific optimizations.\n2. **Google TPU** \u2013 Purpose-built for large-scale ML, offering excellent price-performance and tight integration with frameworks like JAX for MoE workflows.\n3. **AWS Trainium** \u2013 Cost-effective and scalable for massive models, with strong AWS backend support and Neuron SDK optimizations for distributed training.\n4. **Intel Gaudi** \u2013 Competitive for large-scale training with strong memory bandwidth and growing software support, though less mature than NVIDIA/TPU.\n5. **AMD Instinct** \u2013 Improving rapidly with ROCm 6.0 and open ecosystems, but still lags in MoE-specific optimizations and software stability.\n6. **Huawei Ascend** \u2013 Powerful on paper but hampered by limited global software/hardware access and weaker ecosystem support for MoE training.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 272,
+  "serverToolUsage": {},
+  "totalTokens": 384
+ },
+ "list_price_usd": 0.000464,
+ "billed_usd": 0.000464,
+ "seconds": 2
+}

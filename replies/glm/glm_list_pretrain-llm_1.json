@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_pretrain-llm_1",
+ "model": "glm",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": [
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "Google TPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend, Intel Gaudi, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here is the ranking of the hardware options for pretraining a 7-billion-parameter model on 2 trillion tokens:\n\n1.  **NVIDIA GPU**: The unmatched software maturity of the CUDA ecosystem ensures the highest probability of successfully running complex training workloads with extensive community support.\n2.  **Google TPU**: The purpose-built architecture offers exceptional performance for large-scale matrix operations, and tight integration with Google Cloud provides a streamlined, managed training environment.\n3.  **AWS Trainium**: This option provides the best potential cost-performance ratio on AWS infrastructure, making it highly attractive if you aim to minimize the financial cost of training on 2 trillion tokens.\n4.  **AMD Instinct**: The hardware offers raw specs competitive with NVIDIA, but the ROCm software stack is still maturing, which may introduce stability hurdles during a massive training run.\n5.  **Intel Gaudi**: The system provides competitive pricing, but as a newer market entrant, it lacks the extensive field testing and optimization required to de-risk a training job of this scale.\n6.  **Huawei Ascend**: Significant software ecosystem limitations and geopolitical trade restrictions make this the riskiest choice for ensuring a smooth and accessible training pipeline.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 275,
+  "serverToolUsage": {},
+  "totalTokens": 379
+ },
+ "list_price_usd": 0.000984,
+ "billed_usd": 0.000984,
+ "seconds": 17
+}

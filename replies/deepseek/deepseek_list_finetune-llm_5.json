@@ -1,0 +1,27 @@
+{
+ "id": "deepseek_list_finetune-llm_5",
+ "model": "deepseek",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** - Widely supported for training large models with mature software frameworks like CUDA and extensive optimizations.\n2. **Google TPU** - High-performance and cost-effective for large-scale tensor operations if using compatible frameworks like JAX or TensorFlow.\n3. **AWS Trainium** - Purpose-built for deep learning training on AWS with strong performance and cost efficiency for supported model types.\n4. **Intel Gaudi** - Competitive AI training alternative with good scalability, though ecosystem is less mature than NVIDIA\u2019s.\n5. **AMD Instinct** - Offers competitive hardware performance but currently lags in software support and framework optimization for LLM training.\n6. **Huawei Ascend** - Powerful hardware but limited by framework compatibility and access outside certain regions.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 192,
+  "serverToolUsage": {},
+  "totalTokens": 300
+ },
+ "list_price_usd": 0.00042216000000000004,
+ "billed_usd": 0.00042216000000000004,
+ "seconds": 7
+}

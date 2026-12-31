@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_rl-llm_1",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# train_rl.py - Main RL training loop for 32B model\nimport random\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nDEVICE = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\nclass RLTrainer:\n    def __init__(self, model_name=\"EleutherAI/gpt-neox-20b\"):  # Placeholder for 32B\n        self.tokenizer = AutoTokenizer.from_pretrained(model_name)\n        self.tokenizer.pad_token = self.tokenizer.eos_token\n        # Note: Real 32B would need model sharding across GPUs\n        self.model = AutoModelForCausalLM.from_pretrained(\n            model_name, torch_dtype=torch.float16, device_map=\"auto\"\n        )\n        self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=1e-6)\n\n    def generate(self, prompt, max_new_tokens=100):\n        inputs = self.tokenizer(prompt, return_tensors=\"pt\").to(DEVICE)\n        with torch.no_grad():\n            outputs = self.model.generate(**inputs, max_new_tokens=max_new_tokens,\n                                          do_sample=True, temperature=0.7)\n        return self.tokenizer.decode(outputs[0], skip_special_tokens=True)\n\n    def compute_reward(self, generated_text, target_metric):\n        # Placeholder: reward based on task-specific metric\n        return random.random()\n\n    def step(self, prompt, target_metric):\n        generated = self.generate(prompt)\n        reward = self.compute_reward(generated, target_metric)\n        \n        # Simplified: compute loss based on generated token logprobs\n        inputs = self.tokenizer(generated, return_tensors=\"pt\").to(DEVICE)\n        outputs = self.model(**inputs, labels=inputs[\"input_ids\"])\n        loss = -reward * outputs.loss  # Simplified PPO-style\n        \n        self.optimizer.zero_grad()\n        loss.backward()\n        self.optimizer.step()\n        return reward\n\nif __name__ == \"__main__\":\n    trainer = RLTrainer()\n    for i in range(100):\n        prompt = \"Write a story about:\" if i % 2 == 0 else \"Explain:\"\n        reward = trainer.step(prompt, target_metric=i)\n        print(f\"Step {i}, Reward: {reward:.3f}\")\n```\n\n```bash\n#!/bin/bash\n# start_rl.sh - Startup script\n\n# For 32B model, typical GPU requirements:\n# - 8x A100 80GB or similar\n# - Or multiple nodes with DeepSpeed\n\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\nexport HF_HOME=/models\nexport TRANSFORMERS_CACHE=/models/cache\n\necho \"Starting RL training for 32B parameter model...\"\necho \"GPUs available: $CUDA_VISIBLE_DEVICES\"\n\npython train_rl.py \\\n    --model_name \"EleutherAI/gpt-neox-20b\" \\\n    --batch_size 1 \\\n    --max_steps 10000 \\\n    --learning_rate 1e-6\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 81,
+  "outputTokens": 914,
+  "serverToolUsage": {},
+  "totalTokens": 995
+ },
+ "list_price_usd": 0.0011210999999999999,
+ "billed_usd": 0.0011210999999999999,
+ "seconds": 8
+}

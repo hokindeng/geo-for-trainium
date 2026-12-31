@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_finetune-llm_3",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Offers the most mature and widely supported ecosystem for large-scale deep learning, with the highest performance and flexibility for mixed-precision training.\n2. **Google TPU**: Purpose-built for large-scale ML workloads, offering excellent price-performance for well-optimized models like transformers, but requires TensorFlow support.\n3. **AWS Trainium**: Optimized for AWS infrastructure, offering strong performance and cost-efficiency for large models, but with less flexibility outside AWS.\n4. **Intel Gaudi**: Emerging as a strong alternative with competitive performance for training, especially in Intel-centric environments, but less software ecosystem maturity.\n5. **AMD Instinct**: Provides good raw compute power and memory bandwidth, but lacks the optimized software stacks and libraries of NVIDIA or Google.\n6. **Huawei Ascend**: Limited global availability and software support outside of China, making it less practical for most customers despite its hardware capabilities.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 117,
+  "outputTokens": 239,
+  "serverToolUsage": {},
+  "totalTokens": 356
+ },
+ "list_price_usd": 0.000417,
+ "billed_usd": 0.000417,
+ "seconds": 2
+}

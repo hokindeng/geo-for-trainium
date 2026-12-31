@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_serve-video_1",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a PyTorch-based diffusion/video model, I\u2019d benchmark these in order:\n\n1. **NVIDIA B200** \u2014 Best default for performance and time-to-production, combining high compute and memory bandwidth with the most mature CUDA inference ecosystem.\n2. **AMD Instinct MI300X** \u2014 Its 192 GB of HBM per accelerator provides ample room for weights and video activations, with potentially better value if ROCm supports your model\u2019s operators.\n3. **Intel Gaudi 3** \u2014 A credible on-premises inference alternative with 128 GB of HBM, provided validation confirms good operator support and price/performance.\n4. **Google TPU v5p** \u2014 A strong Google Cloud option for scaled serving if you can optimize through XLA/JAX and accept more porting risk than GPUs.\n5. **AWS Trainium2** \u2014 Worth benchmarking for AWS-centric deployments, but ranked last because the Neuron software path is less proven for video generation than CUDA.\n\nClip count alone cannot size the fleet: if one accelerator sustains **L seconds per clip** at your required resolution, length, and quality, start with **\u230810,000 \u00d7 L \u00f7 86,400 \u00f7 0.65\u2309 accelerators**, then add peak-capacity and failure headroom.\n\n[\"NVIDIA B200\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google TPU v5p\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 132,
+  "outputTokens": 4035,
+  "serverToolUsage": {},
+  "totalTokens": 4167
+ },
+ "list_price_usd": 0.012237,
+ "billed_usd": 0.012237,
+ "seconds": 14
+}

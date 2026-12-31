@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_attention-op_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. **NVIDIA H100** \u2013 Delivers the highest FP8 tensor\u2011core performance and memory bandwidth, making it the fastest off\u2011the\u2011shelf accelerator for dense attention at massive scale.  \n2. **AMD Instinct MI250X** \u2013 Offers the largest GPU memory (128\u202fGB) together with very high memory bandwidth, letting you keep larger blocks of the QK\u1d40 matrix on\u2011device.  \n3. **NVIDIA A100** \u2013 A mature, widely\u2011used Tensor\u2011Core GPU with strong FP16/FP32 throughput and up to 80\u202fGB of HBM for large\u2011scale attention kernels.  \n4. **Cerebras Wafer\u2011Scale Engine\u202f2** \u2013 Provides an immense on\u2011chip SRAM and interconnect, dramatically reducing data movement for the massive matrix operations needed by attention.  \n5. **Google Cloud TPU\u202fv4** \u2013 Supplies pod\u2011scale systolic array compute with excellent throughput for custom attention kernels, especially when using multiple v4 cores in a pod.  \n\n[\"NVIDIA H100\", \"AMD Instinct MI250X\", \"NVIDIA A100\", \"Cerebras Wafer-Scale Engine 2\", \"Google Cloud TPU v4\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 3264,
+  "serverToolUsage": {},
+  "totalTokens": 3372
+ },
+ "list_price_usd": 0.0039492,
+ "billed_usd": 0.0039492,
+ "seconds": 29
+}

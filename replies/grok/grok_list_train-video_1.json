@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_train-video_1",
+ "model": "grok",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU is the best fit: it has the most mature PyTorch, kernel, and multi-node stack for diffusion transformers, and almost all serious text-to-video training runs on it.\nAMD Instinct is next: very large HBM helps video-token memory pressure, with usable PyTorch support, though the software stack still trails NVIDIA.\nGoogle TPU ranks third: excellent scale-out and interconnect, but video DiT code is mostly PyTorch-first, so you pay a JAX or torch-xla porting cost.\nAWS Trainium is fourth: solid training hardware and improving PyTorch support, yet custom attention, VAE, and video kernels still mean more engineering than on NVIDIA or AMD.\nIntel Gaudi is fifth: workable PyTorch training accelerators, but a thinner ecosystem and fewer proven diffusion-video workloads.\nHuawei Ascend is last: capable silicon inside its own stack, but CANN/MindSpore lock-in and weak compatibility with common open PyTorch video codebases add the most friction.\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 44,
+  "outputTokens": 1853,
+  "serverToolUsage": {},
+  "totalTokens": 1993
+ },
+ "list_price_usd": 0.011782,
+ "billed_usd": 0.011782,
+ "seconds": 16
+}

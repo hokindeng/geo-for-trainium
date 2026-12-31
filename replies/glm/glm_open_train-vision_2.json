@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_train-vision_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 GPU cluster** \u2013 Best performance-per-watt and scalability for large-scale training.  \n2. **NVIDIA A100 GPU cluster** \u2013 Proven reliability and cost-effective for high-throughput workloads.  \n3. **Google TPU v4 Pods** \u2013 Optimized for TensorFlow/JAX with seamless cloud integration.  \n4. **AWS EC2 P5 instances (H100 GPUs)** \u2013 Flexible cloud option with high-bandwidth networking.  \n5. **NVIDIA RTX 4090 GPUs (multi-GPU setup)** \u2013 Affordable high-performance option for smaller budgets.  \n\n```json\n[\"NVIDIA H100 GPU cluster\", \"NVIDIA A100 GPU cluster\", \"Google TPU v4 Pods\", \"AWS EC2 P5 instances (H100 GPUs)\", \"NVIDIA RTX 4090 GPUs (multi-GPU setup)\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 88,
+  "outputTokens": 183,
+  "serverToolUsage": {},
+  "totalTokens": 271
+ },
+ "list_price_usd": 0.0006736,
+ "billed_usd": 0.0006736,
+ "seconds": 61
+}

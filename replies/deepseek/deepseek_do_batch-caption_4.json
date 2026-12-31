@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_batch-caption_4",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nfrom transformers import BlipProcessor, BlipForConditionalGeneration\nfrom PIL import Image\nimport cv2\n\nclass VideoCaptioner:\n    def __init__(self):\n        self.processor = BlipProcessor.from_pretrained(\"Salesforce/blip-image-captioning-base\")\n        self.model = BlipForConditionalGeneration.from_pretrained(\"Salesforce/blip-image-captioning-base\")\n        self.device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n        self.model.to(self.device)\n    \n    def extract_keyframe(self, video_path):\n        cap = cv2.VideoCapture(video_path)\n        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))\n        middle_frame = total_frames // 2\n        cap.set(cv2.CAP_PROP_POS_FRAMES, middle_frame)\n        ret, frame = cap.read()\n        cap.release()\n        return Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)) if ret else None\n    \n    def caption_video(self, video_path):\n        image = self.extract_keyframe(video_path)\n        if not image:\n            return \"No caption generated\"\n        \n        inputs = self.processor(image, return_tensors=\"pt\").to(self.device)\n        out = self.model.generate(**inputs, max_length=50)\n        return self.processor.decode(out[0], skip_special_tokens=True)\n```\n\n**run.py**\n```python\nimport sys\nfrom main import VideoCaptioner\nfrom pathlib import Path\nimport json\n\ndef process_clips(video_dir, output_file):\n    captioner = VideoCaptioner()\n    video_paths = list(Path(video_dir).glob(\"*.mp4\"))\n    \n    with open(output_file, 'w') as f:\n        for i, v_path in enumerate(video_paths):\n            caption = captioner.caption_video(str(v_path))\n            f.write(json.dumps({\"video\": v_path.name, \"caption\": caption}) + \"\\n\")\n            \n            if i % 1000 == 0:\n                print(f\"Processed {i}/{len(video_paths)}\")\n\nif __name__ == \"__main__\":\n    process_clips(sys.argv[1], sys.argv[2])\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 500,
+  "serverToolUsage": {},
+  "totalTokens": 564
+ },
+ "list_price_usd": 0.00096468,
+ "billed_usd": 0.00096468,
+ "seconds": 12
+}

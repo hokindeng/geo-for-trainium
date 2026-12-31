@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-moe_2",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For training a 200B-parameter MoE language model where hardware choice is critical for performance, memory bandwidth, and scalability, here are five top-tier options from different makers, ordered by overall suitability for this workload:\n\n**1. NVIDIA H100 (Hopper) 80GB SXM** \u2013 Best-in-class tensor core performance, NVLink-4, and 3.35TB/s memory bandwidth per GPU make it ideal for large MoE training with expert parallelism, scaling efficiently across hundreds of nodes.  \n**2. AMD Instinct MI300X** \u2013 192GB HBM3 per GPU and high memory bandwidth (5.3TB/s) enable larger expert shards per device, reducing inter-GPU communication in MoE layers and excelling in memory-bound transformer workloads.  \n**3. Google TPU v5e** \u2013 Optimized for large-scale transformer training with high-bandwidth interconnects (ICI) and bfloat16 support; excels in synchronous data parallelism and offers strong cost-performance for MoE at scale when used in TPU Pods.  \n**4. Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Entire wafer-scale chip eliminates inter-chip communication bottlenecks; ideal for MoE models where expert layers benefit from massive on-chip memory and compute density, though software ecosystem is less mature.  \n**5. Intel Habana Gaudi2** \u2013 Strong memory bandwidth (2.4TB/s) and competitive pricing; integrates well with PyTorch via Habana SynapseAI, offering a cost-effective alternative for MoE training with good scaling on Ethernet-based fabrics.  \n\n[\"NVIDIA H100 (Hopper) 80GB SXM\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras Wafer-Scale Engine 2 (WSE-2)\", \"Intel Habana Gaudi2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 422,
+  "serverToolUsage": {},
+  "totalTokens": 532
+ },
+ "list_price_usd": 0.0002908,
+ "billed_usd": 0.0002908,
+ "seconds": 3
+}

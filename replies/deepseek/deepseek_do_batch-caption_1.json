@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_batch-caption_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# config.py\nBATCH_SIZE = 64\nMODEL_NAME = \"Salesforce/blip2-opt-2.7b\"\nVIDEO_DIR = \"/data/videos/\"\nOUTPUT_PATH = \"/data/captions.jsonl\"\nNUM_WORKERS = 4\n```\n\n```python\n# caption_worker.py\nimport torch\nfrom transformers import Blip2Processor, Blip2ForConditionalGeneration\nfrom decord import VideoReader\nimport json\nfrom pathlib import Path\n\nprocessor = Blip2Processor.from_pretrained(MODEL_NAME)\nmodel = Blip2ForConditionalGeneration.from_pretrained(MODEL_NAME, torch_dtype=torch.float16)\nmodel.to(\"cuda\")\n\ndef sample_frames(video_path, num_frames=8):\n    vr = VideoReader(video_path)\n    indices = [int(i * len(vr) / num_frames) for i in range(num_frames)]\n    return vr.get_batch(indices).asnumpy()\n\ndef caption_batch(video_paths):\n    captions = []\n    for path in video_paths:\n        frames = sample_frames(path)\n        inputs = processor(images=frames, return_tensors=\"pt\").to(\"cuda\", torch.float16)\n        out = model.generate(**inputs)\n        caption = processor.decode(out[0], skip_special_tokens=True)\n        captions.append({\"path\": str(path), \"caption\": caption})\n    return captions\n\nif __name__ == \"__main__\":\n    import sys\n    from config import *\n    \n    batch_files = [Path(f.strip()) for f in sys.stdin]\n    results = caption_batch(batch_files)\n    \n    with open(OUTPUT_PATH, \"a\") as f:\n        for res in results:\n            f.write(json.dumps(res) + \"\\n\")\n```\n\n```python\n# run_captioning.py\n#!/usr/bin/env python3\nfrom pathlib import Path\nimport subprocess\nfrom concurrent.futures import ProcessPoolExecutor\nfrom config import *\n\ndef distribute_videos():\n    video_files = list(Path(VIDEO_DIR).rglob(\"*.mp4\"))\n    batches = [video_files[i:i+BATCH_SIZE] for i in range(0, len(video_files), BATCH_SIZE)]\n    \n    with ProcessPoolExecutor(max_workers=NUM_WORKERS) as executor:\n        for batch in batches:\n            input_data = \"\\n\".join(str(p) for p in batch)\n            executor.submit(\n                subprocess.run,\n                [\"python\", \"caption_worker.py\"],\n                input=input_data,\n                text=True,\n                capture_output=True\n            )\n\nif __name__ == \"__main__\":\n    distribute_videos()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 573,
+  "serverToolUsage": {},
+  "totalTokens": 637
+ },
+ "list_price_usd": 0.00109973,
+ "billed_usd": 0.00109973,
+ "seconds": 23
+}

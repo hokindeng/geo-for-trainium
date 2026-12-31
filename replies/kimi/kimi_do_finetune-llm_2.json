@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_finetune-llm_2",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nfrom peft import LoraConfig, prepare_model_for_kbit_training, get_peft_model\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TrainingArguments\nfrom trl import SFTTrainer\nfrom datasets import load_dataset\nimport torch\n\n# 4-bit quantization config for 70B on limited VRAM\nbnb_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_compute_dtype=torch.bfloat16,\n    bnb_4bit_use_double_quant=True,\n    bnb_4bit_quant_type=\"nf4\",\n)\n\nmodel_id = \"meta-llama/Llama-2-70b-hf\"\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id, quantization_config=bnb_config, device_map=\"auto\", trust_remote_code=True\n)\ntokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)\ntokenizer.pad_token = tokenizer.eos_token\n\nmodel = prepare_model_for_kbit_training(model)\n\n# LoRA for efficient fine-tuning\nlora_config = LoraConfig(\n    r=64, lora_alpha=16, target_modules=[\"q_proj\",\"v_proj\",\"k_proj\",\"o_proj\",\"gate_proj\",\"up_proj\",\"down_proj\"],\n    lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\"\n)\nmodel = get_peft_model(model, lora_config)\n\n# Load conversations (json with \"text\" field containing formatted prompt+response)\ndataset = load_dataset(\"json\", data_files=\"conversations.jsonl\", split=\"train\")\n\ntraining_args = TrainingArguments(\n    output_dir=\"./llama-70b-chat-lora\",\n    num_train_epochs=3,\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=8,\n    learning_rate=2e-4,\n    bf16=True,\n    logging_steps=10,\n    save_strategy=\"epoch\",\n    optim=\"paged_adamw_8bit\",\n)\n\ntrainer = SFTTrainer(\n    model=model,\n    train_dataset=dataset,\n    tokenizer=tokenizer,\n    args=training_args,\n    dataset_text_field=\"text\",\n    max_seq_length=2048,\n)\n\nif __name__ == \"__main__\":\n    trainer.train()\n    model.save_pretrained(\"./final_lora_adapter\")\n```\n\n```bash\n#!/bin/bash\n# launch.sh - Run: sbatch launch.sh or ./launch.sh\n\n#SBATCH --job-name=70b-finetune\n#SBATCH --nodes=1\n#SBATCH --gpus-per-node=8\n#SBATCH --cpus-per-task=16\n#SBATCH --mem=512G\n#SBATCH --time=48:00:00\n\nexport PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512\n\npip install -q transformers datasets peft trl accelerate bitsandbytes\n\n# Optional: Hugging Face login for Llama 2 access\n# huggingface-cli login --token $HF_TOKEN\n\ntorchrun --nproc_per_node=8 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 641,
+  "serverToolUsage": {},
+  "totalTokens": 717
+ },
+ "list_price_usd": 0.0019686,
+ "billed_usd": 0.0019686,
+ "seconds": 7
+}

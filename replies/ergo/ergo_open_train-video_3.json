@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_train-video_3",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA GB200 NVL72** \u2014 Best for a no-compromise, multi-rack cluster: 72-GPU NVLink domains and massive HBM capacity minimize communication bottlenecks in large-scale video training.\n2. **NVIDIA B200** \u2014 A close second in conventional servers, pairing Blackwell compute and 192 GB of HBM3e per GPU with the mature CUDA/PyTorch ecosystem.\n3. **NVIDIA H200** \u2014 A proven, generally more available alternative with 141 GB of HBM3e per GPU and excellent distributed-training software support.\n4. **AMD Instinct MI300X** \u2014 Its 192 GB of HBM per GPU suits memory-heavy training, though ROCm and large-cluster optimization present greater engineering risk.\n5. **Google TPU v5p** \u2014 Highly scalable for teams committed to JAX/XLA on Google Cloud, but less natural for a typical PyTorch diffusion pipeline.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA B200\", \"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v5p\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 124,
+  "outputTokens": 5517,
+  "serverToolUsage": {},
+  "totalTokens": 5641
+ },
+ "list_price_usd": 0.016675,
+ "billed_usd": 0.016675,
+ "seconds": 17
+}

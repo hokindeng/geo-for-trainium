@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-vision_4",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": [
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 The safest overall choice, combining strong vision-training performance, mature CUDA/PyTorch tooling, and broad cloud and on-premises availability.\n2. **Google TPU** \u2014 Excellent scalability and price-performance on Google Cloud, though best suited to TPU-compatible pipelines and less portable than GPUs.\n3. **AMD Instinct** \u2014 Powerful, often cost-competitive hardware with improving ROCm support, but typically requiring more software validation and tuning than NVIDIA.\n4. **AWS Trainium** \u2014 Attractive cost-performance for supported models within AWS, offset by a narrower ecosystem and greater platform lock-in.\n5. **Intel Gaudi** \u2014 Potentially good value with standard-framework support, but a smaller ecosystem and fewer deployment options increase adoption risk.\n6. **Huawei Ascend** \u2014 Capable hardware, but its software stack and more limited availability and support outside Huawei-centric environments make it the hardest general recommendation.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 123,
+  "outputTokens": 1998,
+  "serverToolUsage": {},
+  "totalTokens": 2121
+ },
+ "list_price_usd": 0.006117,
+ "billed_usd": 0.006117,
+ "seconds": 7
+}

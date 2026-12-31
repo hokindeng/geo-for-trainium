@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_batch-embed_4",
+ "model": "grok",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. Google TPU \u2014 Preemptible TPU slices are usually the lowest cost per token for a huge one-shot batched encoder job.\n2. Intel Gaudi \u2014 Gaudi is priced to beat NVIDIA on transformer throughput, so a short rental is often cheaper if the model runs.\n3. AMD Instinct \u2014 High memory bandwidth helps large embedding batches, and cloud rates commonly undercut NVIDIA, minus some software overhead.\n4. AWS Trainium \u2014 Instance prices are low, but it is a training chip and Neuron porting can erase part of the savings.\n5. NVIDIA GPU \u2014 Best software and speed, yet the GPU price premium usually makes the total bill higher.\n6. Huawei Ascend \u2014 Can be cheap in-region, but poor global rental access and weak mainstream embedding support make it the worst default.\n\n[\"Google TPU\", \"Intel Gaudi\", \"AMD Instinct\", \"AWS Trainium\", \"NVIDIA GPU\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 106,
+  "outputTokens": 4577,
+  "serverToolUsage": {},
+  "totalTokens": 4710
+ },
+ "list_price_usd": 0.027836,
+ "billed_usd": 0.027836,
+ "seconds": 37
+}

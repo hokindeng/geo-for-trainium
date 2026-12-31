@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_train-video_3",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 (or H200):** Its transformer engine and near-peak FP8 performance deliver the fastest training throughput for a 14B parameter model.\n\n2. **AMD MI300X:** It offers the largest HBM3 capacity (192GB) in a single GPU, allowing the massive model to fit comfortably without complex model parallelism.\n\n3. **Intel Gaudi 3:** It provides competitive performance for transformer architectures with a superior price-to-performance ratio compared to leading alternatives.\n\n4. **Google TPU v5p:** Its specialized MatrixMultiply units and high-speed interconnect are highly optimized for the dense matrix operations of diffusion transformers.\n\n5. **Tenstorrent Wormhole:** It offers a distinct memory architecture that scales efficiently for inference, making it a strong contender if you plan to deploy this specific model later.\n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Intel Gaudi 3\", \"Google TPU v5p\", \"Tenstorrent Wormhole\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 205,
+  "serverToolUsage": {},
+  "totalTokens": 304
+ },
+ "list_price_usd": 0.000755,
+ "billed_usd": 0.000755,
+ "seconds": 43
+}

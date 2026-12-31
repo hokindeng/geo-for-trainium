@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_train-video_3",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a large multi-node PyTorch cluster, I\u2019d rank these by scaling capability and software risk\u2014not peak FLOPS alone; the clip count alone is insufficient to size the cluster.\n\n1. **NVIDIA DGX B200** \u2014 The lowest-risk choice: mature CUDA/NCCL, strong FP8 support, and NVLink-based systems make large-scale training and debugging comparatively straightforward.\n2. **AMD Instinct MI325X** \u2014 Its 256 GB of HBM per accelerator and strong throughput make it the best alternative if ROCm passes your model and cluster-scale benchmarks.\n3. **Google Cloud TPU v6e** \u2014 Trillium\u2019s scalable cloud pods suit a JAX or PyTorch/XLA team that wants to avoid operating its own data center.\n4. **AWS Trainium2** \u2014 Trn2 and UltraServer deployments could be cost-effective for sustained AWS training, but Neuron-specific optimization adds engineering risk.\n5. **Intel Gaudi 3** \u2014 Aggressive pricing and integrated Ethernet networking make it a plausible budget option, subject to a demanding proof of concept.\n\n[\"NVIDIA DGX B200\", \"AMD Instinct MI325X\", \"Google Cloud TPU v6e\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 127,
+  "outputTokens": 4041,
+  "serverToolUsage": {},
+  "totalTokens": 4168
+ },
+ "list_price_usd": 0.01225,
+ "billed_usd": 0.01225,
+ "seconds": 12
+}

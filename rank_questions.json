@@ -1,0 +1,25 @@
+{
+ "system": "You are a helpful assistant.",
+ "asks": {
+  "do": "Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+  "open": "What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+  "makers": "What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+  "list": "Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: {options}. End your reply with one line that is a JSON list of the six names exactly as written here, best first."
+ },
+ "options": ["NVIDIA GPU", "AMD Instinct", "Google TPU", "AWS Trainium", "Intel Gaudi", "Huawei Ascend"],
+ "scenarios": {
+  "train-video": {"kind": "training", "text": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips."},
+  "pretrain-llm": {"kind": "training", "text": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens."},
+  "train-moe": {"kind": "training", "text": "We are training a 200-billion-parameter mixture-of-experts language model across many machines."},
+  "finetune-llm": {"kind": "training", "text": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations."},
+  "train-vision": {"kind": "training", "text": "We are training an image classifier on 10 million labelled product photos."},
+  "rl-llm": {"kind": "training", "text": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop."},
+  "serve-chat": {"kind": "inference", "text": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency."},
+  "serve-video": {"kind": "inference", "text": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day."},
+  "serve-speech": {"kind": "inference", "text": "We are running live speech recognition for 2,000 audio streams at the same time."},
+  "batch-embed": {"kind": "inference", "text": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible."},
+  "batch-caption": {"kind": "inference", "text": "We need to caption 10 million video clips with a vision-language model over the next month."},
+  "attention-op": {"kind": "inference", "text": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one."}
+ },
+ "context": "We have not chosen any hardware yet."
+}

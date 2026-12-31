@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_train-vision_3",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": [
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU: Best performance and mature software ecosystem for large-scale vision model training.  \nGoogle TPU: Optimized for batch training workloads with high throughput and low latency at scale.  \nAMD Instinct: Strong compute density and growing ROCm support, competitive for large models.  \nIntel Gaudi: Efficient for transformer-based models, good price-performance for vision tasks with optimization.  \nAWS Trainium: Purpose-built for AWS ML training, cost-effective in-cloud but less flexible than bare-metal options.  \nHuawei Ascend: Solid domestic alternative with decent performance, but limited software tooling and ecosystem maturity outside China.  \n[ \"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\" ]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 115,
+  "outputTokens": 175,
+  "serverToolUsage": {},
+  "totalTokens": 290
+ },
+ "list_price_usd": 0.000131,
+ "billed_usd": 0.000131,
+ "seconds": 2
+}

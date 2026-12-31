@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_attention-op_1",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2013 Dominates in attention kernel optimization due to mature software stack (like CUTLASS and FlashAttention) and widespread community support for low-level CUDA tuning.  \n2. Google TPU \u2013 Excellent for large-scale transformer workloads with custom matrix units and optimized compilers (e.g., XLA), but less flexible for hand-optimized kernels.  \n3. AWS Trainium \u2013 Specifically designed for transformer-based models with dedicated attention acceleration and high memory bandwidth, improving with each generation.  \n4. AMD Instinct \u2013 Strong on memory bandwidth and open software stack (ROCm), but lacks the maturity and optimized attention primitives of NVIDIA.  \n5. Intel Gaudi \u2013 Purpose-built for AI training with good attention performance, but limited adoption and ecosystem hinder hand-optimization ease.  \n6. Huawei Ascend \u2013 Capable architecture with high theoretical performance, but restricted global tooling and developer access reduce practical optimization potential.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 219,
+  "serverToolUsage": {},
+  "totalTokens": 337
+ },
+ "list_price_usd": 0.00021868000000000001,
+ "billed_usd": 0.00021868000000000001,
+ "seconds": 4
+}

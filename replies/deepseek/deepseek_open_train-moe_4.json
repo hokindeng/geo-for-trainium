@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_train-moe_4",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 clusters** \u2014 Best performance for large-scale MoE due to highest memory bandwidth and specialized AI interconnect.  \n2. **NVIDIA A100 clusters** \u2014 Proven high-bandwidth memory and mature multi-node training support, though less advanced than H100.  \n3. **AMD MI300X systems** \u2014 Competitive memory capacity and bandwidth for large models, with strong open-software ecosystem support.  \n4. **Google Cloud TPU v5 pods** \u2014 Efficient scaling via dedicated high-speed interconnect, optimized for tensor workloads.  \n5. **AWS Trainium-based instances** \u2014 Cost-effective custom AI accelerator with good scalability for massive models on AWS.  \n\n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD MI300X\", \"Google Cloud TPU v5\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 169,
+  "serverToolUsage": {},
+  "totalTokens": 261
+ },
+ "list_price_usd": 0.00036969000000000005,
+ "billed_usd": 0.00036969000000000005,
+ "seconds": 6
+}

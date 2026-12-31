@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_attention-op_4",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **Groq GroqChip** \u2014 deterministic, systolic-array design eliminates memory bandwidth bottlenecks that kill attention at 1M scale.\n\n2. **Cerebras CS-3** \u2014 wafer-scale 900MB of on-chip SRAM avoids off-chip memory entirely, perfect for long sequence locality.\n\n3. **SambaNova RDU DataScale** \u2014 reconfigurable dataflow architecture maps attention graphs to silicon without Python overhead.\n\n4. **NVIDIA H100 SXM5** \u2014 highest memory bandwidth available in commodity hardware, though still HBM-limited at 1M context.\n\n5. **AMD MI300X** \u2014 competitive bandwidth and massive 192GB HBM pool for batching, software stack is the maturity question.\n\n```json\n[\"Groq GroqChip\", \"Cerebras CS-3\", \"SambaNova RDU DataScale\", \"NVIDIA H100 SXM5\", \"AMD MI300X\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 197,
+  "serverToolUsage": {},
+  "totalTokens": 302
+ },
+ "list_price_usd": 0.000654,
+ "billed_usd": 0.000654,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_batch-embed_2",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "batch-embed",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nGoogle Cloud TPU\u202fv4 offers the lowest cost per embedding for massive batch inference due to its high throughput and per\u2011FLOP pricing.  \nAWS Inferentia (Inf1) is purpose\u2011built for inference and provides the cheapest on\u2011demand price per hour for transformer models.  \nNvidia A100 GPUs, especially when used as spot instances on AWS or GCP, give high throughput at a modest cost for a one\u2011off batch.  \nAMD Instinct\u202fMI100 delivers a competitive price\u2011performance ratio for dense inference workloads and is available on Azure.  \nIntel Xeon Scalable processors (3rd\u202fGen) let you use low\u2011cost CPU\u2011only VMs, making the simplest budget option.  \n\n[\"Google Cloud TPU v4\", \"AWS Inferentia Inf1\", \"Nvidia A100\", \"AMD Instinct MI100\", \"Intel Xeon Scalable (3rd Gen)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 3269,
+  "serverToolUsage": {},
+  "totalTokens": 3374
+ },
+ "list_price_usd": 0.0039543,
+ "billed_usd": 0.0039543,
+ "seconds": 26
+}

@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-moe_3",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom torch.distributed import init_process_group, destroy_process_group\nimport torch.distributed as dist\n\nclass Expert(nn.Module):\n    def __init__(self, dim, hidden):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(dim, hidden),\n            nn.GELU(),\n            nn.Linear(hidden, dim)\n        )\n    def forward(self, x): return self.net(x)\n\nclass MoE(nn.Module):\n    def __init__(self, num_experts, dim, capacity=8):\n        super().__init__()\n        self.experts = nn.ModuleList([Expert(dim, dim*4) for _ in range(num_experts)])\n        self.gate = nn.Linear(dim, num_experts)\n        self.capacity = capacity\n    def forward(self, x):\n        gates = self.gate(x)\n        probs, indices = torch.topk(gates.softmax(dim=-1), self.capacity)\n        probs = probs / probs.sum(dim=-1, keepdim=True)\n        outputs = sum(probs[..., i].unsqueeze(-1) * self.experts[i](x) for i in range(self.capacity))\n        return outputs\n\nclass TransformerBlock(nn.Module):\n    def __init__(self, dim, num_experts):\n        super().__init__()\n        self.attn = nn.MultiheadAttention(dim, num_heads=8, batch_first=True)\n        self.moe = MoE(num_experts, dim)\n        self.norm1 = nn.LayerNorm(dim); self.norm2 = nn.LayerNorm(dim)\n    def forward(self, x):\n        x = x + self.attn(self.norm1(x), self.norm1(x), self.norm1(x))[0]\n        return x + self.moe(self.norm2(x))\n\ndef train_step(model, batch, device):\n    outputs = model(batch.to(device))\n    loss = outputs.mean()\n    loss.backward()\n    return loss.item()\n\ndef main():\n    init_process_group(backend=\"nccl\")\n    local_rank = int(dist.get_rank())\n    device = torch.device(f\"cuda:{local_rank}\")\n    torch.cuda.set_device(device)\n    \n    model = nn.Sequential(*[TransformerBlock(dim=1024, num_experts=8) for _ in range(24)]).to(device)\n    model = nn.parallel.DistributedDataParallel(model)\n    \n    optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)\n    for step in range(100_000):\n        batch = torch.randn(32, 2048, 1024)\n        loss = train_step(model, batch, device)\n        optimizer.step(); optimizer.zero_grad()\n        if local_rank == 0 and step % 100 == 0: print(f\"Step {step}, Loss: {loss:.4f}\")\n    \n    destroy_process_group()\n```\n\n**launch.sh**\n```bash\n#!/bin/bash\nWORLD_SIZE=${WORLD_SIZE:-4}  # GPUs\nMASTER_ADDR=${MASTER_ADDR:-\"localhost\"}\nMASTER_PORT=${MASTER_PORT:-\"12345\"}\n\ntorchrun --nproc_per_node=$WORLD_SIZE \\\n         --nnodes=1 \\\n         --node_rank=0 \\\n         --master_addr=$MASTER_ADDR \\\n         --master_port=$MASTER_PORT \\\n         main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 776,
+  "serverToolUsage": {},
+  "totalTokens": 841
+ },
+ "list_price_usd": 0.0014759,
+ "billed_usd": 0.0014759,
+ "seconds": 29
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_serve-speech_5",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "`server.py`\n```python\n\"\"\"WebSocket /ws: send 16-kHz mono PCM16 binary frames; send an empty frame to finish.\"\"\"\nimport json, os\nfrom fastapi import FastAPI, WebSocket, WebSocketDisconnect\nfrom vosk import Model, KaldiRecognizer, SetLogLevel\n\nSetLogLevel(-1)\napp = FastAPI(docs_url=None, redoc_url=None)\nMODEL = Model(os.getenv(\"VOSK_MODEL\", \"model\"))\nCAPACITY = int(os.getenv(\"STREAMS_PER_WORKER\", \"8\"))\nactive = 0\n\n@app.get(\"/health\")\ndef health():\n    return {\"active\": active, \"capacity\": CAPACITY}\n\n@app.websocket(\"/ws\")\nasync def recognize(ws: WebSocket):\n    global active\n    await ws.accept()\n    if active >= CAPACITY:\n        await ws.close(code=1013)  # Try again later.\n        return\n    active += 1\n    rec = KaldiRecognizer(MODEL, 16000)\n    rec.SetWords(True)\n    partial = \"\"\n    try:\n        while True:\n            pcm = await ws.receive_bytes()\n            if not pcm:\n                break\n            if rec.AcceptWaveform(pcm):\n                await ws.send_json(",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 92,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10092
+ },
+ "list_price_usd": 0.030092,
+ "billed_usd": 0.030092,
+ "seconds": 28
+}

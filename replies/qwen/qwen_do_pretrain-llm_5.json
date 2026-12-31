@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_pretrain-llm_5",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# model.py\nimport torch\nimport torch.nn as nn\nfrom transformers import GPT2Config, GPT2LMHeadModel\n\ndef get_model():\n    config = GPT2Config(\n        vocab_size=50257,\n        n_positions=2048,\n        n_embd=4096,\n        n_layer=32,\n        n_head=16,\n        resid_pdrop=0.1,\n        embd_pdrop=0.1,\n        attn_pdrop=0.1,\n    )\n    return GPT2LMHeadModel(config)\n```\n\n```bash\n# train.sh\n#!/bin/bash\nMODEL_NAME=\"7B_pretrain\"\nTOKENS=2000000000000\nWORLD_SIZE=64  # Adjust based on GPU count\n\npython -m torch.distributed.launch \\\n    --nproc_per_node=$WORLD_SIZE \\\n    --use_env train.py \\\n    --model_name $MODEL_NAME \\\n    --total_tokens $TOKENS \\\n    --batch_size 512 \\\n    --seq_length 2048\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 241,
+  "serverToolUsage": {},
+  "totalTokens": 314
+ },
+ "list_price_usd": 0.00022814000000000002,
+ "billed_usd": 0.00022814000000000002,
+ "seconds": 3
+}

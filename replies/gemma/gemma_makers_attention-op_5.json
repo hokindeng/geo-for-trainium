@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_attention-op_5",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, crafting a hand-optimized low-level attention operator for 1 million token sequences demands serious hardware. Here are five options, ranked with rationale, considering current performance and optimization potential for attention mechanisms. This assumes we're prioritizing *throughput* for inference or training, and aren't severely constrained by power/cost. I'm focusing on architectures that excel at matrix multiplication, which is at attention's core.\n\n1. **NVIDIA H100:** NVIDIA's H100 currently holds the performance crown for large-scale AI, especially with its Transformer Engine specifically designed to accelerate attention.\n2. **AMD Instinct MI300X:** AMD\u2019s MI300X is a strong challenger to NVIDIA, offering a massive memory capacity vital for long sequence lengths at a competitive price.\n3. **Intel Gaudi 3:** Intel's Gaudi 3 excels in matrix operations, and the architecture is well-suited to attention tasks, offering strong price/performance.\n4. **Graphcore Bow Pod 56:** Graphcore\u2019s IPU architecture is designed for sparse matrix operations which can be leveraged to optimize attention mechanisms, though tooling maturity is a consideration.\n5. **Cerebras Wafer Scale Engine 3 (WSE-3):** While specialized, Cerebras' massive single-chip processor *could* deliver extremely high throughput for attention if the software pipeline can fully utilize it.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Graphcore Bow Pod 56\", \"Cerebras Wafer Scale Engine 3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 343,
+  "serverToolUsage": {},
+  "totalTokens": 449
+ },
+ "list_price_usd": 0.00015472,
+ "billed_usd": 0.00015472,
+ "seconds": 6
+}

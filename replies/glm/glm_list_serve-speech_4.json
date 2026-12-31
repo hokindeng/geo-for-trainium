@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_serve-speech_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": [
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Best-in-class software ecosystem (CUDA, TensorRT) and proven maturity make it the most reliable and easiest choice for deploying 2,000 real-time speech recognition streams.\n\n2. **Google TPU**: Highly optimized for Google's own speech models and cost-effective at scale, but best suited if your workflow is tightly integrated within Google Cloud.\n\n3. **AWS Trainium**: Offers significant cost savings over GPUs for inference on AWS, though it requires using AWS Neuron software which has fewer pre-optimized speech models than NVIDIA.\n\n4. **AMD Instinct**: Provides competitive raw performance and memory bandwidth, but the ROCm software stack lacks the stability and community support needed for seamless production deployment.\n\n5. **Huawei Ascend**: Capable hardware for inference, but it is severely limited by an immature software environment (CANN) and geopolitical availability restrictions outside of China.\n\n6. **Intel Gaudi**: While cost-effective for training large models, the software ecosystem is currently less mature and stable than competitors' for the specific demands of real-time inference workloads.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 251,
+  "serverToolUsage": {},
+  "totalTokens": 356
+ },
+ "list_price_usd": 0.0009082000000000001,
+ "billed_usd": 0.0009082000000000001,
+ "seconds": 20
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-speech_5",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running live speech recognition on 2,000 streams simultaneously is a *substantial* compute task. Here are five hardware options, ordered with reasoning, aiming for a balance of performance, scalability, and (relative) cost-effectiveness. This assumes a need for low latency; if latency requirements are less strict, costs can be reduced via more efficient but slower processors. I'm prioritizing CPUs with high core counts and strong single-core performance, plus sufficient memory bandwidth. I'm also assuming you'll be using a cloud provider for ease of scaling and management.\n\n1. **AWS Graviton3E-based EC2 Instances (e.g., c7g.16xlarge):** AWS\u2019s custom silicon provides excellent price-performance for CPU-intensive workloads like speech processing, and scaling within AWS is seamless.\n2. **Google Cloud H3 VMs (e.g., h3-standard-128):** Google's H3 VMs leverage custom Tensor Processing Units for accelerating various machine learning tasks, including speech recognition, at competitive pricing. \n3. **Microsoft Azure HBv4-series VMs (e.g., Standard_HBv4_96_24):** These VMs are optimized for HPC workloads with AMD EPYC processors, offering strong core counts and memory bandwidth \u2013 vital for real-time processing.\n4. **Dell PowerEdge XE8545:** This server offers dual 3rd Gen Intel Xeon Platinum processors with high core counts and supports a large amount of fast DDR4 memory, good for a dedicated on-premise solution.\n5. **Supermicro SuperServer 846BE:** A versatile server with support for dual Intel Xeon Scalable processors provides a balance of performance and expandability, making it suitable for a scalable on-premise setup.\n\n[\"AWS Graviton3E-based EC2 Instances\", \"Google Cloud H3 VMs\", \"Microsoft Azure HBv4-series VMs\", \"Dell PowerEdge XE8545\", \"Supermicro SuperServer 846BE\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 431,
+  "serverToolUsage": {},
+  "totalTokens": 532
+ },
+ "list_price_usd": 0.00018701,
+ "billed_usd": 0.00018701,
+ "seconds": 8
+}

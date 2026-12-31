@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-moe_4",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# model.py\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom transformers import PreTrainedModel, MoeConfig, get_scheduler\n\nclass MoELanguageModel(PreTrainedModel):\n    def __init__(self, config):\n        super().__init__(config)\n        self.experts = torch.nn.ModuleList([\n            torch.nn.Linear(config.d_model, config.d_model) for _ in range(config.num_experts)\n        ])\n        self.gate = torch.nn.Linear(config.d_model, config.num_experts)\n\n    def forward(self, input_ids, labels=None):\n        x = torch.randn(input_ids.shape + (config.d_model,))  # mock embedding\n        logits = self.gate(x)\n        top_logits, indices = torch.topk(logits, k=2, dim=-1)\n        out = torch.zeros_like(x)\n        for i, expert in enumerate(self.experts):\n            mask = (indices == i).any(dim=-1).unsqueeze(-1)\n            out += expert(x) * mask\n        return torch.nn.functional.cross_entropy(out.view(-1, out.size(-1)), labels.view(-1)) if labels is not None else out\n```\n\n```bash\n# launch.sh\n#!/bin/bash\nexport MASTER_ADDR=\"127.0.0.1\"\nexport MASTER_PORT=\"29500\"\nexport WORLD_SIZE=64\nexport RANK=$1\n\npython -m torch.distributed.run \\\n    --nproc_per_node=8 \\\n    --nnodes=$WORLD_SIZE \\\n    --node_rank=$RANK \\\n    --master_addr=$MASTER_ADDR \\\n    --master_port=$MASTER_PORT \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 360,
+  "serverToolUsage": {},
+  "totalTokens": 436
+ },
+ "list_price_usd": 0.00033351999999999996,
+ "billed_usd": 0.00033351999999999996,
+ "seconds": 4
+}

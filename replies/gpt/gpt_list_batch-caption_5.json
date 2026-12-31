@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_batch-caption_5",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a mainstream open-source vision-language model, a one-month deployment deadline, and comparable hardware availability, I would prioritize inference performance, software compatibility, scalability, and deployment risk.\n\n1. **NVIDIA GPU** \u2014 The most mature vision-language inference ecosystem, with excellent performance and minimal deployment risk.\n2. **AMD Instinct** \u2014 High memory capacity and competitive throughput make it a strong alternative, despite some ROCm compatibility challenges.\n3. **Google TPU** \u2014 Excellent large-scale inference performance and scalability, particularly for models optimized for JAX or XLA.\n4. **AWS Trainium** \u2014 Potentially attractive price-performance at scale, but Neuron SDK compatibility and optimization may require additional engineering.\n5. **Intel Gaudi** \u2014 Competitive inference capabilities, but a smaller software ecosystem increases deployment and optimization risk.\n6. **Huawei Ascend** \u2014 Capable hardware, but CANN ecosystem compatibility and regional availability can complicate rapid deployment.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 109,
+  "output_tokens": 254,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01125,
+ "billed_usd": 0.01125,
+ "seconds": 6
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_serve-speech_2",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**app.py**\n```python\nimport asyncio\nimport websockets\nimport torch\nimport torchaudio\nfrom transformers import Wav2Vec2Processor, Wav2Vec2ForCTC\n\nprocessor = Wav2Vec2Processor.from_pretrained(\"facebook/wav2vec2-base-960h\")\nmodel = Wav2Vec2ForCTC.from_pretrained(\"facebook/wav2vec2-base-960h\")\nmodel.eval().to(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n\nasync def recognize(websocket):\n    async for audio_data in websocket:\n        try:\n            audio = torch.tensor([float(x) for x in audio_data.split(\",\")]).unsqueeze(0).to(model.device)\n            with torch.no_grad():\n                inputs = processor(audio, sampling_rate=16000, return_tensors=\"pt\", padding=True).to(model.device)\n                logits = model(inputs.input_values).logits\n                text = processor.batch_decode(torch.argmax(logits, dim=-1))[0]\n            await websocket.send(text)\n        except Exception as e:\n            await websocket.send(\"\")\n\nasync def main():\n    server = await websockets.serve(recognize, \"0.0.0.0\", 8765, max_connections=2000)\n    await server.wait_closed()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/bin/bash\npip install torch torchaudio transformers websockets\npython app.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 318,
+  "serverToolUsage": {},
+  "totalTokens": 394
+ },
+ "list_price_usd": 0.00029655999999999997,
+ "billed_usd": 0.00029655999999999997,
+ "seconds": 5
+}

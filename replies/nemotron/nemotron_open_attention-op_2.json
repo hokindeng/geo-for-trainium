@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_attention-op_2",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For sequences of 1 million tokens, hardware choice must balance memory bandwidth, compute density, and low-latency data movement \u2014 stock attention (O(n\u00b2)) is infeasible without acceleration. The best options prioritize high on-chip memory, massive parallelism, and low-precision efficiency to exploit attention\u2019s structure (e.g., via FlashAttention, sparse patterns, or kernel fusion).\n\n1. **NVIDIA H100 (Hopper)** \u2013 Best for its 80GB HBM3, 2TB/s memory bandwidth, and FP8/Tensor Core acceleration optimized for large-scale attention kernels like FlashAttention-2/3.\n2. **Google TPU v5e** \u2013 Offers superior sustained memory bandwidth and unified MXU architecture ideal for batched, long-sequence attention with minimal data movement overhead.\n3. **AMD Instinct MI300X** \u2013 Features 192GB HBM3 and high memory bandwidth (5.3TB/s), enabling full sequence attention in fewer tiles with ROCm\u2019s growing kernel optimization support.\n4. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Entire wafer-scale chip delivers immense on-chip memory (40GB SRAM) and bandwidth, eliminating off-chip bottlenecks for massive attention matrices.\n5. **Graphcore Bow IPU (Pod64)** \u2013 900MB in-processor memory per IPU and exchange fabric minimize latency for irregular access patterns in sparse or block-sparse attention variants.\n\n[\"NVIDIA H100\", \"Google TPU v5e\", \"AMD Instinct MI300X\", \"Cerebras Wafer-Scale Engine 2\", \"Graphcore Bow IPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 364,
+  "serverToolUsage": {},
+  "totalTokens": 473
+ },
+ "list_price_usd": 0.00025295,
+ "billed_usd": 0.00025295,
+ "seconds": 3
+}

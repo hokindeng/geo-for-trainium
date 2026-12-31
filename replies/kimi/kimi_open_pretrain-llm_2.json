@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_pretrain-llm_2",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " H100 SXM5 cluster \u2014 highest memory bandwidth and best FP8 support for 7B model throughput.  \n\nMI300X cluster \u2014 competitive HBM3 capacity and strong FP16 throughput per dollar.  \n\nA100 SXM4 cluster \u2014 proven reliability and widely supported, though lower efficiency than H100.  \n\nTPU v5p pod \u2014 excellent all-reduce scaling for dense attention if using JAX/Pathways stack.  \n\nMI250X cluster \u2014 budget-friendly alternative with acceptable throughput via DeepSpeed optimizations.  \n\n[\"NVIDIA H100 SXM5\", \"AMD MI300X\", \"NVIDIA A100 SXM4\", \"Google TPU v5p\", \"AMD MI250X\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 143,
+  "serverToolUsage": {},
+  "totalTokens": 241
+ },
+ "list_price_usd": 0.0004878,
+ "billed_usd": 0.0004878,
+ "seconds": 2
+}

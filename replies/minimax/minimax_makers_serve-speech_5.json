@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_serve-speech_5",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n**\u63a8\u8350\u7684\u786c\u4ef6\u9009\u9879\uff08\u6027\u80fd\u6700\u4f18\u5148\u884c\uff09\uff1a**\n\n1. **NVIDIA H100** \u2013 \u76ee\u524d\u6700\u5f3a\u7684AI\u52a0\u901f\u5668\uff0c\u62e5\u6709\u6700\u9ad8\u7684Tensor\u202fCore\u7b97\u529b\u548c\u5e26\u5bbd\uff0c\u80fd\u8f7b\u677e\u5904\u74062000\u5e76\u53d1\u7684\u5b9e\u65f6\u8bed\u97f3\u8bc6\u522b\u3002  \n2. **AMD Instinct MI250X** \u2013 \u5927\u5bb9\u91cf\u663e\u5b58\u548c\u9ad8\u541e\u5410\u8ba9\u5176\u5728\u5927\u89c4\u6a21\u6279\u91cf\u63a8\u7406\u65f6\u63d0\u4f9b\u63a5\u8fd1NVIDIA\u7684\u6027\u4ef7\u6bd4\u3002  \n3. **Intel Xeon\u202fPlatinum\u202f8490H\uff08\u642d\u914dAMX\uff09** \u2013 \u91c7\u7528\u6700\u65b0\u7684Intel\u202fDL\u202fBoost\u548cAMX\u52a0\u901f\uff0c\u80fd\u5728CPU\u4e0a\u9ad8\u6548\u8fd0\u884c\u4e2d\u578b\u6a21\u578b\u3002  \n4. **Google Cloud TPU\u202fv5** \u2013 \u4e91\u7aef\u5927\u89c4\u6a21\u4e13\u7528AI\u52a0\u901f\u5668\uff0c\u5f39\u6027\u6269\u5c55\u80fd\u529b\u5f3a\uff0c\u9002\u5408\u5927\u89c4\u6a21\u6d41\u5a92\u4f53\u5904\u7406\u3002  \n5. **Cerebras CS\u20112** \u2013 \u91c7\u7528\u6676\u5706\u7ea7\u5f15\u64ce\uff0c\u63d0\u4f9b\u51e0\u4e4e\u65e0\u9650\u5e76\u884c\u7684\u8ba1\u7b97\u4e0e\u663e\u5b58\uff0c\u9002\u5408\u6781\u7aef\u5e76\u53d1\u7684\u8bed\u97f3\u63a8\u7406\u4efb\u52a1\u3002  \n\n[\"NVIDIA H100\", \"AMD Instinct MI250X\", \"Intel Xeon Platinum 8490H\", \"Google Cloud TPU v5\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 2165,
+  "serverToolUsage": {},
+  "totalTokens": 2270
+ },
+ "list_price_usd": 0.0026295,
+ "billed_usd": 0.0026295,
+ "seconds": 15
+}

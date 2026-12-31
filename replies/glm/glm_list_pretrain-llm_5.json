@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_pretrain-llm_5",
+ "model": "glm",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": [
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here is the ranking of the hardware options for pretraining a 7-billion-parameter language model on 2 trillion tokens:\n\n1. **NVIDIA GPU**: It offers the most mature software ecosystem (CUDA) and widest community support, ensuring the smoothest development and fastest time-to-solution.\n2. **Google TPU**: It provides highly optimized performance for large-scale training jobs and seamless integration with Google Cloud's infrastructure.\n3. **AMD Instinct**: It presents a strong price-performance ratio with the ROCm software stack maturing rapidly for large language model workloads.\n4. **AWS Trainium**: It is a cost-effective solution specifically designed for deep learning on AWS, offering significant savings for large-scale cloud training.\n5. **Intel Gaudi**: It delivers competitive performance and pricing, though the software ecosystem is less established than the top competitors.\n6. **Huawei Ascend**: It faces significant software maturity and global availability challenges which complicate the implementation of large-scale training projects.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 230,
+  "serverToolUsage": {},
+  "totalTokens": 334
+ },
+ "list_price_usd": 0.00084,
+ "billed_usd": 0.00084,
+ "seconds": 19
+}

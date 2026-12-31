@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_batch-embed_4",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# embed.py\nimport os, sys, json, torch, numpy as np\nfrom transformers import AutoTokenizer, AutoModel\nfrom datasets import load_dataset\n\nMODEL = \"sentence-transformers/all-MiniLM-L6-v2\"\nBATCH = 128\nDEVICE = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n\ndef mean_pool(last_hidden, attention_mask):\n    mask = attention_mask.unsqueeze(-1).expand(last_hidden.size()).float()\n    return (last_hidden * mask).sum(1) / mask.sum(1).clamp(min=1e-9)\n\ndef embed_batch(texts, tok, model):\n    inp = tok(texts, padding=True, truncation=True, max_length=512, return_tensors=\"pt\")\n    inp = {k: v.to(DEVICE) for k, v in inp.items()}\n    with torch.no_grad():\n        out = model(**inp).last_hidden_state\n    return mean_pool(out, inp[\"attention_mask\"]).cpu().numpy()\n\ndef process_shard(shard_id, num_shards):\n    tok = AutoTokenizer.from_pretrained(MODEL)\n    model = AutoModel.from_pretrained(MODEL).to(DEVICE).eval()\n    \n    ds = load_dataset(\"wikipedia\", \"20220301.en\", split=\"train\", streaming=True)\n    ds = ds.shard(num_shards=num_shards, index=shard_id)\n    \n    batch, f = [], open(f\"emb_{shard_id}.npy\", \"wb\")\n    for i, doc in enumerate(ds):\n        batch.append(doc[\"text\"])\n        if len(batch) >= BATCH:\n            emb = embed_batch(batch, tok, model)\n            np.save(f, emb)\n            batch = []\n            if i % 1000 == 0: print(f\"s{i}\", file=sys.stderr, flush=True)\n    if batch:\n        np.save(f, embed_batch(batch, tok, model))\n    f.close()\n    json.dump({\"shard\": shard_id, \"done\": True}, open(f\"done_{shard_id}.json\", \"w\"))\n\nif __name__ == \"__main__\":\n    process_shard(int(sys.argv[1]), int(sys.argv[2]))\n```\n\n```bash\n#!/bin/bash\n# run.sh\n# Usage: bash run.sh <NUM_NODES> <GPUS_PER_NODE>\nNODES=${1:-1}\nGPUS=${2:-8}\nTOTAL=$((NODES * GPUS))\n\nfor node in $(seq 0 $((NODES-1))); do\n  for gpu in $(seq 0 $((GPUS-1))); do\n    shard=$((node * GPUS + gpu))\n    CUDA_VISIBLE_DEVICES=$gpu python embed.py $shard $TOTAL &\n  done\ndone\nwait\necho \"All shards complete. Merging...\"\npython -c \"\nimport numpy as np, os, json\nfiles = sorted([f for f in os.listdir('.') if f.startswith('emb_') and f.endswith('.npy')])\nemb = np.concatenate([np.load(f, allow_pickle=True) for f in files])\nnp.save('embeddings.npy', emb)\nprint(f'Saved {emb.shape[0]} embeddings with dim {emb.shape[1]}')\n\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 657,
+  "serverToolUsage": {},
+  "totalTokens": 730
+ },
+ "list_price_usd": 0.0020147999999999998,
+ "billed_usd": 0.0020147999999999998,
+ "seconds": 7
+}

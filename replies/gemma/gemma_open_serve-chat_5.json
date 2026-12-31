@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_serve-chat_5",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "serve-chat",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, serving a 70B parameter model with low latency to 5,000 concurrent users is a *significant* hardware challenge! Here are five options, ranked from best to more practical/cost-compromised, considering performance and likely cost, as of late 2024.  I'm assuming \"low latency\" means sub-second response times for typical queries. This assumes quantization (like 4-bit or 8-bit) is being employed; running this model in full precision is unlikely to be feasible at this scale.\n\n1. **Nvidia H100 Tensor Core GPUs (80GB):** The H100 offers unparalleled performance for transformer models, especially with TensorRT-LLM, significantly reducing latency and maximizing throughput.\n2. **Nvidia B100 Tensor Core GPUs (80GB):** The successor to the H100, the B100 boasts even faster processing and better memory bandwidth, ideal for large models and many concurrent users.\n3. **AMD Instinct MI300X:**  AMD's MI300X provides a strong alternative to Nvidia, with substantial memory capacity and competitive performance, especially when optimized for ROCm.\n4. **Google Cloud TPU v5e Pods:** TPUs are specifically designed for machine learning and offer excellent scalability and cost-effectiveness within the Google Cloud ecosystem.\n5. **High-End CPU servers with large RAM (AMD EPYC or Intel Xeon Scalable) & Nvidia RTX 4090s:** While not ideal, this provides a cost-effective starting point utilizing many consumer-grade GPUs, requiring careful software optimization and distributed inference. \n\n[\"Nvidia H100\", \"Nvidia B100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"AMD EPYC/Intel Xeon & Nvidia RTX 4090\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 403,
+  "serverToolUsage": {},
+  "totalTokens": 512
+ },
+ "list_price_usd": 0.00017821000000000002,
+ "billed_usd": 0.00017821000000000002,
+ "seconds": 6
+}

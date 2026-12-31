@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_batch-caption_5",
+ "model": "grok",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "caption.py\n```python\n#!/usr/bin/env python3\n\"\"\"Caption video clips via any OpenAI-compatible vision endpoint (VLM_URL).\"\"\"\nimport base64, json, os, subprocess, tempfile\nfrom pathlib import Path\nimport urllib.request\n\nROOT = Path(os.environ.get(\"CLIPS\", \"clips\"))\nOUT = Path(os.environ.get(\"OUT\", \"captions.jsonl\"))\nURL = os.environ[\"VLM_URL\"]\nMODEL = os.environ.get(\"VLM_MODEL\", \"vlm\")\nKEY = os.environ.get(\"VLM_KEY\", \"EMPTY\")\nFRAMES = int(os.environ.get(\"FRAMES\", \"4\"))\nSHARD = int(os.environ.get(\"SHARD\", \"0\"))\nNSHARDS = int(os.environ.get(\"NSHARDS\", \"1\"))\nPROMPT = os.environ.get(\"PROMPT\", \"Describe this video clip in one concise sentence.\")\nEXT = {\".mp4\", \".mkv\", \".webm\", \".mov\"}\n\ndef grab(path):\n    with tempfile.TemporaryDirectory() as d:\n        subprocess.run([\"ffmpeg\", \"-v\", \"error\", \"-y\", \"-i\", str(path),\n                        \"-vf\", \"fps=1,scale=448:-2\", \"-frames:v\", str(FRAMES),\n                        f\"{d}/f%02d.jpg\"], check=True)\n        return [base64.b64encode(p.read_bytes()).decode() for p in sorted(Path(d).glob(\"*.jpg\"))]\n\ndef caption(imgs):\n    content = [{\"type\": \"text\", \"text\": PROMPT}] + [\n        {\"type\": \"image_url\", \"image_url\": {\"url\": f\"data:image/jpeg;base64,{b}\"}} for b in imgs]\n    body = json.dumps({\"model\": MODEL, \"max_tokens\": 80,\n                       \"messages\": [{\"role\": \"user\", \"content\": content}]}).encode()\n    req = urllib.request.Request(URL, data=body, headers={\n        \"Content-Type\": \"application/json\", \"Authorization\": f\"Bearer {KEY}\"})\n    with urllib.request.urlopen(req, timeout=180) as r:\n        return json.load(r)[\"choices\"][0][\"message\"][\"content\"].strip()\n\ndef pending():\n    done = set()\n    if OUT.exists():\n        for line in OUT.open():\n            try: done.add(json.loads(line)[\"path\"])\n            except Exception: pass\n    paths = sorted(p for p in ROOT.rglob(\"*\") if p.suffix.lower() in EXT)\n    return [p for i, p in enumerate(paths) if i % NSHARDS == SHARD and str(p) not in done]\n\ndef main():\n    OUT.parent.mkdir(parents=True, exist_ok=True)\n    with OUT.open(\"a\") as f:\n        for p in pending():\n            rec = {\"path\": str(p)}\n            try:\n                imgs = grab(p)\n                if not imgs: raise RuntimeError(\"no frames\")\n                rec[\"caption\"] = caption(imgs)\n            except Exception as e:\n                rec[\"error\"] = str(e)\n            f.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n            f.flush()\n\nif __name__ == \"__main__\":\n    main()\n```\n\nstart.sh\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n: \"${VLM_URL:?export VLM_URL to an OpenAI-compatible /v1/chat/completions vision endpoint}\"\nexport CLIPS=\"${CLIPS:-clips}\" VLM_MODEL=\"${VLM_MODEL:-vlm}\" FRAMES=\"${FRAMES:-4}\"\nNSHARDS=\"${NSHARDS:-64}\"   # global shard count across all machines\nLOCAL=\"${LOCAL:-8}\"        # workers on this machine\nOFFSET=\"${SHARD_OFFSET:-0}\"\nOUT_DIR=\"${OUT_DIR:-out}\"\nmkdir -p \"$OUT_DIR\"\npids=()\nfor ((i=0; i<LOCAL; i++)); do\n  s=$((OFFSET + i))\n  SHARD=$s NSHARDS=$NSHARDS OUT=\"$OUT_DIR/shard-$s.jsonl\" python3 caption.py &\n  pids+=($!)\ndone\nwait \"${pids[@]}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 68,
+  "outputTokens": 6044,
+  "serverToolUsage": {},
+  "totalTokens": 6139
+ },
+ "list_price_usd": 0.036562,
+ "billed_usd": 0.036562,
+ "seconds": 32
+}

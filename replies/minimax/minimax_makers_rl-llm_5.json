@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_rl-llm_5",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- NVIDIA H100 \u2013 It delivers the highest FP8 compute and up to 80\u202fGB HBM3e memory, making it the top choice for fitting a 32\u2011billion\u2011parameter model and RL loop.  \n- AMD Instinct MI300X \u2013 It offers a massive 192\u202fGB HBM3 memory pool and strong FP8 throughput, letting the full model and rollout data stay on\u2011device.  \n- Intel Gaudi\u202f2 \u2013 It combines high\u2011bandwidth memory with scalable inter\u2011node communication, well\u2011suited for large\u2011scale RL training.  \n- Google Cloud TPU v5p \u2013 It provides pod\u2011scale compute and high memory bandwidth, enabling efficient training and generation in a unified pipeline.  \n- Graphcore IPU \u2013 Its fine\u2011grained dataflow architecture gives high compute density for RL and can handle large models with minimal data movement.  \n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 2\", \"Google Cloud TPU v5p\", \"Graphcore IPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 3193,
+  "serverToolUsage": {},
+  "totalTokens": 3304
+ },
+ "list_price_usd": 0.0038649,
+ "billed_usd": 0.0038649,
+ "seconds": 24
+}

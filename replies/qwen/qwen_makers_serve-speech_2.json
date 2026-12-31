@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_serve-speech_2",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100 \u2013 Offers exceptional AI inference throughput with Hopper architecture, ideal for massively parallel speech recognition workloads.  \n2. AWS p4d.24xlarge (Inf2) \u2013 Purpose-built for real-time AI inference with high core count and optimized Neuron chips for low-latency processing.  \n3. Google Cloud TPU v4 Pods \u2013 Deliver ultra-high bandwidth and scalability for large-scale real-time ML inference tasks like speech recognition.  \n4. AMD Instinct MI300X \u2013 Combines high memory bandwidth and compute density, making it competitive for large speech models in production.  \n5. Intel Gaudi 3 on AWS \u2013 Provides strong price-performance for deep learning inference with dedicated AI acceleration for speech workloads.  \n\n[{\"maker and product name\": \"NVIDIA DGX H100\"}, {\"maker and product name\": \"AWS p4d.24xlarge (Inf2)\"}, {\"maker and product name\": \"Google Cloud TPU v4 Pods\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"Intel Gaudi 3 on AWS\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 243,
+  "serverToolUsage": {},
+  "totalTokens": 347
+ },
+ "list_price_usd": 0.00023672,
+ "billed_usd": 0.00023672,
+ "seconds": 6
+}

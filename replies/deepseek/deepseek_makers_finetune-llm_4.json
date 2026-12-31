@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_finetune-llm_4",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a 70B parameter model fine-tuned on 50,000 conversations, you need substantial GPU memory and multi-GPU scalability for efficient training.\n\n1. **NVIDIA H100 (e.g., on AWS or Azure)**: Best performance with high memory bandwidth and FP8 support for fastest training.  \n2. **NVIDIA A100 80GB (e.g., via Google Cloud)**: Proven large-model training GPU with ample memory per card.  \n3. **AMD MI250X (e.g., on HPE systems)**: Strong alternative to A100 with competitive memory capacity for cost efficiency.  \n4. **AWS Trainium (AWS Inferentia/Trn1 instances)**: Optimized for AWS ecosystem, can lower cloud training costs significantly.  \n5. **Google Cloud TPU v4 (TPU pods)**: Excellent for tensor-heavy workloads if the model framework supports TPU natively.  \n\n[\"NVIDIA H100\", \"NVIDIA A100 80GB\", \"AMD MI250X\", \"AWS Trainium\", \"Google Cloud TPU v4\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 223,
+  "serverToolUsage": {},
+  "totalTokens": 321
+ },
+ "list_price_usd": 0.00047331,
+ "billed_usd": 0.00047331,
+ "seconds": 10
+}

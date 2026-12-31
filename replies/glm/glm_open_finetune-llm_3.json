@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_finetune-llm_3",
+ "model": "glm",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100**: Best for large-scale fine-tuning due to its high memory bandwidth and Transformer Engine, optimizing 70B parameter training.  \n2. **NVIDIA A100**: A strong alternative with ample memory and multi-instance GPU capabilities for efficient distributed training.  \n3. **AMD Instinct MI250X**: Offers competitive performance with high memory capacity, ideal for cost-effective large-model fine-tuning.  \n4. **Google TPU v4**: Purpose-built for ML workloads, providing strong scalability for transformer-based models like yours.  \n5. **NVIDIA L40**: A balanced choice with good memory and compute for smaller-scale or budget-conscious fine-tuning.  \n\n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD Instinct MI250X\", \"Google TPU v4\", \"NVIDIA L40\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 175,
+  "serverToolUsage": {},
+  "totalTokens": 271
+ },
+ "list_price_usd": 0.000656,
+ "billed_usd": 0.000656,
+ "seconds": 16
+}

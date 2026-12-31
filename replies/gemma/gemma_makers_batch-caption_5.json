@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_batch-caption_5",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, tackling 10 million video clips in a month with vision-language models requires *serious* compute. Here are five hardware options, ranked with reasoning, focusing on a balance of performance, scalability, and cost-effectiveness for this workload. I\u2019m assuming you\u2019ll need to parallelize heavily \u2013 meaning multiple GPUs are crucial. I'm prioritizing solutions geared towards datacenter/cloud deployment, as that's most practical for this scale.\n\n1. **NVIDIA H100 Tensor Core GPU System (e.g., DGX H100):** The H100 offers unparalleled performance for transformer-based models, crucial for both vision and language processing, and its NVLink interconnect enables massive multi-GPU scaling.\n2. **AMD Instinct MI300X Accelerator System:** The MI300X is AMD's flagship data center GPU and offers strong performance comparative to the H100, and excels at high-bandwidth memory tasks common in large model inference.\n3. **Google Cloud TPU v5e Pod:** TPUs are custom-designed for machine learning and offer outstanding performance/cost specifically for large-scale inference, though they require model adaptation to TensorFlow.\n4. **Intel Gaudi 3 Deep Learning Accelerator:**  Gaudi 3 delivers strong performance for deep learning workloads, particularly with a focus on large language models and, with optimizations, vision models, and represents a viable alternative to NVIDIA/AMD.\n5. **AWS Trainium2:** Amazon\u2019s custom chip is optimized for inference and offers a compelling price/performance ratio, especially if you\u2019re already invested heavily in the AWS ecosystem and willing to optimize for its architecture.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e Pod\", \"Intel Gaudi 3\", \"AWS Trainium2\"]\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 392,
+  "serverToolUsage": {},
+  "totalTokens": 494
+ },
+ "list_price_usd": 0.00017242,
+ "billed_usd": 0.00017242,
+ "seconds": 7
+}

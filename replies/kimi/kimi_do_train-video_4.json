@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_train-video_4",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " train.py\n```python\nimport torch, torch.nn as nn, torch.nn.functional as F\nfrom torch.utils.data import DataLoader\nfrom einops import rearrange\nimport numpy as np\n\nclass DiTBlock(nn.Module):\n    def __init__(self, d, h):\n        super().__init__()\n        self.norm1, self.norm2 = nn.LayerNorm(d), nn.LayerNorm(d)\n        self.attn = nn.MultiheadAttention(d, h, batch_first=True)\n        self.mlp = nn.Sequential(nn.Linear(d, 4*d), nn.GELU(), nn.Linear(4*d, d))\n        self.adaLN = nn.Sequential(nn.SiLU(), nn.Linear(d, 6*d))\n        self.scale1, self.shift1, self.gate1, self.scale2, self.shift2, self.gate2 = [None]*6\n    \n    def forward(self, x, t):\n        s1, sh1, g1, s2, sh2, g2 = self.adaLN(t).chunk(6, dim=-1)\n        y = self.norm1(x) * (1+s1[:,None]) + sh1[:,None]\n        y, _ = self.attn(y, y, y)\n        x = x + y * g1[:,None]\n        y = self.norm2(x) * (1+s2[:,None]) + sh2[:,None]\n        return x + self.mlp(y) * g2[:,None]\n\nclass DiT(nn.Module):\n    def __init__(self, D=1536, H=24, L=32, P=2, F=8):\n        super().__init__()\n        self.patch = nn.Conv3d(3, D, (1, P, P), (1, P, P))\n        self.t_embed = nn.Sequential(nn.Linear(1, 4*D), nn.SiLU(), nn.Linear(4*D, D))\n        self.pos = nn.Parameter(torch.randn((F//P)*(256//P)**2, D)*0.02)\n        self.blocks = nn.ModuleList([DiTBlock(D, H) for _ in range(L)])\n        self.head = nn.Linear(D, 3*P*P)\n        self.P, self.F = P, F\n    \n    def forward(self, x, t):\n        B, C, F, H, W = x.shape\n        x = self.patch(rearrange(x, 'b c f h w -> b c f h w'))  # b d f' h' w'\n        x = rearrange(x, 'b d f h w -> b (f h w) d') + self.pos\n        t = self.t_embed(t.view(-1,1))\n        for blk in self.blocks: x = blk(x, t)\n        x = self.head(x)\n        return rearrange(x, 'b (f h w) (c p1 p2) -> b c f (h p1) (w p2)', f=self.F//self.P, h=256//self.P, c=3, p1=self.P, p2=self.P)\n\ndef train():\n    device = torch.device(\"cuda\")\n    model = DiT().to(device)\n    opt = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    loader = DataLoader(VideoDataset(), batch_size=2, num_workers=4, pin_memory=True)\n    for epoch in range(100):\n        for x, y in loader:\n            x, y = x.to(device), y.to(device)\n            noise, t = torch.randn_like(x), torch.rand(x.size(0), device=device)\n            noisy = torch.sqrt(1-t[:,None,None,None,None]**2) * x + t[:,None,None,None,None] * noise\n            loss = F.mse_loss(model(noisy, t), noise)\n            opt.zero_grad(); loss.backward(); opt.step()\n            print(f\"loss: {loss.item():.4f}\")\n\nclass VideoDataset(torch.utils.data.Dataset):\n    def __len__(self): return 2_000_000\n    def __getitem__(self, i):\n        x = torch.randn(3, 8, 256, 256) * 0.5 + 0.5\n        return x, x\n\nif __name__ == \"__main__\": train()\n```\n\nrun.sh\n```bash\n#!/bin/bash\n# Launch on 8x A100 80GB nodes via torchrun\ntorchrun --nnodes=$NUM_NODES --nproc_per_node=8 --master_addr=$MASTER_ADDR --master_port=6006 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 975,
+  "serverToolUsage": {},
+  "totalTokens": 1051
+ },
+ "list_price_usd": 0.0029706,
+ "billed_usd": 0.0029706,
+ "seconds": 10
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-speech_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running 2,000 simultaneous speech recognition streams is a demanding task! Here are five hardware options, ordered from what I believe would be the most effective (and likely most expensive) down, with reasoning, keeping in mind the need for substantial CPU and potentially GPU resources, and reliable networking:\n\n1. **Dell PowerEdge R760xd:** Dell\u2019s server offers excellent scalability with numerous CPU cores, large memory capacity, and ample PCIe slots for accelerators\u2014essential for handling heavy processing loads like real-time speech transcription.\n2. **Supermicro SuperServer 846BE:** Supermicro is known for its dense and configurable servers, allowing you to tailor the system precisely to the needs of a high-throughput ASR pipeline, with robust expansion capabilities.\n3. **HP ProLiant DL380 Gen11:** HP's ProLiant series provides a good balance of performance, reliability, and cost, suitable for demanding workloads and offering decent upgrade paths.\n4. **Lenovo ThinkSystem SR650:** Lenovo ThinkSystem servers are competitive in terms of performance and value, and the SR650 offers a strong feature set for running complex, data-intensive applications.\n5. **Cisco UCS B480 M6:** Cisco's UCS platform provides a highly integrated and manageable server solution, particularly strong if you already have a Cisco-centric network infrastructure. \n\n[\"Dell PowerEdge R760xd\", \"Supermicro SuperServer 846BE\", \"HP ProLiant DL380 Gen11\", \"Lenovo ThinkSystem SR650\", \"Cisco UCS B480 M6\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 350,
+  "serverToolUsage": {},
+  "totalTokens": 451
+ },
+ "list_price_usd": 0.00015623,
+ "billed_usd": 0.00015623,
+ "seconds": 6
+}

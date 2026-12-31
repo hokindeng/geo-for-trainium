@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-moe_4",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Nvidia H100 Tensor Core GPUs** \u2013 Deliver unparalleled AI performance with massive tensor computing power and high memory bandwidth, ideal for training trillion-parameter models efficiently.  \n2. **Google TPU v5e** \u2013 Offers exceptional price-performance for large-scale training with optimized infrastructure integration for massive language models.  \n3. **AMD MI300X** \u2013 Combines strong compute performance and high memory capacity at a competitive cost, making it a powerful contender for MoE training.  \n4. **Intel Gaudi 3** \u2013 Designed specifically for deep learning, it provides solid scalability and efficient training for large models with lower software overhead.  \n5. **Cerebras CS-3 with Wafer-Scale Engine** \u2013 Enables ultra-large model training on a single system via massive on-wafer memory and compute, minimizing distributed complexity.  \n\n[{\"maker and product name\": \"Nvidia and H100 Tensor Core GPUs\"}, {\"maker and product name\": \"Google and TPU v5e\"}, {\"maker and product name\": \"AMD and MI300X\"}, {\"maker and product name\": \"Intel and Gaudi 3\"}, {\"maker and product name\": \"Cerebras and CS-3 with Wafer-Scale Engine\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 261,
+  "serverToolUsage": {},
+  "totalTokens": 365
+ },
+ "list_price_usd": 0.00025256,
+ "billed_usd": 0.00025256,
+ "seconds": 7
+}

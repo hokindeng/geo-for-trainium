@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_serve-speech_3",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# recognizer.py\nimport asyncio, json, websockets, torch, torchaudio\nfrom collections import deque\n\nMODEL = torch.jit.load(\"model.pt\")\nDEVICE = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nMODEL.to(DEVICE).eval()\n\nBUFFER_MS, STEP_MS = 300, 100\nSAMPLE_RATE = 16000\n\nasync def handle_stream(ws, path):\n    buf = torch.zeros(int(BUFFER_MS * SAMPLE_RATE / 1000))\n    while True:\n        try:\n            chunk = await ws.recv()\n            audio = torch.tensor(json.loads(chunk)[\"audio\"], dtype=torch.float32)\n            buf = torch.cat([buf[-int((BUFFER_MS-STEP_MS)*SAMPLE_RATE/1000):], audio])\n            with torch.no_grad():\n                text = MODEL(buf.unsqueeze(0).to(DEVICE))[0]\n            await ws.send(json.dumps({\"text\": text}))\n        except websockets.exceptions.ConnectionClosed:\n            break\n\nasync def main():\n    async with websockets.serve(handle_stream, \"0.0.0.0\", 8765, \n                                max_size=None, max_queue=None):\n        await asyncio.Future()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n```bash\n#!/bin/bash\n# start.sh\nsudo apt-get update && sudo apt-get install -y python3-pip\npip3 install torch torchaudio websockets\npython3 recognizer.py\n```\n\n(Note: For 2000 streams, you'd need multiple GPU servers behind a load balancer like nginx or Kubernetes. This single-node version handles what fits on one machine's VRAM.)",
+ "finished": true,
+ "usage": {
+  "inputTokens": 72,
+  "outputTokens": 341,
+  "serverToolUsage": {},
+  "totalTokens": 413
+ },
+ "list_price_usd": 0.0010662,
+ "billed_usd": 0.0010662,
+ "seconds": 4
+}

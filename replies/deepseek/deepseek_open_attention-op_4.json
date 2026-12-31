@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_attention-op_4",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For sequences of 1 million tokens, the primary demands are vast memory bandwidth and massive parallelism to handle the attention matrix\u2019s O(n\u00b2) complexity efficiently.\n\n1. **NVIDIA H100 or H200** \u2014 Best overall for dedicated AI workloads with unmatched tensor core throughput and high memory bandwidth for transformers.  \n2. **AMD MI300X** \u2014 Competitive high-bandwidth memory capacity and matrix cores optimized for large-scale inference and training.  \n3. **Google TPU v5e or v5p** \u2014 Designed specifically for transformer-based models with optimized systolic array performance at scale.  \n4. **Intel Gaudi 3** \u2014 Built for\u9ad8\u6548\u7684\u5927\u89c4\u6a21AI\u8bad\u7ec3\uff0cwith matrix multiplication engines and high throughput networking for long sequences.  \n5. **AWS Inferentia2** \u2014 Cost-effective inference-focused acceleration with large on-chip memory to reduce external memory bottlenecks.\n\n[\"NVIDIA H100 or H200\", \"AMD MI300X\", \"Google TPU v5e or v5p\", \"Intel Gaudi 3\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 97,
+  "outputTokens": 219,
+  "serverToolUsage": {},
+  "totalTokens": 316
+ },
+ "list_price_usd": 0.00046529000000000004,
+ "billed_usd": 0.00046529000000000004,
+ "seconds": 5
+}

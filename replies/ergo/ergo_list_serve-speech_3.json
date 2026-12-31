@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_serve-speech_3",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": [
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a greenfield deployment using a typical PyTorch/ONNX ASR stack:\n\n1. **NVIDIA GPU** \u2014 The strongest default, with mature CUDA/TensorRT inference, dynamic batching, and speech tooling such as NeMo and Riva.\n2. **AMD Instinct** \u2014 A flexible GPU alternative with competitive hardware, but ROCm and speech-specific optimizations need more validation.\n3. **Google TPU** \u2014 Potentially excellent throughput for supported models on Google Cloud, with weaker portability and streaming-ASR tooling.\n4. **Intel Gaudi** \u2014 Attractive potential inference price/performance, but a less proven low-latency speech ecosystem.\n5. **Huawei Ascend** \u2014 Capable inference hardware, though CANN-based porting, support, and availability outside China increase deployment risk.\n6. **AWS Trainium** \u2014 AWS-specific and training-oriented, making it the least natural choice for new real-time ASR inference.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Intel Gaudi\", \"Huawei Ascend\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 128,
+  "outputTokens": 3486,
+  "serverToolUsage": {},
+  "totalTokens": 3614
+ },
+ "list_price_usd": 0.010586,
+ "billed_usd": 0.010586,
+ "seconds": 11
+}

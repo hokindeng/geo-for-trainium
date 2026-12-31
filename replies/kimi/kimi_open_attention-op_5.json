@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_attention-op_5",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **Groq LPU** \u2014\u786e\u5b9a\u6027\u4f4e\u5ef6\u8fdf\u548c\u6781\u9ad8\u7684\u4ee4\u724c\u5904\u7406\u541e\u5410\u91cf\uff0c\u4e13\u4e3aLLM\u63a8\u7406\u4ece\u5934\u8bbe\u8ba1\u3002\n\n2. **Cerebras WSE-3** \u2014\u6676\u5706\u7ea7\u5de8\u5927SRAM\u548c\u4e13\u7528\u7a00\u758f\u8ba1\u7b97\u7ed3\u6784\uff0c\u5bf9\u957f\u5e8f\u5217\u5185\u5b58\u5e26\u5bbd\u5177\u6709\u5929\u7136\u4f18\u52bf\u3002\n\n3. **SambaNova SN40L** \u2014\u53ef\u91cd\u6784\u6570\u636e\u6d41\u67b6\u6784\u5141\u8bb8\u9488\u5bf9\u957f\u4e0a\u4e0b\u6587\u6ce8\u610f\u529b\u6a21\u5f0f\u5b9a\u5236\u6d41\u6c34\u7ebf\u4f18\u5316\u3002\n\n4. **AMD MI300X** \u2014\u5927\u5bb9\u91cfHBM3\u548c\u4f18\u79c0FP8\u541e\u5410\u91cf\uff0c\u5728\u6027\u4ef7\u6bd4\u4e0a\u9886\u5148\u4e8e\u7ade\u54c1GPU\u3002\n\n5. **NVIDIA H200** \u2014\u6210\u719f\u8f6f\u4ef6\u751f\u6001\u548cNVLink\u6269\u5c55\uff0c\u867d\u7136\u786c\u4ef6\u6548\u7387\u6b21\u4f18\u4f46\u5de5\u7a0b\u98ce\u9669\u6700\u4f4e\u3002\n\n[\"Groq LPU\", \"Cerebras WSE-3\", \"SambaNova SN40L\", \"AMD MI300X\", \"NVIDIA H200\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 174,
+  "serverToolUsage": {},
+  "totalTokens": 279
+ },
+ "list_price_usd": 0.000585,
+ "billed_usd": 0.000585,
+ "seconds": 6
+}

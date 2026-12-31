@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_rl-llm_4",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch, torch.nn as nn\nfrom torch.distributed import init_process_group, destroy_process_group\nfrom transformers import LlamaConfig, LlamaForCausalLM, AutoTokenizer\nimport torch.distributed as dist\n\ndef setup():\n    init_process_group(backend=\"nccl\")\n\ndef cleanup():\n    destroy_process_group()\n\nclass RLTrainer:\n    def __init__(self):\n        self.device = torch.device(f\"cuda:{dist.get_rank()}\")\n        config = LlamaConfig(vocab_size=32000, hidden_size=8192, num_hidden_layers=64,\n                            num_attention_heads=64, intermediate_size=28672)\n        with torch.device(\"meta\"):\n            self.policy = LlamaForCausalLM(config)\n        self.policy = self.policy.to_empty(device=self.device)\n        self.ref = LlamaForCausalLM.from_pretrained(\"meta-llama/Llama-2-70b-hf\", \n                    torch_dtype=torch.bfloat16, device_map={\"\": self.device})\n        self.optim = torch.optim.AdamW(self.policy.parameters(), lr=1e-6)\n        self.tokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-70b-hf\")\n        \n    def generate(self, prompts, max_new=256):\n        inputs = self.tokenizer(prompts, return_tensors=\"pt\", padding=True).to(self.device)\n        with torch.no_grad():\n            out = self.policy.generate(**inputs, max_new_tokens=max_new, do_sample=True)\n        return self.tokenizer.batch_decode(out, skip_special_tokens=True)\n    \n    def compute_gkl(self, rollout, rewards):\n        # Simplified PPO with GKL penalty\n        tokens = self.tokenizer(rollout, return_tensors=\"pt\", padding=True).to(self.device)\n        policy_logits = self.policy(**tokens).logits\n        with torch.no_grad():\n            ref_logits = self.ref(**tokens).logits\n        kl = (policy_logits - ref_logits).pow(2).mean()\n        loss = -rewards.mean() + 0.01 * kl\n        return loss\n    \n    def step(self, prompts, reward_fn):\n        rollouts = self.generate(prompts)\n        rewards = torch.tensor([reward_fn(r) for r in rollouts], device=self.device)\n        loss = self.compute_gkl(rollouts, rewards)\n        self.optim.zero_grad()\n        loss.backward()\n        dist.all_reduce(loss)\n        self.optim.step()\n        return loss.item()\n\ndef main():\n    setup()\n    trainer = RLTrainer()\n    prompts = [\"Explain quantum computing:\", \"Write a poem about stars:\"]\n    for i in range(1000):\n        loss = trainer.step(prompts, lambda x: len(x.split()))  # dummy reward\n        if dist.get_rank() == 0:\n            print(f\"step {i}: loss={loss:.4f}\")\n    cleanup()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# launch.sh\n# Requires: 8x H100 80GB nodes (64 GPUs total), 320GB+ CPU RAM per node\n\nNUM_NODES=8\nGPUS_PER_NODE=8\n\ntorchrun \\\n    --nnodes=$NUM_NODES \\\n    --nproc_per_node=$GPUS_PER_NODE \\\n    --rdzv_id=rl32b \\\n    --rdzv_backend=c10d \\\n    --rdzv_endpoint=$MASTER_ADDR:29500 \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 722,
+  "serverToolUsage": {},
+  "totalTokens": 800
+ },
+ "list_price_usd": 0.0022128,
+ "billed_usd": 0.0022128,
+ "seconds": 5
+}

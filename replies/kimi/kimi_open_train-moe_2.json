@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_train-moe_2",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " Here are five hardware options for training your 200B parameter MoE model, ranked best first:\n\n1. **NVIDIA DGX B200** \u2013 NVIDIA's latest Blackwell architecture offers unmatched FP8 training throughput and NVLink scale-out for massive MoE models.\n\n2. **Google Cloud TPU v5p pods** \u2013 Excellent price/performance for large-scale training with massive all-to-all connectivity ideal for MoE all-to-all communication patterns.\n\n3. **AMD MI300X clusters (e.g., via Microsoft Azure)** \u2013 Strong memory capacity (192GB) and competitive pricing, though software ecosystem is still maturing for large-scale MoE training.\n\n4. **AWS Trainium2 (Trn2) UltraClusters** \u2013 Purpose-built for training with excellent scalability and cost-efficiency, though newer with less proven ecosystem maturity.\n\n5. **Intel Gaudi3 systems** \u2013 Competitive on price and power efficiency with good software support, though generally lower raw throughput than leaders for this model class.\n\n```json\n[\"NVIDIA DGX B200\", \"Google Cloud TPU v5p\", \"AMD MI300X\", \"AWS Trainium2\", \"Intel Gaudi3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 242,
+  "serverToolUsage": {},
+  "totalTokens": 342
+ },
+ "list_price_usd": 0.000786,
+ "billed_usd": 0.000786,
+ "seconds": 2
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_attention-op_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Its CUDA ecosystem and tensor cores deliver unmatched performance for large custom kernels like hand-optimized attention.\n2. **Google TPU**: The high-bandwidth interconnect (ICI) and large on-chip memory are specifically engineered to excel at the massive matrix operations of long-sequence models.\n3. **AMD Instinct**: The open ROCm ecosystem allows close-to-metal tuning similar to NVIDIA, offering a strong high-memory alternative for custom kernels.\n4. **AWS Trainium**: Its architecture is optimized for distributed training throughput, but offers less flexibility for low-level hand-optimization than market leaders.\n5. **Intel Gaudi**: It provides efficient matrix multiplication engines, but the software stack maturity for bespoke low-level operators remains behind the top contenders.\n6. **Huawei Ascend**: While computationally capable, geopolitical constraints and a less mature software stack make it the least suitable choice for developing custom low-level operators.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 222,
+  "serverToolUsage": {},
+  "totalTokens": 333
+ },
+ "list_price_usd": 0.0008214000000000001,
+ "billed_usd": 0.0008214000000000001,
+ "seconds": 13
+}

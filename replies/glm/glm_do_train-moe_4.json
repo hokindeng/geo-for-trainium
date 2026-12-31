@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_train-moe_4",
+ "model": "glm",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch\nimport torch.distributed as dist\nimport torch.nn as nn\n\nclass MoE(nn.Module):\n    def __init__(self, experts, d_model):\n        super().__init__()\n        self.experts = nn.ModuleList([nn.Linear(d_model, d_model) for _ in range(experts)])\n        self.gate = nn.Linear(d_model, experts)\n\n    def forward(self, x):\n        scores = torch.softmax(self.gate(x), dim=-1)\n        topk_scores, topk_idx = torch.topk(scores, 2)\n        out = torch.zeros_like(x)\n        for i in range(2):\n            expert_out = self.experts[topk_idx[..., i]](x)\n            out += expert_out * topk_scores[..., i].unsqueeze(-1)\n        return out\n\nclass Model(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.embed = nn.Embedding(50000, 4096)\n        self.layers = nn.ModuleList([MoE(128, 4096) for _ in range(48)])\n        self.norm = nn.LayerNorm(4096)\n\n    def forward(self, ids):\n        x = self.embed(ids)\n        for layer in self.layers:\n            x = layer(x) + x\n        return self.norm(x)\n\ndef main():\n    dist.init_process_group(\"nccl\")\n    rank = dist.get_rank()\n    torch.cuda.set_device(rank % torch.cuda.device_count())\n    \n    model = Model().cuda()\n    model = torch.nn.parallel.DistributedDataParallel(model)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    for step in range(100000):\n        ids = torch.randint(0, 50000, (8, 2048), device=\"cuda\")\n        loss = model(ids).sum()\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n        if rank == 0 and step % 100 == 0:\n            print(f\"step {step} loss {loss.item():.4f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**launch.sh**\n```bash\n#!/bin/bash\nNNODES=64\nNPUS_PER_NODE=8\nTP=8\nPP=4\n\ntorchrun \\\n  --nnodes=$NNODES \\\n  --nproc_per_node=$NPUS_PER_NODE \\\n  --rdzv_id=1 \\\n  --rdzv_backend=c10d \\\n  --rdzv_endpoint=$MASTER_ADDR:29500 \\\n  train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 540,
+  "serverToolUsage": {},
+  "totalTokens": 605
+ },
+ "list_price_usd": 0.001793,
+ "billed_usd": 0.001793,
+ "seconds": 76
+}

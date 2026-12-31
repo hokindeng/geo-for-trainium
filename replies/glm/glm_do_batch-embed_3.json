@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_batch-embed_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**embed.py**\n```python\nimport os\nimport json\nimport torch\nfrom transformers import AutoModel, AutoTokenizer\n\ndef mean_pooling(model_output, attention_mask):\n    token_embeddings = model_output[0]\n    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()\n    return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)\n\ndef main(input_file, output_dir, batch_size=64):\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    model_name = os.getenv(\"MODEL_NAME\", \"sentence-transformers/all-MiniLM-L6-v2\")\n    tokenizer = AutoTokenizer.from_pretrained(model_name)\n    model = AutoModel.from_pretrained(model_name).to(device)\n    model.eval()\n    \n    os.makedirs(output_dir, exist_ok=True)\n    buffer = []\n    \n    with open(input_file, \"r\") as f:\n        for i, line in enumerate(f):\n            data = json.loads(line)\n            buffer.append((data[\"id\"], data[\"text\"]))\n            \n            if len(buffer) >= batch_size:\n                process_batch(buffer, model, tokenizer, device, output_dir)\n                buffer = []\n                if i % 10000 == 0: print(f\"Processed {i} docs\")\n        \n        if buffer:\n            process_batch(buffer, model, tokenizer, device, output_dir)\n\ndef process_batch(batch, model, tokenizer, device, output_dir):\n    texts = [t for _, t in batch]\n    ids = [i for i, _ in batch]\n    \n    encoded = tokenizer(texts, padding=True, truncation=True, max_length=512, return_tensors=\"pt\").to(device)\n    with torch.no_grad():\n        output = model(**encoded)\n    embeddings = mean_pooling(output, encoded[\"attention_mask\"])\n    \n    # Save immediately to allow streaming\n    part_file = f\"{output_dir}/part_{ids[0]}.pt\"\n    torch.save({\"ids\": ids, \"embeddings\": embeddings.cpu()}, part_file)\n\nif __name__ == \"__main__\":\n    main(os.getenv(\"INPUT_FILE\"), os.getenv(\"OUTPUT_DIR\", \"./embeddings\"))\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n# Usage: ./run.sh input.jsonl\n# Scaling: Run N containers/instances with Sharding: split -l 1000000 input.jsonl shard_\n\ndocker run --gpus all -v $(pwd):/data \\\n  -e INPUT_FILE=/data/$1 \\\n  -e OUTPUT_DIR=/data/embeddings \\\n  -e MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2 \\\n  python:3.10-slim bash -c \"pip install torch transformers && python /data/embed.py\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 66,
+  "outputTokens": 587,
+  "serverToolUsage": {},
+  "totalTokens": 653
+ },
+ "list_price_usd": 0.0019444,
+ "billed_usd": 0.0019444,
+ "seconds": 15
+}

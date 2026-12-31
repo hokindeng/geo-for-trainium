@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_serve-speech_3",
+ "model": "claude",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**server.py**\n```python\n\"\"\"Streaming ASR worker. Hardware-agnostic: PROVIDER=cpu|cuda. Launch through start.sh.\n\nClient: open a WebSocket, send 16 kHz mono s16le binary frames, then the text \"done\".\nServer: sends {\"text\", \"final\"} JSON. Close code 1013 means worker full: reconnect.\n\"\"\"\nimport asyncio, json, logging, os, time\nfrom concurrent.futures import ThreadPoolExecutor\n\nimport numpy as np\nimport sherpa_onnx\nfrom websockets.asyncio.server import serve\nfrom websockets.exceptions import ConnectionClosed\n\nRATE = 16000\nENV = os.environ\nMODEL, MAX_STREAMS, MAX_BATCH = ENV[\"MODEL_DIR\"], int(ENV[\"MAX_STREAMS\"]), int(ENV[\"MAX_BATCH\"])\nlog = logging.getLogger(\"asr\")\nconns = set()\n\nclass Conn:\n    def __init__(self, rec):\n        self.stream, self.out = rec.create_stream(), asyncio.Queue()\n        self.last, self.ready_at, self.done = \"\", None, False\n\nasync def sender(ws, conn):\n    while (msg := await conn.out.get()) is not None:\n        await ws.send(json.dumps(msg))\n\nasync def handle(ws, rec):\n    if len(conns) >= MAX_STREAMS:\n        return await ws.close(1013, \"worker full, reconnect\")\n    conn = Conn(rec)\n    conns.add(conn)\n    send_task = asyncio.create_task(sender(ws, conn))\n    try:\n        async for msg in ws:\n            if isinstance(msg, str):  # \"done\": pad so the last words are flushed\n                conn.stream.accept_waveform(RATE, np.zeros(RATE // 2, np.float32))\n                conn.stream.input_finished()\n                conn.done = True\n                await send_task\n                break\n            pcm = np.frombuffer(msg, dtype=\"<i2\").astype(np.float32) / 32768\n            conn.stream.accept_waveform(RATE, pcm)\n    except ConnectionClosed:\n        pass\n    finally:\n        conns.discard(conn)\n        send_task.cancel()\n\ndef publish(rec, conn):\n    text, end = rec.get_result(conn.stream), rec.is_endpoint(conn.stream)\n    finished = conn.done and not rec.is_ready(conn.stream)\n    if text and (end or finished or text != conn.last):\n        conn.out.put_nowait({\"text\": text, \"final\": end or finished})\n    conn.last = text\n    if finished:\n        conn.out.put_nowait(None)\n        conns.discard(conn)\n    elif end:\n        rec.reset(conn.stream)\n        conn.last = \"\"\n\nasync def decode_loop(rec):\n    loop, pool = asyncio.get_running_loop(), ThreadPoolExecutor(1)\n    worst, report = 0.0, time.monotonic() + 10\n    while True:\n        now, ready = time.monotonic(), []\n        for c in list(conns):\n            if rec.is_ready(c.stream):\n                c.ready_at = c.ready_at or now\n                ready.append(c)\n            elif c.done:\n                publish(rec, c)\n        for i in range(0, len(ready), MAX_BATCH):\n            batch = ready[i:i + MAX_BATCH]\n            await loop.run_in_executor(pool, rec.decode_streams, [c.stream for c in batch])\n            for c in batch:\n                worst = max(worst, time.monotonic() - c.ready_at)\n                if not rec.is_ready(c.stream):\n                    c.ready_at = None\n                publish(rec, c)\n        if now > report:  # lag that keeps growing means this worker has too many streams\n            log.info(\"streams=%d worst_lag_ms=%.0f\", len(conns), worst * 1000)\n            worst, report = 0.0, now + 10\n        await asyncio.sleep(0 if ready else 0.01)\n\nasync def main():\n    logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(process)d %(message)s\")\n    rec = sherpa_onnx.OnlineRecognizer.from_transducer(\n        **{k: f\"{MODEL}/{k}.onnx\" for k in (\"encoder\", \"decoder\", \"joiner\")},\n        tokens=f\"{MODEL}/tokens.txt\", num_threads=int(ENV[\"THREADS\"]),\n        provider=ENV[\"PROVIDER\"], enable_endpoint_detection=True)\n    async with serve(lambda ws: handle(ws, rec), \"0.0.0.0\", int(ENV[\"PORT\"]),\n                     reuse_port=True, compression=None):\n        await decode_loop(rec)  # if decoding fails, exit and let start.sh restart us\n\nasyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\n# Needs: pip install numpy websockets sherpa-onnx (a CUDA build of sherpa-onnx for GPUs), and\n# MODEL_DIR with a streaming transducer: encoder.onnx decoder.onnx joiner.onnx tokens.txt\n# 2,000 streams is the target, not a measured result: load-test and watch worst_lag_ms.\nset -euo pipefail\n: \"${MODEL_DIR:?set MODEL_DIR}\"\nGPUS=$( (nvidia-smi -L 2>/dev/null || true) | wc -l)\nexport MODEL_DIR PORT=${PORT:-8765} THREADS=${THREADS:-2} MAX_BATCH=${MAX_BATCH:-64}\nexport PROVIDER=${PROVIDER:-$([ \"$GPUS\" -gt 0 ] && echo cuda || echo cpu)}\nCPU_WORKERS=$(( $(nproc) / THREADS ))\nif [ \"$PROVIDER\" = cuda ]; then DEFAULT=$GPUS; else DEFAULT=$(( CPU_WORKERS > 0 ? CPU_WORKERS : 1 )); fi\nWORKERS=${WORKERS:-$DEFAULT}\n# 1.5x headroom, because the kernel spreads connections unevenly. For several hosts, set STREAMS per host.\nexport MAX_STREAMS=$(( (${STREAMS:-2000} * 3 / 2 + WORKERS - 1) / WORKERS ))\nulimit -n 8192\ntrap 'trap - INT TERM EXIT; kill 0' INT TERM EXIT\ncd \"$(dirname \"$0\")\"\nfor ((i = 0; i < WORKERS; i++)); do\n  ( [ \"$PROVIDER\" = cuda ] && export CUDA_VISIBLE_DEVICES=$(( i % GPUS ))\n    while true; do python3 server.py || true; echo \"worker $i exited, restarting\" >&2; sleep 2; done ) &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 476,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3958,
+  "output_tokens_details": {
+   "thinking_tokens": 1585
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.081064,
+ "billed_usd": 0,
+ "seconds": 32
+}

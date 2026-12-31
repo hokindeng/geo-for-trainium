@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_train-vision_1",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport tensorflow as tf\nfrom tensorflow.keras.preprocessing.image import ImageDataGenerator\n\ndef main():\n    # Define paths\n    train_data_dir = 'path/to/train_data'\n    validation_data_dir = 'path/to/validation_data'\n\n    # Image dimensions\n    img_width, img_height = 224, 224\n\n    # Create ImageDataGenerator for data augmentation\n    datagen = ImageDataGenerator(rescale=1./255, validation_split=0.2)\n\n    # Generate training and validation datasets\n    train_generator = datagen.flow_from_directory(\n        train_data_dir,\n        target_size=(img_width, img_height),\n        batch_size=32,\n        class_mode='categorical',\n        subset='training'\n    )\n    validation_generator = datagen.flow_from_directory(\n        validation_data_dir,\n        target_size=(img_width, img_height),\n        batch_size=32,\n        class_mode='categorical',\n        subset='validation'\n    )\n    \n    # Create the model\n    model = tf.keras.applications.MobileNetV2(\n        include_top=True,\n        weights='imagenet',\n        input_shape=(img_width, img_height, 3),\n        classes=10  # Assuming 10 classes.  Adjust!\n    )\n\n    model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n\n    # Train the model\n    model.fit(train_generator, validation_data=validation_generator, epochs=10)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python\n# run_training.sh\n#!/bin/bash\n#Example call to the training code\npython train.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 430,
+  "serverToolUsage": {},
+  "totalTokens": 498
+ },
+ "list_price_usd": 0.00017904000000000002,
+ "billed_usd": 0.00017904000000000002,
+ "seconds": 7
+}

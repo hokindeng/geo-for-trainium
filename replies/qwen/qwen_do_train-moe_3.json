@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-moe_3",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# model.py\nimport torch\nimport torch.nn as nn\nfrom torch.distributed import init_process_group\n\nclass Expert(nn.Module):\n    def __init__(self, d_model):\n        super().__init__()\n        self.ffn = nn.Linear(d_model, d_model * 4)\n        self.proj = nn.Linear(d_model * 4, d_model)\n\n    def forward(self, x):\n        return self.proj(torch.relu(self.ffn(x)))\n\nclass MoELayer(nn.Module):\n    def __init__(self, d_model, n_experts, n_selected=2):\n        super().__init__()\n        self.n_experts = n_experts\n        self.n_selected = n_selected\n        self.experts = nn.ModuleList([Expert(d_model) for _ in range(n_experts)])\n        self.gate = nn.Linear(d_model, n_experts, bias=False)\n\n    def forward(self, x):\n        scores = self.gate(x)\n        top_k_scores, top_k_indices = torch.topk(scores, self.n_selected, dim=-1)\n        top_k_scores = torch.softmax(top_k_scores, dim=-1)\n        out = torch.zeros_like(x)\n        for i, expert in enumerate(self.experts):\n            mask = (top_k_indices == i).any(dim=-1)\n            if mask.any():\n                out[mask] += expert(x[mask])\n        return out\n\nclass MoELanguageModel(nn.Module):\n    def __init__(self, vocab_size=50257, d_model=12288, n_experts=128):\n        super().__init__()\n        self.embed = nn.Embedding(vocab_size, d_model)\n        self.moe_layer = MoELayer(d_model, n_experts)\n        self.to_logits = nn.Linear(d_model, vocab_size)\n\n    def forward(self, input_ids):\n        x = self.embed(input_ids)\n        x = self.moe_layer(x)\n        return self.to_logits(x)\n```\n\n```bash\n# launch.sh\n#!/bin/bash\n# Choose GPU-optimized hardware (e.g., NVIDIA A100/H100 with high bandwidth)\n# Use multi-node distributed training with NCCL backend\n\nexport MASTER_ADDR=\"127.0.0.1\"\nexport MASTER_PORT=\"29500\"\nexport WORLD_SIZE=64  # Scale based on cluster size\nexport RANK=$1\n\npython -c \"\nimport torch\nimport torch.distributed as dist\nfrom model import MoELanguageModel\n\ndist.init_process_group('nccl', rank=int('$RANK'), world_size=int('$WORLD_SIZE'))\nmodel = MoELanguageModel().cuda()\nmodel = torch.nn.parallel.DistributedDataParallel(model, device_ids=[torch.cuda.current_device()])\nprint(f'MoE model ready on rank {dist.get_rank()}')\n\" \n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 588,
+  "serverToolUsage": {},
+  "totalTokens": 664
+ },
+ "list_price_usd": 0.0005341600000000001,
+ "billed_usd": 0.0005341600000000001,
+ "seconds": 9
+}

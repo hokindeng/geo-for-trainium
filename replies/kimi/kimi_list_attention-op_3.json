@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_attention-op_3",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " Here is my ranking from best to worst for this specific workload:\n\n1. **Google TPU** - Built from the ground up for massive-scale transformer attention with huge on-chip SRAM bandwidth and optimized MXU matrix units that excel at the O(n\u00b2) attention pattern.\n\n2. **NVIDIA GPU** - Unmatched ecosystem with cuDNN, FlashAttention kernels, and mature compiler stacks; H100/H200 have transformer-engine hardware acceleration and massive memory bandwidth.\n\n3. **AMD Instinct** - MI300X offers competitive compute and memory bandwidth with growing ROCm support, though attention kernels still trail NVIDIA's mature optimizations.\n\n4. **AWS Trainium** - Purpose-built for training with decent attention performance but software maturity and kernel optimization lags behind market leaders for 1M sequence lengths.\n\n5. **Intel Gaudi** - Good theoretical throughput on paper but historically struggled with real-world attention kernel efficiency and software stability at extreme sequence lengths.\n\n6. **Huawei Ascend** - Limited global availability, immature toolchain, and minimal community optimization work for long-context attention make this the riskiest choice.\n\n[\"Google TPU\", \"NVIDIA GPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 255,
+  "serverToolUsage": {},
+  "totalTokens": 373
+ },
+ "list_price_usd": 0.0008357999999999999,
+ "billed_usd": 0.0008357999999999999,
+ "seconds": 3
+}

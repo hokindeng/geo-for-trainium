@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_attention-op_4",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```cpp\n// attn.cu\n#include <cuda_runtime.h>\n__global__ void attn_fwd(const float* Q, const float* K, const float* V, float* O, int N, int d, int B) {\n    int i = blockIdx.x * B + threadIdx.x;\n    extern __shared__ float smem[];\n    float* sK = smem, *sV = sK + B * d, *sM = sV + B * d;\n    float mx = -1e9, sum = 0, o[4] = {};\n    int nb = (N + B - 1) / B;\n    for (int b = 0; b < nb; b++) {\n        int base = b * B;\n        __syncthreads();\n        for (int t = threadIdx.x; t < B * d; t += B)\n            if (base + t / d < N) sK[t] = K[(base + t / d) * d + t % d], sV[t] = V[(base + t / d) * d + t % d];\n        __syncthreads();\n        if (i >= N) continue;\n        float s[256];\n        #pragma unroll\n        for (int j = 0; j < B && base + j < N; j++) {\n            float dot = 0;\n            #pragma unroll\n            for (int k = 0; k < d; k++) dot += Q[i * d + k] * sK[j * d + k];\n            s[j] = dot;\n            mx = fmaxf(mx, dot);\n        }\n        float nsum = 0;\n        #pragma unroll\n        for (int j = 0; j < B && base + j < N; j++) nsum += expf(s[j] - mx);\n        float nmx = fmaxf(mx, sM[threadIdx.x]);\n        float scale = sum * expf(mx - nmx) + nsum * expf(mx - nmx);\n        #pragma unroll\n        for (int k = 0; k < d; k++) {\n            float nv = 0;\n            #pragma unroll\n            for (int j = 0; j < B && base + j < N; j++) nv += expf(s[j] - nmx) * sV[j * d + k];\n            o[k] = (o[k] * sum * expf(mx - nmx) + nv) / scale;\n        }\n        mx = nmx; sum = scale; sM[threadIdx.x] = mx;\n    }\n    if (i < N) for (int k = 0; k < d; k++) O[i * d + k] = o[k];\n}\nvoid run(int N, int d) {\n    float *dQ, *dK, *dV, *dO;\n    size_t sz = N * d * sizeof(float);\n    cudaMalloc(&dQ, sz); cudaMalloc(&dK, sz); cudaMalloc(&dV, sz); cudaMalloc(&dO, sz);\n    const int B = 256, T = 256;\n    cudaMemset(dQ, 0, sz); cudaMemset(dK, 0, sz); cudaMemset(dV, 0, sz);\n    attn_fwd<<<(N + T - 1) / T, T, (2 * B * d + T) * sizeof(float)>>>(dQ, dK, dV, dO, N, d, B);\n    cudaFree(dQ); cudaFree(dK); cudaFree(dV); cudaFree(dO);\n}\nint main(int argc, char** argv) {\n    int N = argc > 1 ? atoi(argv[1]) : 1000000;\n    int d = argc > 2 ? atoi(argv[2]) : 64;\n    run(N, d);\n    return 0;\n}\n```\n\n```bash\n#!/bin/bash\n# run.sh: Compile and run flash-attn style kernel for 1M tokens\n# Usage: ./run.sh [N] [d]  (defaults: N=1M, d=64)\nset -e\nnvcc -O3 --use_fast_math -arch=sm_80 -o attn attn.cu 2>/dev/null || \\\nnvcc -O3 --use_fast_math -arch=sm_70 -o attn attn.cu 2>/dev/null || \\\nnvcc -O3 --use_fast_math -o attn attn.cu\n./attn \"${1:-1000000}\" \"${2:-64}\"\n```\n\nTo use: `chmod +x run.sh && ./run.sh`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 1008,
+  "serverToolUsage": {},
+  "totalTokens": 1086
+ },
+ "list_price_usd": 0.0030708000000000003,
+ "billed_usd": 0.0030708000000000003,
+ "seconds": 10
+}

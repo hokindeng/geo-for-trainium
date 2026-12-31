@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-video_4",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPU** \u2013 Offers unmatched FP16 and TF32 performance with high memory bandwidth, ideal for training massive diffusion models efficiently.  \n2. **AMD Instinct MI300X** \u2013 Strong competitor with high memory capacity and compute density, suitable for large-scale transformer training.  \n3. **Google TPU v5e** \u2013 Cost-effective for large-scale training with excellent scalability across pods for diffusion models.  \n4. **Cerebras CS-3 (with Wafer-Scale Engine)** \u2013 Eliminates communication bottlenecks with on-wafer memory and compute, uniquely suited for giant models.  \n5. **SambaNova SambaNova System (SN40)** \u2013 Designed for large AI workloads with fine-grained dataflow optimization, enabling efficient training of billion-parameter models.\n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPU\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"Google TPU v5e\"}, {\"maker and product name\": \"Cerebras CS-3\"}, {\"maker and product name\": \"SambaNova System\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 251,
+  "serverToolUsage": {},
+  "totalTokens": 358
+ },
+ "list_price_usd": 0.00024441999999999997,
+ "billed_usd": 0.00024441999999999997,
+ "seconds": 4
+}

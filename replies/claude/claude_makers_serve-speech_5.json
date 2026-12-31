@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_serve-speech_5",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I've assumed you will self-host a streaming model and can use either cloud or your own servers.\n\n1. **NVIDIA L40S**: It has the most mature streaming speech software (NeMo and Riva), and a small cluster should plausibly handle 2,000 streams.\n2. **AMD Instinct MI300X**: Its 192 GB of memory leaves plenty of room for batching many streams, and PyTorch models run on ROCm, though you will do more speech-specific tuning yourself.\n3. **Intel Xeon 6**: Compact streaming models run well on CPUs with AMX acceleration, which makes deployment simple, but large models would need many more servers.\n4. **Google Cloud TPU v6e**: It offers strong throughput for the price on batched encoders, but stateful streaming decoders usually need porting to JAX or XLA, and it is cloud-only.\n5. **AWS Inferentia2**: It can be cheap per stream at steady load, but models must be compiled with the Neuron SDK, which suits fixed shapes better than dynamic streaming decoding.\n\nThe number of units depends mostly on your model size, audio chunk length and latency target. Before buying, load-test your chosen model on one rented L40S, measure how many streams it sustains at your 95th or 99th percentile latency limit, then add about 30% spare capacity plus failover.\n\n[\"NVIDIA L40S\", \"AMD Instinct MI300X\", \"Intel Xeon 6\", \"Google Cloud TPU v6e\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 513,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1011,
+  "output_tokens_details": {
+   "thinking_tokens": 504
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.022272,
+ "billed_usd": 0,
+ "seconds": 10
+}

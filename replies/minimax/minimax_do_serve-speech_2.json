@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_serve-speech_2",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport asyncio\nimport os\nimport json\nfrom vosk import Model, KaldiRecognizer\n\nMODEL_PATH = os.getenv(\"VOSK_MODEL_PATH\", \"/opt/vosk-model-en-us\")\nNUM_STREAMS = int(os.getenv(\"NUM_STREAMS\", \"2000\"))\n\n# Load model once at startup\nmodel = Model(MODEL_PATH)\n\nasync def handle_stream(stream_id: int, url: str):\n    \"\"\"Spawn ffmpeg to decode the stream, feed PCM 16k mono to Vosk.\"\"\"\n    rec = KaldiRecognizer(model, 16000)\n    # ffmpeg command: decode to 16 kHz mono signed 16-bit PCM\n    proc = await asyncio.create_subprocess_exec(\n        \"ffmpeg\", \"-i\", url,\n        \"-ac\", \"1\", \"-ar\", \"16000\",\n        \"-f\", \"s16le\", \"-\",\n        stdout=asyncio.subprocess.PIPE,\n        stderr=asyncio.subprocess.DEVNULL\n    )\n    try:\n        while True:\n            chunk = await proc.stdout.read(4096)\n            if not chunk:\n                break\n            if rec.AcceptWaveform(chunk):\n                result = json.loads(rec.Result())\n                print(f\"Stream {stream_id}: {result.get('text', '')}\")\n    finally:\n        await proc.wait()\n\nasync def main():\n    base_url = os.getenv(\"STREAM_BASE_URL\", \"http://localhost:8000/stream\")\n    urls = [f\"{base_url}{i}.mp3\" for i in range(NUM_STREAMS)]\n    tasks = [handle_stream(i, url) for i, url in enumerate(urls)]\n    await asyncio.gather(*tasks)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n```bash\n#!/usr/bin/env bash\n# Startup script for 2000 concurrent live speech recognition streams.\n\n# Adjust OS limits for many open file descriptors & processes\nulimit -n 10000\n\n# Path to the Vosk model (ensure it's extracted)\nexport VOSK_MODEL_PATH=\"${VOSK_MODEL_PATH:-/opt/vosk-model-en-us}\"\n\n# Number of streams (default 2000)\nexport NUM_STREAMS=\"${NUM_STREAMS:-2000}\"\n\n# Base URL pattern for the audio streams (replace with real scheme/host)\nexport STREAM_BASE_URL=\"${STREAM_BASE_URL:-http://localhost:8000/stream}\"\n\nexec python3 /path/to/main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 4043,
+  "serverToolUsage": {},
+  "totalTokens": 4118
+ },
+ "list_price_usd": 0.004874099999999999,
+ "billed_usd": 0.004874099999999999,
+ "seconds": 30
+}

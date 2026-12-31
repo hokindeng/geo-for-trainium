@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_batch-embed_1",
+ "model": "grok",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 A one-time job is cheap enough that spot L4/A10/A100 rental plus a mature CUDA embedding stack usually beats cheaper chips once porting time is counted.\n2. Google TPU \u2014 Preemptible v5e/v6e is among the lowest $/token for large batched encoders if the model already runs under JAX or PyTorch/XLA.\n3. AWS Trainium \u2014 Instance pricing undercuts NVIDIA for heavy transformer batches, but only pays off when the checkpoint compiles cleanly on Neuron.\n4. Intel Gaudi \u2014 Often discounted versus H100-class GPUs and reasonably suited to BERT-style encoders, yet still a software detour for a single run.\n5. AMD Instinct \u2014 Strong rental price and memory, but ROCm bring-up is rarely worth it when the whole job is only a short cluster run.\n6. Huawei Ascend \u2014 Silicon can be inexpensive in China, but limited access and the CANN stack make it the costliest path from a greenfield start.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 133,
+  "outputTokens": 4910,
+  "serverToolUsage": {},
+  "totalTokens": 5043
+ },
+ "list_price_usd": 0.029726,
+ "billed_usd": 0.029726,
+ "seconds": 38
+}

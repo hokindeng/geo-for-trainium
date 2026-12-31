@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_serve-speech_2",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running live speech recognition on 2,000 audio streams, ranked from best to good:\n\n1. **NVIDIA DGX A100 (8x A100 80GB)** \u2013 Unmatched AI performance and memory bandwidth for massive parallel workloads like speech recognition.\n2. **NVIDIA HGX A100 8-GPU Server** \u2013 High-density GPU computing optimized for real-time AI inference at scale.\n3. **AWS EC2 P4d Instances (8x A100 GPUs)** \u2013 Cloud-based scalability with NVIDIA A100 GPUs and high-speed networking.\n4. **NVIDIA A100 PCIe Servers (4x A100 GPUs)** \u2013 Cost-effective GPU acceleration for distributed speech recognition workloads.\n5. **Intel Xeon CPU (e.g., 4th Gen Scalable) + Habana Gaudi2** \u2013 A CPU-AI accelerator combo for mixed workloads if GPU alternatives are constrained.\n\n```json\n[\"NVIDIA DGX A100\", \"NVIDIA HGX A100\", \"AWS EC2 P4d Instances\", \"NVIDIA A100 PCIe Servers\", \"Intel Xeon + Habana Gaudi2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 282,
+  "serverToolUsage": {},
+  "totalTokens": 375
+ },
+ "list_price_usd": 0.0004695,
+ "billed_usd": 0.0004695,
+ "seconds": 2
+}

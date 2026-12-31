@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_attention-op_4",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming **exact attention**, a multi-accelerator deployment, and performance mattering more than cost: million-token sequences still require tiling and sequence sharding because attention\u2019s compute grows quadratically.\n\n1. **NVIDIA GB200 NVL72** \u2014 Best performance-first choice: its 72-GPU NVLink domain suits sequence-parallel attention, while CUDA and CUTLASS keep custom kernels practical.\n2. **NVIDIA H200 SXM** \u2014 The lower-risk development option, combining 141 GB of HBM3e per GPU with mature Hopper attention libraries and profiling tools.\n3. **AMD Instinct MI300X** \u2014 Its 192 GB of HBM3 and high memory bandwidth are excellent for long contexts, but ROCm attention tooling generally requires more bring-up work than CUDA.\n4. **Google TPU v5p** \u2014 Pod-scale interconnect is well suited to sharded attention and Pallas supports custom kernels, though the software stack is less flexible than CUDA.\n5. **AWS Trainium2** \u2014 Neuron Kernel Interface and NeuronLink provide a credible AWS-based custom-kernel path, with substantially more software and ecosystem risk.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA H200 SXM\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 122,
+  "outputTokens": 5902,
+  "serverToolUsage": {},
+  "totalTokens": 6024
+ },
+ "list_price_usd": 0.017828,
+ "billed_usd": 0.017828,
+ "seconds": 17
+}

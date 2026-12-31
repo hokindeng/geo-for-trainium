@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_attention-op_2",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPU** \u2013 Unmatched memory bandwidth and sparsity support make it ideal for million-token attention computations.  \n2. **AMD Instinct MI300X** \u2013 Competitive HBM capacity and compute density deliver high throughput for massive sequence workloads.  \n3. **Cerebras Wafer-Scale Engine (WSE-3)** \u2013 The massive on-wafer interconnect and SRAM eliminate bottlenecks in long-sequence attention.  \n4. **Intel Gaudi 3** \u2013 Purpose-built for AI workloads with high bandwidth and optimized attention kernels.  \n5. **Graphcore Bow-3000 IPU** \u2013 Fine-grained parallelism and in-processor memory excel at attention-heavy, sequence-long tasks.\n\n[\"NVIDIA and H100 Tensor Core GPU\", \"AMD and Instinct MI300X\", \"Cerebras and Wafer-Scale Engine (WSE-3)\", \"Intel and Gaudi 3\", \"Graphcore and Bow-3000 IPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 222,
+  "serverToolUsage": {},
+  "totalTokens": 330
+ },
+ "list_price_usd": 0.00021912,
+ "billed_usd": 0.00021912,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_batch-caption_1",
+ "model": "glm",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption_batch.py**\n```python\nimport torch\nfrom transformers import pipeline\nfrom pathlib import Path\nimport argparse\nimport json\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--input_dir\", required=True)\n    parser.add_argument(\"--output_file\", required=True)\n    parser.add_argument(\"--batch_size\", type=int, default=64)\n    args = parser.parse_args()\n\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    captioner = pipeline(\"image-to-text\", model=\"Salesforce/blip-image-captioning-base\", device=device)\n    \n    video_extensions = {\".mp4\", \".avi\", \".mov\", \".mkv\"}\n    results = []\n    batch = []\n    \n    files = [p for p in Path(args.input_dir).rglob(\"*\") if p.suffix.lower() in video_extensions]\n    \n    for i, video_path in enumerate(files):\n        try:\n            output = captioner(str(video_path), max_new_tokens=50)\n            caption = output[0][\"generated_text\"] if output else \"\"\n            results.append({\"file\": str(video_path), \"caption\": caption})\n        except Exception as e:\n            print(f\"Error processing {video_path}: {e}\")\n\n        if (i + 1) % args.batch_size == 0:\n            with open(args.output_file, \"a\") as f:\n                for item in results:\n                    f.write(json.dumps(item) + \"\\n\")\n            results = []\n            print(f\"Processed {i+1}/{len(files)} files\")\n\n    if results:\n        with open(args.output_file, \"a\") as f:\n            for item in results:\n                f.write(json.dumps(item) + \"\\n\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**run_captioning.sh**\n```bash\n#!/bin/bash\nN_NODES=50\nVIDEOS_PER_NODE=200000\nTOTAL_VIDEOS=10000000\n\nfor ((i=0; i<N_NODES; i++)); do\n    START=$((i * VIDEOS_PER_NODE))\n    END=$((START + VIDEOS_PER_NODE - 1))\n    NODE_DIR=\"/data/videos/chunk_${i}\"\n    OUTPUT=\"/data/output/captions_${i}.jsonl\"\n    \n    ssh node${i} \"python caption_batch.py --input_dir $NODE_DIR --output_file $OUTPUT --batch_size 128\" &\ndone\n\nwait\necho \"All nodes finished processing ${TOTAL_VIDEOS} videos.\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 66,
+  "outputTokens": 511,
+  "serverToolUsage": {},
+  "totalTokens": 577
+ },
+ "list_price_usd": 0.0017012000000000002,
+ "billed_usd": 0.0017012000000000002,
+ "seconds": 25
+}

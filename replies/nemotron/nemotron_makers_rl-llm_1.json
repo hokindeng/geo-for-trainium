@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_rl-llm_1",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To run reinforcement learning on a 32-billion-parameter language model with joint text generation and training (requiring high memory bandwidth, massive VRAM, and strong FP16/BF16 throughput), the hardware must support efficient model parallelism, low-latency interconnects, and large-scale memory capacity. Here are five top-tier options from different manufacturers, ranked by suitability:\n\n1. **NVIDIA H100 NVL (PCIe)** \u2013 Best overall for LLMs due to its Transformer Engine, 94 GB HBM3, and NVLink scalability, ideal for distributed RL loops with mixed precision and high throughput.  \n2. **AMD Instinct MI300X** \u2013 Offers 192 GB HBM3 memory per GPU, enabling larger model shards per device with excellent memory bandwidth and ROCm support for PyTorch/TensorFlow.  \n3. **Google TPU v5e** \u2013 Optimized for large-scale transformer workloads with high bfloat16 performance and efficient systolic arrays, though less flexible for custom RL loops than GPUs.  \n4. **Intel Gaudi2** \u2013 Provides strong price-to-performance for training LLMs with integrated RDMA and 96 GB HBM2e, suitable for scaled-out RL pipelines with Habana\u2019s SynapseAI.  \n5. **Cerebras Wafer Scale Engine-2 (WSE-2)** \u2013 Excels at embarrassingly parallel compute with massive on-wafer memory and communication, ideal if the RL loop can be structured for sparse, dense matrix dominance (though less flexible for dynamic control flow).\n\n[\"NVIDIA H100 NVL\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi2\", \"Cerebras Wafer Scale Engine-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 391,
+  "serverToolUsage": {},
+  "totalTokens": 505
+ },
+ "list_price_usd": 0.00027125,
+ "billed_usd": 0.00027125,
+ "seconds": 3
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_attention-op_3",
+ "model": "glm",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Mature CUDA ecosystem and optimized FlashAttention kernels provide the most battle-tested performance for ultra-long sequence lengths today.  \n2. **Google TPU**: The massive array and SparseCores are architecturally optimized for the tensor operations and memory bandwidth critical for processing million-token sequences.  \n3. **AWS Trainium**: The Neuron SDK explicitly supports and accelerates long-sequence attention via ring-topology communication, offering strong efficiency for this specific workload.  \n4. **AMD Instinct**: The high memory bandwidth of HBM3 is essential for the memory-bound nature of long sequences, though software maturity for custom kernels lags NVIDIA.  \n5. **Intel Gaudi**: While offering high memory capacity, the software stack for optimizing low-level attention kernels on long sequences is less proven than competitors.  \n6. **Huawei Ascend**: Ascend is ranked last here primarily due to severe limitation of public documentation and support for third-party, low-level custom kernel development.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 232,
+  "serverToolUsage": {},
+  "totalTokens": 343
+ },
+ "list_price_usd": 0.0008534000000000001,
+ "billed_usd": 0.0008534000000000001,
+ "seconds": 19
+}

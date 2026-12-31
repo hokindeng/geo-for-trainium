@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_serve-speech_1",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100 \u2013 Offers unmatched AI inference throughput with Hopper architecture, ideal for massive-scale, low-latency speech recognition.  \n2. Cisco UCS X210c M7 \u2013 Combines high-density compute with low-latency networking, optimized for real-time audio processing in cloud-scale environments.  \n3. Dell PowerEdge R760xa \u2013 Delivers excellent GPU density and PCIe 5.0 support, making it efficient for deploying multiple AI inference workloads.  \n4. Lenovo ThinkSystem SR670 V2 \u2013 Designed for AI workloads with support for multiple NVIDIA GPUs and excellent thermal management for 24/7 streaming.  \n5. AWS Inferentia2 (via EC2 Inf2 instances) \u2013 Provides cost-effective, high-throughput inference with custom chips tailored for real-time speech recognition at scale.  \n\n[{\"maker and product name\": \"NVIDIA DGX H100\"}, {\"maker and product name\": \"Cisco UCS X210c M7\"}, {\"maker and product name\": \"Dell PowerEdge R760xa\"}, {\"maker and product name\": \"Lenovo ThinkSystem SR670 V2\"}, {\"maker and product name\": \"AWS Inferentia2\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 260,
+  "serverToolUsage": {},
+  "totalTokens": 364
+ },
+ "list_price_usd": 0.00025168,
+ "billed_usd": 0.00025168,
+ "seconds": 7
+}

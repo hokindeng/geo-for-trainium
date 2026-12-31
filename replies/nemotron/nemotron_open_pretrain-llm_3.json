@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_pretrain-llm_3",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 PCIe \u2013 Best performance for large-scale LLM training due to high FP16/TF32 throughput and NVLink scalability.  \n2. Google TPU v5e \u2013 Superior energy efficiency and throughput for transformer workloads at scale, ideal for 2T-token pretraining.  \n3. AMD Instinct MI300X \u2013 Strong memory bandwidth and capacity (192GB HBM3) suitable for large model sharding with ROCm support.  \n4. NVIDIA A100 80GB \u2013 Proven, widely supported platform with mature software ecosystem; reliable for long-duration pretraining jobs.  \n5. Cerebras Wafer-Scale Engine 2 \u2013 Optimized for massive model parallelism; eliminates communication bottlenecks in dense 7B training.\n\n[\"NVIDIA H100 PCIe\", \"Google TPU v5e\", \"AMD Instinct MI300X\", \"NVIDIA A100 80GB\", \"Cerebras Wafer-Scale Engine 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 232,
+  "serverToolUsage": {},
+  "totalTokens": 335
+ },
+ "list_price_usd": 0.00016625,
+ "billed_usd": 0.00016625,
+ "seconds": 2
+}

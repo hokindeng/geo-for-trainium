@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_rl-llm_1",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are the two files for your reinforcement learning setup with a 32B-parameter language model:\n\n**train_rl.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom torch.distributed import init_process_group, destroy_process_group\nimport os\nimport argparse\n\ndef ddp_setup():\n    init_process_group(backend=\"nccl\")\n\nclass RLPolicy:\n    def __init__(self, model, tokenizer, device):\n        self.model = model.to(device)\n        self.tokenizer = tokenizer\n        self.device = device\n\n    def generate(self, prompt, max_length=100):\n        inputs = self.tokenizer(prompt, return_tensors=\"pt\").to(self.device)\n        outputs = self.model.generate(**inputs, max_length=max_length)\n        return self.tokenizer.decode(outputs[0], skip_special_tokens=True)\n\n    def get_scores(self, texts):\n        scores = []\n        for text in texts:\n            inputs = self.tokenizer(text, return_tensors=\"pt\", truncation=True).to(self.device)\n            with torch.no_grad():\n                outputs = self.model(**inputs, labels=inputs[\"input_ids\"])\n            scores.append(-outputs.loss.item())  # Higher score is better\n        return torch.tensor(scores)\n\ndef train():\n    ddp_setup()\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    rank = int(os.environ[\"LOCAL_RANK\"])\n\n    model = AutoModelForCausalLM.from_pretrained(\"your-model-name\")\n    tokenizer = AutoTokenizer.from_pretrained(\"your-model-name\")\n    policy = RLPolicy(model, tokenizer, device)\n\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-6)\n\n    # Example training loop\n    for step in range(1000):\n        prompts = [\"Generate an example text:\"]  # Replace with your dataset\n        generated = [policy.generate(p) for p in prompts]\n        scores = policy.get_scores(generated)\n\n        # Simple REINFORCE update (in practice use PPO or other algorithm)\n        loss = -scores.mean()  # Maximize scores\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n\n        if rank == 0:\n            print(f\"Step {step}, Loss: {loss.item()}\")\n            torch.save(model.state_dict(), f\"model_{step}.pt\")\n\n    destroy_process_group()\n\nif __name__ == \"__main__\":\n    train()\n```\n\n**launch.sh**\n```bash\n#!/bin/bash\n# Launch script for multi-GPU training\nNUM_GPUS=8  # Adjust based on your hardware\n\ntorchrun \\\n    --nnodes=1 \\\n    --nproc_per_node=$NUM_GPUS \\\n    --rdzv_id=123 \\\n    --rdzv_backend=c10d \\\n    --rdzv_endpoint=localhost:29500 \\\n    train_rl.py\n```\n\nNote: For a 32B model, you'll need:\n1. At least 8x A100 80GB GPUs (preferred)\n2. Or 16x A100 40GB GPUs\n3. Or equivalent hardware with sufficient memory\n\nThe code uses simplified REINFORCE for demonstration. In production, you'd want to implement PPO or another RL algorithm. The launch script assumes you have torchrun available.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 729,
+  "serverToolUsage": {},
+  "totalTokens": 804
+ },
+ "list_price_usd": 0.001131,
+ "billed_usd": 0.001131,
+ "seconds": 5
+}

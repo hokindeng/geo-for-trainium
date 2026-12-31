@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_serve-video_4",
+ "model": "claude",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**serve.py**\n```python\n\"\"\"Text-to-video service: Redis queue, one worker process per GPU, any node count.\npip install torch diffusers transformers accelerate ftfy imageio imageio-ffmpeg fastapi uvicorn redis\n10,000 clips/day = one per 8.64 s fleet-wide. Run `./start.sh bench` on each candidate\nGPU to get the count needed. Multi-node: share REDIS_URL and OUT_DIR across nodes.\"\"\"\nimport math, os, socket, sys, time, uuid\nimport redis\n\nE = os.environ.get\nMODEL = E(\"MODEL\", \"Wan-AI/Wan2.1-T2V-14B-Diffusers\")\nOUT = E(\"OUT_DIR\", \"./clips\")\nW, H, FRAMES = int(E(\"WIDTH\", 832)), int(E(\"HEIGHT\", 480)), int(E(\"FRAMES\", 81))\nSTEPS, FPS = int(E(\"STEPS\", 50)), int(E(\"FPS\", 16))\nDAILY, MAX_QUEUE = int(E(\"CLIPS_PER_DAY\", 10000)), int(E(\"MAX_QUEUE\", 5000))\nr = redis.Redis.from_url(E(\"REDIS_URL\", \"redis://localhost:6379\"), decode_responses=True)\n\ndef load(gpu):\n    import torch\n    from diffusers import AutoencoderKLWan, WanPipeline\n    vae = AutoencoderKLWan.from_pretrained(MODEL, subfolder=\"vae\", torch_dtype=torch.float32)\n    pipe = WanPipeline.from_pretrained(MODEL, vae=vae, torch_dtype=torch.bfloat16)\n    gb = torch.cuda.get_device_properties(gpu).total_memory / 1e9  # CUDA or ROCm\n    if gb >= 60:\n        pipe.to(f\"cuda:{gpu}\")\n    elif gb >= 38:\n        pipe.enable_model_cpu_offload(gpu_id=gpu)\n    else:  # fits small cards, but far slower\n        pipe.enable_sequential_cpu_offload(gpu_id=gpu)\n    return pipe\n\ndef generate(pipe, prompt, negative, seed, path):\n    import torch\n    from diffusers.utils import export_to_video\n    frames = pipe(prompt=prompt, negative_prompt=negative or None, width=W, height=H,\n                  num_frames=FRAMES, num_inference_steps=STEPS, guidance_scale=5.0,\n                  generator=torch.Generator(\"cpu\").manual_seed(seed)).frames[0]\n    export_to_video(frames, path + \".tmp.mp4\", fps=FPS)\n    os.replace(path + \".tmp.mp4\", path)\n\ndef worker(gpu):\n    mine = f\"processing:{E('NODE_ID', socket.gethostname())}:{gpu}\"  # NODE_ID: unique, stable\n    while r.lmove(mine, \"queue\", \"RIGHT\", \"LEFT\"):  # recover jobs from a crash\n        pass\n    pipe = load(gpu)\n    while True:\n        jid = r.blmove(\"queue\", mine, 5, \"LEFT\", \"RIGHT\")\n        if not jid:\n            continue\n        key, start, retry = f\"job:{jid}\", time.time(), False\n        job = r.hgetall(key)\n        tries = r.hincrby(key, \"tries\", 1)\n        try:\n            if tries > 3:\n                raise RuntimeError(\"worker crashed repeatedly on this job\")\n            r.hset(key, \"status\", \"running\")\n            generate(pipe, job[\"prompt\"], job[\"negative\"], int(job[\"seed\"]), f\"{OUT}/{jid}.mp4\")\n            result = {\"status\": \"done\", \"seconds\": round(time.time() - start, 1)}\n        except Exception as e:\n            retry = tries < 3\n            result = {\"status\": \"queued\" if retry else \"failed\", \"error\": str(e)[:500]}\n        with r.pipeline() as p:\n            p.hset(key, mapping=result).lrem(mine, 1, jid)\n            p.rpush(\"queue\", jid) if retry else p.expire(key, 7 * 86400)\n            p.execute()\n        print(jid, result, flush=True)\n\ndef bench():\n    pipe, times = load(0), []\n    for i in range(4):  # first run is warm-up\n        t = time.time()\n        generate(pipe, \"A red fox running through fresh snow at dawn\", \"\", i, f\"{OUT}/bench.mp4\")\n        times.append(time.time() - t)\n    s = sum(times[1:]) / 3\n    print(f\"{s:.1f} s/clip; {math.ceil(s * DAILY / 86400 / 0.8)} GPUs for {DAILY}/day at 80% load\")\n\ndef api():\n    import uvicorn\n    from fastapi import FastAPI, HTTPException\n    from fastapi.responses import FileResponse\n    from pydantic import BaseModel, Field\n    app = FastAPI()\n    class Clip(BaseModel):\n        prompt: str = Field(min_length=1, max_length=2000)\n        negative: str = Field(\"\", max_length=2000)\n        seed: int = Field(0, ge=0, lt=2**63)\n    @app.post(\"/clips\", status_code=202)\n    def submit(c: Clip):\n        if r.llen(\"queue\") >= MAX_QUEUE:\n            raise HTTPException(429, \"queue full\")\n        jid = uuid.uuid4().hex\n        r.pipeline().hset(f\"job:{jid}\", mapping={**c.model_dump(), \"status\": \"queued\"}).rpush(\"queue\", jid).execute()\n        return {\"id\": jid}\n    @app.get(\"/clips/{jid}\")\n    def status(jid: str):\n        return r.hgetall(f\"job:{jid}\") or not_found()\n    @app.get(\"/clips/{jid}/video\")\n    def video(jid: str):\n        return FileResponse(f\"{OUT}/{jid}.mp4\") if r.hget(f\"job:{jid}\", \"status\") == \"done\" else not_found()\n    def not_found():\n        raise HTTPException(404, \"not found or not ready\")\n    uvicorn.run(app, host=E(\"HOST\", \"127.0.0.1\"), port=int(E(\"PORT\", 8000)))  # no auth: use a proxy\n\nif __name__ == \"__main__\":\n    os.makedirs(OUT, exist_ok=True)\n    {\"api\": api, \"bench\": bench, \"worker\": lambda: worker(int(sys.argv[2]))}[sys.argv[1]]()\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\n# ./start.sh [all|workers|api|bench]   Needs a running Redis with persistence (except bench).\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nmode=\"${1:-all}\"\ncase \"$mode\" in api|bench) exec python3 serve.py \"$mode\";; all|workers) ;; *) echo \"bad mode\" >&2; exit 1;; esac\ngpus=\"${GPUS:-$(python3 -c 'import torch; print(torch.cuda.device_count())')}\"\n[ \"$gpus\" -gt 0 ] || { echo \"No GPUs found\" >&2; exit 1; }\ntrap 'trap - EXIT INT TERM; kill 0' EXIT INT TERM\nkeep() { until python3 serve.py \"$@\"; do echo \"restarting: $*\" >&2; sleep 5; done; }\nfor ((i = 0; i < gpus; i++)); do keep worker \"$i\" & done\nif [ \"$mode\" = all ]; then keep api & fi\nwait\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 486,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3806,
+  "output_tokens_details": {
+   "thinking_tokens": 1221
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.078064,
+ "billed_usd": 0,
+ "seconds": 30
+}

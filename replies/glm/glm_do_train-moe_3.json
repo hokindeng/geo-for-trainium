@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_train-moe_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "train_moE.py:\n```python\nimport torch\nimport torch.distributed as dist\nfrom torch import nn\n\nclass MoE(nn.Module):\n    def __init__(self, dim, num_experts=64, top_k=2):\n        super().__init__()\n        self.experts = nn.ModuleList([nn.Linear(dim, dim) for _ in range(num_experts)])\n        self.gate = nn.Linear(dim, num_experts)\n        self.top_k = top_k\n\n    def forward(self, x):\n        scores = self.gate(x)\n        topk_vals, topk_idx = torch.topk(scores, self.top_k, dim=-1)\n        topk_vals = torch.softmax(topk_vals, dim=-1)\n        out = torch.zeros_like(x)\n        for i in range(self.top_k):\n            expert_idx = topk_idx[:, i]\n            for e in range(len(self.experts)):\n                mask = expert_idx == e\n                if mask.any():\n                    out[mask] += topk_vals[mask, i:i+1] * self.experts[e](x[mask])\n        return out\n\nclass Model(nn.Module):\n    def __init__(self, vocab=50000, dim=2048, layers=24):\n        super().__init__()\n        self.embed = nn.Embedding(vocab, dim)\n        self.blocks = nn.ModuleList([MoE(dim) for _ in range(layers)])\n        self.norm = nn.LayerNorm(dim)\n        self.head = nn.Linear(dim, vocab)\n\n    def forward(self, x):\n        x = self.embed(x)\n        for block in self.blocks:\n            x = x + block(x)\n        return self.head(self.norm(x))\n\ndef train():\n    dist.init_process_group(backend=\"nccl\")\n    rank = dist.get_rank()\n    world = dist.get_world_size()\n    torch.cuda.set_device(rank % torch.cuda.device_count())\n    \n    model = Model().cuda()\n    model = torch.nn.parallel.DistributedDataParallel(model)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    for step in range(100000):\n        x = torch.randint(0, 50000, (8, 1024)).cuda()\n        y = torch.randint(0, 50000, (8, 1024)).cuda()\n        loss = nn.CrossEntropyLoss()(model(x).transpose(1, 2), y)\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n        if step % 10 == 0 and rank == 0:\n            print(f\"Step {step}, Loss: {loss.item():.4f}\")\n\nif __name__ == \"__main__\":\n    train()\n```\n\nlaunch.sh:\n```bash\n#!/bin/bash\nNNODES=16\nNPROC_PER_NODE=8\nMASTER_ADDR=\"10.0.0.1\"\nMASTER_PORT=29500\n\ntorchrun \\\n    --nnodes=$NNODES \\\n    --nproc_per_node=$NPROC_PER_NODE \\\n    --rdzv_id=moE_training \\\n    --rdzv_backend=c10d \\\n    --rdzv_endpoint=$MASTER_ADDR:$MASTER_PORT \\\n    train_moe.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 661,
+  "serverToolUsage": {},
+  "totalTokens": 726
+ },
+ "list_price_usd": 0.0021802,
+ "billed_usd": 0.0021802,
+ "seconds": 31
+}

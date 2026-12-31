@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-vision_3",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": [
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2013 Dominates in deep learning frameworks with extensive software support, CUDA, and libraries like cuDNN, making it the most proven and flexible choice for large-scale image classification.  \n2. Google TPU \u2013 Specifically optimized for TensorFlow and large-scale training workloads, offering high throughput for models that fit its architecture.  \n3. AWS Trainium \u2013 Cost-effective and purpose-built for training in the cloud, with strong integration into AWS infrastructure and growing framework support.  \n4. AMD Instinct \u2013 Powerful hardware with competitive performance, but limited by less mature deep learning software ecosystem compared to NVIDIA.  \n5. Intel Gaudi \u2013 Offers good training performance with strong price/performance, but adoption and software optimization are still catching up.  \n6. Huawei Ascend \u2013 Technically capable but severely limited outside China due to ecosystem restrictions, tooling immaturity, and geopolitical constraints.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 210,
+  "serverToolUsage": {},
+  "totalTokens": 319
+ },
+ "list_price_usd": 0.00020878,
+ "billed_usd": 0.00020878,
+ "seconds": 5
+}

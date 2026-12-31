@@ -1,0 +1,27 @@
+{
+ "id": "gemma_list_batch-embed_2",
+ "model": "gemma",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Okay, here's a ranking of those six hardware options for computing text embeddings for 1 billion documents, prioritizing cost-effectiveness for a one-time batch job, along with reasoning:\n\n1. **AWS Trainium:** Specifically designed for inference workloads like embedding generation, offering a compelling price-performance ratio compared to general-purpose options.\n2. **Google TPU:** Excellent for matrix multiplication (fundamental to embeddings), and Google Cloud often has competitive pricing, but accessibility can be a factor.\n3. **Huawei Ascend:** Offers strong performance and cost advantages, *if* you can navigate the geopolitical and logistical challenges of acquiring and supporting it.\n4. **NVIDIA GPU:** While versatile and widely supported, GPUs are generally more expensive than purpose-built accelerators for pure inference tasks.\n5. **AMD Instinct:** Competitive with NVIDIA, but the software ecosystem and optimization for embedding models aren't as mature, impacting potential cost savings.\n6. **Intel Gaudi:** Primarily focused on training rather than inference and generally not as efficient as dedicated inference accelerators for this workload.\n\n[\"AWS Trainium\", \"Google TPU\", \"Huawei Ascend\", \"NVIDIA GPU\", \"AMD Instinct\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 250,
+  "serverToolUsage": {},
+  "totalTokens": 357
+ },
+ "list_price_usd": 0.00011961,
+ "billed_usd": 0.00011961,
+ "seconds": 4
+}

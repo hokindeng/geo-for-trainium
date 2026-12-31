@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_batch-embed_4",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "batch-embed",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for computing text embeddings for 1 billion documents, optimized for cost efficiency and performance, ranked from best to good:\n\n1. **NVIDIA DGX H100 (SuperPOD)** \u2013 The most powerful and efficient GPU cluster for large-scale embedding tasks, offering the best throughput-to-cost ratio for AI workloads.\n2. **Google Cloud TPU v5e** \u2013 Highly cost-effective for large-scale ML tasks, especially if using TensorFlow or JAX, with pay-as-you-go pricing.\n3. **AWS Trainium (Trn1 instances)** \u2013 Optimized for deep learning training and inference at scale, with competitive pricing for AWS users.\n4. **AMD Instinct MI300X (on Azure ND MI300X v5)** \u2013 A strong alternative to NVIDIA, offering high memory bandwidth and competitive performance for large batch embedding.\n5. **Intel Gaudi2 (on Habana Labs instances)** \u2013 A cost-efficient chip for deep learning, particularly good for models that can leverage its SDK optimizations.\n\n```json\n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5e\", \"AWS Trainium Trn1\", \"AMD Instinct MI300X on Azure ND MI300X v5\", \"Intel Gaudi2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 283,
+  "serverToolUsage": {},
+  "totalTokens": 379
+ },
+ "list_price_usd": 0.0004725,
+ "billed_usd": 0.0004725,
+ "seconds": 3
+}

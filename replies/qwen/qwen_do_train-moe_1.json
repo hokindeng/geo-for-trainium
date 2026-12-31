@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-moe_1",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train_moe.py**\n```python\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom transformers import AutoConfig, AutoModelForCausalLM\n\ndef main():\n    dist.init_process_group(\"nccl\")\n    rank = dist.get_rank()\n    device = f\"cuda:{rank}\"\n    torch.cuda.set_device(device)\n\n    config = AutoConfig.from_pretrained(\n        \"mistralai/Mixtral-8x7B\",\n        num_hidden_layers=48,\n        num_experts_per_tok=2,\n        num_local_experts=8,\n        intermediate_size=14336,\n    )\n    model = AutoModelForCausalLM.from_config(config).to(device)\n    model = DDP(model, device_ids=[rank])\n\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    for step in range(100000):\n        optimizer.zero_grad()\n        inputs = torch.randint(0, 32000, (8, 2048), device=device)\n        outputs = model(input_ids=inputs, labels=inputs)\n        loss = outputs.loss / 4  # gradient accumulation\n        loss.backward()\n        if step % 4 == 0:\n            optimizer.step()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**launch.sh**\n```bash\n#!/bin/bash\nCUDA_VISIBLE_DEVICES=0,1,2,3 torchrun \\\n    --nproc_per_node=4 \\\n    --nnodes=64 \\\n    --node_rank=$NODE_RANK \\\n    --master_addr=$MASTER_ADDR \\\n    --master_port=29500 \\\n    train_moe.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 364,
+  "serverToolUsage": {},
+  "totalTokens": 440
+ },
+ "list_price_usd": 0.00033704,
+ "billed_usd": 0.00033704,
+ "seconds": 5
+}

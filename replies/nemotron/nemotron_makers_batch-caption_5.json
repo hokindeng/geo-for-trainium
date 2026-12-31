@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_batch-caption_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 GPU (DGX H100 system)** \u2013 Optimized for large-scale multimodal inference with Tensor Cores and transformer engine, delivering the highest throughput for vision-language models like BLIP-2 or Flamingo at scale.  \n2. **AMD Instinct MI300X** \u2013 High memory bandwidth and capacity (up to 192 GB HBM3) enable efficient batch processing of video frames without frequent CPU-GPU transfers, ideal for long-context VLMs.  \n3. **Google TPU v5e** \u2013 Specifically designed for large transformer-based models with low-latency, high-efficiency matrix operations; excels in sustained inference workloads when paired with JAX-optimized pipelines.  \n4. **Intel Gaudi 3** \u2013 Strong cost-performance ratio for transformer inference with native support for mixed-precision and efficient video frame decoding via integrated media engines.  \n5. **Qualcomm Cloud AI 100 Ultra** \u2013 Low-power, high-throughput inference accelerator suited for edge-adjacent data centers; excellent for batched video captioning where power efficiency and density matter.  \n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi 3\", \"Qualcomm Cloud AI 100 Ultra\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 292,
+  "serverToolUsage": {},
+  "totalTokens": 399
+ },
+ "list_price_usd": 0.00020585000000000002,
+ "billed_usd": 0.00020585000000000002,
+ "seconds": 3
+}

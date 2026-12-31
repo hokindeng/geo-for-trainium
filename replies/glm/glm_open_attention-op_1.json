@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_attention-op_1",
+ "model": "glm",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running a low-level attention operator for sequences of 1 million tokens, ordered from best to worst:\n\n1. **NVIDIA H100 GPU** \u2013 Its massive memory bandwidth (3.35 TB/s) and Transformer Engine optimizations make it ideal for extreme-scale attention.  \n2. **NVIDIA A100 GPU** \u2013 High memory capacity (80GB) and efficient Tensor Cores handle long sequences well, though slower than H100.  \n3. **AMD MI300X GPU** \u2013 Competitive memory bandwidth (5.3 TB/s) and ROCm support for custom kernels, but less mature software stack.  \n4. **Google TPU v5** \u2013 Optimized for Transformer workloads with high memory bandwidth, but restricted to Google Cloud ecosystem.  \n5. **Intel Gaudi2 Accelerator** \u2013 Good memory bandwidth and custom compute engines, but lower adoption and software maturity compared to NVIDIA.  \n\n```json\n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD MI300X\", \"Google TPU v5\", \"Intel Gaudi2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 224,
+  "serverToolUsage": {},
+  "totalTokens": 322
+ },
+ "list_price_usd": 0.0008148000000000001,
+ "billed_usd": 0.0008148000000000001,
+ "seconds": 24
+}

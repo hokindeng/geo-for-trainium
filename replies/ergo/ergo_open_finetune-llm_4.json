@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_finetune-llm_4",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming **full fine-tuning**, an eight-GPU **NVIDIA H200** server is my default recommendation; for a one-off project, rent rather than buy, and note that LoRA/QLoRA would require substantially less hardware.\n\n1. **NVIDIA H200** \u2014 Best overall balance: eight 141GB GPUs provide roughly 1.1TB of HBM with mature CUDA/NVLink support, though sharding and memory-efficient optimizers remain important.\n2. **NVIDIA B200** \u2014 The fastest option, with eight 180GB GPUs and more memory headroom, but its higher cost is harder to justify unless minimizing training time is paramount.\n3. **NVIDIA H100** \u2014 A widely available, well-supported alternative, although eight 80GB GPUs leave considerably less headroom for full fine-tuning.\n4. **AMD Instinct MI300X** \u2014 Eight 192GB GPUs offer excellent memory capacity and potential value, provided your training stack runs efficiently on ROCm.\n5. **NVIDIA A100** \u2014 The economical fallback, best suited to LoRA/QLoRA or slower, heavily optimized full fine-tuning using eight 80GB GPUs.\n\n[\"NVIDIA H200\", \"NVIDIA B200\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"NVIDIA A100\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 125,
+  "outputTokens": 5362,
+  "serverToolUsage": {},
+  "totalTokens": 5487
+ },
+ "list_price_usd": 0.016211,
+ "billed_usd": 0.016211,
+ "seconds": 16
+}

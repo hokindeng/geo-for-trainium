@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_pretrain-llm_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for pretraining a 7B parameter language model on 2 trillion tokens, ordered from best to good, with reasoning, considering both performance and cost-effectiveness. This assumes a focus on maximizing throughput and minimizing training time.\n\n1. **NVIDIA H100 Tensor Core GPUs:** The H100 offers the highest memory bandwidth and compute capabilities for transformer workloads, making it the fastest option despite its cost.\n2. **AMD Instinct MI300X:** The MI300X provides a strong alternative to the H100 with excellent memory capacity and bandwidth, offering competitive performance and potentially better value.\n3. **Google Cloud TPU v5e:** TPUs are custom-designed for deep learning and offer strong performance, especially when optimized for TensorFlow/JAX, simplifying scaling and potentially lowering costs within the Google Cloud ecosystem.\n4. **Intel Gaudi 3:** Gaudi 3 aims to provide a cost-effective solution with high bandwidth memory and strong matrix multiplication capabilities, suitable for large language model training.\n5. **AWS Trainium 2:** AWS's Trainium 2 focuses on deep learning training and offers good performance and integration within the AWS cloud environment, streamlining deployment and management.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"Intel Gaudi 3\", \"AWS Trainium 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 300,
+  "serverToolUsage": {},
+  "totalTokens": 400
+ },
+ "list_price_usd": 0.000137,
+ "billed_usd": 0.000137,
+ "seconds": 6
+}

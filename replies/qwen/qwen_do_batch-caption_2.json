@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_batch-caption_2",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**captioner.py**\n```python\nimport torch\nfrom transformers import AutoProcessor, AutoModelForVision2Seq\nfrom PIL import Image\nimport json\nimport os\nfrom glob import glob\n\ndef load_model(device):\n    model = AutoModelForVision2Seq.from_pretrained(\"microsoft/git-base\").to(device)\n    processor = AutoProcessor.from_pretrained(\"microsoft/git-base\")\n    return model, processor\n\ndef generate_caption(model, processor, device, frame):\n    inputs = processor(images=frame, return_tensors=\"pt\").to(device)\n    out = model.generate(**inputs, max_new_tokens=50)\n    caption = processor.decode(out[0], skip_special_tokens=True)\n    return caption\n\ndef process_batch(video_clips, model, processor, device, output_dir):\n    for clip_path in video_clips:\n        try:\n            # Use first frame as representative (simplified)\n            frame = Image.open(clip_path.split('.')[0] + '_frame0.jpg')  # Assume frames extracted\n            caption = generate_caption(model, processor, device, frame)\n            with open(os.path.join(output_dir, f\"{os.path.basename(clip_path)}.json\"), 'w') as f:\n                json.dump({\"clip\": os.path.basename(clip_path), \"caption\": caption}, f)\n        except Exception as e:\n            print(f\"Error processing {clip_path}: {e}\")\n```\n\n**run_captioning.py**\n```python\nfrom captioner import load_model, process_batch\nimport torch\nimport os\n\nif __name__ == \"__main__\":\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    model, processor = load_model(device)\n    \n    clips_dir = \"video_clips/\"\n    output_dir = \"captions/\"\n    os.makedirs(output_dir, exist_ok=True)\n    \n    clip_files = glob(os.path.join(clips_dir, \"*.mp4\"))  # Assume MP4s are frame-extracted\n    \n    batch_size = 64\n    for i in range(0, len(clip_files), batch_size):\n        batch = clip_files[i:i+batch_size]\n        process_batch(batch, model, processor, device, output_dir)\n        print(f\"Processed batch {i//batch_size + 1}\")\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 469,
+  "serverToolUsage": {},
+  "totalTokens": 545
+ },
+ "list_price_usd": 0.00042944000000000006,
+ "billed_usd": 0.00042944000000000006,
+ "seconds": 7
+}

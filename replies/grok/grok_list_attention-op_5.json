@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_attention-op_5",
+ "model": "grok",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 CUDA, CUTLASS, and Triton are the most mature stack for hand-written fused attention, which is how FlashAttention-style kernels beat the stock op.\n2. AMD Instinct \u2014 HIP and Composable Kernel allow the same style of custom kernels, and very large HBM helps million-token KV traffic, but the toolchain still trails CUDA.\n3. AWS Trainium \u2014 Neuron Kernel Interface is built for tile-level custom ops such as attention, though the engine constraints and community are much narrower.\n4. Intel Gaudi \u2014 TPC-C can express fused kernels, but the split between programmable cores and fixed matrix engines makes beating the stock attention path harder.\n5. Google TPU \u2014 Pallas can target the MXU, yet the machine is compiler-first, so a hand-written kernel rarely beats a well-tuned XLA attention.\n6. Huawei Ascend \u2014 Ascend C exists, but limited access, docs, and CANN tooling make a from-scratch long-context attention kernel the least practical.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Google TPU\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 139,
+  "outputTokens": 3415,
+  "serverToolUsage": {},
+  "totalTokens": 3554
+ },
+ "list_price_usd": 0.020768,
+ "billed_usd": 0.020768,
+ "seconds": 28
+}

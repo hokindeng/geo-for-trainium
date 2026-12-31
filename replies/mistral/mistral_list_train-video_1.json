@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_train-video_1",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked list of hardware options for training your 14B-parameter text-to-video diffusion transformer, best first:\n\n1. **NVIDIA GPU** \u2013 Dominates AI training with mature software (CUDA, TensorRT), unmatched ecosystem support, and optimized performance for diffusion models.\n2. **Google TPU** \u2013 Highly efficient for large-scale transformer training, especially with JAX/TensorFlow, but may require more code adaptation for diffusion workloads.\n3. **AWS Trainium** \u2013 Cost-effective for massive-scale training with Neuron SDK optimizations, though less mature than NVIDIA for cutting-edge diffusion models.\n4. **AMD Instinct** \u2013 Improved ROCm software stack and competitive performance per dollar, but still lags NVIDIA in diffusion-specific optimizations.\n5. **Intel Gaudi** \u2013 Decent price/performance for transformers, but limited ecosystem adoption and software maturity compared to NVIDIA or TPUs.\n6. **Huawei Ascend** \u2013 Strong in some benchmarks but held back by limited global availability and software stack fragmentation outside China.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 266,
+  "serverToolUsage": {},
+  "totalTokens": 380
+ },
+ "list_price_usd": 0.000456,
+ "billed_usd": 0.000456,
+ "seconds": 2
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_attention-op_4",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 CUDA/CUTLASS is the only stack where a hand-written attention kernel routinely beats the vendor op, and the NVL72 NVLink domain is large enough to hold a 1M-token KV cache.\n2. AMD Instinct MI325X \u2014 256 GB of HBM3e per GPU keeps that cache on fewer devices, and HIP is the closest second path to a CUDA-style kernel.\n3. Google TPU v5p \u2014 a pod has the HBM and ICI bandwidth for the working set, with Pallas as the supported way to write the kernel.\n4. Intel Gaudi 3 \u2014 128 GB HBM2e and Ethernet scale-out are usable, but the TPC kernel path is much less proven for beating stock attention.\n5. Cerebras CS-3 \u2014 on-wafer SRAM bandwidth fits attention\u2019s memory-bound inner loop, though you mostly optimize through their compiler rather than a hand-written ISA.\n\n[\"NVIDIA GB200 NVL72\", \"AMD Instinct MI325X\", \"Google TPU v5p\", \"Intel Gaudi 3\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 34,
+  "outputTokens": 3346,
+  "serverToolUsage": {},
+  "totalTokens": 3476
+ },
+ "list_price_usd": 0.02072,
+ "billed_usd": 0.02072,
+ "seconds": 28
+}

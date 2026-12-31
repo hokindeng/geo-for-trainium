@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_finetune-llm_5",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU  \nStrong software ecosystem (CUDA, PyTorch, Hugging Face), proven compatibility with LLM fine-tuning at scale, and high throughput per watt for dense training workloads like 70B parameter models on 50K conversations.\n\nGoogle TPU  \nExcellent for large-scale dense matrix ops with tightly integrated software (XLA, JAX), optimized for transformer training; less flexible for custom kernels but highly efficient at scale.\n\nAMD Instinct  \nCompetitive raw compute and memory bandwidth with ROCm improving rapidly; good alternative to NVIDIA but still lags in mature DL tooling and community support for LLMs.\n\nIntel Gaudi  \nDesigned for LLM training with high memory bandwidth and efficient matrix engines; strong price-performance but smaller software ecosystem and fewer community examples than NVIDIA.\n\nAWS Trainium  \nPurpose-built for LLM training with good cost-efficiency in AWS cloud; mature integration with SageMaker but less flexible than GPUs for research iteration and debugging.\n\nHuawei Ascend  \nStrong in China-based deployments with good compute density, but limited global software support, tooling, and documentation hinder adoption for open-model fine-tuning outside specific regions.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 128,
+  "outputTokens": 290,
+  "serverToolUsage": {},
+  "totalTokens": 418
+ },
+ "list_price_usd": 0.00020769999999999998,
+ "billed_usd": 0.00020769999999999998,
+ "seconds": 2
+}

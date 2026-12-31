@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_finetune-llm_1",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100 (8x H100 80GB)** \u2014 The H100's massive memory bandwidth and Transformer Engine deliver fastest training for 70B parameter models with long context windows.\n\n2. **NVIDIA DGX A100 (8x A100 80GB)** \u2014 Proven workhorse with excellent memory capacity and mature software stack, slightly slower but significantly cheaper than H100.\n\n3. **AMD Instinct MI300X\u96c6\u7fa4 (8x MI300X 192GB)** \u2014 Exceptional 192GB HBM3 per GPU enables larger batch sizes, though ROCm software support requires more engineering effort.\n\n4. **NVIDIA H100 PCIe cluster (4-8 nodes, 2x H100 each)** \u2014 Flexible scaling with NVLink/NVSwitch networking, good for teams without DGX budget but needing H100 performance.\n\n5. **Lambda Labs / CoreWeave A100 80GB cloud cluster** \u2014 Rent-able infrastructure eliminates upfront capital, ideal for one-off fine-tuning without hardware commitment.\n\n```json\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AMD Instinct MI300X\", \"NVIDIA H100 PCIe cluster\", \"Lambda Labs or CoreWeave A100 cloud cluster\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 261,
+  "serverToolUsage": {},
+  "totalTokens": 364
+ },
+ "list_price_usd": 0.0008447999999999999,
+ "billed_usd": 0.0008447999999999999,
+ "seconds": 3
+}

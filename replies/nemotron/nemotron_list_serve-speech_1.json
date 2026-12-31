@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_serve-speech_1",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU: Best overall performance, software maturity (CUDA, cuDNN, NeMo), and proven scalability for real-time speech recognition at scale.  \nGoogle TPU: Excellent for batched inference but less optimal for low-latency, per-stream real-time workloads due to high startup overhead and less flexibility.  \nAWS Trainium: Strong cost-performance for training and inference in AWS cloud, good for speech models, but ecosystem and tooling less mature than NVIDIA.  \nIntel Gaudi: Competitive for inference throughput and power efficiency, strong for transformer-based models, but smaller software ecosystem and less community support.  \nHuawei Ascend: Solid AI accelerator with good Chinese-language model support, but limited global tooling, documentation, and cloud integration for English speech workloads.  \nAMD Instinct: Strong raw compute and memory bandwidth, but ROCm software stack lags behind CUDA in stability, optimization, and speech-specific library support for real-time inference.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\", \"AMD Instinct\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 120,
+  "outputTokens": 246,
+  "serverToolUsage": {},
+  "totalTokens": 366
+ },
+ "list_price_usd": 0.00017790000000000001,
+ "billed_usd": 0.00017790000000000001,
+ "seconds": 2
+}

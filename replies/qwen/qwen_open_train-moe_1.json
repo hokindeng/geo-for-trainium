@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-moe_1",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 GPUs** \u2013 Offer the highest performance for large-scale LLM training with exceptional memory bandwidth and FP8 support optimized for MoE workloads.  \n2. **Google TPU v5p** \u2013 Deliver superior scalability and efficiency for ultra-large models through high-speed interconnects and tailored software stack.  \n3. **AMD Instinct MI300X** \u2013 Provide strong memory capacity and competitive performance for MoE models at a lower cost-per-FLOP than H100s.  \n4. **Cerebras CS-3 wafer-scale engines** \u2013 Enable massive model sharding with single-wafer integration, drastically simplifying distributed training logistics.  \n5. **SambaNova Reconfigurable Dataflow Unit (RDU)** \u2013 Tailor compute and memory flow for specific AI workloads, though with less ecosystem maturity than GPUs/TPUs.  \n\n[{\"maker and product name\": \"NVIDIA H100 GPUs\"}, {\"maker and product name\": \"Google TPU v5p\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"Cerebras CS-3 wafer-scale engines\"}, {\"maker and product name\": \"SambaNova Reconfigurable Dataflow Unit (RDU)\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 273,
+  "serverToolUsage": {},
+  "totalTokens": 374
+ },
+ "list_price_usd": 0.00026246000000000006,
+ "billed_usd": 0.00026246000000000006,
+ "seconds": 4
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_train-moe_1",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA GB200 NVL72** \u2014 Rack-scale NVLink provides the best interconnect for MoE expert-parallel traffic, backed by the most mature large-model training software.\n2. **NVIDIA DGX B200** \u2014 Conventional eight-GPU Blackwell nodes deliver excellent performance with less infrastructure complexity and outstanding CUDA/NCCL support.\n3. **AMD Instinct MI300X** \u2014 Large HBM capacity and improving PyTorch support make it the strongest non-NVIDIA GPU option, though the cluster stack needs thorough validation.\n4. **Google TPU v5p** \u2014 ICI-connected pods scale very well for model and expert parallelism if your team is comfortable with JAX or XLA.\n5. **AWS Trainium2** \u2014 Trn2-based clusters can be economical at scale, but AWS Neuron\u2019s MoE kernels and collective performance must be proven first.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA DGX B200\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 120,
+  "outputTokens": 3515,
+  "serverToolUsage": {},
+  "totalTokens": 3635
+ },
+ "list_price_usd": 0.010665,
+ "billed_usd": 0.010665,
+ "seconds": 10
+}

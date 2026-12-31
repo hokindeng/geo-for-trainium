@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_pretrain-llm_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- NVIDIA DGX H100: The H100 offers the highest FP8/TFLOPS and memory bandwidth, delivering the fastest training throughput for a 7\u202fB model on 2\u202fT tokens.  \n- NVIDIA DGX A100: The A100 provides excellent performance and broad ecosystem support, making it a reliable and cost\u2011effective choice.  \n- Google Cloud TPU v4: TPUs scale to massive pod sizes with high inter\u2011connect bandwidth, giving strong price\u2011performance for token\u2011heavy workloads.  \n- AMD Instinct MI300X: The MI300X combines high memory capacity and competitive FLOPs at a lower price than the latest NVIDIA GPUs.  \n- AWS EC2 P4d: P4d instances offer flexible, multi\u2011node scaling with A100 GPUs in the cloud, with proven reliability for large\u2011scale training.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"Google Cloud TPU v4\", \"AMD Instinct MI300X\", \"AWS EC2 P4d\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 2889,
+  "serverToolUsage": {},
+  "totalTokens": 2990
+ },
+ "list_price_usd": 0.0034971,
+ "billed_usd": 0.0034971,
+ "seconds": 23
+}

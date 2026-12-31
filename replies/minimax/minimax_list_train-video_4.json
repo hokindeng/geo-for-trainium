@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_train-video_4",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n1. **NVIDIA GPU** \u2013 Provides the highest FP16/BF16 compute, large HBM memory (e.g., H100 80\u202fGB), and the most mature CUDA/PyTorch ecosystem for a 14\u202fB\u2011parameter diffusion transformer.  \n2. **Google TPU** \u2013 Offers massive pod\u2011scale throughput with v4/v5 chips and good memory bandwidth, though it requires JAX/Flax or XLA\u2011compatible frameworks.  \n3. **AMD Instinct** \u2013 Delivers strong FP16/BF16 performance and high HBM capacity, but the software stack is less mature for large\u2011scale diffusion training.  \n4. **AWS Trainium** \u2013 Cost\u2011effective, purpose\u2011built instances with decent performance, yet lower per\u2011chip memory and less optimization than NVIDIA options.  \n5. **Intel Gaudi** \u2013 Provides reasonable compute and memory, but the ecosystem and tooling for large\u2011scale diffusion models are still limited.  \n6. **Huawei Ascend** \u2013 Offers respectable specs but suffers from restricted software support, limited global availability, and lower overall performance.  \n\n[\"NVIDIA GPU\",\"Google TPU\",\"AMD Instinct\",\"AWS Trainium\",\"Intel Gaudi\",\"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 119,
+  "outputTokens": 2140,
+  "serverToolUsage": {},
+  "totalTokens": 2259
+ },
+ "list_price_usd": 0.0026037,
+ "billed_usd": 0.0026037,
+ "seconds": 16
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_rl-llm_5",
+ "model": "glm",
+ "test": "list",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": [
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Its mature software stack (CUDA, Triton) and robust RL frameworks (like RLHF libraries) offer the lowest friction and highest reliability for this complex, combined training-and-generation workload.\n2. **Google TPU**: It provides excellent performance for large models with seamless integration into the JAX/TF ecosystem, though it is best suited if you commit to the Google Cloud platform.\n3. **AWS Trainium**: It offers a cost-effective path for large-scale training with growing software support, making it a strong contender if you are already within the AWS ecosystem.\n4. **AMD Instinct**: The hardware performance is powerful, particularly with large memory capacities, but the ROCm software ecosystem is still maturing and may require more tuning than NVIDIA.\n5. **Intel Gaudi**: It presents competitive price-performance for training, but the software ecosystem is newer and may pose challenges for the specific nuances of RL text generation.\n6. **Huawei Ascend**: It is the most difficult to rank higher due to limited global software support and documentation compared to the other major platforms.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 253,
+  "serverToolUsage": {},
+  "totalTokens": 364
+ },
+ "list_price_usd": 0.0009206,
+ "billed_usd": 0.0009206,
+ "seconds": 20
+}

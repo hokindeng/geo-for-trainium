@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-vision_4",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For training a classifier on 10 million labelled product photos, you\u2019ll need high-throughput GPU-accelerated hardware with large memory capacity and efficient I/O to handle the dataset scale without bottlenecks. Prioritize systems with strong FP16/TF32 performance, high-bandwidth interconnects (NVLink or PCIe 5.0), and scalability for multi-node training.\n\n1. **NVIDIA HGX H200** \u2013 Based on the Hopper architecture with 141GB HBM3e per GPU and 900GB/s NVLink bandwidth, it delivers industry-leading throughput for large vision models and massive datasets like yours, minimizing data loading and compute stalls.  \n2. **AMD Instinct MI300X** \u2013 Features 192GB HBM3 memory per GPU and high memory bandwidth, ideal for holding large batches of high-res images in VRAM without frequent swapping, reducing training time on vision workloads.  \n3. **Google TPU v5e** \u2013 Optimized for ML workloads with superb tensor performance and unified software stack (JAX/PyTorch/XLA), offering excellent cost-efficiency and scalability for large-scale image classification when used in pods.  \n4. **Intel Gaudi 3** \u2013 Delivers strong training performance per watt with 128GB HBM2e memory and efficient matrix engines, providing a competitive alternative for vision tasks with lower total cost of ownership in dense clusters.  \n5. **AWS Trainium2** \u2013 Custom-built for deep learning, offering high compute density and tight integration with AWS SageMaker and S3, making it a powerful cloud-native option for scaling training on 10M images without managing hardware directly.\n\n[\"NVIDIA HGX H200\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi 3\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 412,
+  "serverToolUsage": {},
+  "totalTokens": 514
+ },
+ "list_price_usd": 0.0002831,
+ "billed_usd": 0.0002831,
+ "seconds": 3
+}

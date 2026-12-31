@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-video_4",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Best ecosystem support for large-scale diffusion models with mature frameworks like PyTorch and CUDA-optimized libraries.  \n2. **Google TPU**: Excellent for large-batch training with high memory bandwidth and seamless integration with JAX, ideal for transformer architectures.  \n3. **AWS Trainium**: Cost-effective and purpose-built for training deep learning models like diffusion transformers, with strong PyTorch support.  \n4. **AMD Instinct**: Competitive raw performance and ROCm improvements, but weaker software ecosystem for cutting-edge generative models.  \n5. **Intel Gaudi**: Good throughput for training, but limited adoption and optimization for video diffusion workloads.  \n6. **Huawei Ascend**: Strong in specific regions and workloads, but lacks broad framework support and global scalability for such a large training job.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 117,
+  "outputTokens": 203,
+  "serverToolUsage": {},
+  "totalTokens": 320
+ },
+ "list_price_usd": 0.00020438000000000002,
+ "billed_usd": 0.00020438000000000002,
+ "seconds": 4
+}

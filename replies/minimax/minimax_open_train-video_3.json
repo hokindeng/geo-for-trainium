@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-video_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. NVIDIA DGX\u202fH100 \u2013 Offers the highest compute and memory bandwidth with 8\u00d7 H100 GPUs and NVLink, ideal for scaling a 14\u202fB\u2011parameter diffusion transformer.  \n2. NVIDIA DGX\u202fA100 \u2013 Features 8\u00d7 A100 80\u202fGB GPUs with high\u2011speed NVLink, a proven platform for trillion\u2011parameter model training.  \n3. AWS EC2 p4d.24xlarge \u2013 Provides 8\u00d7 A100 GPUs on\u2011demand in the cloud, enabling flexible scaling and cost\u2011effective resource allocation.  \n4. Google Cloud TPU\u202fv4\u202fPod \u2013 Delivers massive pod\u2011scale compute and throughput, though custom kernels may be required for diffusion models.  \n5. CoreWeave H100 Cloud \u2013 Offers cloud\u2011based H100 instances with flexible configuration and competitive price\u2011performance for large\u2011scale training.  \n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AWS p4d.24xlarge\", \"Google Cloud TPU v4\", \"CoreWeave H100\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 3394,
+  "serverToolUsage": {},
+  "totalTokens": 3500
+ },
+ "list_price_usd": 0.004104599999999999,
+ "billed_usd": 0.004104599999999999,
+ "seconds": 32
+}

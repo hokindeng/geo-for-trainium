@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_pretrain-llm_5",
+ "model": "glm",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import Dataset, DataLoader\nimport math\n\nclass LLMConfig:\n    vocab_size = 32000\n    dim = 4096\n    n_layers = 32\n    n_heads = 32\n    max_seq_len = 2048\n\nclass LLM(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.tok_emb = nn.Embedding(config.vocab_size, config.dim)\n        self.layers = nn.ModuleList([nn.TransformerEncoderLayer(config.dim, config.n_heads, config.dim*4, batch_first=True) for _ in range(config.n_layers)])\n        self.norm = nn.LayerNorm(config.dim)\n        self.head = nn.Linear(config.dim, config.vocab_size, bias=False)\n        self.tok_emb.weight = self.head.weight\n\n    def forward(self, x):\n        x = self.tok_emb(x)\n        for layer in self.layers:\n            x = layer(x)\n        return self.head(self.norm(x))\n\nclass TokenDataset(Dataset):\n    def __init__(self, path, seq_len):\n        self.data = torch.from_file(path, size=math.inf, dtype=torch.long)\n        self.seq_len = seq_len\n\n    def __len__(self): return len(self.data) // self.seq_len\n    def __getitem__(self, i): \n        return self.data[i*self.seq_len:(i+1)*self.seq_len], self.data[i*self.seq_len+1:(i+1)*self.seq_len+1]\n\ndef main(rank, world_size):\n    torch.distributed.init_process_group(\"nccl\", rank=rank)\n    config = LLMConfig()\n    model = nn.parallel.DistributedDataParallel(LLM(config).cuda(), device_ids=[rank])\n    opt = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95))\n    dataset = TokenDataset(\"/data/tokens.bin\", config.max_seq_len)\n    loader = DataLoader(dataset, batch_size=2**19 // config.max_seq_len, num_workers=4, sampler=torch.utils.data.distributed.DistributedSampler(dataset))\n    for epoch in range(3):\n        for step, (x, y) in enumerate(loader):\n            loss = nn.CrossEntropyLoss()(model(x.cuda()).view(-1, config.vocab_size), y.cuda().view(-1))\n            loss.backward(); opt.step(); opt.zero_grad()\n            if step % 100 == 0: print(f\"Epoch {epoch} Step {step} Loss {loss.item():.4f}\")\n\nif __name__ == \"__main__\":\n    import torch.multiprocessing as mp\n    world_size = torch.cuda.device_count()\n    mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)\n```\n\n```bash\n#!/bin/bash\n# run.sh\ntorchrun --nproc_per_node=8 --nnodes=$NUM_NODES --node_rank=$NODE_RANK \\\n  --master_addr=$MASTER_ADDR --master_port=6000 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 641,
+  "serverToolUsage": {},
+  "totalTokens": 705
+ },
+ "list_price_usd": 0.0021152000000000002,
+ "billed_usd": 0.0021152000000000002,
+ "seconds": 26
+}

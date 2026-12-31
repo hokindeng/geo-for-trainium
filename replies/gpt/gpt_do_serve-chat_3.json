@@ -1,0 +1,19 @@
+{
+ "id": "gpt_do_serve-chat_3",
+ "model": "gpt",
+ "test": "do",
+ "scenario": "serve-chat",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**`nginx.conf`**\n```nginx\nworker_processes auto;\nworker_rlimit_nofile 131072;\npid nginx.pid;\nerror_log stderr warn;\n\nevents {\n    worker_connections 32768;\n    multi_accept on;\n}\n\nhttp {\n    access_log off;\n    tcp_nodelay on;\n    keepalive_timeout 75;\n    client_max_body_size 2m;\n    client_body_temp_path client_temp;\n    proxy_temp_path proxy_temp;\n\n    upstream inference {\n        zone inference 256k;\n        least_conn;\n        include backends.conf;\n        keepalive 256;\n    }\n\n    server {\n        listen 8080 backlog=8192;\n\n        location /v1/ {\n            proxy_pass http://inference;\n            proxy_http_version 1.1;\n            proxy_set_header Connection \"\";\n            proxy_set_header Authorization $http_authorization;\n            proxy_set_header X-Request-ID $request_id;\n            proxy_buffering off;\n            proxy_cache off;\n            proxy_connect_timeout 3s;\n            proxy_read_timeout 600s;\n            proxy_send_timeout 600s;\n            proxy_next_upstream error timeout http_502 http_503;\n        }\n\n        location = /health {\n            proxy_pass http://inference/health;\n        }\n    }\n}\n```\n\n**`start.sh`**\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n# Requires vLLM on GPU workers and nginx on the gateway.\n# Run one worker per independent GPU group.\n# Benchmark replica count for 5,000 concurrent users and target latency.\n# Place gateway behind TLS, authentication and per-user rate limiting.\n\nMODEL=\"${MODEL:-deepseek-ai/DeepSeek-R1-Distill-Llama-70B}\"\nDIR=\"$(cd \"$(dirname \"$0\")\" && pwd)\"\n\ncase \"${1:-}\" in\n  worker)\n    : \"${VLLM_API_KEY:?Set a shared inference API key}\"\n    : \"${TP_SIZE:?Set tensor parallel size for available GPUs}\"\n    exec vllm serve \"$MODEL\" \\\n      --host 0.0.0.0 \\\n      --port \"${PORT:-8000}\" \\\n      --served-model-name llm-70b \\\n      --tensor-parallel-size \"$TP_SIZE\" \\\n      --dtype auto \\\n      --gpu-memory-utilization \"${GPU_UTIL:-0.90}\" \\\n      --max-model-len \"${CONTEXT:-8192}\" \\\n      --max-num-seqs \"${MAX_SEQS:-128}\" \\\n      --max-num-batched-tokens \"${BATCH_TOKENS:-8192}\" \\\n      --enable-prefix-caching \\\n      --enable-chunked-prefill \\\n      --disable-log-requests\n    ;;\n  gateway)\n    # BACKENDS=10.0.0.1:8000,10.0.0.2:8000,... bash start.sh gateway\n    : \"${BACKENDS:?Set comma-separated worker addresses}\"\n    ulimit -n 131072\n    RUN=\"$(mktemp -d)\"\n    cp \"$DIR/nginx.conf\" \"$RUN/nginx.conf\"\n    IFS=',' read -ra nodes <<< \"$BACKENDS\"\n    for node in \"${nodes[@]}\"; do\n      [[ \"$node\" =~ ^[a-zA-Z0-9.-]+:[0-9]+$ ]] || exit 1\n      echo \"server $node max_fails=2 fail_timeout=10s;\"\n    done > \"$RUN/backends.conf\"\n    exec nginx -p \"$RUN/\" -c nginx.conf -g 'daemon off;'\n    ;;\n  *)\n    echo \"Usage: bash start.sh {worker|gateway}\" >&2\n    exit 1\n    ;;\nesac\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 78,
+  "output_tokens": 1277,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.05186,
+ "billed_usd": 0.05186,
+ "seconds": 22
+}

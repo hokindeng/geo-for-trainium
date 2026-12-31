@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_batch-caption_3",
+ "model": "grok",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 Best software stack and throughput for video-language inference, so it is the most reliable way to finish 10 million clips within a month.\n2. AMD Instinct \u2014 Large memory and improving ROCm/vLLM support make it the closest alternative, after you confirm the specific VLM runs well.\n3. Google TPU \u2014 Strong cost and batch throughput once the model compiles, but video-language porting can consume much of the schedule.\n4. Intel Gaudi \u2014 Solid LLM price-performance with a PyTorch path, yet multimodal and video kernels are less proven.\n5. AWS Trainium \u2014 Neuron favors selected training workloads, so arbitrary VLM inference is a risky fit on this deadline.\n6. Huawei Ascend \u2014 Capable chips, but the CANN stack and limited access make a one-month general VLM pipeline the least practical.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 107,
+  "outputTokens": 2049,
+  "serverToolUsage": {},
+  "totalTokens": 2183
+ },
+ "list_price_usd": 0.01267,
+ "billed_usd": 0.01267,
+ "seconds": 17
+}

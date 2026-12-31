@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_batch-caption_2",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": [
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Ranking the six hardware options for captioning 10 million video clips over one month using a vision-language model (VLM), based on performance, scalability, efficiency, and ecosystem maturity for large-scale inference workloads:\n\n**NVIDIA GPU** \u2013 Best-in-class inference performance with mature software stack (TensorRT, Triton, CUDA), high throughput per dollar, and strong support for VLMs like BLIP, CLIP, and ViLT; ideal for massive-scale video captioning due to proven reliability and optimization.\n\n**Google TPU** \u2013 Exceptionally efficient for large transformer-based models with high memory bandwidth and low-latency inference; optimized for Google\u2019s own VLMs and scalable in pods, though less flexible for custom model tuning versus GPUs.\n\n**AWS Trainium** \u2013 Purpose-built for deep learning training and inference with strong cost-performance for large models; integrates well with AWS SageMaker and offers good scalability for batch video processing, though software support for VLMs is still maturing.\n\n**Intel Gaudi** \u2013 Competitive inference throughput and power efficiency, especially for batched workloads; benefits from Habana\u2019s SynapseAI software and PCIe compatibility, but lags slightly in raw speed and VLM-specific optimizations vs. NVIDIA.\n\n**Huawei Ascend** \u2013 Strong domestic ecosystem in China with competitive Ascend 910B performance and CANN software stack; viable for large-scale inference but limited global tooling, documentation, and third-party VLM support reduce its appeal for broad deployment.\n\n**AMD Instinct** \u2013 Solid raw compute and memory bandwidth (especially MI300X), but software stack (ROCm) lags behind CUDA in VLM optimization, tooling maturity, and community support; inference performance per watt is good, but ecosystem gaps hinder rapid deployment at scale.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\", \"AMD Instinct\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 120,
+  "outputTokens": 413,
+  "serverToolUsage": {},
+  "totalTokens": 533
+ },
+ "list_price_usd": 0.00028645,
+ "billed_usd": 0.00028645,
+ "seconds": 2
+}

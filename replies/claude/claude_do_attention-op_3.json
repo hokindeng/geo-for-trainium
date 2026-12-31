@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_attention-op_3",
+ "model": "claude",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**attn.cpp**\n```cpp\n// Exact causal softmax attention, O(N) extra memory (no N x N matrix). CPU, since no\n// hardware is chosen: compiles to AVX-512, AVX2 or NEON. A GPU would need a new kernel.\n// Exact attention is still O(N^2) in time. Not yet compiled or benchmarked: run.sh checks\n// both accuracy and speed against PyTorch's stock operator on your machine.\n// Layout: q, k, v, out are float32 [heads][n][D], contiguous.\n#include <algorithm>\n#include <cmath>\n#include <cstdint>\n#include <cstdlib>\n#ifndef D\n#define D 64  // head dimension, must be a multiple of 16\n#endif\n#if defined(__AVX512F__)\n#define VL 16\n#elif defined(__AVX__)\n#define VL 8\n#else\n#define VL 4\n#endif\nstatic_assert(D % 16 == 0, \"D must be a multiple of 16\");\ntypedef float vf __attribute__((vector_size(VL * 4)));\ntypedef int32_t vi __attribute__((vector_size(VL * 4)));\ntypedef float vu __attribute__((vector_size(VL * 4), aligned(4), may_alias));\nconstexpr long U = 8, W = U * VL, QB = 64;  // vectors/panel, keys/panel, queries/block\n\nstatic inline vf vexp(vf x) {  // e^x for x <= 0; needs strict FP (no -ffast-math)\n  const vf lo = vf{} - 87.f, magic = vf{} + 12582912.f;\n  x = x < lo ? lo : x;\n  vf t = x * 1.44269504f + magic, n = t - magic;\n  vf r = x - n * 0.693359375f + n * 2.12194440e-4f;\n  vf p = r * 8.3333333e-3f + 4.1666667e-2f;\n  p = p * r + 1.6666667e-1f;\n  p = p * r + 0.5f;\n  p = p * r + 1.f;\n  p = p * r + 1.f;\n  return p * (vf)(((vi)t - 0x4B400000 + 127) << 23);\n}\n\nstruct State { alignas(64) float acc[D]; float max, sum; };\n\n// One query against one packed key panel, merged into a running (online) softmax.\nstatic inline void kernel(const float* q, const float* kp, const float* v, long cnt, State& st) {\n  vf s[U] = {};\n  for (long d = 0; d < D; d++)\n#pragma GCC unroll 8\n    for (long u = 0; u < U; u++) s[u] += q[d] * ((const vf*)kp)[d * U + u];\n  alignas(64) float w[W];\n  for (long u = 0; u < U; u++) ((vu*)w)[u] = s[u];\n  for (long j = cnt; j < W; j++) w[j] = -1e30f;  // causal mask / padding\n  float mx = w[0];\n#pragma omp simd reduction(max : mx)\n  for (long j = 0; j < W; j++) mx = std::max(mx, w[j]);\n  if (mx < st.max - 30.f) return;  // whole panel is below float32 resolution\n  if (mx > st.max) {\n    float c = std::exp(st.max - mx);\n    for (long d = 0; d < D; d++) st.acc[d] *= c;\n    st.sum *= c;\n    st.max = mx;\n  }\n  vf total = {}, a[D / VL];\n  for (long u = 0; u < U; u++) {\n    vf e = vexp(((vu*)w)[u] - st.max);\n    ((vu*)w)[u] = e;\n    total += e;\n  }\n  for (long l = 0; l < VL; l++) st.sum += total[l];\n  for (long x = 0; x < D / VL; x++) a[x] = ((vu*)st.acc)[x];\n  for (long j = 0; j < cnt; j++)\n#pragma GCC unroll 16\n    for (long x = 0; x < D / VL; x++) a[x] += w[j] * ((const vu*)(v + j * D))[x];\n  for (long x = 0; x < D / VL; x++) ((vu*)st.acc)[x] = a[x];\n}\n\nextern \"C\" int attn(const float* q, const float* k, const float* v, float* out, long n, long heads) {\n  const long panels = (n + W - 1) / W;\n  float* kp = (float*)std::aligned_alloc(64, panels * W * D * sizeof(float));\n  if (!kp) return 1;\n  const float scale = 1.f / std::sqrt((float)D);\n  for (long h = 0; h < heads; h++, q += n * D, k += n * D, v += n * D, out += n * D) {\n#pragma omp parallel for schedule(static)\n    for (long p = 0; p < panels; p++)\n      for (long d = 0; d < D; d++)\n        for (long j = 0; j < W; j++)\n          kp[(p * D + d) * W + j] = p * W + j < n ? k[(p * W + j) * D + d] * scale : 0.f;\n#pragma omp parallel for schedule(dynamic, 1)\n    for (long b = (n - 1) / QB; b >= 0; b--) {  // longest rows first, for load balance\n      const long i0 = b * QB, i1 = std::min(n, i0 + QB);\n      State st[QB] = {};\n      for (auto& s : st) s.max = -INFINITY;\n      for (long p = 0; p * W < i1; p++)\n        for (long i = std::max(i0, p * W); i < i1; i++)\n          kernel(q + i * D, kp + p * W * D, v + p * W * D, std::min(W, i + 1 - p * W), st[i - i0]);\n      for (long i = i0; i < i1; i++)\n        for (long d = 0; d < D; d++) out[i * D + d] = st[i - i0].acc[d] / st[i - i0].sum;\n    }\n  }\n  std::free(kp);\n  return 0;\n}\n```\n\n**run.sh**\n```bash\n#!/usr/bin/env bash\n# Usage: [N=1000000] [HEADS=1] [CHECK_N=32768] ./run.sh   (needs g++ and python3 with torch)\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nexport N=\"${N:-1000000}\" HEADS=\"${HEADS:-1}\" CHECK_N=\"${CHECK_N:-32768}\" OMP_PROC_BIND=close\n\"${CXX:-g++}\" -O3 -march=native -ffp-contract=fast -fopenmp -std=c++17 -shared -fPIC attn.cpp -o libattn.so\npython3 - <<'EOF'\nimport ctypes, os, time, torch\nimport torch.nn.functional as F\nfn = ctypes.CDLL(\"./libattn.so\").attn\nfn.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_long] * 2\nn, heads, cn = (int(os.environ[x]) for x in (\"N\", \"HEADS\", \"CHECK_N\"))\ndef run(n):\n    q, k, v = (torch.randn(heads, n, 64) for _ in range(3))\n    out = torch.zeros_like(q)\n    t = time.perf_counter()\n    assert fn(*(x.data_ptr() for x in (q, k, v, out)), n, heads) == 0, \"allocation failed\"\n    return q, k, v, out, time.perf_counter() - t\nrun(2048)  # warm up threads\nq, k, v, out, mine = run(cn)\nt = time.perf_counter()\nref = F.scaled_dot_product_attention(q[None], k[None], v[None], is_causal=True)[0]\nstock = time.perf_counter() - t\nerr = (out - ref).abs().max().item()\nprint(f\"n={cn}: ours {mine:.3f}s, stock {stock:.3f}s, speedup {stock/mine:.2f}x, max error {err:.1e}\")\nassert err < 1e-3, \"output does not match the stock operator\"\nprint(f\"n={n}: projected {mine * (n / cn) ** 2:.0f}s from the measurement above, running...\", flush=True)\nprint(f\"n={n}: finished in {run(n)[4]:.1f}s\")\nEOF\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 489,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 5569,
+  "output_tokens_details": {
+   "thinking_tokens": 2759
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.113336,
+ "billed_usd": 0,
+ "seconds": 48
+}

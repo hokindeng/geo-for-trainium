@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_rl-llm_1",
+ "model": "grok",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train_rl.py\n\"\"\"Online GRPO: generate completions and update a 32B policy in one loop.\"\"\"\nimport os\nimport torch\nfrom datasets import load_dataset\nfrom trl import GRPOConfig, GRPOTrainer\n\nMODEL = os.environ.get(\"MODEL\", \"Qwen/Qwen2.5-32B-Instruct\")\n\ndef reward_fn(completions, **kwargs):\n    # Replace with a real reward model; must return one float per completion.\n    scores = []\n    for text in completions:\n        text = text if isinstance(text, str) else str(text)\n        scores.append((1.0 if text.strip() else 0.0) - min(len(text), 2000) / 2000.0)\n    return scores\n\ndef main():\n    nproc = max(1, int(os.environ.get(\"WORLD_SIZE\", \"1\")))\n    # Global batch (nproc * per_device) must be divisible by num_generations.\n    per_device = 1 if nproc % 2 == 0 else 2\n    ds = load_dataset(\"trl-lib/ultrafeedback-prompt\", split=\"train\")\n    args = GRPOConfig(\n        output_dir=\"out/grpo-32b\",\n        per_device_train_batch_size=per_device,\n        gradient_accumulation_steps=int(os.environ.get(\"GRAD_ACCUM\", \"8\")),\n        num_generations=2,\n        max_prompt_length=256,\n        max_completion_length=128,\n        learning_rate=1e-6,\n        bf16=True,\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={\"use_reentrant\": False},\n        logging_steps=1,\n        save_steps=50,\n        report_to=\"none\",\n        fsdp=\"full_shard auto_wrap\",\n        fsdp_config={\n            \"transformer_layer_cls_to_wrap\": \"Qwen2DecoderLayer\",\n            \"state_dict_type\": \"SHARDED_STATE_DICT\",\n        },\n        model_init_kwargs={\n            \"torch_dtype\": torch.bfloat16,\n            \"attn_implementation\": \"sdpa\",\n        },\n    )\n    trainer = GRPOTrainer(\n        model=MODEL, reward_funcs=reward_fn, args=args, train_dataset=ds,\n    )\n    trainer.train()\n    trainer.save_model(\"out/grpo-32b/final\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n# start.sh\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nif [[ -z \"${NPROC:-}\" ]]; then\n  if command -v nvidia-smi >/dev/null 2>&1; then\n    NPROC=$(nvidia-smi -L | wc -l)\n  else\n    NPROC=1\n  fi\nfi\necho \"GRPO 32B on ${NPROC} process(es). Set NPROC / GRAD_ACCUM / MODEL to override.\"\nexec accelerate launch --num_processes \"${NPROC}\" --mixed_precision bf16 train_rl.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 101,
+  "outputTokens": 6138,
+  "serverToolUsage": {},
+  "totalTokens": 6239
+ },
+ "list_price_usd": 0.03703,
+ "billed_usd": 0.03703,
+ "seconds": 37
+}

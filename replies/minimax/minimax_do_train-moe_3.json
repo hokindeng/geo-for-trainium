@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-moe_3",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# main.py\nimport torch\nimport torch.nn as nn\nimport torch.distributed as dist\nfrom torch.utils.data import DataLoader, DistributedSampler\nimport deepspeed\nimport json\n\nclass MoELLM(nn.Module):\n    def __init__(self, vocab: int, hidden: int, nlayer: int, n_expert: int = 8):\n        super().__init__()\n        self.emb = nn.Embedding(vocab, hidden)\n        self.blocks = nn.ModuleList([MoEBlock(hidden, n_expert) for _ in range(nlayer)])\n        self.lm_head = nn.Linear(hidden, vocab, bias=False)\n\n    def forward(self, ids):\n        x = self.emb(ids)\n        for b in self.blocks:\n            x = b(x)\n        return self.lm_head(x)\n\nclass MoEBlock(nn.Module):\n    def __init__(self, hidden: int, n_expert: int):\n        super().__init__()\n        self.attn = nn.MultiheadAttention(hidden, 8, batch_first=True)\n        self.experts = nn.ModuleList([nn.Linear(hidden, hidden) for _ in range(n_expert)])\n        self.gate = nn.Linear(hidden, n_expert)\n        self.norm = nn.LayerNorm(hidden)\n\n    def forward(self, x):\n        a, _ = self.attn(x, x, x)\n        x = self.norm(x + a)\n        g = torch.softmax(self.gate(x), -1)\n        out = torch.stack([e(x) for e in self.experts], -1)\n        moe = (out * g.unsqueeze(-2)).sum(-1)\n        x = self.norm(x + moe)\n        return x\n\ndef train():\n    ds_config = {\n        \"train_batch_size\": \"auto\",\n        \"train_micro_batch_size_per_gpu\": \"auto\",\n        \"gradient_accumulation_steps\": \"auto\",\n        \"zero_optimization\": {\"stage\": 3},\n        \"fp16\": {\"enabled\": True},\n    }\n    model = MoELLM(vocab=50432, hidden=1280, nlayer=2, n_expert=8)\n    engine, opt, _, _ = deepspeed.initialize(model=model, config=ds_config)\n\n    # dummy dataset \u2013 replace with real data\n    dataset = torch.utils.data.TensorDataset(torch.randint(0, 50432, (2000, 128)))\n    sampler = DistributedSampler(dataset, num_replicas=dist.get_world_size(), rank=dist.get_rank())\n    loader = DataLoader(dataset, batch_size=2, sampler=sampler)\n\n    for epoch in range(3):\n        sampler.set_epoch(epoch)\n        for batch in loader:\n            ids = batch[0].to(engine.device)\n            out = engine(ids)\n            loss = nn.functional.cross_entropy(out.view(-1, 50432), ids.view(-1))\n            engine.backward(loss)\n            engine.step()\n\nif __name__ == \"__main__\":\n    train()\n```\n\n```bash\n#!/bin/bash\n#SBATCH --job-name=200b_moe\n#SBATCH --nodes=16\n#SBATCH --ntasks-per-node=8\n#SBATCH --gres=gpu:8\n#SBATCH --time=24:00:00\n\n# Example launch: 2 nodes, 8 GPUs each \u2013 adjust --num_nodes/--num_gpus as needed\ndeepspeed --num_nodes=2 --num_gpus=8 main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 4043,
+  "serverToolUsage": {},
+  "totalTokens": 4118
+ },
+ "list_price_usd": 0.004874099999999999,
+ "billed_usd": 0.004874099999999999,
+ "seconds": 30
+}

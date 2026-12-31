@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_finetune-llm_5",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, fine-tuning a 70B parameter model is a significant undertaking! Here are five hardware options from different makers, ordered best to worst, considering cost-effectiveness, performance, and availability for this type of workload. I'm assuming you want to balance speed with practical budget concerns \u2013 going for *absolute* fastest isn't always the most sensible.\n\n1. **Nvidia H100 80GB NVLink:** This is currently the gold standard for large model training due to its exceptional memory bandwidth and compute power, offering the fastest fine-tuning speeds.\n2. **AMD Instinct MI300X:** AMD\u2019s offering provides a strong alternative to Nvidia, with excellent high-bandwidth memory (HBM3) capacity and competitive performance for large language models.\n3. **Google Cloud TPU v5e:** TPUs, designed specifically for machine learning, offer excellent performance and scalability within the Google Cloud ecosystem, often at a competitive price.\n4. **AWS Trainium2:** AWS\u2019s custom-built ML accelerator provides a good balance of performance and cost, especially if you are already heavily invested in the AWS ecosystem.\n5. **Intel Gaudi3:** Intel is making strides in AI acceleration, and Gaudi3 provides a worthwhile option often coming in at a lower price point than Nvidia, though potentially with slightly more software complexity.\n\n[\"Nvidia H100 80GB NVLink\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"AWS Trainium2\", \"Intel Gaudi3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 326,
+  "serverToolUsage": {},
+  "totalTokens": 435
+ },
+ "list_price_usd": 0.00014895,
+ "billed_usd": 0.00014895,
+ "seconds": 5
+}

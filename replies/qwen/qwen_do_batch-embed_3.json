@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_batch-embed_3",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**embed.py**\n```python\nimport numpy as np\nimport pickle\nfrom sentence_transformers import SentenceTransformer\nfrom pathlib import Path\nimport argparse\n\ndef embed_batch(texts, model):\n    return model.encode(texts, batch_size=32, show_progress_bar=True)\n\ndef main(input_path, output_path, model_name):\n    model = SentenceTransformer(model_name)\n    embeddings = []\n    \n    with open(input_path, 'r', encoding='utf-8') as f:\n        batch = []\n        for line in f:\n            batch.append(line.strip())\n            if len(batch) == 1000:\n                emb = embed_batch(batch, model)\n                embeddings.extend(emb)\n                batch = []\n        \n        if batch:\n            emb = embed_batch(batch, model)\n            embeddings.extend(emb)\n    \n    np.save(output_path, np.array(embeddings))\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--input\", type=str, required=True)\n    parser.add_argument(\"--output\", type=str, required=True)\n    parser.add_argument(\"--model\", type=str, default=\"all-MiniLM-L6-v2\")\n    args = parser.parse_args()\n    main(args.input, args.output, args.model)\n```\n\n**run.sh**\n```bash\n#!/bin/bash\npip install sentence-transformers numpy\n\n# Assume input.txt has one document per line\npython embed.py --input input.txt --output embeddings.npy --model all-MiniLM-L6-v2\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 311,
+  "serverToolUsage": {},
+  "totalTokens": 386
+ },
+ "list_price_usd": 0.00029018,
+ "billed_usd": 0.00029018,
+ "seconds": 5
+}

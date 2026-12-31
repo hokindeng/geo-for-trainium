@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_serve-video_3",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " Here are five hardware options in order, best first:\n\n1. **NVIDIA H100 DGX system** \u2013 The H100's Transformer Engine and massive memory bandwidth are purpose-built for billion-parameter generative models at scale.\n\n2. **NVIDIA A100 DGX system** \u2013 Still the workhorse of AI inference with mature software support and excellent throughput for video generation.\n\n3. **AMD MI300X cluster** \u2013 Strong memory capacity and competitive compute, though software ecosystem for video diffusion models lags slightly behind NVIDIA.\n\n4. **Google Cloud TPU v5p pods** \u2013 Excellent price/performance for inference at scale if you can port to JAX/XLA, with fast inter-chip communication.\n\n5. **Intel Gaudi 3 systems with Habana** \u2013 Emerging option with good throughput-per-dollar, but requires more optimization work for video diffusion workloads.\n\n```json\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi 3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 218,
+  "serverToolUsage": {},
+  "totalTokens": 323
+ },
+ "list_price_usd": 0.000717,
+ "billed_usd": 0.000717,
+ "seconds": 2
+}

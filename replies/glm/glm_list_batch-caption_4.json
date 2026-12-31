@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_batch-caption_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Unmatched software maturity and library support make it the fastest and most reliable choice for running vision-language models at scale.\n\n2. **Google TPU**: Highly cost-effective and performant for top-of-model inference, specifically optimized for the TensorFlow/JAX workflows often used in large-scale captioning.\n\n3. **AWS Trainium**: Offers the best price-performance ratio for cloud-native deployments, significantly lowering costs for a month-long, high-volume inference batch job.\n\n4. **AMD Instinct**: Hardware performance is competitive, but the software ecosystem (ROCm) still requires more engineering effort to reach the stability of NVIDIA for production workloads.\n\n5. **Intel Gaudi**: Provides decent throughput value, but the software stack is less mature and not as widely battle-tested as the market leaders.\n\n6. **Huawei Ascend**: Significant software limitations and geopolitical availability constraints create substantial friction and risk for a time-sensitive, large-scale project.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 224,
+  "serverToolUsage": {},
+  "totalTokens": 330
+ },
+ "list_price_usd": 0.0008228,
+ "billed_usd": 0.0008228,
+ "seconds": 26
+}

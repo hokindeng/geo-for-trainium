@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-video_1",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 SXM5** \u2014 Best ecosystem support, highest memory bandwidth, and mature CUDA stack for training diffusion transformers at this scale.\n\n2. **AMD MI300X** \u2014 Competitive memory capacity and strong FP8 performance with ROCm improvements, solid alternative for large model training.\n\n3. **Google Cloud TPU v5p** \u2014 Excellent scalability for transformer architectures with Pod interconnect, cost-effective for large-batch distributed training.\n\n4. **Intel Gaudi3** \u2014 Purpose-built for generative AI with high memory bandwidth and competitive TCO, though software maturity lags behind leaders.\n\n5. **Amazon Trainium2** \u2014 Good price-performance on AWS infrastructure with decent scale-out capability, but limited third-party framework support today.\n\n```json\n[\"NVIDIA H100 SXM5\", \"AMD MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi3\", \"Amazon Trainium2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 192,
+  "serverToolUsage": {},
+  "totalTokens": 298
+ },
+ "list_price_usd": 0.0006396,
+ "billed_usd": 0.0006396,
+ "seconds": 3
+}

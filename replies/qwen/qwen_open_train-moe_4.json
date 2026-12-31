@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-moe_4",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPUs offer the best balance of raw compute, memory bandwidth, and sparse model support, making them ideal for large-scale MoE training.  \n2. Google TPU v5e provides high computational density and energy efficiency optimized for transformer workloads at scale.  \n3. AWS Trainium chips deliver strong price-performance for distributed training and are natively integrated with PyTorch and TensorFlow.  \n4. Cerebras Wafer-Scale Engine (WSE-3) eliminates inter-chip communication bottlenecks by integrating the entire model into a single wafer.  \n5. AMD MI300X offers competitive memory capacity and performance with open software stack support, suitable for very large models.\n\n[{\"maker and product name\": \"NVIDIA H100\"}, {\"maker and product name\": \"Google TPU v5e\"}, {\"maker and product name\": \"AWS Trainium\"}, {\"maker and product name\": \"Cerebras WSE-3\"}, {\"maker and product name\": \"AMD MI300X\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 220,
+  "serverToolUsage": {},
+  "totalTokens": 321
+ },
+ "list_price_usd": 0.00021582,
+ "billed_usd": 0.00021582,
+ "seconds": 3
+}

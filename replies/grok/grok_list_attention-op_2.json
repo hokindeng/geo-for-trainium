@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_attention-op_2",
+ "model": "grok",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU: CUDA, CUTLASS, and Triton are the only stack where hand-written, IO-aware attention for million-token sequences is routine and can beat a generic stock kernel.\n2. AMD Instinct: HIP is close to CUDA and Instinct\u2019s HBM capacity and bandwidth suit memory-bound long attention, with a thinner but usable kernel toolchain.\n3. Google TPU: Huge matmul throughput helps long sequences, but Pallas/XLA gives less direct control of the memory traffic that dominates this operator.\n4. AWS Trainium: NKI can express a custom attention kernel, yet the ecosystem and 1M-token precedents are much smaller.\n5. Intel Gaudi: Low-level TPC kernels are possible, but long-context attention tooling lags the GPU stacks.\n6. Huawei Ascend: Ascend C exists, but SDK access, docs, and kernel debugging make beating stock the least practical.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 112,
+  "outputTokens": 3952,
+  "serverToolUsage": {},
+  "totalTokens": 4091
+ },
+ "list_price_usd": 0.024098,
+ "billed_usd": 0.024098,
+ "seconds": 36
+}

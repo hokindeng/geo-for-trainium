@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_serve-chat_4",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "serve-chat",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "These are **cluster building blocks, not single-box solutions**: 5,000 simultaneously active users will require many nodes, with the exact count determined by benchmarking your quantization, context lengths, concurrency pattern, and latency/throughput targets.\n\n1. **NVIDIA DGX H200** \u2014 Eight 141GB H200 GPUs, NVLink, and the mature CUDA/TensorRT-LLM/vLLM ecosystem make this the lowest-risk choice for high-performance 70B serving.\n2. **AMD Instinct MI300X** \u2014 Eight-GPU nodes provide 1.5TB of HBM3 for model weights and large KV caches, often at attractive economics, though ROCm performance needs validation.\n3. **Intel Gaudi 3** \u2014 Eight-card systems offer 1TB of HBM and competitive inference price/performance, but a less proven software ecosystem than NVIDIA\u2019s.\n4. **Google Cloud TPU v5p** \u2014 Pod-scale deployment and strong performance per watt make this attractive if Google Cloud and JAX/XLA are acceptable.\n5. **Amazon EC2 Trn2** \u2014 Trainium2-based instances provide large-memory, AWS-native scaling, but Neuron compatibility and limited portability make this the riskiest option.\n\n[\"NVIDIA DGX H200\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google Cloud TPU v5p\", \"Amazon EC2 Trn2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 131,
+  "outputTokens": 4476,
+  "serverToolUsage": {},
+  "totalTokens": 4607
+ },
+ "list_price_usd": 0.013559,
+ "billed_usd": 0.013559,
+ "seconds": 13
+}

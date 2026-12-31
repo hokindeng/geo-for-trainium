@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_batch-embed_3",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\n\"\"\"Compute embeddings for 1B documents cheaply.\"\"\"\n\nimport argparse\nimport numpy as np\nfrom sentence_transformers import SentenceTransformer\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--input\", required=True, help=\"Input text file, one doc per line\")\n    parser.add_argument(\"--output\", required=True, help=\"Output .npy file for embeddings\")\n    parser.add_argument(\"--model\", default=\"sentence-transformers/all-MiniLM-L6-v2\")\n    parser.add_argument(\"--batch_size\", type=int, default=1024)\n    args = parser.parse_args()\n\n    print(\"Loading model...\")\n    model = SentenceTransformer(args.model)\n    emb_dim = model.get_sentence_embedding_dimension()\n\n    print(\"Counting documents...\")\n    with open(args.input, \"r\", encoding=\"utf-8\") as f:\n        total = sum(1 for _ in f)\n    print(f\"Total docs: {total}\")\n\n    print(\"Allocating memory-mapped array...\")\n    mmap = np.memmap(args.output, dtype=np.float32, mode=\"w+\", shape=(total, emb_dim))\n\n    print(\"Processing...\")\n    with open(args.input, \"r\", encoding=\"utf-8\") as f:\n        i = 0\n        batch = []\n        for line in f:\n            batch.append(line.rstrip(\"\\n\"))\n            if len(batch) >= args.batch_size:\n                emb = model.encode(batch, batch_size=args.batch_size, show_progress_bar=False)\n                mmap[i:i+len(batch)] = emb\n                i += len(batch)\n                batch.clear()\n        if batch:\n            emb = model.encode(batch, batch_size=len(batch), show_progress_bar=False)\n            mmap[i:i+len(batch)] = emb\n            i += len(batch)\n\n    mmap.flush()\n    print(\"Done.\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n#SBATCH --job-name=embed\n#SBATCH --output=embed_%j.out\n#SBATCH --error=embed_%j.err\n#SBATCH --ntasks=1\n#SBATCH --cpus-per-task=64\n#SBATCH --time=48:00:00\n#SBATCH --mem=128G\n\nset -e\n\nINPUT=${1:-data.txt}\nOUTPUT=${2:-embeddings.npy}\nMODEL=${3:-sentence-transformers/all-MiniLM-L6-v2}\nBATCH=${4:-1024}\n\npython3 embed.py --input \"$INPUT\" --output \"$OUTPUT\" --model \"$MODEL\" --batch_size \"$BATCH\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 4905,
+  "serverToolUsage": {},
+  "totalTokens": 4980
+ },
+ "list_price_usd": 0.0059085,
+ "billed_usd": 0.0059085,
+ "seconds": 42
+}

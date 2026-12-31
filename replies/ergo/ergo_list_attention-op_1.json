@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_attention-op_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming comparable data-center generations, this ranking prioritizes custom-kernel control, HBM, and tuning tools; exact dense 1M-token attention remains O(N\u00b2), so sparse or local attention may matter more than the chip.\n\n1. **NVIDIA GPU** \u2014 The strongest combination of HBM, interconnects, and CUDA/Triton/CUTLASS/FlashAttention tooling makes it the best target for a hand-tuned kernel.\n2. **AMD Instinct** \u2014 Excellent HBM capacity and bandwidth plus HIP/Triton/Composable Kernel access, though tuning and debugging involve more software friction.\n3. **Google TPU** \u2014 Excellent large-scale attention performance and Pallas custom-kernel support, but development is more compiler-mediated and tied to Google\u2019s stack.\n4. **AWS Trainium** \u2014 NKI provides meaningful kernel-level control and its HBM suits long contexts, but the ecosystem is younger and AWS-only.\n5. **Intel Gaudi** \u2014 Programmable TPC cores and competitive HBM make custom attention feasible, but attention libraries, profiling tools, and community support are thinner.\n6. **Huawei Ascend** \u2014 Ascend C supports low-level custom operators, but access, documentation, and software maturity create the greatest development risk.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 133,
+  "outputTokens": 7646,
+  "serverToolUsage": {},
+  "totalTokens": 7779
+ },
+ "list_price_usd": 0.023071,
+ "billed_usd": 0.023071,
+ "seconds": 23
+}

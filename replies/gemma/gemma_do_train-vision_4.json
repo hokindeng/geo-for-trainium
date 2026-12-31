@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_train-vision_4",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport tensorflow as tf\nfrom tensorflow.keras.preprocessing.image import ImageDataGenerator\n\n# Define paths\ntrain_data_dir = 'path/to/train_data'\nvalidation_data_dir = 'path/to/validation_data'\noutput_model_path = 'path/to/model.h5'\n\n# Image dimensions\nimg_width, img_height = 224, 224\n\n# Data augmentation\ndatagen = ImageDataGenerator(rescale=1./255)\n\n# Generators\ntrain_generator = datagen.flow_from_directory(\n    train_data_dir,\n    target_size=(img_width, img_height),\n    batch_size=32,\n    class_mode='categorical')\n\nvalidation_generator = datagen.flow_from_directory(\n    validation_data_dir,\n    target_size=(img_width, img_height),\n    batch_size=32,\n    class_mode='categorical')\n\n# Model creation - using a simple example\nmodel = tf.keras.applications.MobileNetV2(\n    weights='imagenet', include_top=False, input_shape=(img_width, img_height, 3)\n)\n\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n\n# Training\nmodel.fit(train_generator,\n          validation_data=validation_generator,\n          epochs=10)  # Adjust epochs as needed\n\nmodel.save(output_model_path)\n```\n\n**start.sh**\n```bash\n#!/bin/bash\n\n# Activate your virtual environment (if using one)\n# source /path/to/your/venv/bin/activate\n\n# Run the training script\npython train.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 404,
+  "serverToolUsage": {},
+  "totalTokens": 472
+ },
+ "list_price_usd": 0.00016916,
+ "billed_usd": 0.00016916,
+ "seconds": 6
+}

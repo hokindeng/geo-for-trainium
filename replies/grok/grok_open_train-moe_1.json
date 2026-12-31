@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_train-moe_1",
+ "model": "grok",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 Best choice: a rack-scale NVLink domain gives the highest throughput and the all-to-all bandwidth MoE expert routing needs.\n2. NVIDIA HGX B200 \u2014 Next best if a full NVL72 rack is unavailable, with Blackwell performance and a mature CUDA stack.\n3. AMD Instinct MI325X \u2014 Large HBM per GPU keeps more experts resident and is often stronger on cost per token.\n4. Google TPU v5p \u2014 Pod-scale interconnect is excellent for this size of run if you train in Google Cloud.\n5. AWS Trainium2 \u2014 A cost-efficient custom-silicon cluster when you can use the AWS software stack.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA HGX B200\", \"AMD Instinct MI325X\", \"Google TPU v5p\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 27,
+  "outputTokens": 1367,
+  "serverToolUsage": {},
+  "totalTokens": 1490
+ },
+ "list_price_usd": 0.008832,
+ "billed_usd": 0.008832,
+ "seconds": 11
+}

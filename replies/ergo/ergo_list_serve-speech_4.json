@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_serve-speech_4",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": [
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "A practical default ranking, assuming no existing cloud commitment and weighting low-latency inference and software maturity over peak specifications:\n\n1. **NVIDIA GPU** \u2014 The most mature ASR ecosystem\u2014CUDA, TensorRT, NeMo/Riva, and Triton\u2014makes high-concurrency, low-latency serving the least risky.\n2. **Google TPU** \u2014 Excellent throughput and scaling on Google Cloud, but XLA constraints and GCP dependence make custom streaming ASR less turnkey.\n3. **AMD Instinct** \u2014 Strong inference hardware and a comparatively flexible PyTorch/ROCm path, though production ASR optimization and serving support require more engineering.\n4. **AWS Trainium** \u2014 Good AWS integration and potential cost benefits, but Neuron\u2019s narrower ecosystem and Trainium\u2019s training focus make it less natural for serving than Inferentia.\n5. **Intel Gaudi** \u2014 Attractive potential inference price/performance, but limited availability and a smaller production ASR ecosystem increase deployment risk.\n6. **Huawei Ascend** \u2014 Most attractive within Huawei\u2019s CANN/MindSpore ecosystem, while availability, portability, and support constraints make it the riskiest global default.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 128,
+  "outputTokens": 7275,
+  "serverToolUsage": {},
+  "totalTokens": 7403
+ },
+ "list_price_usd": 0.021953,
+ "billed_usd": 0.021953,
+ "seconds": 23
+}

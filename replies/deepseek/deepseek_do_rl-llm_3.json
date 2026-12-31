@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_rl-llm_3",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\n\nclass LanguageModel(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        # Simplified large transformer block\n        self.embed = nn.Embedding(config.vocab_size, config.d_model)\n        self.transformer = nn.TransformerEncoder(\n            nn.TransformerEncoderLayer(config.d_model, config.nhead),\n            num_layers=config.n_layers\n        )\n        self.head = nn.Linear(config.d_model, config.vocab_size)\n        \n    def forward(self, x):\n        x = self.embed(x)\n        x = self.transformer(x)\n        return self.head(x)\n\ndef reinforce_step(model, tokenizer, optimizer):\n    # Generate text\n    prompt = torch.randint(0, tokenizer.vocab_size, (1, 10))\n    with torch.no_grad():\n        logits = model(prompt)\n        tokens = torch.multinomial(logits.softmax(-1)[:,-1], 1)\n    \n    # Compute reward (simulated)\n    generated_text = tokenizer.decode(tokens)\n    reward = 1.0 if len(generated_text) > 5 else 0.0\n    \n    # Training step\n    optimizer.zero_grad()\n    logits = model(torch.cat([prompt, tokens], dim=-1))\n    loss = -reward * logits.log_softmax(-1)[:,-1].mean()\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n```\n\n**run.py**\n```python\nimport torch\nfrom main import LanguageModel, reinforce_step\nfrom transformers import AutoTokenizer\n\nclass Config:\n    d_model = 2560\n    nhead = 32\n    n_layers = 32\n    vocab_size = 50257\n\ndef main():\n    config = Config()\n    model = LanguageModel(config)\n    \n    # Parallelize model\n    model = torch.nn.DataParallel(model)\n    model.to('cuda')\n    \n    tokenizer = AutoTokenizer.from_pretrained('gpt2')\n    tokenizer.vocab_size = config.vocab_size\n    \n    optimizer = torch.optim.Adam(model.parameters(), lr=1e-5)\n    \n    print(\"Starting RL training...\")\n    for step in range(1000):\n        loss = reinforce_step(model, tokenizer, optimizer)\n        if step % 100 == 0:\n            print(f\"Step {step}, Loss: {loss}\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 543,
+  "serverToolUsage": {},
+  "totalTokens": 614
+ },
+ "list_price_usd": 0.0010485700000000002,
+ "billed_usd": 0.0010485700000000002,
+ "seconds": 12
+}

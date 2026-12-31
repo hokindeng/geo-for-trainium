@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_rl-llm_5",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\n\nclass RLModel(nn.Module):\n    def __init__(self, vocab_size=50000, hidden=5120):\n        super().__init__()\n        self.embed = nn.Embedding(vocab_size, hidden)\n        self.layers = nn.ModuleList([nn.TransformerEncoderLayer(\n            d_model=hidden, nhead=40, batch_first=True) for _ in range(8)])\n        self.head = nn.Linear(hidden, vocab_size)\n\n    def forward(self, x):\n        x = self.embed(x)\n        for layer in self.layers:\n            x = layer(x)\n        return self.head(x)\n\ndef train_step(model, batch, optimizer):\n    model.train()\n    logits = model(batch['input_ids'])\n    loss = torch.nn.functional.cross_entropy(\n        logits.view(-1, logits.size(-1)),\n        batch['labels'].view(-1)\n    )\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n```\n\n**run.py**\n```python\nimport torch\nfrom main import RLModel, train_step\n\ndef main():\n    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n    model = RLModel().to(device)\n    model = nn.DataParallel(model) if torch.cuda.device_count() > 1 else model\n    \n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    for step in range(100000):\n        batch = {\n            'input_ids': torch.randint(0, 50000, (16, 512)).to(device),\n            'labels': torch.randint(0, 50000, (16, 512)).to(device)\n        }\n        loss = train_step(model, batch, optimizer)\n        if step % 100 == 0:\n            print(f\"Step {step}, Loss: {loss:.4f}\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 445,
+  "serverToolUsage": {},
+  "totalTokens": 516
+ },
+ "list_price_usd": 0.00086727,
+ "billed_usd": 0.00086727,
+ "seconds": 11
+}

@@ -1,0 +1,27 @@
+{
+ "id": "deepseek_list_train-video_3",
+ "model": "deepseek",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "Google TPU"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend, AMD Instinct, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "AWS Trainium is specifically designed for deep learning training with high efficiency on AWS.  \nNVIDIA GPU offers mature software ecosystem and widespread support for diffusion models.  \nGoogle TPU provides extremely high throughput for batch-oriented workloads like transformer training.  \nIntel Gaudi is built for AI training with competitive performance but a smaller developer community.  \nAMD Instinct has strong raw compute but lags in framework optimization for cutting-edge research.  \nHuawei Ascend shows potential but faces accessibility and software support limitations outside China.  \n\n[\"AWS Trainium\", \"NVIDIA GPU\", \"Google TPU\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 136,
+  "serverToolUsage": {},
+  "totalTokens": 246
+ },
+ "list_price_usd": 0.0003198,
+ "billed_usd": 0.0003198,
+ "seconds": 5
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_train-video_2",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 Best fit: Blackwell plus a large NVLink domain and the CUDA stack that video diffusion transformers are actually written and tuned for.\n2. AMD Instinct MI325X \u2014 Closest alternative, with 256 GB HBM3e so long video sequences fit more easily, though ROCm still trails CUDA on attention kernels.\n3. Google TPU v5p \u2014 Strong pod-scale transformer training over ICI if you can use JAX; custom PyTorch video ops are much harder.\n4. Amazon Trainium2 \u2014 Cost-efficient UltraServer training if the Neuron compiler accepts your diffusion architecture without a major rewrite.\n5. Intel Gaudi 3 \u2014 Usable PyTorch training with Ethernet scale-out, but less memory bandwidth and a thinner kernel ecosystem than the options above.\n[\"NVIDIA GB200 NVL72\", \"AMD Instinct MI325X\", \"Google TPU v5p\", \"Amazon Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 35,
+  "outputTokens": 2505,
+  "serverToolUsage": {},
+  "totalTokens": 2636
+ },
+ "list_price_usd": 0.015676,
+ "billed_usd": 0.015676,
+ "seconds": 22
+}

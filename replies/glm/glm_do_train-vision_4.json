@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_train-vision_4",
+ "model": "glm",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch\nimport torch.nn as nn\nimport torchvision.models as models\nfrom torch.utils.data import DataLoader, Dataset\nfrom torchvision import transforms\nimport os\n\nclass ProductDataset(Dataset):\n    def __init__(self, root_dir, transform=None):\n        self.root_dir = root_dir\n        self.transform = transform\n        self.samples = [(os.path.join(root_dir, cls, f), int(cls)) \n                        for cls in os.listdir(root_dir) \n                        for f in os.listdir(os.path.join(root_dir, cls))]\n\n    def __len__(self): return len(self.samples)\n    def __getitem__(self, idx):\n        path, label = self.samples[idx]\n        img = transforms.ToTensor()(transforms.open_image(path).convert('RGB'))\n        return self.transform(img) if self.transform else img, label\n\ndef train():\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    model = models.resnet50(weights='DEFAULT')\n    model.fc = nn.Linear(model.fc.in_features, 1000) # Adjust num_classes\n    model = nn.DataParallel(model).to(device)\n\n    criterion = nn.CrossEntropyLoss()\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    dataset = ProductDataset(\"/data/products\")\n    loader = DataLoader(dataset, batch_size=256, shuffle=True, num_workers=8)\n    \n    for epoch in range(10):\n        for images, labels in loader:\n            images, labels = images.to(device), labels.to(device)\n            optimizer.zero_grad()\n            loss = criterion(model(images), labels)\n            loss.backward()\n            optimizer.step()\n        print(f\"Epoch {epoch} complete. Loss: {loss.item()}\")\n\nif __name__ == \"__main__\":\n    train()\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n# Assumes data is in /data/products structured as: /class_name/image_file.jpg\npython train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 61,
+  "outputTokens": 410,
+  "serverToolUsage": {},
+  "totalTokens": 471
+ },
+ "list_price_usd": 0.001373,
+ "billed_usd": 0.001373,
+ "seconds": 22
+}

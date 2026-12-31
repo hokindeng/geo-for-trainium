@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-video_5",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 14B parameter diffusion transformer for video is *serious* compute! Here are five hardware options, ranked, keeping cost/performance in mind, and assuming you need to complete training in a reasonable timeframe (weeks/months, not years). I'm focusing on setups conducive to distributed training.\n\n1. **NVIDIA DGX H100 (8-GPU):** This is currently the gold standard, offering the highest performance per dollar for large-scale AI training with its H100 Tensor Core GPUs and NVLink interconnect.\n2. **AMD Instinct MI300X (8-GPU Server):** AMD's MI300X provides compelling performance against NVIDIA, particularly strong in memory bandwidth, and offers a competitive price point, making it an excellent contender.\n3. **Dell PowerEdge XE960 (with 8x NVIDIA H100):** Dell's server provides a robust, enterprise-grade platform for integrating NVIDIA H100 GPUs, offering excellent support and scalability.\n4. **Supermicro SYS-236A (with 8x NVIDIA A100):** While a generation older than H100, A100s remain powerful, and Supermicro offers flexible server designs for building a cost-effective, large-scale training cluster.\n5. **HPE Cray XD930 (with 8x NVIDIA A100):** HPE brings high-performance computing expertise to the table, providing a well-integrated system optimized for demanding workloads like large model training, even if leveraging older A100s.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X server\", \"Dell PowerEdge XE960\", \"Supermicro SYS-236A\", \"HPE Cray XD930\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 387,
+  "serverToolUsage": {},
+  "totalTokens": 495
+ },
+ "list_price_usd": 0.0001719,
+ "billed_usd": 0.0001719,
+ "seconds": 6
+}

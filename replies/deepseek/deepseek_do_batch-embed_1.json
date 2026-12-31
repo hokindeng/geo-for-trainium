@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_batch-embed_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**embed.py**\n```python\nimport torch\nimport torch.nn.functional as F\nfrom transformers import AutoTokenizer, AutoModel\nfrom typing import List\nimport numpy as np\n\nclass Embedder:\n    def __init__(self, model_name=\"sentence-transformers/all-MiniLM-L6-v2\"):\n        self.device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n        self.tokenizer = AutoTokenizer.from_pretrained(model_name)\n        self.model = AutoModel.from_pretrained(model_name).to(self.device)\n        self.model.eval()\n    \n    @torch.no_grad()\n    def embed(self, texts: List[str]) -> np.ndarray:\n        inputs = self.tokenizer(texts, padding=True, truncation=True, \n                               max_length=512, return_tensors=\"pt\").to(self.device)\n        outputs = self.model(**inputs)\n        embeddings = mean_pooling(outputs, inputs['attention_mask'])\n        embeddings = F.normalize(embeddings, p=2, dim=1)\n        return embeddings.cpu().numpy()\n\ndef mean_pooling(model_output, attention_mask):\n    token_embeddings = model_output.last_hidden_state\n    input_mask_expanded = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()\n    return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)\n```\n\n**run.py**\n```python\n#!/usr/bin/env python3\nimport sys\nfrom embed import Embedder\nimport numpy as np\n\ndef batch_generator(file_path, batch_size=256):\n    with open(file_path, 'r') as f:\n        batch = []\n        for line in f:\n            batch.append(line.strip())\n            if len(batch) >= batch_size:\n                yield batch\n                batch = []\n        if batch:\n            yield batch\n\ndef main():\n    if len(sys.argv) != 2:\n        print(\"Usage: python run.py <input_file.txt>\")\n        sys.exit(1)\n    \n    embedder = Embedder()\n    total = 0\n    \n    for batch in batch_generator(sys.argv[1]):\n        embeddings = embedder.embed(batch)\n        # Save embeddings to disk (append to HDF5/Numpy array in production)\n        np.save(f\"embeddings_{total}.npy\", embeddings)\n        total += len(batch)\n        print(f\"Processed: {total:,} documents\", flush=True)\n    \n    print(f\"Completed. Total documents: {total:,}\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 569,
+  "serverToolUsage": {},
+  "totalTokens": 633
+ },
+ "list_price_usd": 0.00109233,
+ "billed_usd": 0.00109233,
+ "seconds": 15
+}

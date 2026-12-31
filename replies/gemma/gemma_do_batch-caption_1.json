@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_batch-caption_1",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**captioner.py:**\n\n```python\nimport torch\nfrom transformers import pipeline\n\ndef caption_clip(clip_path, model_name=\"Salesforce/blip-image-captioning-base\"):\n    \"\"\"Captions a video clip using a pre-trained vision-language model.\"\"\"\n    image_to_text = pipeline(\"image-to-text\", model=model_name)\n    try:\n        caption = image_to_text(clip_path)[0]['generated_text']\n        return caption\n    except Exception as e:\n        print(f\"Error captioning {clip_path}: {e}\")\n        return \"Error: Could not caption.\"\n\nif __name__ == \"__main__\":\n    import sys\n    clip_path = sys.argv[1]\n    caption = caption_clip(clip_path)\n    print(f\"Caption: {caption}\")\n```\n\n**start_captioning.sh:**\n\n```bash\n#!/bin/bash\n\n# Example: Process clips in a directory\nfor clip in /path/to/clips/*.mp4; do\n  python captioner.py \"$clip\" > \"${clip}.caption\" &\ndone\n\nwait # Wait for all background processes to finish\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 74,
+  "outputTokens": 270,
+  "serverToolUsage": {},
+  "totalTokens": 344
+ },
+ "list_price_usd": 0.00011962,
+ "billed_usd": 0.00011962,
+ "seconds": 4
+}

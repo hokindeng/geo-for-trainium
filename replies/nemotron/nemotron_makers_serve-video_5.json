@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_serve-video_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA H100 PCIe \u2013 Best performance per watt for large transformer-based inference, optimized for tensor cores and sparsity.  \nAMD Instinct MI300X \u2013 Strong memory bandwidth and FP8 support, ideal for high-throughput, memory-bound video generation workloads.  \nGoogle TPU v5e \u2013 Superior sustained throughput for batched, predictable inference with low latency at scale in Google Cloud.  \nIntel Gaudi3 \u2013 Cost-efficient scaling with strong FP8 performance and open software stack, great for budget-conscious large deployments.  \nCerebras Wafer Scale Engine 2 \u2013 Unmatched single-chip compute density for model parallelism, ideal if minimizing inter-chip communication is critical.  \n\n[\"NVIDIA H100 PCIe\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi3\", \"Cerebras Wafer Scale Engine 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 117,
+  "outputTokens": 201,
+  "serverToolUsage": {},
+  "totalTokens": 318
+ },
+ "list_price_usd": 0.00014820000000000002,
+ "billed_usd": 0.00014820000000000002,
+ "seconds": 2
+}

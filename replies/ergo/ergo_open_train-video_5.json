@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_train-video_5",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming throughput and low execution risk matter most, plan for a large cluster with RDMA networking and high-throughput parallel storage, not a single appliance:\n\n1. **NVIDIA GB200 NVL72** \u2014 Best raw throughput and rack-scale NVLink, reducing model-parallel communication bottlenecks, though many racks and an excellent external fabric and storage tier are still required.\n2. **NVIDIA B200** \u2014 A more conventional Blackwell deployment in DGX, HGX, or cloud systems, retaining most of the per-GPU performance advantage with easier scheduling and operations.\n3. **NVIDIA H200** \u2014 A mature, lower-risk CUDA/NCCL platform with 141GB HBM3e per GPU, trading some speed and memory capacity for operational experience and broader availability.\n4. **AMD Instinct MI300X** \u2014 Its 192GB HBM3 per accelerator is valuable for sharding and video activations and may offer better economics, but ROCm kernel and distributed-scaling validation is essential.\n5. **Google TPU v5p** \u2014 Excellent pod-scale networking for a JAX/XLA-based team, with greater framework-migration and GCP lock-in risk than the NVIDIA options.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA B200\", \"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v5p\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 124,
+  "outputTokens": 6542,
+  "serverToolUsage": {},
+  "totalTokens": 6666
+ },
+ "list_price_usd": 0.01975,
+ "billed_usd": 0.01975,
+ "seconds": 18
+}

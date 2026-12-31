@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_finetune-llm_3",
+ "model": "claude",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "This ranking weighs ease of fine-tuning an open 70B model, tooling maturity, memory and availability. It assumes you have no existing cloud commitment.\n\n1. **NVIDIA GPU**: Nearly every open fine-tuning tool (PyTorch, Hugging Face, Axolotl, QLoRA) works here first, and you can rent it almost anywhere.\n2. **AMD Instinct**: Its large memory per card suits a 70B model, and PyTorch support through ROCm is good, though some libraries need extra setup.\n3. **Google TPU**: It offers excellent performance and scaling, but it works best with JAX-based tooling and is mainly tied to Google Cloud.\n4. **AWS Trainium**: It can be cost-effective if you are already on AWS, but the Neuron SDK supports fewer models and fine-tuning methods.\n5. **Intel Gaudi**: It can handle the job through Hugging Face's Optimum integration, but its ecosystem is small and its long-term roadmap is uncertain.\n6. **Huawei Ascend**: It is capable hardware, but limited availability outside China, export-control concerns and less familiar CANN-based tooling make it the hardest choice for most teams.\n\nWith 50,000 conversations, LoRA or QLoRA is a sensible starting point. It could fit on a single high-memory GPU or a small multi-GPU node, so ease of setup matters more than large-scale cluster performance. An existing AWS or Google Cloud commitment could move Trainium or TPU up the list, and being based in China could do the same for Ascend.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 559,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 763,
+  "output_tokens_details": {
+   "thinking_tokens": 176
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 559,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.01974,
+ "billed_usd": 0,
+ "seconds": 8
+}

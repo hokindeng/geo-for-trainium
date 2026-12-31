@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_pretrain-llm_2",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To pretrain a 7B-parameter model on 2 trillion tokens efficiently, you\u2019ll need high-throughput, low-latency, and high-memory-bandwidth hardware optimized for large-scale transformer training. The best options prioritize tensor core density, NVLink bandwidth, memory capacity, and software stack maturity (especially for PyTorch/TensorFlow with Megatron-LM or DeepSpeed). Here are five options, ranked best first:\n\n1. **NVIDIA H100 PCIe 80GB (or SXM)** \u2013 Best-in-class FP16/TF32 tensor performance, high memory bandwidth (2\u20133 TB/s), and NVLink 4.0 for scaling across nodes; ideal for massive-scale LLM pretraining.  \n2. **NVIDIA A100 80GB** \u2013 Still extremely capable with strong Tensor Core performance and mature software support; cost-effective alternative if H100 is unavailable, though ~2x slower than H100 for this workload.  \n3. **Google TPU v5e** \u2013 Optimized for large-scale transformer training with high bfloat16 throughput and tightly integrated JAX/PyTorch support; excellent for TPU-native frameworks but less flexible than GPUs for custom ops.  \n4. **AMD Instinct MI300X** \u2013 Massive 192GB HBM3 memory per GPU enables larger batch sizes; strong FP16/BF16 performance and open ROCm stack, though software maturity lags slightly behind NVIDIA for LLMs.  \n5. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Unprecedented on-wafer interconnect eliminates inter-chip bottlenecks; ideal for dense models like 7B, but requires custom software integration and has limited ecosystem support compared to GPUs/TPUs.  \n\n[\"NVIDIA H100 PCIe 80GB\", \"NVIDIA A100 80GB\", \"Google TPU v5e\", \"AMD Instinct MI300X\", \"Cerebras Wafer-Scale Engine 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 453,
+  "serverToolUsage": {},
+  "totalTokens": 556
+ },
+ "list_price_usd": 0.0003099,
+ "billed_usd": 0.0003099,
+ "seconds": 3
+}

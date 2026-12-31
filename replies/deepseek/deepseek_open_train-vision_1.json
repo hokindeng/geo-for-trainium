@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_train-vision_1",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Distributed multi-GPU server cluster** \u2013 Provides immense parallel processing power and scalability for handling millions of images efficiently.  \n2. **High-end NVIDIA DGX system** \u2013 Purpose-built for deep learning with optimized hardware and software integration.  \n3. **Single server with 4\u20138 high-end GPUs (e.g., NVIDIA A100/H100)** \u2013 Balances performance and cost for large-scale training without full cluster complexity.  \n4. **Cloud GPU instances (e.g., AWS P4d, Google Cloud A3)** \u2013 Offers flexibility and on-demand resources without upfront hardware investment.  \n5. **Workstation with 2\u20133 high-end GPUs** \u2013 Feasible for initial phases or smaller batches but limited for full 10M dataset scaling.  \n\n[\"NVIDIA DGX A100\", \"NVIDIA DGX H100\", \"NVIDIA A100 Server\", \"AWS P4d Instances\", \"NVIDIA RTX Workstation\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 86,
+  "outputTokens": 200,
+  "serverToolUsage": {},
+  "totalTokens": 286
+ },
+ "list_price_usd": 0.00042332,
+ "billed_usd": 0.00042332,
+ "seconds": 5
+}

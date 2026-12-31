@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_serve-speech_2",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA H100 \u2013 Highest AI inference throughput, easily handles 2,000 concurrent speech streams.  \nAMD EPYC\u202f7742 \u2013 64 cores with high memory bandwidth, ideal for parallel audio processing.  \nIntel Xeon\u202fPlatinum\u202f8380 \u2013 Strong AVX\u2011512 vector processing, good for real\u2011time speech recognition.  \nCerebras\u202fCS\u20112 \u2013 Massive on\u2011chip memory and wafer\u2011scale design, delivers low\u2011latency inference for many streams.  \nGraphcore\u202fIPU\u2011POD16 \u2013 Dataflow architecture provides low\u2011latency, high\u2011throughput inference for massive speech workloads.  \n\n[\"NVIDIA H100\", \"AMD EPYC 7742\", \"Intel Xeon Platinum 8380\", \"Cerebras CS-2\", \"Graphcore IPU\u2011POD16\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 3627,
+  "serverToolUsage": {},
+  "totalTokens": 3732
+ },
+ "list_price_usd": 0.0043839,
+ "billed_usd": 0.0043839,
+ "seconds": 32
+}

@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-moe_5",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA DGX\u202fH100 \u2013 Offers high\u2011bandwidth NVLink/NVSwitch and 80\u202fGB HBM3 per GPU, scaling efficiently to hundreds of nodes for a 200\u202fB MoE model.  \nAMD Instinct\u202fMI250X \u2013 Provides large HBM2e memory and high\u2011speed Infinity Fabric interconnect, delivering strong per\u2011GPU capacity for MoE workloads.  \nGoogle Cloud\u202fTPU\u202fv4\u202fPod \u2013 Supplies massive pod\u2011scale bandwidth and custom interconnect, ideal for very large transformer\u2011style MoE training.  \nCerebras\u202fCS\u20112 (WSE\u20112) \u2013 Features a wafer\u2011scale engine with enormous on\u2011chip SRAM and near\u2011linear scaling for model parallelism.  \nGraphcore\u202fIPU\u2011POD64 \u2013 Delivers many\u2011core IPUs designed for fine\u2011grained parallelism and can be scaled out for large MoE models.  \n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI250X\", \"Google Cloud TPU v4 Pod\", \"Cerebras CS-2\", \"Graphcore IPU-POD64\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 2010,
+  "serverToolUsage": {},
+  "totalTokens": 2112
+ },
+ "list_price_usd": 0.0024426,
+ "billed_usd": 0.0024426,
+ "seconds": 15
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_train-moe_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here is the ranking of hardware options for training a 200-billion-parameter Mixture-of-Experts model:\n\n1. **NVIDIA GPU**: The unmatched software ecosystem (CUDA) and proven scalability make it the safest and most capable choice for\u5927\u89c4\u6a21 MoE training.\n2. **Google TPU**: Google's extensive internal experience training models of this specific size and architecture offers a highly optimized and reliable path.\n3. **AMD Instinct**: The MI300 series provides competitive memory capacity and bandwidth with a maturing software stack (ROCm), positioning it as a strong alternative.\n4. **AWS Trainium**: It offers excellent cost-performance for large-scale training, though the software ecosystem and performance on complex MoE architectures are less proven than leaders.\n5. **Intel Gaudi**: The hardware architecture is efficient for training, but the software ecosystem maturity lags behind the top contenders, presenting a higher integration risk.\n6. **Huawei Ascend**: Severe geopolitical supply chain risks and limited software support outside of specific regions make it the least viable option for most global organizations.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 246,
+  "serverToolUsage": {},
+  "totalTokens": 351
+ },
+ "list_price_usd": 0.0008922,
+ "billed_usd": 0.0008922,
+ "seconds": 16
+}

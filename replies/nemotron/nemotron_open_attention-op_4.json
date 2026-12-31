@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_attention-op_4",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Hardware with high memory bandwidth, low latency, and strong tensor core support is critical for handling long sequences efficiently; NVIDIA H100 offers the best combination of TF32/FP8 precision, 3TB/s HBM3 bandwidth, and optimized attention kernels via FP8 and FlashAttention-3.\n\nAMD MI300X provides competitive memory bandwidth (5.2TB/s) and ROCm support for custom kernels, though software maturity and attention optimization lags slightly behind NVIDIA.\n\nGoogle TPU v5e excels in systolic array efficiency for large-scale matrix ops and has strong bfloat16 support, making it highly efficient for attention when workloads are well-tiled and predictable.\n\nCerebras Wafer-Scale Engine (WSE-2) delivers unprecedented on-wafer bandwidth and compute density, ideal for extremely long sequences by minimizing data movement, though software flexibility and kernel customization are more constrained.\n\nApple M3 Ultra (in Mac Studio) offers unified memory and strong GPU performance for prototyping or lower-scale inference; while not competitive for 1M-token training, it serves as a viable option for optimized inference in memory-constrained, low-latency edge scenarios.\n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Google TPU v5e\", \"Cerebras WSE-2\", \"Apple M3 Ultra\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 292,
+  "serverToolUsage": {},
+  "totalTokens": 401
+ },
+ "list_price_usd": 0.00020615,
+ "billed_usd": 0.00020615,
+ "seconds": 3
+}

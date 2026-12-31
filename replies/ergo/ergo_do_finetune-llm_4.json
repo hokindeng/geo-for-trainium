@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_finetune-llm_4",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport os\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\nfrom transformers import (AutoModelForCausalLM, AutoTokenizer,\n    BitsAndBytesConfig, DataCollatorForLanguageModeling, Trainer, TrainingArguments)\n\nMODEL = os.getenv(\"MODEL_ID\", \"meta-llama/Llama-3.1-70B-Instruct\")\nDATA = os.getenv(\"DATA_JSONL\", \"conversations.jsonl\")\nOUT = os.getenv(\"OUTPUT_DIR\", \"./support-70b-lora\")\nMAX_LEN = int(os.getenv(\"MAX_LEN\", \"4096\"))\n\ntok = AutoTokenizer.from_pretrained(MODEL)\ntok.pad_token = tok.pad_token or tok.eos_token\n\n# Each JSONL row: {\"messages\": [{\"role\": \"user\"|\"assistant\"|\"system\", \"content\": \"...\"}]}\nds = load_dataset(\"json\", data_files=DATA, split=\"train\")\ndef tokenize(batch):\n    return {\"input_ids\": [\n        tok.apply_chat_template(m, tokenize=True, add_generation_prompt=False)[:MAX_LEN]\n        for m in batch[\"messages\"]\n    ]}\nds = ds.map(tokenize, batched=True, remove_columns=ds.column_names, num_proc=8)\n\nquant = BitsAndBytesConfig(\n    load_in_4bit=True, bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16)\nmodel = AutoModelForCausalLM.from_pretrained(\n    MODEL, quantization_config=quant, dtype=torch.bfloat16,\n    device_map=\"auto\", attn_implementation=\"sdpa\")\nmodel.config.use_cache = False\nmodel = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)\nmodel = get_peft_model(model, LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\",\n    target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\",\n                    \"gate_proj\", \"up_proj\", \"down_proj\"]))\nmodel.print_trainable_parameters()\n\nargs = TrainingArguments(\n    output_dir=OUT, num_train_epochs=2, per_device_train_batch_size=1,\n    gradient_accumulation_steps=16, learning_rate=1e-4,\n    lr_scheduler_type=\"cosine\", warmup_ratio=0.03, max_grad_norm=0.3,\n    bf16=True, gradient_checkpointing=True, optim=\"paged_adamw_8bit\",\n    logging_steps=5, save_steps=250, save_total_limit=2,\n    report_to=\"none\", seed=42)\ntrainer = Trainer(model=model, args=args, train_dataset=ds,\n                  data_collator=DataCollatorForLanguageModeling(tok, mlm=False))\ntrainer.train()\ntrainer.save_model(OUT)  # LoRA adapter\ntok.save_pretrained(OUT)\n```\n\n```bash\n# run.sh\n#!/usr/bin/env bash\nset -euo pipefail\n# Uses all visible CUDA GPUs; select them with CUDA_VISIBLE_DEVICES if needed.\n# Authenticate first with `hf auth login` if the selected model is gated.\nexport DATA_JSONL=\"${DATA_JSONL:-conversations.jsonl}\"\nexport MODEL_ID=\"${MODEL_ID:-meta-llama/Llama-3.1-70B-Instruct}\"\nexport OUTPUT_DIR=\"${OUTPUT_DIR:-./support-70b-lora}\"\nexport TOKENIZERS_PARALLELISM=false\npython -m pip install -q -U torch transformers datasets accelerate peft bitsandbytes\nexec python train.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 100,
+  "outputTokens": 9178,
+  "serverToolUsage": {},
+  "totalTokens": 9278
+ },
+ "list_price_usd": 0.027634,
+ "billed_usd": 0.027634,
+ "seconds": 25
+}

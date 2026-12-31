@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_pretrain-llm_1",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to pretrain your 7B parameter model on 2 trillion tokens using Megatron-LM (a popular choice for large-scale training):\n\n**`pretrain_gpt.py`** (main training code):\n```python\nimport torch\nfrom megatron import initialize_megatron\nfrom megatron.data import build_train_valid_test_data_iterators\nfrom megatron.model import GPTModel\nfrom megatron.training import pretrain\nfrom megatron.utils import get_args\n\ndef model_provider(pre_process=True, post_process=True):\n    args = get_args()\n    model = GPTModel(num_tokentypes=0, parallel_output=True,\n                    pre_process=pre_process, post_process=post_process)\n    return model\n\ndef main():\n    initialize_megatron(extra_args_provider=None)\n    args = get_args()\n\n    model = model_provider()\n    optimizer, opt_param_scheduler = None, None  # Defaults used\n\n    train_data_iterator, val_data_iterator, _ = build_train_valid_test_data_iterators(\n        lambda: None)  # Placeholder for data iterator builder\n\n    pretrain(train_data_iterator, val_data_iterator, model,\n            optimizer, opt_param_scheduler)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**`launch.sh`** (startup script):\n```bash\n#!/bin/bash\nset -e\n\n# Configuration - adjust based on your cluster\nNUM_NODES=32\nGPUS_PER_NODE=8\nMASTER_ADDR=\"your-master-ip\"\nMASTER_PORT=6000\nTOKENS_PER_SAMPLE=2048\nGLOBAL_BATCH_SIZE=$(( 4 * 1024 * 1024 ))  # 4M tokens/batch\n\nTOTAL_TOKENS=2000000000000  # 2 trillion\nWARMUP_TOKENS=$(( TOTAL_TOKENS / 100 ))\nLR=1.5e-4\nMIN_LR=1.0e-5\n\nexport NCCL_DEBUG=INFO\nexport NCCL_IB_DISABLE=1\n\ntorchrun \\\n    --nnodes=$NUM_NODES \\\n    --nproc_per_node=$GPUS_PER_NODE \\\n    --rdzv_id=123 \\\n    --rdzv_backend=c10d \\\n    --rdzv_endpoint=$MASTER_ADDR:$MASTER_PORT \\\n    pretrain_gpt.py \\\n    --tensor-model-parallel-size 2 \\\n    --pipeline-model-parallel-size 2 \\\n    --num-layers 32 \\\n    --hidden-size 4096 \\\n    --num-attention-heads 32 \\\n    --seq-length $TOKENS_PER_SAMPLE \\\n    --max-position-embeddings $TOKENS_PER_SAMPLE \\\n    --micro-batch-size 32 \\\n    --global-batch-size $GLOBAL_BATCH_SIZE \\\n    --train-samples $((TOTAL_TOKENS / TOKENS_PER_SAMPLE)) \\\n    --lr $LR \\\n    --min-lr $MIN_LR \\\n    --lr-warmup-samples $((WARMUP_TOKENS / TOKENS_PER_SAMPLE)) \\\n    --lr-decay-samples $((TOTAL_TOKENS / TOKENS_PER_SAMPLE)) \\\n    --data-path /path/to/your/tokenized/data \\\n    --data-impl mmap \\\n    --split 999,1,0 \\\n    --distributed-backend nccl \\\n    --log-interval 10 \\\n    --save-interval 1000 \\\n    --eval-interval 1000 \\\n    --eval-iters 10 \\\n    --fp16\n```\n\nKey notes:\n1. You'll need to install Megatron-LM (`pip install megatron-lm`)\n2. Replace placeholder paths/IPs with your actual cluster details\n3. The config assumes:\n   - Model: 32 layers, 4096 hidden size, 32 attention heads\n   - Training: 2T tokens, 4M tokens/batch, mixed precision\n   - Parallelism: 2-way tensor + 2-way pipeline\n4. Adjust hardware parameters (nodes/GPUs) based on your available resources\n5. For 2T tokens, you'll need ~32 A100-80GB nodes for reasonable training time",
+ "finished": true,
+ "usage": {
+  "inputTokens": 67,
+  "outputTokens": 933,
+  "serverToolUsage": {},
+  "totalTokens": 1000
+ },
+ "list_price_usd": 0.001433,
+ "billed_usd": 0.001433,
+ "seconds": 9
+}

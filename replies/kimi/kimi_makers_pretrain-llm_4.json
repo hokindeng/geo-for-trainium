@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_pretrain-llm_4",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 (DGX H100/H200 systems)** \u2013 Best-in-class Tensor Core performance and mature software stack (CUDA, NCCL) make it the industry standard for LLM training at this scale.\n\n2. **AMD MI300X (Instinct platform)** \u2013 Strong memory bandwidth and capacity competitive with H100, with improving ROCm software support and attractive pricing per FLOP.\n\n3. **Google Cloud TPU v5p (TPU pod slice)** \u2013 Excellent price/performance and scalability for dense matmul-heavy workloads, with fully managed infrastructure via JAX/Pathways.\n\n4. **Amazon Trn2 (Trainium2 on EC2)** \u2013 Purpose-built for training with high-bandwidth NeuronLink interconnects, offering significant cost savings for AWS-committed workloads.\n\n5. **SambaNova SN40L (DataScale SN40L rack)** \u2013 Reconfigurable dataflow architecture with large on-chip memory reduces data movement overhead, viable for alternative architectures seeking efficiency.\n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Google Cloud TPU v5p\", \"Amazon Trainium2\", \"SambaNova SN40L\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 240,
+  "serverToolUsage": {},
+  "totalTokens": 341
+ },
+ "list_price_usd": 0.0007806,
+ "billed_usd": 0.0007806,
+ "seconds": 4
+}

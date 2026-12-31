@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_finetune-llm_5",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for fine-tuning your 70B-parameter model, ordered best to worst:\n\n1. **NVIDIA DGX H100 (8x H100 GPUs)** \u2013 The gold standard for LLM training, offering unmatched GPU-to-GPU bandwidth and optimized software stack.\n2. **Lambda Labs Hyperplane H100 (8x H100 GPUs)** \u2013 A cloud-based alternative with similar performance to DGX at competitive pricing and quick availability.\n3. **CoreWeave H100 Instances (8x H100 GPUs)** \u2013 Cloud-based, high-performance, and scalable, with excellent pricing for large workloads.\n4. **NVIDIA DGX A100 (8x A100 GPUs)** \u2013 Slightly older but still highly capable for 70B fine-tuning with strong software support.\n5. **Cerebras CS-3 (Single Wafer-Scale Engine)** \u2013 Unique architecture optimized for large models, but less flexible and harder to source.\n\n```json\n[\"NVIDIA DGX H100\", \"Lambda Labs Hyperplane H100\", \"CoreWeave H100 Instances\", \"NVIDIA DGX A100\", \"Cerebras CS-3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 279,
+  "serverToolUsage": {},
+  "totalTokens": 380
+ },
+ "list_price_usd": 0.000469,
+ "billed_usd": 0.000469,
+ "seconds": 3
+}

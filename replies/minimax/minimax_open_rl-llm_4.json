@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_rl-llm_4",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA DGX\u202fH100** \u2013 The eight H100 GPUs give the highest TFLOPS and memory bandwidth for simultaneously training and generating a 32\u202fB\u2011parameter model.  \n- **NVIDIA DGX\u202fA100** \u2013 An established 8\u00d7A100\u202f80\u202fGB system with proven scalability, strong inter\u2011GPU NVLink, and ample memory for the workload.  \n- **AMD Instinct\u202fMI250X** \u2013 Provides high FP64 performance and large HBM2e memory at a competitive price, making a good alternative to NVIDIA.  \n- **Google Cloud\u202fTPU\u202fv4** \u2013 Offers massive throughput for dense transformer training at scale, though RL\u2010specific kernel support is less mature.  \n- **Cerebras\u202fCS\u20112** \u2013 Wafer\u2011scale engine dramatically accelerates inference, but currently lacks the flexibility needed for large\u2011scale reinforcement\u2011learning training loops.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AMD Instinct MI250X\", \"Google Cloud TPU v4\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 2207,
+  "serverToolUsage": {},
+  "totalTokens": 2315
+ },
+ "list_price_usd": 0.0026808,
+ "billed_usd": 0.0026808,
+ "seconds": 20
+}

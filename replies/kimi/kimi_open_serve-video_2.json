@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_serve-video_2",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100 (8x H100 SXM)** \u2014 NVLink-connected H100s offer the highest inference throughput for 14B-parameter transformer diffusion models with massive memory bandwidth.\n\n2. **NVIDIA DGX A100 (8x A100 80GB)** \u2014 Mature software stack and excellent price/performance for large models, though slower than H100 for generative workloads.\n\n3. **AMD Instinct MI300X Platform (8x MI300X)** \u2014 Superior HBM3 memory capacity (192GB/GPU) and competitive pricing for batch inference, with improving ROCm support.\n\n4. **AWS p4d.24xlarge / p5.48xlarge instances** \u2014 Cloud flexibility to scale elastically for 10K clips/day demand spikes without capital expenditure.\n\n5. **Intel Gaudi2 / Gaudi3 Server (8x)** \u2014 Strong cost-efficiency on custom silicon with integrated video/image accelerators, suitable if software porting effort is acceptable.\n\n`[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AMD Instinct MI300X Platform\", \"AWS p5.48xlarge\", \"Intel Gaudi3 Server\"]`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 247,
+  "serverToolUsage": {},
+  "totalTokens": 352
+ },
+ "list_price_usd": 0.000804,
+ "billed_usd": 0.000804,
+ "seconds": 3
+}

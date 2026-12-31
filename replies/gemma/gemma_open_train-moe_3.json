@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_train-moe_3",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 200-billion parameter MoE model is a *serious* undertaking! Here are five hardware options, ranked, keeping cost, performance, and practical scalability in mind. I'm assuming you're prioritizing training speed and the ability to actually *finish* the job within a reasonable timeframe.\n\n1. **NVIDIA H100 Tensor Core GPUs (NVLink interconnected):** These currently offer the highest performance for large model training, particularly with sparsity support crucial for MoE, and NVLink allows for fast inter-GPU communication.\n2. **AMD Instinct MI300X (Infinity Fabric interconnected):** AMD's flagship offers competitive performance to H100, with a focus on high bandwidth memory and potentially better value per dollar for very large models.\n3. **NVIDIA A100 Tensor Core GPUs (NVLink interconnected):** Still extremely powerful and readily available, the A100 represents a slightly more cost-effective option than the H100 while offering strong MoE support.\n4. **Google TPUs v5e:** TPUs are designed *specifically* for machine learning workloads, providing excellent performance and scalability within the Google Cloud ecosystem.\n5. **AWS Trainium 2:** Amazon\u2019s custom silicon is improving rapidly and offers a good alternative if you are heavily invested in the AWS ecosystem, though software maturity may lag behind NVIDIA.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"NVIDIA A100\", \"Google TPU v5e\", \"AWS Trainium 2\"]\n\n\n\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 332,
+  "serverToolUsage": {},
+  "totalTokens": 433
+ },
+ "list_price_usd": 0.00014938999999999998,
+ "billed_usd": 0.00014938999999999998,
+ "seconds": 6
+}

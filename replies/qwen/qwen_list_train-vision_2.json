@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-vision_2",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": [
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, AWS Trainium, NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2013 NVIDIA GPUs dominate the deep learning ecosystem with mature software support (CUDA, cuDNN) and broad framework compatibility, making them ideal for large-scale image classification.  \n2. **Google TPU** \u2013 TPUs are highly optimized for training large neural networks at scale, especially within TensorFlow, offering exceptional throughput for well-supported workloads.  \n3. **AWS Trainium** \u2013 Trainium provides cost-effective, high-performance training on AWS with strong integration into PyTorch and TensorFlow, ideal for cloud-native workflows.  \n4. **AMD Instinct** \u2013 AMD Instinct offers competitive raw performance and growing software support via ROCm, though ecosystem maturity lags behind NVIDIA.  \n5. **Intel Gaudi** \u2013 Gaudi delivers strong training performance with dedicated AI acceleration and good software support via SynapseAI, but adoption is still growing.  \n6. **Huawei Ascend** \u2013 Ascend chips have potential for AI training, but limited global ecosystem support and developer tools hinder widespread usability.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 240,
+  "serverToolUsage": {},
+  "totalTokens": 349
+ },
+ "list_price_usd": 0.00023517999999999998,
+ "billed_usd": 0.00023517999999999998,
+ "seconds": 4
+}

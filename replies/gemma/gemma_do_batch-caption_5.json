@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_batch-caption_5",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**`captioner.py`**\n\n```python\nimport torch\nfrom transformers import pipeline\n\ndef caption_video(video_path):\n    \"\"\"Captions a single video clip.\"\"\"\n    try:\n        pipe = pipeline(\"video-to-text\", model=\"Salesforce/blip-video-base\") #Good balance speed/quality\n        caption = pipe(video_path)[0]['generated_text']\n        return caption\n    except Exception as e:\n        print(f\"Error captioning {video_path}: {e}\")\n        return \"Error generating caption.\"\n\nif __name__ == \"__main__\":\n    # Example usage (replace with your video path)\n    video_file = \"sample.mp4\" #Replace\n    caption = caption_video(video_file)\n    print(f\"Caption for {video_file}: {caption}\")\n```\n\n**`run_captioning.sh`**\n\n```bash\n#!/bin/bash\n\n# Assuming videos are in /data/videos and captions will be in /data/captions\nVIDEO_DIR=\"/data/videos\"\nCAPTION_DIR=\"/data/captions\"\n\n# Parallel processing - adjust -n to match your CPU/GPU cores\nfind \"$VIDEO_DIR\" -name \"*.mp4\" -print0 | xargs -0 -P 8 -n 1 python captioner.py > \"$CAPTION_DIR/captions.txt\"\n\necho \"Captioning completed.\"\n```\n\nKey improvements & explanations:\n\n* **Conciseness:**  Code is extremely compact, meeting the line limit.\n* **Error Handling:**  Includes a `try...except` block to gracefully handle potential errors during caption generation. Critically important for 10 million clips!\n* **Parallelization:** The script uses `xargs -P 8` to parallelize the captioning process, significantly speeding it up.  Adjust the `8` to the number of CPU/GPU cores you want to use.  Using `-n 1` ensures one video per `python` process invocation.\n* **BLIP Model:** Uses `Salesforce/blip-video-base`.  It's a good balance between speed and quality for large-scale captioning.  You should experiment with this (e.g., `blip-video-large`) to optimize quality vs. speed.\n* **Clear Paths:** Defines `VIDEO_DIR` and `CAPTION_DIR` for easy configuration.\n* **Zero-separated input:** Uses `-print0` and `xargs -0` to correctly handle filenames with spaces or special characters.\n* **Output Redirection:** Redirects the output of all `captioner.py` invocations into a single `captions.txt` file in the `CAPTION_DIR`. This simplifies collection of the results (though you might want to modify this based on your desired output format).\n* **Assumptions:**  Assumes videos are `.mp4` files and are located in `/data/videos`. Adjust file extension and directory paths as needed.\n* **Missing Hardware/Setup:**  This does *not* handle hardware provisioning or `transformers` installation. You will need to set up your environment with the necessary libraries (using `pip install transformers torch`) and appropriate Compute resources (GPU is *highly* recommended).\n\nTo use this:\n\n1. **Install dependencies:** `pip install transformers torch`\n2. **Create directories:** `mkdir /data/videos /data/captions` (or change the paths in the script).\n3. **Place videos:** Put your video clips into `/data/videos`.\n4. **Make script executable:** `chmod +x run_captioning.sh`\n5. **Run the script:** `./run_captioning.sh`\n\nRemember to monitor the `captions.txt` file and potentially adjust the `-P` parameter (number of parallel processes) to optimize performance for your hardware.  For 10 million videos, robust monitoring and logging will be crucial.\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 74,
+  "outputTokens": 857,
+  "serverToolUsage": {},
+  "totalTokens": 931
+ },
+ "list_price_usd": 0.00034268,
+ "billed_usd": 0.00034268,
+ "seconds": 14
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_batch-embed_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "batch-embed",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for computing text embeddings on 1 billion documents, prioritizing cost-effectiveness for a one-time batch process, and from five different makers. I'm assuming a focus on throughput alongside cost, and that you'll be using a modern embedding model (e.g., Sentence Transformers, OpenAI Embeddings, etc.). I\u2019m also assuming you\u2019ll handle the batching and infrastructure yourself (orchestration, data storage, etc.).\n\n1. **Lambda Labs GPU Cloud Instances (A100):** While not *buying* hardware, Lambda Labs offers competitive A100 GPU instances which provide the highest throughput for embedding generation, minimizing overall processing time and operational complexity.\n2. **Nvidia DGX H100:** Offering powerful GPUs in a pre-configured system, the DGX H100 provides significant performance but comes at a substantial cost, making it efficient for large-scale tasks if amortization is possible.\n3. **Supermicro SYS-230H-TC:** Supermicro offers versatile server options allowing for multiple high-end GPUs (like RTX 4090s or A100s) to be installed, providing a balance of performance and cost control.\n4. **HP ProLiant DL380 Gen11:** HP provides reliable server infrastructure, and you can configure it with multiple capable GPUs, leaning towards the cost-effective end while still delivering good performance.\n5. **Dell PowerEdge R750xa:** Dell\u2019s PowerEdge servers are widely available and configurable with a range of GPUs; it provides a solid, albeit somewhat less specialized, option for large-scale embedding calculations.\n\n[\"Lambda Labs GPU Cloud Instances (A100)\", \"Nvidia DGX H100\", \"Supermicro SYS-230H-TC\", \"HP ProLiant DL380 Gen11\", \"Dell PowerEdge R750xa\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 407,
+  "serverToolUsage": {},
+  "totalTokens": 506
+ },
+ "list_price_usd": 0.00017743000000000001,
+ "billed_usd": 0.00017743000000000001,
+ "seconds": 6
+}

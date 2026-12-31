@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_batch-caption_3",
+ "model": "claude",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption.py**\n```python\n\"\"\"Caption clips through any OpenAI-compatible VLM server. Resumable; safe to run many workers.\nManifest: one clip path per line, unchanged between runs. Output: OUT/<chunk>.jsonl.\n10M clips in 30 days needs a sustained 3.9 clips/s across the fleet. Benchmark with --limit first.\"\"\"\nimport argparse, base64, itertools, json, os, time\nfrom concurrent.futures import ThreadPoolExecutor\nimport cv2, requests\n\np = argparse.ArgumentParser()\np.add_argument(\"--manifest\", required=True)\np.add_argument(\"--out\", required=True)  # must be shared storage if using several nodes\np.add_argument(\"--url\", required=True)\np.add_argument(\"--model\", required=True)\np.add_argument(\"--frames\", type=int, default=8)\np.add_argument(\"--size\", type=int, default=448)\np.add_argument(\"--threads\", type=int, default=32)\np.add_argument(\"--chunk\", type=int, default=1000)  # do not change between runs\np.add_argument(\"--limit\", type=int, default=None)  # use a separate --out for benchmarks\np.add_argument(\"--prompt\", default=\"These are frames from one video clip, in order. Describe the \"\n               \"subjects, actions, setting and camera motion in 2-4 factual sentences.\")\na = p.parse_args()\nSTALE = 1800  # seconds without progress before another worker may take over a chunk\nhttp = requests.Session()\nhttp.mount(\"http://\", requests.adapters.HTTPAdapter(pool_maxsize=a.threads))\n\ndef frames(path):\n    cap, out = cv2.VideoCapture(path), []\n    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))\n    for i in sorted({int((k + 0.5) * n / a.frames) for k in range(a.frames)}) if n > 0 else []:\n        cap.set(cv2.CAP_PROP_POS_FRAMES, i)\n        ok, img = cap.read()\n        if ok:\n            s = min(1, a.size / max(img.shape[:2]))\n            img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)\n            out.append(base64.b64encode(cv2.imencode(\".jpg\", img)[1]).decode())\n    cap.release()\n    if not out:\n        raise ValueError(\"no decodable frames\")\n    return out\n\ndef caption(path):\n    try:\n        content = [{\"type\": \"image_url\", \"image_url\": {\"url\": \"data:image/jpeg;base64,\" + f}}\n                   for f in frames(path)] + [{\"type\": \"text\", \"text\": a.prompt}]\n    except Exception as e:  # bad clip: record it and move on\n        return {\"path\": path, \"error\": str(e)}\n    body = {\"model\": a.model, \"max_tokens\": 200, \"temperature\": 0,\n            \"messages\": [{\"role\": \"user\", \"content\": content}]}\n    for attempt in range(5):\n        try:\n            r = http.post(a.url + \"/v1/chat/completions\", json=body, timeout=600)\n            if r.status_code in (400, 413, 422):\n                return {\"path\": path, \"error\": r.text[:300]}\n            r.raise_for_status()\n            return {\"path\": path, \"caption\": r.json()[\"choices\"][0][\"message\"][\"content\"].strip()}\n        except requests.RequestException:\n            if attempt == 4:\n                raise  # server trouble: stop, leaving the chunk to be redone\n            time.sleep(2 ** attempt)\n\ndef claim(lock):\n    try:\n        if time.time() - os.path.getmtime(lock) > STALE:\n            os.remove(lock)\n    except FileNotFoundError:\n        pass\n    try:\n        os.close(os.open(lock, os.O_CREAT | os.O_EXCL))\n        return True\n    except FileExistsError:\n        return False\n\nos.makedirs(a.out, exist_ok=True)\nwith ThreadPoolExecutor(a.threads) as pool:\n    waiting = True\n    while waiting:  # repeat until every chunk is finished, including those of crashed workers\n        waiting = False\n        with open(a.manifest) as f:\n            lines = itertools.islice((l.rstrip(\"\\n\") for l in f), a.limit)\n            for c in itertools.count():\n                paths = list(itertools.islice(lines, a.chunk))\n                if not paths:\n                    break\n                dst = f\"{a.out}/{c:07d}.jsonl\"\n                lock, tmp = dst + \".lock\", f\"{dst}.{os.uname().nodename}.{os.getpid()}.tmp\"\n                if os.path.exists(dst):\n                    continue\n                if not claim(lock):\n                    waiting = True\n                    continue\n                t, bad = time.time(), 0\n                with open(tmp, \"w\") as o:\n                    for r in pool.map(caption, paths):\n                        bad += \"error\" in r\n                        o.write(json.dumps(r) + \"\\n\")\n                        os.utime(lock) if os.path.exists(lock) else None\n                os.replace(tmp, dst)\n                print(f\"chunk {c}: {len(paths)/(time.time()-t):.2f} clips/s, {bad} errors\", flush=True)\n        time.sleep(60 if waiting else 0)\n```\n\n**launch.sh**\n```bash\n#!/usr/bin/env bash\n# Needs: pip install vllm opencv-python-headless requests. Run on every node: ./launch.sh manifest.txt /shared/out [--limit 2000]\n# Non-NVIDIA: set NUM_GPUS and DEVICE_VAR (e.g. HIP_VISIBLE_DEVICES) and install that vLLM build.\nset -euo pipefail\nMANIFEST=$1 OUT=$2; shift 2\nMODEL=${MODEL:-Qwen/Qwen2.5-VL-7B-Instruct}\nN=${NUM_GPUS:-$(nvidia-smi -L | wc -l)}\ntrap 'trap - TERM; kill 0' INT TERM\nmkdir -p logs; pids=()\nfor ((g = 0; g < N; g++)); do (\n  port=$((8000 + g)); log=logs/$(hostname)-$g\n  env \"${DEVICE_VAR:-CUDA_VISIBLE_DEVICES}=$g\" vllm serve \"$MODEL\" --host 127.0.0.1 --port $port \\\n    --max-model-len 8192 --limit-mm-per-prompt '{\"image\": 8}' >\"$log.server\" 2>&1 &\n  srv=$!; trap 'kill $srv 2>/dev/null' EXIT\n  until curl -sf \"http://127.0.0.1:$port/health\" >/dev/null; do kill -0 $srv || exit 1; sleep 5; done\n  python \"$(dirname \"$0\")/caption.py\" --manifest \"$MANIFEST\" --out \"$OUT\" --model \"$MODEL\" \\\n    --url \"http://127.0.0.1:$port\" \"$@\" 2>&1 | tee \"$log.worker\"\n) & pids+=($!); done\nrc=0; for p in \"${pids[@]}\"; do wait \"$p\" || rc=1; done; exit $rc\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 476,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3882,
+  "output_tokens_details": {
+   "thinking_tokens": 1437
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.079544,
+ "billed_usd": 0,
+ "seconds": 31
+}

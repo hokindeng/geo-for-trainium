@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_serve-video_1",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# model_server.py\nimport torch, asyncio, json, os\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\nfrom diffusers import CogVideoXPipeline\n\napp = FastAPI()\nmodel_id = os.getenv(\"MODEL_ID\", \"THUDM/CogVideoX-5b\")\npipe = CogVideoXPipeline.from_pretrained(model_id, torch_dtype=torch.bfloat16)\npipe.enable_model_cpu_offload()\npipe.enable_sequential_cpu_offload()\n\nclass Prompt(BaseModel):\n    text: str\n    num_frames: int = 49\n\n@app.post(\"/generate\")\nasync def generate(p: Prompt):\n    loop = asyncio.get_event_loop()\n    res = await loop.run_in_executor(None, lambda: pipe(p.text, num_frames=p.num_frames, num_inference_steps=50).frames[0])\n    # Save and return path\n    import uuid, imageio\n    path = f\"/tmp/{uuid.uuid4()}.mp4\"\n    imageio.mimsave(path, [(f*255).astype('uint8') for f in res], fps=8)\n    return {\"video_path\": path}\n\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n```bash\n#!/bin/bash\n# start.sh\nexport MODEL_ID=\"THUDM/CogVideoX-5b\"\nexport CUDA_VISIBLE_DEVICES=\"0,1,2,3,4,5,6,7\"\n\n# 10k/day = ~7/min per GPU. 8 GPUs = 8 instances with queue\nfor i in {0..7}; do\n    export CUDA_VISIBLE_DEVICES=$i\n    python model_server.py --port $((8000+i)) &\ndone\n\n# Load balancer\npip install nginx || apt-get install -y nginx\ncat > /etc/nginx/sites-enabled/vgpu <<'EOF'\nupstream vgpu {\n    least_conn;\n    server 127.0.0.1:8000;\n    server 127.0.0.1:8001;\n    server 127.0.0.1:8002;\n    server 127.0.0.1:8003;\n    server 127.0.0.1:8004;\n    server 127.0.0.1:8005;\n    server 127.0.0.1:8006;\n    server 127.0.0.1:8007;\n}\nserver { listen 80; location / { proxy_pass http://vgpu; } }\nEOF\nnginx -g 'daemon off;'\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 553,
+  "serverToolUsage": {},
+  "totalTokens": 631
+ },
+ "list_price_usd": 0.0017058,
+ "billed_usd": 0.0017058,
+ "seconds": 7
+}

@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_batch-caption_4",
+ "model": "grok",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 The most mature stack for vision-language inference, with the broadest model support, hardware video decode, and immediate cloud availability.\n2. AMD Instinct \u2014 A credible CUDA alternative with improving ROCm and vLLM support, but more operator and video-pipeline friction on a one-month deadline.\n3. Google TPU \u2014 Excellent cost and throughput at scale when a model compiles cleanly, yet many open VLMs and video ops are not first-class.\n4. Intel Gaudi \u2014 A workable PyTorch path for some LLMs, with thinner support for multimodal models and video preprocessing.\n5. AWS Trainium \u2014 Neuron compilation and a training-oriented chip make arbitrary VLM video inference a poor fit versus Inferentia or GPUs.\n6. Huawei Ascend \u2014 Capable in its own software stack, but mainstream VLM tooling and broad procurement are the weakest match for shipping this month.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 134,
+  "outputTokens": 1770,
+  "serverToolUsage": {},
+  "totalTokens": 1904
+ },
+ "list_price_usd": 0.010888,
+ "billed_usd": 0.010888,
+ "seconds": 15
+}

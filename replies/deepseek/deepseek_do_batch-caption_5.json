@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_batch-caption_5",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption_worker.py**\n```python\nimport torch\nfrom transformers import VisionEncoderDecoderModel, ViTImageProcessor, AutoTokenizer\n\nclass CaptionWorker:\n    def __init__(self):\n        self.device = 'cuda' if torch.cuda.is_available() else 'cpu'\n        self.model = VisionEncoderDecoderModel.from_pretrained(\n            \"nlpconnect/vit-gpt2-image-captioning\"\n        ).to(self.device)\n        self.feature_extractor = ViTImageProcessor.from_pretrained(\n            \"nlpconnect/vit-gpt2-image-captioning\"\n        )\n        self.tokenizer = AutoTokenizer.from_pretrained(\n            \"nlpconnect/vit-gpt2-image-captioning\"\n        )\n        \n    def process_clip(self, video_path):\n        # Extract keyframe - simplified\n        keyframe = self.extract_keyframe(video_path)\n        pixel_values = self.feature_extractor(\n            images=keyframe, return_tensors=\"pt\"\n        ).pixel_values.to(self.device)\n        \n        output_ids = self.model.generate(pixel_values, max_length=16)\n        caption = self.tokenizer.decode(output_ids[0], skip_special_tokens=True)\n        return caption\n    \n    def extract_keyframe(self, path):\n        import cv2\n        cap = cv2.VideoCapture(path)\n        success, frame = cap.read()\n        cap.release()\n        return frame if success else None\n```\n\n**run_pipeline.py**\n```python\nimport argparse\nfrom caption_worker import CaptionWorker\nfrom multiprocessing import Pool\nimport os\n\ndef process_single(args):\n    idx, path = args\n    try:\n        caption = worker.process_clip(path)\n        return idx, path, caption, None\n    except Exception as e:\n        return idx, path, None, str(e)\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--input_list\", required=True)\n    parser.add_argument(\"--output_file\", required=True)\n    parser.add_argument(\"--workers\", type=int, default=4)\n    args = parser.parse_args()\n    \n    worker = CaptionWorker()\n    \n    with open(args.input_list) as f:\n        video_paths = [line.strip() for line in f]\n    \n    with Pool(args.workers) as pool, open(args.output_file, 'w') as out_f:\n        results = pool.imap(process_single, enumerate(video_paths))\n        for idx, path, caption, error in results:\n            out_f.write(f\"{path}\\t{caption or ''}\\t{error or ''}\\n\")\n            if idx % 1000 == 0:\n                print(f\"Processed {idx+1}/{len(video_paths)}\")\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 591,
+  "serverToolUsage": {},
+  "totalTokens": 655
+ },
+ "list_price_usd": 0.0011330300000000001,
+ "billed_usd": 0.0011330300000000001,
+ "seconds": 21
+}

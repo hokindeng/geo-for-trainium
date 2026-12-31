@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_train-moe_2",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " **NVIDIA GPU** \u2014 Dominates ML training with mature ecosystem, best-in-class interconnect (NVLink/Infinity Fabric), and universal framework support.\n\n**Google TPU** \u2014 Excellent for large-scale transformer training with massive MXUs and pod-scale scalability, though requires JAX/TPU-specific code.\n\n**AMD Instinct** \u2014 Competitive memory capacity and bandwidth, improving software stack (ROCm), but ecosystem gaps remain versus NVIDIA.\n\n**AWS Trainium** \u2014 Purpose-built for AWS-scale training, cost-efficient, but immature ecosystem restricts to Neuron SDK.\n\n**Intel Gaudi** \u2014 Decent price/performance, but limited scale-out fabric and software maturity for 200B-parameter models.\n\n**Huawei Ascend** \u2014 Constrained by international availability, sanctions, and immature global software ecosystem for large models.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 113,
+  "outputTokens": 200,
+  "serverToolUsage": {},
+  "totalTokens": 313
+ },
+ "list_price_usd": 0.0006678,
+ "billed_usd": 0.0006678,
+ "seconds": 2
+}

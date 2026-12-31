@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_batch-embed_3",
+ "model": "grok",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "embed.py\n```python\n#!/usr/bin/env python3\nimport argparse\nfrom pathlib import Path\nimport numpy as np\nimport torch\nfrom sentence_transformers import SentenceTransformer\n\ndef files_of(root: Path):\n    return [root] if root.is_file() else sorted(p for p in root.rglob(\"*\") if p.is_file())\n\ndef iter_docs(root, shard, shards):\n    n = 0\n    for f in files_of(root):\n        with f.open(\"r\", encoding=\"utf-8\", errors=\"replace\") as fh:\n            for line in fh:\n                line = line.rstrip(\"\\n\")\n                if not line:\n                    continue\n                if n % shards == shard:\n                    doc_id, text = line.split(\"\\t\", 1) if \"\\t\" in line else (str(n), line)\n                    yield doc_id, text\n                n += 1\n\ndef encode(model, texts):\n    return model.encode(texts, batch_size=len(texts), convert_to_numpy=True,\n                        normalize_embeddings=True, show_progress_bar=False).astype(np.float16)\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--input\", required=True)\n    ap.add_argument(\"--output\", required=True)\n    ap.add_argument(\"--model\", default=\"sentence-transformers/all-MiniLM-L6-v2\")\n    ap.add_argument(\"--batch\", type=int, default=512)\n    ap.add_argument(\"--shard\", type=int, default=0)\n    ap.add_argument(\"--shards\", type=int, default=1)\n    ap.add_argument(\"--flush\", type=int, default=100_000)\n    a = ap.parse_args()\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    model = SentenceTransformer(a.model, device=device)\n    if device == \"cuda\":\n        model.half()\n    out = Path(a.output)\n    out.mkdir(parents=True, exist_ok=True)\n    texts, ids, chunks, held, part, seen = [], [], [], 0, 0, 0\n\n    def flush():\n        nonlocal chunks, held, part\n        if not chunks:\n            return\n        np.save(out / f\"emb-{a.shard:05d}-{part:06d}.npy\", np.concatenate(chunks))\n        chunks, held, part = [], 0, part + 1\n        print(f\"shard {a.shard}: saved {seen}\", flush=True)\n\n    with (out / f\"ids-{a.shard:05d}.txt\").open(\"w\", encoding=\"utf-8\") as idf:\n        for doc_id, text in iter_docs(Path(a.input), a.shard, a.shards):\n            texts.append(text)\n            ids.append(doc_id)\n            if len(texts) < a.batch:\n                continue\n            emb = encode(model, texts)\n            chunks.append(emb)\n            held += len(emb)\n            seen += len(emb)\n            idf.write(\"\\n\".join(ids) + \"\\n\")\n            texts, ids = [], []\n            if held >= a.flush:\n                flush()\n        if texts:\n            emb = encode(model, texts)\n            chunks.append(emb)\n            seen += len(emb)\n            idf.write(\"\\n\".join(ids) + \"\\n\")\n        flush()\n    print(f\"shard {a.shard}: done {seen}\", flush=True)\n\nif __name__ == \"__main__\":\n    main()\n```\n\nstart.sh\n```bash\n#!/bin/bash\n# Spot GPUs, CUDA torch already installed. One process per GPU. Disjoint INPUT per machine.\nset -euo pipefail\n: \"${INPUT:?set INPUT}\" \"${OUTPUT:?set OUTPUT}\"\nMODEL=\"${MODEL:-sentence-transformers/all-MiniLM-L6-v2}\"\nBATCH=\"${BATCH:-512}\"\nif [[ -z \"${GPUS:-}\" ]]; then GPUS=$(nvidia-smi -L 2>/dev/null | wc -l || echo 1); fi\nif [[ \"$GPUS\" -lt 1 ]]; then GPUS=1; fi\npython -c \"import sentence_transformers\" 2>/dev/null || python -m pip install -q sentence-transformers\nmkdir -p \"$OUTPUT\"\nexport TOKENIZERS_PARALLELISM=false\nfor ((g=0; g<GPUS; g++)); do\n  CUDA_VISIBLE_DEVICES=\"$g\" python embed.py --input \"$INPUT\" --output \"$OUTPUT\" \\\n    --model \"$MODEL\" --batch \"$BATCH\" --shard \"$g\" --shards \"$GPUS\" \\\n    >\"$OUTPUT/log-$g.txt\" 2>&1 &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 67,
+  "outputTokens": 9535,
+  "serverToolUsage": {},
+  "totalTokens": 9629
+ },
+ "list_price_usd": 0.057506,
+ "billed_usd": 0.057506,
+ "seconds": 52
+}

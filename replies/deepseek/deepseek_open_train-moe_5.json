@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_train-moe_5",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 or Blackwell systems** \u2014 Best-in-class AI performance with high-bandwidth memory and optimized interconnects for large-scale MoE training.  \n2. **AMD Instinct MI300X platforms** \u2014 Competitive high-performance alternative with substantial memory capacity and bandwidth for massive models.  \n3. **Google Cloud TPU v5p pods** \u2014 Efficient scaling for MoE architectures via dedicated matrix multiplication units and fast inter-chip interconnects.  \n4. **AWS Trainium accelerators (e.g., EC2 Trn1n)** \u2014 Cost-effective, purpose-built training hardware with high-speed fabric for distributed MoE workloads.  \n5. **Intel Gaudi 2/3 clusters** \u2014 A viable alternative offering good performance-per-dollar, though with less mature software support than leaders.  \n\n[\"NVIDIA H100 or Blackwell systems\", \"AMD Instinct MI300X platforms\", \"Google Cloud TPU v5p pods\", \"AWS Trainium accelerators\", \"Intel Gaudi 2/3 clusters\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 211,
+  "serverToolUsage": {},
+  "totalTokens": 303
+ },
+ "list_price_usd": 0.00044739000000000004,
+ "billed_usd": 0.00044739000000000004,
+ "seconds": 7
+}

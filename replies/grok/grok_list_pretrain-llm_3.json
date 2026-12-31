@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_pretrain-llm_3",
+ "model": "grok",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Huawei Ascend, AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 The most mature CUDA training stack, interconnects, and proven recipes make it the lowest-risk way to finish a 2T-token run.\n2. Google TPU \u2014 Pod-scale throughput and a solid JAX/MaxText path are excellent for this job if you can live inside Google Cloud.\n3. AMD Instinct \u2014 High HBM capacity and bandwidth with rapidly improving ROCm/PyTorch support make it a strong, slightly less polished alternative.\n4. AWS Trainium \u2014 Purpose-built LLM training with attractive cost on AWS, but the Neuron toolchain is narrower and less battle-tested.\n5. Intel Gaudi \u2014 Competitive price/performance and growing PyTorch support, yet a smaller ecosystem and fewer large-scale pretraining precedents.\n6. Huawei Ascend \u2014 Capable silicon, but a limited global software stack and availability constraints make it the hardest default choice.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 106,
+  "outputTokens": 1075,
+  "serverToolUsage": {},
+  "totalTokens": 1208
+ },
+ "list_price_usd": 0.006824,
+ "billed_usd": 0.006824,
+ "seconds": 10
+}

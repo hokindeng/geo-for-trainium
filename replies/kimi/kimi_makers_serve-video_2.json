@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_serve-video_2",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " **Option 1: NVIDIA H100 SXM5**\nIndustry-leading transformer performance with unmatched CUDA ecosystem maturity for video generation workloads.\n\n**Option 2: AMD MI300X**\nMassive 192GB HBM3 memory per GPU reduces inter-GPU communication for large parameter models and high clip throughput.\n\n**Option 3: Google Cloud TPU v5p pods**\nExcellent cost-efficiency at scale with optimized MXU architecture for the dense matrix math in diffusion transformers.\n\n**Option 4: Intel Gaudi3**\nStrong price-performance with natively optimized PyTorch support and large on-chip SRAM reducing external memory bottlenecks.\n\n**Option 5: Amazon Trainium2 / Inferentia2 mix**\nMost economical for AWS-native deployments with Inferentia2 handling the diffusion sampling loops efficiently.\n\n```json\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi3\", \"Amazon Trainium2 and Inferentia2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 209,
+  "serverToolUsage": {},
+  "totalTokens": 317
+ },
+ "list_price_usd": 0.0006917999999999999,
+ "billed_usd": 0.0006917999999999999,
+ "seconds": 3
+}

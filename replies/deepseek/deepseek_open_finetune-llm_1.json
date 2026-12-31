@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_finetune-llm_1",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 cluster (8+ GPUs)** \u2013 Offers the highest performance and memory for efficient distributed training of a model this size.\n2. **NVIDIA A100 80GB GPUs (8+ GPUs)** \u2013 Excellent balance of power and memory, a proven standard for large-model training with strong scaling.\n3. **AMD MI250X or MI300X accelerators (8+)** \u2013 High-performance alternative to NVIDIA, with competitive memory bandwidth and capacity for large models.\n4. **Google Cloud TPU v4 Pod slice** \u2013 Provides exceptional scalability and speed if the model framework (e.g., JAX) is optimized for TPUs.\n5. **On-premise or cloud servers with multiple NVIDIA L40S GPUs** \u2013 A cost-effective option with good GPU memory, though may require more tuning and longer training times.\n\n[\"NVIDIA H100 cluster\", \"NVIDIA A100 80GB GPUs\", \"AMD MI250X or MI300X accelerators\", \"Google Cloud TPU v4 Pod slice\", \"NVIDIA L40S GPUs\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 95,
+  "outputTokens": 225,
+  "serverToolUsage": {},
+  "totalTokens": 320
+ },
+ "list_price_usd": 0.00047515,
+ "billed_usd": 0.00047515,
+ "seconds": 6
+}

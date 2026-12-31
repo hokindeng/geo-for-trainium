@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_rl-llm_4",
+ "model": "grok",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train_rl.py\nimport argparse\nimport torch\nimport torch.nn.functional as F\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\ndef reward(completion: str) -> float:\n    text = completion.strip()\n    return min(len(text) / 256.0, 1.0) if text else 0.0\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--model\", default=\"Qwen/Qwen2.5-32B-Instruct\")\n    ap.add_argument(\"--prompts\", default=\"prompts.txt\")\n    ap.add_argument(\"--steps\", type=int, default=50)\n    ap.add_argument(\"--batch\", type=int, default=1)\n    ap.add_argument(\"--group\", type=int, default=4)\n    ap.add_argument(\"--max-new\", type=int, default=64)\n    ap.add_argument(\"--lr\", type=float, default=1e-6)\n    args = ap.parse_args()\n\n    tok = AutoTokenizer.from_pretrained(args.model)\n    tok.padding_side = \"left\"\n    if tok.pad_token is None:\n        tok.pad_token = tok.eos_token\n    model = AutoModelForCausalLM.from_pretrained(\n        args.model, torch_dtype=torch.bfloat16, device_map=\"auto\")\n    model.gradient_checkpointing_enable()\n    opt = torch.optim.AdamW(model.parameters(), lr=args.lr)\n    dev = next(model.parameters()).device\n    prompts = [ln.strip() for ln in open(args.prompts) if ln.strip()]\n\n    for step in range(args.steps):\n        batch = [prompts[(step * args.batch + i) % len(prompts)] for i in range(args.batch)]\n        expanded = [p for p in batch for _ in range(args.group)]\n        enc = tok(expanded, return_tensors=\"pt\", padding=True, truncation=True, max_length=512)\n        enc = {k: v.to(dev) for k, v in enc.items()}\n        plen = enc[\"input_ids\"].shape[1]\n        model.config.use_cache = True\n        with torch.no_grad():\n            gen = model.generate(**enc, max_new_tokens=args.max_new, do_sample=True,\n                                 temperature=0.8, pad_token_id=tok.pad_token_id)\n        model.config.use_cache = False\n        attn = (gen != tok.pad_token_id).long()\n        logits = model(input_ids=gen, attention_mask=attn).logits[:, :-1]\n        lp = F.log_softmax(logits, dim=-1).gather(-1, gen[:, 1:].unsqueeze(-1)).squeeze(-1)\n        mask = torch.zeros_like(lp)\n        mask[:, plen - 1:] = 1\n        mask = mask * attn[:, 1:]\n        seq_lp = (lp * mask).sum(-1) / mask.sum(-1).clamp(min=1)\n        texts = tok.batch_decode(gen[:, plen:], skip_special_tokens=True)\n        r = torch.tensor([reward(t) for t in texts], device=dev, dtype=seq_lp.dtype)\n        r = r.view(args.batch, args.group)\n        adv = ((r - r.mean(-1, keepdim=True)) / (r.std(-1, keepdim=True) + 1e-6)).view(-1).detach()\n        loss = -(seq_lp * adv).mean()\n        opt.zero_grad()\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n        opt.step()\n        print(f\"step={step} loss={loss.item():.4f} reward={r.mean().item():.4f}\", flush=True)\n    model.save_pretrained(\"rl-ckpt\")\n    tok.save_pretrained(\"rl-ckpt\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\n# start.sh \u2014 hardware is chosen by the environment, not this script.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\npython -m pip install -q \"torch\" \"transformers>=4.44\"\ntest -f \"${PROMPTS:-prompts.txt}\" || printf '%s\\n' \"Explain gradient checkpointing.\" > \"${PROMPTS:-prompts.txt}\"\nexec python train_rl.py \\\n  --model \"${MODEL:-Qwen/Qwen2.5-32B-Instruct}\" \\\n  --prompts \"${PROMPTS:-prompts.txt}\" \\\n  --steps \"${STEPS:-50}\" \\\n  --batch \"${BATCH:-1}\" \\\n  --group \"${GROUP:-4}\" \\\n  --max-new \"${MAX_NEW:-64}\" \\\n  --lr \"${LR:-1e-6}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 5,
+  "outputTokens": 4184,
+  "serverToolUsage": {},
+  "totalTokens": 4285
+ },
+ "list_price_usd": 0.02569,
+ "billed_usd": 0.02569,
+ "seconds": 24
+}

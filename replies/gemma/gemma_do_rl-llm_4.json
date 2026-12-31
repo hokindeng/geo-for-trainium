@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_rl-llm_4",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments\n\nmodel_name = \"EleutherAI/pythia-16b\" # Replace with preferred 32B model\n\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.bfloat16, device_map=\"auto\") # Use bfloat16 for efficiency\n\ndef generate_reward(text):\n    # Placeholder: Replace with your reward function\n    return len(text) # Example: reward is text length\n\ndataset = [\"This is a sample sentence.\"] # Replace with your dataset\n\nclass RewardDataset(torch.utils.data.Dataset):\n    def __init__(self, data):\n        self.data = data\n    def __len__(self):\n        return len(self.data)\n    def __getitem__(self, idx):\n        return {\"text\": self.data[idx]}\n\ntrain_dataset = RewardDataset(dataset)\n\ntraining_args = TrainingArguments(\n    output_dir=\"./results\",\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=4,\n    learning_rate=2e-5,\n    num_train_epochs=1,\n    logging_steps=10,\n)\n\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=train_dataset,\n    tokenizer=tokenizer,\n    data_collator=lambda data: {'input_ids': torch.tensor([tokenizer.encode(d['text'], return_tensors='pt')[0] for d in data]).flatten()},\n)\n\ntrainer.train(\n    function=lambda batch: {\n        'loss': -torch.mean(torch.tensor([generate_reward(tokenizer.decode(batch['input_ids'][i]) ) for i in range(len(batch['input_ids']))])) # Negative reward as loss\n    }\n)\n\nprint(\"Training complete\")\n```\n\n```python\n# run.sh\n#!/bin/bash\npython train.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 487,
+  "serverToolUsage": {},
+  "totalTokens": 567
+ },
+ "list_price_usd": 0.00020346,
+ "billed_usd": 0.00020346,
+ "seconds": 6
+}

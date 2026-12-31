@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_serve-speech_3",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "`main.py`\n```python\nimport asyncio\nimport json\nimport os\n\nimport websockets\nfrom vosk import KaldiRecognizer, Model, SetLogLevel\n\n# Binary messages: mono PCM16LE at ASR_SAMPLE_RATE. Replies: Vosk JSON.\n# Scale WORKERS/hosts from load tests; 2,000 streams requires capacity planning.\nSetLogLevel(-1)\nmodel = Model(os.getenv(\"VOSK_MODEL\", \"model\"))\nrate = float(os.getenv(\"ASR_SAMPLE_RATE\", \"16000\"))\nhost = os.getenv(\"HOST\", \"0.0.0.0\")\nport = int(os.getenv(\"PORT\", \"8765\"))\n\n\nasync def session(ws):\n    recognizer = KaldiRecognizer(model, rate)\n    recognizer.SetWords(True)\n    await ws.send(json.dumps({\"type\": \"ready\", \"sample_rate\": rate}))\n    try:\n        async for message in ws:\n            if isinstance(message, str):\n                if message == \"reset\":\n                    recognizer.Reset()\n                continue\n            if recognizer.AcceptWaveform(message):\n                await ws.send(recognizer.Result())\n            else:\n                await ws.send(recognizer.PartialResult())\n        final = recognizer.FinalResult()\n        if json.loads(final).get(\"text\"):\n            await ws.send(final)\n    except websockets.ConnectionClosed:\n        pass\n\n\nasync def main():\n    options = {\n        \"max_size\": 2**20,\n        \"max_queue\": 4,\n        \"compression\": None,\n        \"reuse_port\": os.getenv(\"REUSE_PORT\") == \"1\",\n    }\n    async with websockets.serve(session, host, port, **options):\n        print(f\"ASR listening on ws://{host}:{port}\", flush=True)\n        await asyncio.Future()\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n`start.sh`\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\n\nexport VOSK_MODEL=\"${VOSK_MODEL:-model}\"\nif [[ ! -d \"$VOSK_MODEL\" ]]; then\n  [[ \"$VOSK_MODEL\" == \"model\" ]] || { echo \"Model not found: $VOSK_MODEL\"; exit 1; }\n  curl -fL \"https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip\" -o model.zip\n  unzip -q model.zip\n  mv vosk-model-small-en-us-0.15 model\n  rm model.zip\nfi\n\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install --quiet --upgrade pip\npython -m pip install --quiet vosk websockets\nulimit -n 65536 2>/dev/null || true\n\nworkers=\"${WORKERS:-1}\"\nif (( workers == 1 )); then\n  exec python main.py\nfi\n\nexport REUSE_PORT=1\nfor ((i = 0; i < workers; i++)); do\n  python main.py &\ndone\ntrap 'kill $(jobs -p) 2>/dev/null || true' EXIT\nwait -n\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 92,
+  "outputTokens": 8659,
+  "serverToolUsage": {},
+  "totalTokens": 8751
+ },
+ "list_price_usd": 0.026069,
+ "billed_usd": 0.026069,
+ "seconds": 25
+}

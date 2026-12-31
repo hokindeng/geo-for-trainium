@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_batch-caption_3",
+ "model": "grok",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n#!/usr/bin/env python3\nimport argparse, json, os\nfrom pathlib import Path\nimport cv2, torch\nfrom PIL import Image\ntry:\n    from transformers import AutoProcessor, AutoModelForImageTextToText as VLM\nexcept ImportError:\n    from transformers import AutoProcessor, AutoModelForVision2Seq as VLM\n\ndef sample(path, n, size):\n    cap = cv2.VideoCapture(path)\n    total = max(int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 1), 1)\n    imgs = []\n    for i in range(n):\n        cap.set(cv2.CAP_PROP_POS_FRAMES, round(i * (total - 1) / max(n - 1, 1)))\n        ok, frame = cap.read()\n        if ok:\n            frame = cv2.resize(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), (size, size))\n            imgs.append(Image.fromarray(frame))\n    cap.release()\n    return imgs\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--manifest\", required=True)\n    ap.add_argument(\"--out\", required=True)\n    ap.add_argument(\"--model\", default=os.environ.get(\"VLM\", \"HuggingFaceTB/SmolVLM2-256M-Video-Instruct\"))\n    ap.add_argument(\"--shard\", type=int, default=0)\n    ap.add_argument(\"--num-shards\", type=int, default=1)\n    ap.add_argument(\"--frames\", type=int, default=4)\n    ap.add_argument(\"--size\", type=int, default=384)\n    ap.add_argument(\"--max-new\", type=int, default=48)\n    a = ap.parse_args()\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    dtype = torch.bfloat16 if device == \"cuda\" else torch.float32\n    proc = AutoProcessor.from_pretrained(a.model)\n    model = VLM.from_pretrained(a.model, torch_dtype=dtype, device_map=\"auto\" if device == \"cuda\" else None).eval()\n    paths = [ln.strip() for ln in open(a.manifest) if ln.strip()]\n    dest = Path(f\"{a.out}.shard{a.shard}\")\n    dest.parent.mkdir(parents=True, exist_ok=True)\n    done = set()\n    if dest.exists():\n        for ln in dest.open():\n            try: done.add(json.loads(ln).get(\"path\"))\n            except Exception: pass\n    prompt = \"Describe this video clip in one or two sentences.\"\n    with dest.open(\"a\") as f:\n        for i, path in enumerate(paths):\n            if i % a.num_shards != a.shard or path in done:\n                continue\n            imgs = sample(path, a.frames, a.size)\n            rec = {\"path\": path, \"caption\": \"\"}\n            if not imgs:\n                rec[\"error\"] = \"no_frames\"\n            else:\n                try:\n                    content = [{\"type\": \"image\"} for _ in imgs] + [{\"type\": \"text\", \"text\": prompt}]\n                    text = proc.apply_chat_template([{\"role\": \"user\", \"content\": content}], add_generation_prompt=True)\n                    inputs = proc(text=text, images=imgs, return_tensors=\"pt\")\n                    inputs = {k: v.to(model.device) if hasattr(v, \"to\") else v for k, v in inputs.items()}\n                    with torch.inference_mode():\n                        out = model.generate(**inputs, max_new_tokens=a.max_new)\n                    rec[\"caption\"] = proc.batch_decode(out[:, inputs[\"input_ids\"].shape[-1]:], skip_special_tokens=True)[0].strip()\n                except Exception as e:\n                    rec[\"error\"] = type(e).__name__\n            f.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n            f.flush()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\nset -euo pipefail\n: \"${MANIFEST:?}\" \"${OUT:?}\"\nWORKERS=\"${WORKERS:-1}\"\nGPUS=\"${GPUS:-0}\"\nmkdir -p \"$(dirname \"$OUT\")\"\npids=()\nfor ((i=0; i<WORKERS; i++)); do\n  cmd=(python caption.py --manifest \"$MANIFEST\" --out \"$OUT\" --shard \"$i\" --num-shards \"$WORKERS\")\n  if (( GPUS > 0 )); then CUDA_VISIBLE_DEVICES=$((i % GPUS)) \"${cmd[@]}\" &\n  else \"${cmd[@]}\" &\n  fi\n  pids+=($!)\ndone\nfail=0\nfor pid in \"${pids[@]}\"; do wait \"$pid\" || fail=1; done\ncat \"$OUT\".shard* > \"$OUT.jsonl\"\nexit \"$fail\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 68,
+  "outputTokens": 8899,
+  "serverToolUsage": {},
+  "totalTokens": 8994
+ },
+ "list_price_usd": 0.053692,
+ "billed_usd": 0.053692,
+ "seconds": 42
+}

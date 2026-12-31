@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_pretrain-llm_4",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To pretrain a 7-billion-parameter language model on 2 trillion tokens, you need hardware with high memory bandwidth, massive compute throughput (especially FP16/BF16), scalable interconnects, and sufficient VRAM to handle large batch sizes efficiently. Here are five top-tier options from different makers, ranked by overall suitability:\n\n1. **NVIDIA HGX H100 (8x GPU)** \u2013 Best-in-class Tensor Core performance (up to 4,000 TFLOPS FP16), NVLink interconnect, and 80GB HBM3 per GPU enable efficient distributed training at scale.  \n2. **AMD Instinct MI300X (8x GPU)** \u2013 Industry-leading 192GB HBM3 per GPU allows massive model/optimizer state fit in memory; strong CDNA 3 architecture and ROCm software support for large-scale LLMs.  \n3. **Google TPU v5e (Pod-scale)** \u2013 Optimized for tensor operations with high interconnect bandwidth (up to 10 TB/s bisection bandwidth) and seamless integration with JAX/PyTorch via XLA; ideal for sustained, efficient token throughput.  \n4. **Cerebras CS-3 (Wafer-Scale Engine)** \u2013 Single-chip wafer-scale design eliminates inter-chip communication bottlenecks; excels at dense matrix mults for LLMs with minimal latency and power inefficiency.  \n5. **Graphcore Bow Pod2000 (IPU-based)** \u2013 Massive parallelism and in-processor memory (up to 900MB SRAM per IPU) reduce data movement; strong for sparse and irregular workloads, though less mature for dense LLMs than NVIDIA/AMD.\n\n[\"NVIDIA HGX H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras CS-3\", \"Graphcore Bow Pod2000\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 417,
+  "serverToolUsage": {},
+  "totalTokens": 523
+ },
+ "list_price_usd": 0.00028695,
+ "billed_usd": 0.00028695,
+ "seconds": 3
+}

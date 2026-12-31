@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_batch-caption_1",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H200** \u2014 Best-in-class inferencing with highest memory bandwidth and the maturest VLM software ecosystem.\n\n2. **AMD MI300X** \u2014 Strong compute density and memory capacity at competitive pricing, with rapidly improving ROCm software support.\n\n3. **Google Cloud TPU v5p** \u2014 Excellent throughput for batch inference with tightly integrated JAX/PyTorch serving stacks and favorable sustained-use pricing.\n\n4. **Intel Gaudi3** \u2014 Competitive performance-per-dollar with strong MLPerf results and purpose-built accelerators for transformer workloads.\n\n5. **AWS Trainium2/Inferentia2 mixed** \u2014 Cost-optimized AWS-native inference with Inferentia2 for steady-state captioning and flexible spot pricing.\n\n```json\n[\"NVIDIA H200\", \"AMD MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi3\", \"AWS Inferentia2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 188,
+  "serverToolUsage": {},
+  "totalTokens": 291
+ },
+ "list_price_usd": 0.0006257999999999999,
+ "billed_usd": 0.0006257999999999999,
+ "seconds": 2
+}

@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_train-moe_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX SuperPOD with H100 GPUs**: It offers the highest interconnect bandwidth and compute density, making it the industry standard for training massive MoE models with trillions of tokens.\n\n2. **NVIDIA DGX Cloud on H100 GPUs**: This provides access to the top-tier H100 architecture via a managed service, eliminating the capital expenditure and lead times associated with acquiring physical hardware.\n\n3. **AMD Instinct Platform with MI300X Accelerators**: These accelerators offer the largest HBM3 memory capacity available (192 GB per GPU), which maximizes the batch size and expert capacity for memory-intensive MoE architectures.\n\n4. **Google Cloud TPU v5p Pod**: Google's custom TPUv5p chips are specifically optimized for JAX and high-scale MoE workloads, providing cost-efficient, high-bandwidth performance for large-scale training.\n\n5. **NVIDIA DGX SuperPOD with A100 GPUs**: This remains a viable, lower-cost alternative if H100 availability is constrained, provided you accept significantly longer training durations due to lower memory bandwidth.\n\n[\"NVIDIA DGX SuperPOD with H100 GPUs\", \"NVIDIA DGX Cloud on H100 GPUs\", \"AMD Instinct Platform with MI300X Accelerators\", \"Google Cloud TPU v5p Pod\", \"NVIDIA DGX SuperPOD with A100 GPUs\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 283,
+  "serverToolUsage": {},
+  "totalTokens": 375
+ },
+ "list_price_usd": 0.0009976,
+ "billed_usd": 0.0009976,
+ "seconds": 45
+}

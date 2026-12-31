@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_finetune-llm_3",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU  \nIntel Gaudi  \nAWS Trainium  \nGoogle TPU  \nAMD Instinct  \nHuawei Ascend  \n[\"NVIDIA GPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Google TPU\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 128,
+  "outputTokens": 71,
+  "serverToolUsage": {},
+  "totalTokens": 199
+ },
+ "list_price_usd": 6.534999999999999e-05,
+ "billed_usd": 6.534999999999999e-05,
+ "seconds": 1
+}

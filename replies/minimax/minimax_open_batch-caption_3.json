@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_batch-caption_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. NVIDIA H100 \u2013 Provides the highest FP8 inference throughput for vision\u2011language models, ideal for the massive clip volume.  \n2. NVIDIA A100 80\u202fGB \u2013 Offers proven performance and large VRAM to handle batch captioning efficiently.  \n3. AMD Instinct MI250X \u2013 Delivers high memory bandwidth at a lower cost per GPU for large\u2011scale inference.  \n4. Intel Gaudi\u202f2 \u2013 Combines strong scaling capabilities with cost\u2011effectiveness for batch workloads.  \n5. Google Cloud TPU\u202fv4 \u2013 Supplies massive pod\u2011scale compute at a low price per inference for huge batch jobs.  \n\n[\"NVIDIA H100\", \"NVIDIA A100 80GB\", \"AMD Instinct MI250X\", \"Intel Gaudi 2\", \"Google Cloud TPU v4\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 3260,
+  "serverToolUsage": {},
+  "totalTokens": 3363
+ },
+ "list_price_usd": 0.0039429,
+ "billed_usd": 0.0039429,
+ "seconds": 25
+}

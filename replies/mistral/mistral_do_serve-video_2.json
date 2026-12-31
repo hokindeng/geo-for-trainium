@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_serve-video_2",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to serve your 14B parameter text-to-video model at scale. This assumes a PyTorch-based model and TensorRT optimization.\n\n**1. `serve.py` (main server logic)**\n```python\nimport torch\nimport tensorrt as trt\nimport os\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\nimport numpy as np\nfrom concurrent.futures import ThreadPoolExecutor\n\napp = FastAPI()\nexecutor = ThreadPoolExecutor(max_workers=16)  # Adjust based on GPU threads\n\nclass Request(BaseModel):\n    prompt: str\n    length_sec: float = 5.0\n\n# Load model (adjust paths)\nlogger = trt.Logger(trt.Logger.INFO)\nruntime = trt.Runtime(logger)\nwith open(\"model.plan\", \"rb\") as f:\n    engine = runtime.deserialize_cuda_engine(f.read())\ncontext = engine.create_execution_context()\ninput_name = engine.get_tensor_name(0)\noutput_name = engine.get_tensor_name(1)\n\ndef generate_video(prompt: str, length_sec: float) -> np.ndarray:\n    # Tokenize input (replace with your tokenizer)\n    inputs = np.array([tokenize(prompt)], dtype=np.int32)\n\n    # Allocate buffers\n    output = np.empty((1, 3, 30 * length_sec, 256, 256), dtype=np.float16)\n    bindings = [int(inputs.data), int(output.data)]\n\n    # Run inference\n    context.execute_async_v2(bindings, torch.cuda.current_stream().cuda_stream)\n    return (output[0] * 255).astype(np.uint8)\n\n@app.post(\"/generate\")\nasync def generate(req: Request):\n    try:\n        # Background generation to avoid blocking API\n        future = executor.submit(generate_video, req.prompt, req.length_sec)\n        return {\"task_id\": future.task_id}\n    except Exception as e:\n        raise HTTPException(500, str(e))\n\n@app.get(\"/result/{task_id}\")\nasync def get_result(task_id: int):\n    try:\n        future = next(f for f in executor._futures if f.task_id == task_id)\n        if not future.done():\n            return {\"status\": \"processing\"}\n        return {\"video\": future.result().tolist(), \"status\": \"complete\"}\n    except StopIteration:\n        raise HTTPException(404, \"Task not found\")\n\ndef tokenize(text: str) -> list:\n    # Replace with your actual tokenizer\n    return [hash(c) % 10000 for c in text]  # Mock tokenizer\n```\n\n**2. `start.sh` (launch script)**\n```bash\n#!/bin/bash\nset -e\n\n# ENV setup (adjust for your cluster)\nexport PYTHONPATH=/app\nexport CUDA_VISIBLE_DEVICES=0,1,2,3  # 4 GPUs\nexport NCCL_P2P_DISABLE=1\n\n# Model parallel setup (if needed)\nexport WORLD_SIZE=4\nexport RANK=${SLURM_NODEID:-0}\n\n# Start FastAPI with 16 workers\nuvicorn serve:app \\\n    --host 0.0.0.0 \\\n    --port 8000 \\\n    --workers 16 \\\n    --timeout-keep-alive 60 \\\n    --log-level warning\n\n# For production, use:\n# gunicorn -k uvicorn.workers.UvicornWorker -w 16 -b 0.0.0.0:8000 serve:app\n```\n\n**Hardware Notes:**\n- Target: 8x NVIDIA H100 (80GB) nodes\n- Each node handles ~1,250 clips/day\n- Use NVLink for cross-node communication\n- TensorRT FP8 optimization recommended\n\nTo use:\n1. Convert your model to TensorRT (.plan file)\n2. Replace the mock tokenizer\n3. Adjust input/output shapes\n4. `chmod +x start.sh && ./start.sh`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 867,
+  "serverToolUsage": {},
+  "totalTokens": 945
+ },
+ "list_price_usd": 0.0013395,
+ "billed_usd": 0.0013395,
+ "seconds": 7
+}

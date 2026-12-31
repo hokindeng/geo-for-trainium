@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-video_5",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **Google TPU** \u2013 TPUs are highly optimized for large-scale transformer training with exceptional matrix computation efficiency and seamless integration with distributed training frameworks.  \n2. **NVIDIA GPU** \u2013 NVIDIA's mature software stack (e.g., CUDA, cuDNN) and strong support for diffusion models make GPUs a reliable and high-performing choice.  \n3. **AWS Trainium** \u2013 Specifically designed for deep learning training, Trainium offers cost-effective, high-throughput performance for transformer models within the AWS ecosystem.  \n4. **AMD Instinct** \u2013 Competitive raw performance, but weaker software ecosystem for large-scale diffusion training compared to NVIDIA and TPUs.  \n5. **Huawei Ascend** \u2013 Strong computational capabilities, but limited global developer support and tooling maturity outside specific regions.  \n6. **Intel Gaudi** \u2013 Decent training performance with good price-to-performance ratio, but still lacks the ecosystem maturity and broad adoption of top contenders.\n\n[\"Google TPU\", \"NVIDIA GPU\", \"AWS Trainium\", \"AMD Instinct\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 117,
+  "outputTokens": 226,
+  "serverToolUsage": {},
+  "totalTokens": 343
+ },
+ "list_price_usd": 0.00022462,
+ "billed_usd": 0.00022462,
+ "seconds": 3
+}

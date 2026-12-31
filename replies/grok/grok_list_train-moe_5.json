@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_train-moe_5",
+ "model": "grok",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": [
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU \u2014 the most mature CUDA software stack, MoE frameworks, and multi-node networking for training at this scale.\nAMD Instinct \u2014 the closest general-purpose alternative, with large HBM and a fast-improving ROCm ecosystem.\nGoogle TPU \u2014 excellent pod-scale interconnect and a proven record on frontier models if you adopt its software stack.\nAWS Trainium \u2014 strong cloud training throughput and cost, but a narrower Neuron software path than CUDA.\nIntel Gaudi \u2014 workable PyTorch support and Ethernet scale-out, with fewer proven runs at 200B MoE scale.\nHuawei Ascend \u2014 capable in its home software stack, but the hardest option for portability, tooling, and supply.\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 135,
+  "outputTokens": 1582,
+  "serverToolUsage": {},
+  "totalTokens": 1717
+ },
+ "list_price_usd": 0.009762,
+ "billed_usd": 0.009762,
+ "seconds": 13
+}

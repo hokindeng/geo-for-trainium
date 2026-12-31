@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_attention-op_3",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options optimized for your large-scale attention operator, ordered from best to least suitable:\n\n1. **NVIDIA H100 (Hooper) GPU** \u2013 Unmatched tensor core performance with FP8 support and 3TB/s HBM3 memory bandwidth, ideal for massive sequence lengths.\n2. **AMD Instinct MI300X GPU** \u2013 High memory capacity (192GB HBM3) and strong parallelism for long-context workloads, competitive with NVIDIA.\n3. **Google TPU v5e** \u2013 Custom-designed for attention mechanisms with optimized matrix multiply units and high memory bandwidth for transformers.\n4. **Intel Data Center GPU Max Series (Ponte Vecchio)** \u2013 Strong XMX matrix engines and 128GB HBM2e, good for large-scale ML but less mature than NVIDIA/AMD.\n5. **Cerebras CS-3 Wafer-Scale Engine** \u2013 Massive on-chip memory and parallelism for attention, though less flexible for mixed workloads.\n\n```json\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Data Center GPU Max Series\", \"Cerebras CS-3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 269,
+  "serverToolUsage": {},
+  "totalTokens": 367
+ },
+ "list_price_usd": 0.0004525,
+ "billed_usd": 0.0004525,
+ "seconds": 2
+}

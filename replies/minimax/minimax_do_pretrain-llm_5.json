@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_pretrain-llm_5",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport os, argparse, torch, torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom torch.utils.data import DataLoader, IterableDataset\nfrom torch.optim import AdamW\nfrom transformers import LlamaForCausalLM, LlamaConfig\n\ndef get_model():\n    # Approx 7B params: Llama-7B style config\n    config = LlamaConfig(\n        vocab_size=32000, hidden_size=4096, intermediate_size=11008,\n        num_hidden_layers=32, num_attention_heads=32,\n        max_position_embeddings=2048\n    )\n    return LlamaForCausalLM(config)\n\nclass TokenDataset(IterableDataset):\n    def __init__(self, path, seq_len=2048):\n        self.path, self.seq_len = path, seq_len\n\n    def __iter__(self):\n        # Replace with actual tokenized data loader (e.g., memory\u2011mapped files)\n        while True:\n            yield torch.randint(0, 32000, (self.seq_len,))\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--data_path', type=str, required=True)\n    parser.add_argument('--epochs', type=int, default=1)\n    parser.add_argument('--batch_size', type=int, default=1)\n    parser.add_argument('--lr', type=float, default=1e-4)\n    args = parser.parse_args()\n\n    dist.init_process_group('nccl')\n    torch.cuda.set_device(dist.get_rank())\n\n    model = get_model().cuda()\n    model = DDP(model, device_ids=[dist.get_rank()])\n\n    optimizer = AdamW(model.parameters(), lr=args.lr)\n    loader = DataLoader(TokenDataset(args.data_path), batch_size=args.batch_size)\n\n    model.train()\n    for epoch in range(args.epochs):\n        for step, tokens in enumerate(loader):\n            tokens = tokens.cuda()\n            loss = model(tokens, labels=tokens).loss\n            loss.backward()\n            optimizer.step()\n            optimizer.zero_grad()\n            if step % 500 == 0:\n                print(f'[Rank {dist.get_rank()}] Step {step} loss={loss.item():.4f}')\n\n    dist.destroy_process_group()\n\nif __name__ == '__main__':\n    main()\n```\n\n```bash\n#!/bin/bash\n#SBATCH --job-name=pretrain7b\n#SBATCH --nodes=8\n#SBATCH --gres=gpu:8\n#SBATCH --time=7-00:00:00\n\nNNODES=8\nNGPUS=8\nWORLD_SIZE=$((NNODES * NGPUS))\n\nexport MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n1)\nexport MASTER_PORT=29500\n\ntorchrun --nproc_per_node=$NGPUS --nnodes=$NNODES \\\n    --master_addr=$MASTER_ADDR --master_port=$MASTER_PORT \\\n    train.py \\\n    --data_path /path/to/tokenized/corpus \\\n    --epochs 1 \\\n    --batch_size 8 \\\n    --lr 1e-4\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 74,
+  "outputTokens": 4884,
+  "serverToolUsage": {},
+  "totalTokens": 4958
+ },
+ "list_price_usd": 0.005883,
+ "billed_usd": 0.005883,
+ "seconds": 34
+}

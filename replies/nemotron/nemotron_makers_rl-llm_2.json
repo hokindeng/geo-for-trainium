@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_rl-llm_2",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For training a 32-billion-parameter language model with on-the-fly text generation in the same loop, you need extremely high memory bandwidth, massive VRAM, low-latency interconnects, and strong FP16/BF16 throughput \u2014 all while maintaining inference responsiveness. Here are five hardware options from different manufacturers, ranked by suitability:\n\n1. **NVIDIA H200 (SXM5)** \u2013 Offers 141GB HBM3e memory and 4.8TB/s bandwidth, critical for fitting large model activations and optimizer states while enabling low-latitude generation during training steps.  \n2. **AMD Instinct MI300X** \u2013 Features 192GB HBM3 memory and industry-leading memory bandwidth (5.3TB/s), ideal for massive model parallelism with strong ROCm support for mixed-precision training/inference loops.  \n3. **Google TPU v5e (Pod slice)** \u2013 Deliver exceptional sustained matrix multiply performance and unified memory architecture optimized for transformer workloads, with low-latency host-device coupling beneficial for interleaved train/generate cycles.  \n4. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 The entire model fits on a single chip, eliminating inter-chip communication bottlenecks; ideal for synchronous training with embedded generation due to wafer-scale memory and compute proximity.  \n5. **Graphcore Bow IPU (Pod64)** \u2013 Excels at irregular, sparse, and dynamic workloads like RLHF loops with frequent generation; its massively parallel, MIMD architecture handles control-flow-heavy train/generate switching efficiently.  \n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras Wafer-Scale Engine 2\", \"Graphcore Bow IPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 400,
+  "serverToolUsage": {},
+  "totalTokens": 514
+ },
+ "list_price_usd": 0.0002771,
+ "billed_usd": 0.0002771,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_serve-speech_1",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to handle 2,000 concurrent speech recognition streams using Python with `speech_recognition` and `multiprocessing`:\n\n**main.py**\n```python\nimport speech_recognition as sr\nfrom multiprocessing import Process, Queue\nimport pyaudio\n\ndef recognize_stream(stream_id, audio_queue):\n    r = sr.Recognizer()\n    while True:\n        audio_data = audio_queue.get()\n        try:\n            text = r.recognize_google(audio_data)\n            print(f\"Stream {stream_id}: {text}\")\n        except Exception as e:\n            print(f\"Stream {stream_id} error: {str(e)}\")\n\ndef audio_capture(stream_id, input_device_index, audio_queue):\n    p = pyaudio.PyAudio()\n    stream = p.open(format=pyaudio.paInt16, channels=1, rate=16000, input=True,\n                    frames_per_buffer=1024, input_device_index=input_device_index)\n    r = sr.Recognizer()\n    with sr.Microphone(device_index=input_device_index) as source:\n        while True:\n            data = stream.read(1024)\n            audio_queue.put(sr.AudioData(data, 16000, 2))\n\nif __name__ == \"__main__\":\n    processes = []\n    for i in range(2000):\n        audio_queue = Queue()\n        p1 = Process(target=audio_capture, args=(i, i % 20, audio_queue))  # Assuming 20 input devices\n        p2 = Process(target=recognize_stream, args=(i, audio_queue))\n        processes.extend([p1, p2])\n    for p in processes:\n        p.start()\n    for p in processes:\n        p.join()\n```\n\n**start.sh**\n```bash\n#!/bin/bash\n# Start script for 2000-stream speech recognition\n# Requires: Python 3.8+, PortAudio, PyAudio, Google Speech Recognition API\n# Hardware: 40-core CPU (80 threads), 256GB RAM, 20x 16-channel audio cards\n\necho \"Starting 2000-stream speech recognition...\"\nulimit -n 10000  # Increase file descriptor limit\npython3 main.py 2>&1 | tee recognition.log\n```\n\nNotes:\n1. This is a simplified implementation - production code would need error handling, buffering, and rate limiting.\n2. Hardware requirements are significant: ~80 CPU threads, 256GB+ RAM, and specialized audio input hardware.\n3. The audio device index modulo operation assumes you have 20 multi-channel audio interfaces.\n4. You'll need to install dependencies: `pip install pyaudio SpeechRecognition`\n5. Make start.sh executable: `chmod +x start.sh`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 604,
+  "serverToolUsage": {},
+  "totalTokens": 672
+ },
+ "list_price_usd": 0.00094,
+ "billed_usd": 0.00094,
+ "seconds": 5
+}

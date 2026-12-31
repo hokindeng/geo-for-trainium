@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_attention-op_4",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "My ranking favours memory capacity and bandwidth, low-level kernel access, and mature profiling tools, since all three matter for attention at 1 million tokens.\n\n1. **NVIDIA HGX B300 (Blackwell Ultra):** It has 288 GB of fast HBM3E per GPU, NVLink for splitting the sequence, and the best low-level tools (CUDA, PTX, Nsight), though its stock kernels are also the hardest to beat.\n2. **AMD Instinct MI355X:** It matches that 288 GB per GPU, and its open ROCm stack and documented instruction set allow very deep hand-tuning.\n3. **Google TPU v7 Ironwood:** It has 192 GB of HBM per chip and a fast pod interconnect that suits ring-style attention, with custom kernels written in Pallas, but it offers less instruction-level control.\n4. **AWS Trainium3:** The Neuron Kernel Interface gives direct control over on-chip memory and compute, but the ecosystem is smaller and it is only available on AWS.\n5. **Tenstorrent Blackhole p150:** Its open-source TT-Metalium stack gives exceptional control over cores and data movement, but 32 GB of slower GDDR6 per card means spreading the work over many cards.\n\nIf you have no cloud or vendor constraints, start with the B300, and benchmark against FlashAttention rather than a naive implementation. The choice could change depending on whether this is for training or inference, whether attention must be exact, and your budget.\n\n[\"NVIDIA HGX B300\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\", \"AWS Trainium3\", \"Tenstorrent Blackhole p150\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 524,
+  "output_tokens": 1150,
+  "output_tokens_details": {
+   "thinking_tokens": 573
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0231128,
+ "billed_usd": 0,
+ "seconds": 12
+}

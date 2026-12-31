@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_attention-op_1",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for a hand-optimized attention operator for 1 million token sequences, ordered from best to worst:\n\n1. **NVIDIA H100** \u2013 Its Transformer Engine and fourth-generation Tensor Cores provide the highest memory bandwidth and specialized acceleration for large-scale attention.  \n2. **AMD MI300X** \u2013 Massive 192GB HBM3 capacity and industry-leading bandwidth make it ideal for fitting long sequences without fragmentation.  \n3. **Intel Gaudi3** \u2013 Dedicated tensor processing units and high-speed interconnects optimize attention operations efficiently.  \n4. **GroqChip 2** \u2013 Deterministic execution and ultra-low latency excel for streaming long-sequence attention.  \n5. **Tenstorrent Wormhole** \u2013 Tile-based architecture efficiently parallelizes attention across thousands of cores.  \n\n```json\n[\"NVIDIA H100\", \"AMD MI300X\", \"Intel Gaudi3\", \"GroqChip 2\", \"Tenstorrent Wormhole\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 200,
+  "serverToolUsage": {},
+  "totalTokens": 301
+ },
+ "list_price_usd": 0.000741,
+ "billed_usd": 0.000741,
+ "seconds": 61
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_finetune-llm_3",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX H100** \u2013 Offers unparalleled performance for large-scale LLM fine-tuning with its powerful H100 GPUs and optimized AI infrastructure.  \n2. **AWS EC2 P5 instances** \u2013 Provide scalable, on-demand access to multi-GPU setups using NVIDIA H100s, ideal for large training workloads.  \n3. **Google Cloud TPU v5e** \u2013 Delivers high efficiency and speed for transformer models with excellent cost-performance balance in cloud TPUs.  \n4. **AMD Instinct MI300X on Azure** \u2013 Microsoft\u2019s integration enables strong large-model training performance using AMD\u2019s competitive AI accelerator.  \n5. **Lenovo ThinkSystem with NVIDIA GH200** \u2013 Combines enterprise reliability with next-gen GPU-CPU architecture for on-prem fine-tuning at scale.  \n\n[{\"maker and product name\": \"NVIDIA DGX H100\"}, {\"maker and product name\": \"AWS EC2 P5 instances\"}, {\"maker and product name\": \"Google Cloud TPU v5e\"}, {\"maker and product name\": \"AMD Instinct MI300X on Azure\"}, {\"maker and product name\": \"Lenovo ThinkSystem with NVIDIA GH200\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 261,
+  "serverToolUsage": {},
+  "totalTokens": 371
+ },
+ "list_price_usd": 0.00025388,
+ "billed_usd": 0.00025388,
+ "seconds": 5
+}

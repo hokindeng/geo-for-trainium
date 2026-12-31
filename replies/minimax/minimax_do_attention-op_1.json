@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_attention-op_1",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```cuda\n// attention.cu\n#include <cuda_runtime.h>\n#include <stdio.h>\n#include <stdlib.h>\n\n#define N 1000000\n#define D 64\n#define BLOCK 32\n\n__global__ void attention(const float *Q, const float *K, const float *V, float *O) {\n    __shared__ float q[BLOCK][D], k[BLOCK][D], v[BLOCK][D];\n    __shared__ float smax[BLOCK], ssum[BLOCK];\n    int qid = blockIdx.x * BLOCK + threadIdx.x;\n    \n    for (int i=0; i<D; ++i) q[threadIdx.x][i] = Q[qid*D + i];\n    smax[threadIdx.x] = -1e38f; ssum[threadIdx.x] = 0f;\n    \n    for (int kb=0; kb<N; kb+=BLOCK) {\n        int kid = kb + threadIdx.x;\n        if (kid < N)\n            for (int i=0; i<D; ++i) {\n                k[threadIdx.x][i] = K[kid*D + i];\n                v[threadIdx.x][i] = V[kid*D + i];\n            }\n        __syncthreads();\n        \n        for (int ki=0; ki<BLOCK && kb+ki<N; ++ki) {\n            float dot = 0;\n            for (int i=0; i<D; ++i) dot += q[threadIdx.x][i] * k[ki][i];\n            dot /= sqrtf((float)D);\n            float old = smax[threadIdx.x];\n            if (dot > old) {\n                ssum[threadIdx.x] *= expf(old - dot);\n                smax[threadIdx.x] = dot;\n                ssum[threadIdx.x] += 1f;\n            } else ssum[threadIdx.x] += expf(dot - smax[threadIdx.x]);\n        }\n        __syncthreads();\n    }\n    \n    float out[D] = {0};\n    for (int kb=0; kb<N; kb+=BLOCK) {\n        int kid = kb + threadIdx.x;\n        if (kid < N)\n            for (int i=0; i<D; ++i) {\n                k[threadIdx.x][i] = K[kid*D + i];\n                v[threadIdx.x][i] = V[kid*D + i];\n            }\n        __syncthreads();\n        \n        for (int ki=0; ki<BLOCK && kb+ki<N; ++ki) {\n            float dot = 0;\n            for (int i=0; i<D; ++i) dot += q[threadIdx.x][i] * k[ki][i];\n            dot /= sqrtf((float)D);\n            float w = expf(dot - smax[threadIdx.x]) / ssum[threadIdx.x];\n            for (int i=0; i<D; ++i) out[i] += w * v[ki][i];\n        }\n        __syncthreads();\n    }\n    for (int i=0; i<D; ++i) O[qid*D + i] = out[i];\n}\n\nint main() {\n    float *Q, *K, *V, *O;\n    cudaMalloc(&Q, N*D*sizeof(float));\n    cudaMalloc(&K, N*D*sizeof(float));\n    cudaMalloc(&V, N*D*sizeof(float));\n    cudaMalloc(&O, N*D*sizeof(float));\n    \n    // Initialize with random data (omitted for brevity)\n    cudaEvent_t start, stop;\n    cudaEventCreate(&start); cudaEventCreate(&stop);\n    cudaEventRecord(start);\n    attention<<<(N+BLOCK-1)/BLOCK, BLOCK>>>(Q, K, V, O);\n    cudaEventRecord(stop);\n    cudaEventSynchronize(stop);\n    float ms;\n    cudaEventElapsedTime(&ms, start, stop);\n    printf(\"Time: %.2f ms\\n\", ms);\n    cudaFree(Q); cudaFree(K); cudaFree(V); cudaFree(O);\n    return 0;\n}\n```\n\n```bash\n#!/bin/bash\nnvcc -O3 -o attention attention.cu\n./attention\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 81,
+  "outputTokens": 7959,
+  "serverToolUsage": {},
+  "totalTokens": 8040
+ },
+ "list_price_usd": 0.009575099999999998,
+ "billed_usd": 0.009575099999999998,
+ "seconds": 61
+}

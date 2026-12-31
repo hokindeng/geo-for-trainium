@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_train-vision_5",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport tensorflow as tf\nfrom tensorflow.keras.preprocessing.image import ImageDataGenerator\n\nIMG_HEIGHT = 224\nIMG_WIDTH = 224\nBATCH_SIZE = 32\n\ntrain_datagen = ImageDataGenerator(rescale=1./255)\ntrain_ds = train_datagen.flow_from_directory(\n    'path/to/train/data',\n    target_size=(IMG_HEIGHT, IMG_WIDTH),\n    batch_size=BATCH_SIZE,\n    class_mode='categorical')\n\nmodel = tf.keras.applications.MobileNetV2(\n    input_shape=(IMG_HEIGHT, IMG_WIDTH, 3),\n    include_top=True,\n    weights='imagenet',\n    classes=10)  # Assuming 10 product categories\n\nmodel.compile(optimizer='adam',\n              loss='categorical_crossentropy',\n              metrics=['accuracy'])\n\nmodel.fit(train_ds, epochs=10)\nmodel.save('product_classifier.h5')\n```\n\n**start_training.sh**\n```bash\n#!/bin/bash\npython train.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 265,
+  "serverToolUsage": {},
+  "totalTokens": 333
+ },
+ "list_price_usd": 0.00011634,
+ "billed_usd": 0.00011634,
+ "seconds": 4
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_serve-video_2",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPUs offer the best balance of computational power, memory bandwidth, and AI-optimized architecture for large-scale video generation.  \n2. AWS Trainium Chips provide high performance per dollar in the cloud with excellent support for PyTorch and TensorFlow inference workloads.  \n3. Google Cloud TPU v4 Pods deliver exceptional throughput for batched sequence models and are ideal for scalable, distributed inference.  \n4. NVIDIA A100 GPUs remain a strong choice with proven performance in large model inference and broad framework support.  \n5. AMD Instinct MI300X delivers competitive memory capacity and performance for generative AI, with improving software support.  \n\n[{\"maker and product name\": \"NVIDIA H100\"}, {\"maker and product name\": \"AWS Trainium\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}, {\"maker and product name\": \"NVIDIA A100\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 212,
+  "serverToolUsage": {},
+  "totalTokens": 321
+ },
+ "list_price_usd": 0.00021054,
+ "billed_usd": 0.00021054,
+ "seconds": 4
+}

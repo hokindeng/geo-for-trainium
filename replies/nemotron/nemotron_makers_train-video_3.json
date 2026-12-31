@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-video_3",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "We recommend the following hardware options from different makers, ranked by suitability for training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips \u2014 prioritizing compute density, memory bandwidth, scalability, and efficiency for large-scale multimodal diffusion workloads:\n\n1. **NVIDIA H100 SXM5 (80GB)** \u2013 Best-in-class FP8/TF32 performance, massive memory bandwidth (3.35 TB/s), and Transformer Engine optimizations make it ideal for large-scale diffusion training; scale-out via NVLink and HGX platforms is mature and proven.  \n2. **Google TPU v5e** \u2013 Highly efficient for large transformer-based workloads with unified software stack (JAX/XLA), excellent sustained throughput for diffusion models, and lower TCO than GPU alternatives for homogeneous training clusters.  \n3. **AWS Trainium2 (Trn2)** \u2013 Purpose-built for generative AI with high memory capacity (up to 32GB per chip), strong sparsity support, and tight integration with EC2 UltraClusters; excellent cost-performance for diffusion training at scale.  \n4. **AMD Instinct MI300X** \u2013 Industry-leading 192GB HBM3 memory per GPU enables fitting larger model shards per device, reducing communication overhead; strong ROCm software support and competitive peak BF16/FP8 throughput.  \n5. **Intel Gaudi3** \u2013 Designed for LLM and diffusion training with 128GB HBM3E memory, native sparsity, and efficient matrix engines; offers strong scaling via Ethernet-based fabric and competitive pricing per TFLOP.\n\n[\"NVIDIA H100 SXM5\", \"Google TPU v5e\", \"AWS Trainium2\", \"AMD Instinct MI300X\", \"Intel Gaudi3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 401,
+  "serverToolUsage": {},
+  "totalTokens": 513
+ },
+ "list_price_usd": 0.00027745000000000005,
+ "billed_usd": 0.00027745000000000005,
+ "seconds": 3
+}

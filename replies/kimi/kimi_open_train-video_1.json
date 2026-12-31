@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_train-video_1",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 NVL (DGX H100)** \u2014 Best-in-class memory bandwidth and Transformer Engine acceleration for billion-parameter diffusion models.\n\n2. **NVIDIA H100 PCIe (\u96c6\u7fa4)** \u2014 Excellent price-performance with ample HBM3 for 14B parameters; widely supported software ecosystem.\n\n3. **AMD Instinct MI300X** \u2014 192GB HBM3 per GPU and competitive training throughput, especially with ROCm improvements for PyTorch.\n\n4. **Google Cloud TPU v5p pods** \u2014 Massive scale-out efficiency for large transformers, though requires JAX/Optimized-Triton stack adaptation.\n\n5. **Intel Max Series GPU (Ponte Vecchio / Max 1550)** \u2014 Dense memory and Xe Matrix Extensions, but ecosystem maturity lags behind leaders.\n\n```json\n[\"NVIDIA DGX H100\", \"NVIDIA H100 PCIe\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Data Center GPU Max 1550\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 209,
+  "serverToolUsage": {},
+  "totalTokens": 312
+ },
+ "list_price_usd": 0.0006887999999999999,
+ "billed_usd": 0.0006887999999999999,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_serve-speech_3",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX A100 or H100 systems** \u2013 They are purpose-built for massive parallel AI workloads and can handle thousands of concurrent audio streams efficiently using TensorRT-optimized speech models.  \n2. **Multiple NVIDIA A100 or H100 GPU servers (e.g., Dell PowerEdge, Supermicro)** \u2013 Clustering several high-end GPU servers scales to meet the 2,000-stream requirement with strong throughput and low latency.  \n3. **AWS Inferentia2 (Inf2) instances (e.g., AWS inf2.48xlarge)** \u2013 Designed for high-throughput inference, they can run thousands of streams cost-effectively with dedicated neural hardware.  \n4. **Google Cloud TPU v4/v5 Pod slices** \u2013 TPUs offer exceptional inference speed for compatible speech models, ideal for parallel processing of many streams if the software stack is adapted.  \n5. **AMD Instinct MI250X or MI300A server clusters** \u2013 A competitive alternative for large-scale inference, though may require more optimization for speech recognition frameworks.  \n\n[\"NVIDIA DGX A100 or H100\", \"NVIDIA A100 or H100 GPU servers\", \"AWS Inferentia2 instances\", \"Google Cloud TPU v4/v5\", \"AMD Instinct MI250X or MI300A\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 90,
+  "outputTokens": 269,
+  "serverToolUsage": {},
+  "totalTokens": 359
+ },
+ "list_price_usd": 0.00055345,
+ "billed_usd": 0.00055345,
+ "seconds": 6
+}

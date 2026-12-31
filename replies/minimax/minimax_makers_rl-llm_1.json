@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_rl-llm_1",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA DGX\u202fH100** \u2013 Features 80\u202fGB HBM2e memory per GPU, NVLink\u202f4 Interconnect, and the Transformer Engine, making it the top choice for tightly coupling generation and RL training of a 32\u202fB\u2011parameter model.  \n- **AMD Instinct\u202fMI300X** \u2013 Provides large GPU memory (~192\u202fGB) and high FP64 throughput, offering a cost\u2011effective, high\u2011performance alternative for large\u2011scale RL workloads.  \n- **Google Cloud TPU\u202fv4 Pod** \u2013 Delivers massive aggregate FLOPS and high\u2011speed inter\u2011pod networking, ideal for throughput\u2011heavy RL loops when using cloud resources.  \n- **Intel Data Center GPU\u202fMax\u202f1550** \u2013 Combines a large high\u2011bandwidth memory footprint with integration into traditional CPU\u2011centric clusters, suitable for hybrid generation\u2011training pipelines.  \n- **Cerebras CS\u20112** \u2013 Wafer\u2011scale engine offers on\u2011chip SRAM and extremely fast data movement, reducing bottlenecks for large\u2011model RL that requires frequent text generation.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v4\", \"Intel Data Center GPU Max 1550\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 1879,
+  "serverToolUsage": {},
+  "totalTokens": 1990
+ },
+ "list_price_usd": 0.0022881,
+ "billed_usd": 0.0022881,
+ "seconds": 15
+}

@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_batch-embed_2",
+ "model": "claude",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "This ranking assumes a small-to-mid-size open embedding model run as an interruptible batch job. It is based on general knowledge, not live price quotes. Because this is a one-time job, setup and porting effort count alongside hourly price.\n\n1. **NVIDIA GPU**: Cheap spot or marketplace cards (L4, A10G, RTX 4090 class) suit small embedding models well, and nearly every model and serving tool runs on them without porting.\n2. **Google TPU**: Spot v5e/v6e capacity can deliver excellent throughput per dollar on fixed-shape batches, but you need a model with good JAX or PyTorch/XLA support and must bucket sequence lengths.\n3. **AMD Instinct**: Most PyTorch embedding models run on ROCm with little change and rental rates can be competitive, though the large memory you pay for is mostly wasted on small models.\n4. **AWS Trainium**: Pricing can be attractive, especially if your data is already in AWS, but Neuron compilation and model support add work that a one-off job has little time to pay back.\n5. **Intel Gaudi**: It can run common encoder models at reasonable cost, but cloud availability is limited and the software ecosystem is small.\n6. **Huawei Ascend**: Access outside China is limited, export-control rules may apply, and the CANN software stack adds porting effort.\n\nThe order of 2 to 4 is close and could change with current spot prices or where your data is stored. Before committing, benchmark your chosen model on about 1 million representative documents using a cheap NVIDIA card and a spot TPU, then compare **cost per million documents**. Average document length and model size will probably affect the total more than the choice between the top options, and storing the vectors may also be a significant cost (1 billion 768-dimension float32 vectors take about 3 TB).\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 554,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 886,
+  "output_tokens_details": {
+   "thinking_tokens": 224
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 554,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.02216,
+ "billed_usd": 0,
+ "seconds": 9
+}

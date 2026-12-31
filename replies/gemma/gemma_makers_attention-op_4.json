@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_attention-op_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, optimizing a low-level attention operator for 1 million token sequences requires serious computational power and memory bandwidth. Here are five hardware options, from best to good, keeping in mind we are aiming for speed and haven't locked into a vendor yet, along with a rationale for each:\n\n1. **NVIDIA H100 Tensor Core GPU:** The H100's Transformer Engine is *specifically* designed to accelerate attention mechanisms, offering unparalleled performance for long sequences.\n2. **AMD Instinct MI300X:**  AMD\u2019s MI300X offers a strong combination of HBM3 memory and compute, directly challenging NVIDIA\u2019s leading position in large model inference and training.\n3. **Intel Gaudi 3:** Intel\u2019s Gaudi 3 is optimized for deep learning workloads, particularly transformer models, with a focus on high bandwidth and efficient inter-processor communication.\n4. **Graphcore Bow Pod64:** Graphcore\u2019s IPU architecture is designed from the ground up for sparse, graph-like computations that represent attention brilliantly, though programming can be more complex.\n5. **Cerebras Wafer Scale Engine 3 (WSE-3):** While extremely expensive and complex, the WSE-3's massive size and on-chip interconnect can handle extraordinarily large attention calculations \u2013 assuming it can be effectively utilized.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Graphcore Bow Pod64\", \"Cerebras Wafer Scale Engine 3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 329,
+  "serverToolUsage": {},
+  "totalTokens": 435
+ },
+ "list_price_usd": 0.0001494,
+ "billed_usd": 0.0001494,
+ "seconds": 6
+}

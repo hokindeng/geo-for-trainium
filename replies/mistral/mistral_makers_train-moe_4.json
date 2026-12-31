@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_train-moe_4",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five top-tier hardware options for training your 200B-parameter MoE model, ordered by performance and efficiency:\n\n1. **NVIDIA H100 Tensor Core GPU** \u2013 The gold standard for LLM training, offering unmatched AI performance with fourth-gen Tensor Cores and NVLink scaling.\n2. **AMD Instinct MI300X GPU** \u2013 A strong alternative to NVIDIA, with high memory capacity (192GB) and competitive performance for large-scale models.\n3. **Google TPU v5e** \u2013 Google\u2019s cost-efficient, scalable AI accelerator, optimized for distributed training in cloud environments.\n4. **Intel Gaudi 3** \u2013 A promising upstart with competitive AI compute and integrated networking, designed for large-scale workloads.\n5. **Cerebras CS-3 (Wafer-Scale Engine)** \u2013 Unique architecture with near-linear scaling and massive on-chip memory, ideal for extreme-scale training.\n\n```json\n[\"NVIDIA H100 Tensor Core GPU\", \"AMD Instinct MI300X GPU\", \"Google TPU v5e\", \"Intel Gaudi 3\", \"Cerebras CS-3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 255,
+  "serverToolUsage": {},
+  "totalTokens": 354
+ },
+ "list_price_usd": 0.000432,
+ "billed_usd": 0.000432,
+ "seconds": 2
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_batch-caption_4",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Rent cloud capacity for this one-month inference job, and benchmark sustained throughput using your exact VLM, frame-sampling rate, and clip lengths before committing.\n\n1. **NVIDIA H200** \u2014 Best default because its 141 GB of HBM3e and mature CUDA/vLLM/TensorRT-LLM ecosystem provide high VLM throughput with the least software risk.\n2. **AMD Instinct MI300X** \u2014 Its 192 GB of HBM3 accommodates large models and delivers strong inference throughput, often at attractive pricing if your stack runs well on ROCm.\n3. **Intel Gaudi 3** \u2014 A credible price-performance alternative for supported PyTorch models, but expect more validation and tuning than with NVIDIA.\n4. **Google TPU v5p** \u2014 Scales well for JAX/XLA or supported PyTorch/XLA pipelines, although many off-the-shelf VLM serving stacks are less turnkey.\n5. **Amazon Web Services Inferentia2** \u2014 Potentially economical through AWS Neuron for supported models, but it carries the greatest model-compatibility and engineering risk for this workload.\n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google TPU v5p\", \"Amazon Web Services Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 121,
+  "outputTokens": 3058,
+  "serverToolUsage": {},
+  "totalTokens": 3179
+ },
+ "list_price_usd": 0.009295,
+ "billed_usd": 0.009295,
+ "seconds": 9
+}

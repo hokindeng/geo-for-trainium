@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_train-video_1",
+ "model": "claude",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "These rankings assume you will rent a multi-node cluster and train in PyTorch.\n\n1. **NVIDIA HGX B200:** Best overall balance, with 8 fast GPUs per node, ample memory for long video token sequences, and the mature CUDA stack that most open video diffusion code targets.\n2. **NVIDIA GB300 NVL72:** Faster and with more memory per GPU, but a 14B model doesn't really need its rack-scale NVLink domain, and its Arm CPUs can complicate video-decoding dependencies.\n3. **NVIDIA HGX H200:** Slower than Blackwell but very well proven, making it the low-risk choice if you can get a good price or quicker availability.\n4. **AMD Instinct MI355X:** Its 288 GB of memory per GPU suits high-resolution, long-clip training, but expect extra work validating attention kernels and multi-node performance on ROCm.\n5. **Google TPU v7 Ironwood:** Scales very well and can be cost-effective, but it ties you to Google Cloud and works best if you are willing to build in JAX.\n\nBefore committing, benchmark your actual model at its target resolution and clip length on one or two nodes of your top choices, and compare **cost per training step** rather than hourly price. Also budget for fast storage and precomputed VAE latents and text embeddings, since data loading can otherwise leave the accelerators idle.\n\n[\"NVIDIA HGX B200\", \"NVIDIA GB300 NVL72\", \"NVIDIA HGX H200\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 521,
+  "output_tokens": 871,
+  "output_tokens_details": {
+   "thinking_tokens": 332
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0175322,
+ "billed_usd": 0,
+ "seconds": 9
+}

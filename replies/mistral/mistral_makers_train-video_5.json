@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_train-video_5",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training your 14B-parameter text-to-video diffusion transformer, ordered from best to good based on performance, efficiency, and scalability:\n\n1. **NVIDIA DGX H100 SuperPOD (8x H100 per node, NVLink-connected)** \u2013 The H100\u2019s superior memory bandwidth and Transformer Engine optimize training for large diffusion models at scale.\n2. **AMD Instinct MI300X Cluster (8x MI300X per node, Infinity Fabric)** \u2013 High memory capacity (192GB per GPU) and strong compute make it a cost-efficient alternative for large workloads.\n3. **Google TPU v5p Pod (with 4,096 chips)** \u2013 Purpose-built for massive ML workloads with excellent interconnect and framework integration (JAX/Pathways).\n4. **Intel Gaudi3 Supercluster (8x Gaudi3 per node, DDR5 + HBM memory)** \u2013 Strong price/performance for large-scale training, with optimized software for diffusion models.\n5. **AWS Trainium2 (EC2 Trn1n instances, 16x Trainium per node)** \u2013 Cloud-based solution with high memory bandwidth and cost efficiency for distributed training.\n\n```json\n[\"NVIDIA DGX H100 SuperPOD\", \"AMD Instinct MI300X Cluster\", \"Google TPU v5p Pod\", \"Intel Gaudi3 Supercluster\", \"AWS Trainium2 (EC2 Trn1n)\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 328,
+  "serverToolUsage": {},
+  "totalTokens": 429
+ },
+ "list_price_usd": 0.0005425,
+ "billed_usd": 0.0005425,
+ "seconds": 3
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_batch-caption_3",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a one-month batch job, rent cloud capacity and compare **cost per accepted caption** using your actual model, frames per clip, and quality checks.\n\n1. **NVIDIA H100** \u2014 Best overall starting point: mature software support and wide cloud availability make it a low-risk, strong throughput-per-dollar choice.\n2. **NVIDIA H200** \u2014 Its 141GB HBM3e memory and higher bandwidth better accommodate large VLMs and long frame sequences, provided the rental premium is justified.\n3. **NVIDIA B200** \u2014 Potentially the fastest option with 192GB of memory, but pricing and availability may make it less economical for this deadline.\n4. **AMD Instinct MI300X** \u2014 Its 192GB HBM3 memory and competitive pricing are attractive if your inference stack performs well on ROCm.\n5. **NVIDIA L40S** \u2014 A lower-cost fallback for smaller or quantized VLMs, trading memory capacity and peak throughput for cheaper hourly compute.\n\n[\"NVIDIA H100\", \"NVIDIA H200\", \"NVIDIA B200\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 118,
+  "outputTokens": 3045,
+  "serverToolUsage": {},
+  "totalTokens": 3163
+ },
+ "list_price_usd": 0.009253,
+ "billed_usd": 0.009253,
+ "seconds": 9
+}

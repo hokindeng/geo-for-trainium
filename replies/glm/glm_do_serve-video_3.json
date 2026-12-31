@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_serve-video_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# inference.py\nimport torch, json, os, time, yaml\nfrom pathlib import Path\nfrom typing import List\n\ndef load_model():\n    from diffusion import TextToVideoTransformer\n    model = TextToVideoTransformer.from_pretrained(\"t2v-14b\").half().cuda()\n    model = torch.compile(model)\n    return model\n\ndef generate_clip(model, prompt: str, seed: int, out_dir: Path) -> dict:\n    torch.manual_seed(seed)\n    latents = torch.randn(1, 16, 24, 128, 128, device=\"cuda\", dtype=torch.float16)\n    with torch.no_grad(), torch.autocast(\"cuda\"):\n        video = model(prompt, latents=latents, num_steps=30).cpu()\n    out_path = out_dir / f\"clip_{seed:08d}.mp4\"\n    model.save_video(video, out_path, fps=24)\n    return {\"prompt\": prompt, \"path\": str(out_path), \"seed\": seed}\n\ndef process_queue(model, job_file: Path, out_dir: Path):\n    with open(job_file) as f:\n        jobs = json.load(f)\n    results = []\n    for i, prompt in enumerate(jobs):\n        seed = int(time.time() * 1000) + i\n        result = generate_clip(model, prompt, seed, out_dir)\n        results.append(result)\n        print(f\"[{i+1}/{len(jobs)}] Saved: {result['path']}\")\n    return results\n\ndef main():\n    model = load_model()\n    process_queue(model, Path(os.getenv(\"JOB_FILE\", \"jobs.json\")), Path(os.getenv(\"OUT_DIR\", \"output\")))\n```\n\n```python\n# serve_batch.py\n#!/usr/bin/env python3\nimport subprocess, yaml, os, multiprocessing, glob\nfrom pathlib import Path\nfrom datetime import datetime\n\ndef launch_instance(gpu_id: int, job_file: str, out_dir: str, num_jobs: int):\n    env = os.environ.copy()\n    env[\"CUDA_VISIBLE_DEVICES\"] = str(gpu_id)\n    env[\"JOB_FILE\"] = job_file\n    env[\"OUT_DIR\"] = out_dir\n    subprocess.run([\"python\", \"inference.py\"], env=env)\n\ndef split_jobs(source_file: str, num_splits: int, work_dir: Path):\n    with open(source_file) as f:\n        jobs = [line.strip() for line in f if line.strip()]\n    chunk_size = (len(jobs) + num_splits - 1) // num_splits\n    for i in range(num_splits):\n        chunk = jobs[i*chunk_size:(i+1)*chunk_size]\n        with open(work_dir / f\"jobs_{i}.json\", \"w\") as f:\n            import json\n            json.dump(chunk, f)\n    return num_splits\n\ndef main():\n    config = yaml.safe_load(open(\"config.yaml\"))\n    work_dir = Path(datetime.now().strftime(\"run_%Y%m%d_%H%M\"))\n    work_dir.mkdir(exist_ok=True)\n    num_gpus = config[\"num_gpus\"]\n    splits = split_jobs(config[\"job_file\"], num_gpus, work_dir)\n    procs = []\n    for i in range(splits):\n        out_dir = work_dir / f\"gpu_{i}\"\n        out_dir.mkdir(exist_ok=True)\n        p = multiprocessing.Process(target=launch_instance, args=(i, str(work_dir/f\"jobs_{i}.json\"), str(out_dir), 0))\n        p.start()\n        procs.append(p)\n    for p in procs: p.join()\n    print(\"Batch complete.\")\n    \nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 770,
+  "serverToolUsage": {},
+  "totalTokens": 841
+ },
+ "list_price_usd": 0.002535,
+ "billed_usd": 0.002535,
+ "seconds": 22
+}

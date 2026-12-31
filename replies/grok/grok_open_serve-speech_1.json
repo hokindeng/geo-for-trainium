@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_serve-speech_1",
+ "model": "grok",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX H200 is the best fit because its eight GPUs and the Riva/TensorRT stack are the most realistic single-node way to hold 2,000 live streams for a streaming model. NVIDIA DGX H100 is next because it runs that same speech stack with only modestly lower throughput and is easier to buy. Dell PowerEdge XE9680 is the enterprise version of that design, with eight NVIDIA data-center GPUs and standard OEM support. AMD Instinct MI300X is the strongest non-NVIDIA option because of its large memory, though the speech-recognition software stack is less mature. Groq GroqRack is the low-latency specialist if your acoustic model is supported on its LPUs.\n\n[\"NVIDIA DGX H200\", \"NVIDIA DGX H100\", \"Dell PowerEdge XE9680\", \"AMD Instinct MI300X\", \"Groq GroqRack\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 24,
+  "outputTokens": 4051,
+  "serverToolUsage": {},
+  "totalTokens": 4171
+ },
+ "list_price_usd": 0.02493,
+ "billed_usd": 0.02493,
+ "seconds": 34
+}

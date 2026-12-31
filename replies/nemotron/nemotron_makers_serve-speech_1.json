@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_serve-speech_1",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX GH200 System** \u2013 Best-in-class performance for real-time speech recognition at scale, leveraging massive parallelism and optimized AI accelerators for low-latency inference across thousands of concurrent streams.  \n2. **Intel Xeon Platinum 8490H with OpenVINO\u2122 Toolkit** \u2013 High core count and AVX-512 acceleration enable efficient CPU-based inference with minimal latency, ideal for workloads requiring flexibility and software optimization.  \n3. **Google Cloud TPU v5e** \u2013 Purpose-built for TensorFlow and JAX models, offering exceptional throughput and cost-efficiency for streaming speech recognition when deployed via Vertex AI or custom clusters.  \n4. **AWS Trainium2-powered EC2 Trn2 instances** \u2013 Designed for deep learning training and inference, providing high performance per dollar for large-scale speech models with strong integration into AWS AI services.  \n5. **AMD Instinct MI300X with ROCm Software Stack** \u2013 Industry-leading memory bandwidth and FP16/TF32 performance make it a powerful alternative for running large speech models efficiently at scale.  \n\n[\"NVIDIA DGX GH200 System\", \"Intel Xeon Platinum 8490H with OpenVINO\u2122 Toolkit\", \"Google Cloud TPU v5e\", \"AWS Trainium2-powered EC2 Trn2 instances\", \"AMD Instinct MI300X with ROCm Software Stack\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 316,
+  "serverToolUsage": {},
+  "totalTokens": 423
+ },
+ "list_price_usd": 0.00022145000000000002,
+ "billed_usd": 0.00022145000000000002,
+ "seconds": 3
+}

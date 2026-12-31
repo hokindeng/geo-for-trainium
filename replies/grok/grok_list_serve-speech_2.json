@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_serve-speech_2",
+ "model": "grok",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 Best real-time ASR stack (TensorRT, Triton, NeMo/Riva) and the most proven path for thousands of low-latency streams.\n2. AMD Instinct \u2014 Strong memory and throughput with a usable ROCm path, but speech serving is less mature than NVIDIA.\n3. Google TPU \u2014 Excellent batched throughput on GCP, yet less flexible for custom low-latency streaming audio outside Google\u2019s stack.\n4. Intel Gaudi \u2014 Solid PyTorch inference and improving speed, with a thinner set of optimized streaming ASR tools.\n5. AWS Trainium \u2014 Neuron support is narrower and the chip is training-first, so live multi-stream ASR is a weaker fit.\n6. Huawei Ascend \u2014 Capable inside its own software stack, but lock-in and limited availability make it the poorest general choice.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 132,
+  "outputTokens": 1408,
+  "serverToolUsage": {},
+  "totalTokens": 1540
+ },
+ "list_price_usd": 0.008712,
+ "billed_usd": 0.008712,
+ "seconds": 13
+}

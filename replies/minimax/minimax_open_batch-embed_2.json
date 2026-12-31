@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_batch-embed_2",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. AWS Inf2.24xlarge (spot) \u2013 Offers purpose\u2011built Inferentia accelerators that give the lowest per\u2011embedding cost when using preemptible pricing.  \n2. Google Cloud TPU v5e (preemptible) \u2013 Provides high throughput at a lower price per inference than comparable GPU instances.  \n3. Azure ND A100 v4 (spot) \u2013 Delivers strong GPU\u2011based inference performance with significant savings via spot VMs.  \n4. AMD EPYC\u202f7763 on a c6i.32xlarge (spot) \u2013 A cost\u2011effective CPU solution for batch embedding when using low\u2011cost spot instances.  \n5. NVIDIA RTX\u202f4090 (on\u2011premise or rent) \u2013 Consumer GPU can run the model, but its lower efficiency makes it the least cheap option for a 1\u202fB\u2011doc workload.  \n\n[\"AWS Inf2.24xlarge\",\"Google Cloud TPU v5e\",\"Azure ND A100 v4\",\"AMD EPYC 7763 (c6i.32xlarge)\",\"NVIDIA RTX 4090\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 4608,
+  "serverToolUsage": {},
+  "totalTokens": 4710
+ },
+ "list_price_usd": 0.0055601999999999995,
+ "billed_usd": 0.0055601999999999995,
+ "seconds": 35
+}

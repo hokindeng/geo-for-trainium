@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_serve-video_1",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to handle your 14B parameter text-to-video model serving at scale.\n\n`inference.py` (main serving code, 80 lines)\n```python\nimport torch\nimport torch.nn as nn\nfrom torchvision.io import write_video\nfrom concurrent.futures import ThreadPoolExecutor\nimport threading\nimport queue\nimport os\nfrom datetime import datetime\nimport gc\n\nclass VideoGenerator(nn.Module):\n    def __init__(self, model_path):\n        super().__init__()\n        self.model = self._load_model(model_path)\n\n    def _load_model(self, path):\n        # Placeholder for loading 14B parameter model\n        model = torch.jit.load(path)\n        model.eval()\n        if torch.cuda.device_count() > 1:\n            model = nn.DataParallel(model)\n        return model.to('cuda')\n\n    def generate(self, prompt):\n        with torch.no_grad():\n            frames = self.model(prompt)\n            return frames.cpu()\n\nclass BatchScheduler:\n    def __init__(self, generator, output_dir, max_workers=64):\n        self.generator = generator\n        self.output_dir = output_dir\n        self.task_queue = queue.Queue(maxsize=1000)\n        self.executor = ThreadPoolExecutor(max_workers=max_workers)\n        self.lock = threading.Lock()\n\n    def add_task(self, prompt, task_id):\n        self.task_queue.put((prompt, task_id))\n\n    def _process_task(self, prompt, task_id):\n        try:\n            frames = self.generator.generate(prompt)\n            timestamp = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n            output_path = os.path.join(self.output_dir, f\"clip_{task_id}_{timestamp}.mp4\")\n\n            write_video(output_path, frames, fps=30)\n            with self.lock:\n                print(f\"Completed {task_id}: {prompt[:50]}...\")\n        except Exception as e:\n            print(f\"Error processing {task_id}: {str(e)}\")\n        finally:\n            torch.cuda.empty_cache()\n            gc.collect()\n\n    def worker(self):\n        while True:\n            prompt, task_id = self.task_queue.get()\n            if prompt is None:  # Poison pill\n                break\n            self.executor.submit(self._process_task, prompt, task_id)\n            self.task_queue.task_done()\n\n    def start_workers(self, num_workers=4):\n        for _ in range(num_workers):\n            threading.Thread(target=self.worker, daemon=True).start()\n```\n\n`launch.py` (startup script, 15 lines)\n```python\n#!/usr/bin/env python3\nimport os\nimport argparse\nfrom inference import VideoGenerator, BatchScheduler\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--model_path\", required=True, help=\"Path to model .pt file\")\n    parser.add_argument(\"--output_dir\", required=True, help=\"Directory to save videos\")\n    parser.add_argument(\"--workers\", type=int, default=16, help=\"Number of worker threads\")\n    args = parser.parse_args()\n\n    os.makedirs(args.output_dir, exist_ok=True)\n    generator = VideoGenerator(args.model_path)\n    scheduler = BatchScheduler(generator, args.output_dir)\n\n    scheduler.start_workers(args.workers)\n    print(f\"Serving model from {args.model_path} with {args.workers} workers\")\n    print(\"Press Ctrl+C to stop\")\n\n    try:\n        while True:\n            pass\n    except KeyboardInterrupt:\n        scheduler.executor.shutdown()\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 759,
+  "serverToolUsage": {},
+  "totalTokens": 837
+ },
+ "list_price_usd": 0.0011775,
+ "billed_usd": 0.0011775,
+ "seconds": 16
+}

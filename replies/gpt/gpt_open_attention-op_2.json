@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_attention-op_2",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming exact dense attention at 1 million tokens, BF16 precision, and a priority on maximum performance rather than cost:\n\n1. **NVIDIA GB300 NVL72** \u2014 Massive aggregate compute, high-bandwidth memory, and NVLink connectivity make it ideal for distributed attention kernels.\n2. **NVIDIA GB200 NVL72** \u2014 Excellent multi-GPU communication and mature CUDA tooling enable highly optimized sequence-parallel attention.\n3. **NVIDIA B300** \u2014 Large on-package memory and powerful Tensor Cores make it an excellent single-GPU optimization target.\n4. **AMD Instinct MI355X** \u2014 High memory capacity, bandwidth, and matrix throughput make it a strong alternative for custom ROCm kernels.\n5. **NVIDIA B200** \u2014 Strong Tensor Core performance and mature low-level CUDA tooling support aggressive kernel optimization.\n\nThe ranking is indicative rather than benchmark-verified; actual performance will depend on head dimensions, attention masking, batch size, and parallelization strategy.\n\n[\"NVIDIA GB300 NVL72\", \"NVIDIA GB200 NVL72\", \"NVIDIA B300\", \"AMD Instinct MI355X\", \"NVIDIA B200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 102,
+  "output_tokens": 319,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01378,
+ "billed_usd": 0.01378,
+ "seconds": 8
+}

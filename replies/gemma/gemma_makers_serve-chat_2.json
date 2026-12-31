@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-chat_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-chat",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, serving a 70B parameter model to 5,000 concurrent users with low latency is a *significant* hardware challenge! Here are five options, ranked with considerations for performance, cost, and ecosystem, along with reasoning. I'm assuming \"low latency\" means aiming for sub-second response times for typical requests. Note that pricing is *highly* variable and depends on cloud provider/market conditions.\n\n1. **NVIDIA H100 Tensor Core GPU (via DGX H100 or Cloud)**: This is currently the gold standard for large language model inference, offering unparalleled throughput and memory bandwidth to handle the model size and concurrency.\n2. **AMD Instinct MI300X Accelerator (via Cloud)**: AMD's MI300X provides a strong alternative to NVIDIA, boasting impressive memory capacity (crucial for 70B models) and competitive performance, particularly in high-memory bandwidth applications.\n3. **Google TPU v5e (via Google Cloud)**: TPUs are purpose-built for machine learning, excelling at matrix multiplication which is at the heart of LLM inference, and Google's infrastructure optimizes for this.\n4. **Intel Gaudi 3 (via Cloud)**: Intel's Gaudi 3 offers a competitive price-performance ratio and is optimized for deep learning workloads, presenting a viable option for cost-sensitive deployments.\n5. **AWS Trainium 2 (via AWS)**: AWS's Trainium 2 is designed specifically for inference and training, and offers good scalability within the AWS ecosystem, potentially simplifying integration. \n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi 3\", \"AWS Trainium 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 374,
+  "serverToolUsage": {},
+  "totalTokens": 486
+ },
+ "list_price_usd": 0.00016788,
+ "billed_usd": 0.00016788,
+ "seconds": 5
+}

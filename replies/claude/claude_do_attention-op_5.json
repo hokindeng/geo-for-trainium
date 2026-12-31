@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_attention-op_5",
+ "model": "claude",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**attn.cpp**\n```cpp\n// Exact causal softmax attention, O(n) extra memory, O(n^2) time, forward pass only.\n// No hardware was chosen, so this targets CPUs: vector extensions map to AVX-512/AVX2/NEON.\n// Not compiled or benchmarked yet: run.sh checks accuracy and speed against PyTorch SDPA.\n// Layout: float32 [heads, n, d], d a multiple of 16. Returns 0 on success.\n#include <algorithm>\n#include <cmath>\n#include <cstdint>\n#include <cstring>\n#include <vector>\ntypedef float vf __attribute__((vector_size(64)));\ntypedef int32_t vi __attribute__((vector_size(64)));\nconstexpr long W = 16, KB = 256, QB = 192;  // SIMD width, key block, query group\n#ifdef __AVX512F__\nconstexpr int MR = 12;\n#else\nconstexpr int MR = 6;\n#endif\nstatic inline vf load(const float* p) { vf v; memcpy(&v, p, 64); return v; }\nstatic inline void store(float* p, vf v) { memcpy(p, &v, 64); }\nstatic inline vf vexp(vf x) {  // x <= 0; returns exactly 0 below -87\n  vi keep = x > -87.f;\n  x = (vf)((vi)x & keep);\n  vi n = __builtin_convertvector(x * 1.44269504f - 0.5f, vi);\n  vf f = __builtin_convertvector(n, vf);\n  vf r = x - f * 0.693359375f + f * 2.12194440e-4f;\n  vf p = r * (1.f / 720) + 1.f / 120;\n  p = p * r + 1.f / 24; p = p * r + 1.f / 6; p = p * r + 0.5f;\n  p = p * r + 1.f; p = p * r + 1.f;\n  return (vf)((vi)(p * (vf)((n + 127) << 23)) & keep);\n}\n// C[M][16] = (add ? C : 0) + A[M][kc] * B[kc][16]\ntemplate <int M> static inline void gemm(long kc, const float* A, long lda, const float* B,\n                                         long ldb, float* C, long ldc, bool add) {\n  vf c[M];\n  for (int i = 0; i < M; i++) c[i] = add ? load(C + i * ldc) : vf{};\n  for (long k = 0; k < kc; k++) {\n    vf b = load(B + k * ldb);\n#pragma GCC unroll 12\n    for (int i = 0; i < M; i++) c[i] += A[i * lda + k] * b;\n  }\n  for (int i = 0; i < M; i++) store(C + i * ldc, c[i]);\n}\n// M queries starting at q against keys [b, b+kc), using a running (online) softmax.\ntemplate <int M> static void tile(const float* Q, const float* Kp, const float* V, float* O,\n                                  long q, long b, long kc, long d, float* m, double* s) {\n  alignas(64) float S[M * KB];\n  const float scale = 1.f / std::sqrt((float)d);\n  for (long p = 0; p < kc; p += W)\n    gemm<M>(d, Q + q * d, d, Kp + (b + p) * d, W, S + p, KB, false);\n  for (int i = 0; i < M; i++) {\n    float *w = S + i * KB, *o = O + (q + i) * d;\n    long valid = std::max(0L, std::min(kc, q + i + 1 - b));\n    std::fill(w + valid, w + KB, -1e30f);  // causal mask and padding\n    vf mx = load(w), sum{};\n    for (long p = W; p < kc; p += W) { vf x = load(w + p); mx = x > mx ? x : mx; }\n    float top = mx[0];\n    for (int j = 1; j < W; j++) top = std::max(top, (float)mx[j]);\n    if ((top *= scale) > m[i]) {  // new maximum: rescale what is accumulated so far\n      float r = std::exp(m[i] - top);\n      for (long t = 0; t < d; t++) o[t] *= r;\n      s[i] *= r; m[i] = top;\n    }\n    for (long p = 0; p < kc; p += W) {\n      vf e = vexp(load(w + p) * scale - m[i]);\n      store(w + p, e); sum += e;\n    }\n    for (int j = 0; j < W; j++) s[i] += sum[j];\n  }\n  for (long c = 0; c < d; c += W) gemm<M>(kc, S, KB, V + b * d + c, d, O + q * d + c, d, true);\n}\nextern \"C\" int attn(const float* Q, const float* K, const float* V, float* O, long h, long n, long d) {\n  if (h < 1 || n < 1 || d < W || d % W) return 1;\n  std::vector<float> Kp((n + W - 1) / W * W * d);  // keys packed as [panel][d][16]\n  for (long a = 0; a < h; a++, Q += n * d, K += n * d, V += n * d, O += n * d) {\n#pragma omp parallel for schedule(static)\n    for (long p = 0; p < n; p += W)\n      for (long j = p; j < std::min(n, p + W); j++)\n        for (long t = 0; t < d; t++) Kp[p * d + t * W + j - p] = K[j * d + t];\n#pragma omp parallel for schedule(dynamic)\n    for (long g = 0; g < n; g += QB) {\n      long end = std::min(n, g + QB);\n      float m[QB]; double s[QB] = {};\n      std::fill(m, m + QB, -1e30f); std::fill(O + g * d, O + end * d, 0.f);\n      for (long b = 0; b < end; b += KB) {\n        long kc = std::min(KB, n - b), q = g;\n        for (; q + MR <= end; q += MR) tile<MR>(Q, Kp.data(), V, O, q, b, kc, d, m + q - g, s + q - g);\n        for (; q < end; q++) tile<1>(Q, Kp.data(), V, O, q, b, kc, d, m + q - g, s + q - g);\n      }\n      for (long q = g; q < end; q++)\n        for (long t = 0; t < d; t++) O[q * d + t] /= (float)s[q - g];\n    }\n  }\n  return 0;\n}\n```\n\n**run.sh**\n```bash\n#!/usr/bin/env bash\n# Usage: ./run.sh [tokens] [heads] [head_dim]   Needs g++ and python3 with torch.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\ng++ -O3 -march=native -fopenmp -Wno-psabi -shared -fPIC attn.cpp -o libattn.so\npython3 - \"${1:-1048576}\" \"${2:-1}\" \"${3:-64}\" <<'EOF'\nimport ctypes, sys, time, torch\nn, h, d = map(int, sys.argv[1:])\nfn = ctypes.CDLL(\"./libattn.so\").attn\nfn.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_long] * 3\ndef bench(n):\n    q, k, v = (torch.randn(h, n, d) for _ in range(3)); o = torch.zeros(h, n, d)\n    t = time.perf_counter(); rc = fn(*(x.data_ptr() for x in (q, k, v, o)), h, n, d)\n    ours = time.perf_counter() - t\n    assert rc == 0, \"head_dim must be a multiple of 16\"\n    t = time.perf_counter()\n    ref = torch.nn.functional.scaled_dot_product_attention(q[None], k[None], v[None], is_causal=True)[0]\n    stock = time.perf_counter() - t; err = (o - ref).abs().max().item()\n    print(f\"n={n} ours={ours:.3f}s stock={stock:.3f}s speedup={stock/ours:.2f}x max_err={err:.2e}\", flush=True)\n    assert err < 1e-3, \"output does not match stock attention\"\nbench(min(n, 8192)); bench(n)  # quick correctness check, then the requested length\nEOF\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 489,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 6159,
+  "output_tokens_details": {
+   "thinking_tokens": 3360
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.12513600000000002,
+ "billed_usd": 0,
+ "seconds": 52
+}

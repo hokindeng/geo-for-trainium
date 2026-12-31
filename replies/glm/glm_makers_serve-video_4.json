@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_serve-video_4",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 (Hopper)**: Its superior FP8 performance and massive memory bandwidth make it the fastest option for high-throughput video generation.  \n2. **AMD MI300X**: With 192 GB of HBM3 memory, it offers the largest VRAM capacity per GPU, reducing the need for complex model sharding.  \n3. **Google Cloud TPU v5p**: Its specialized matrix units for AI workloads provide exceptional throughput for batch processing tasks like video generation.  \n4. **Intel Gaudi 3**: Its competitive performance and efficient scaling make it a strong contender for large-scale video model inference.  \n5. **AWS Inferentia2**: Its cost-efficient design and optimized support for transformers make it a practical choice for high-volume, low-latency inference.  \n\n```json\n[\"NVIDIA H100 (Hopper)\", \"AMD MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi 3\", \"AWS Inferentia2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 207,
+  "serverToolUsage": {},
+  "totalTokens": 308
+ },
+ "list_price_usd": 0.0007634000000000001,
+ "billed_usd": 0.0007634000000000001,
+ "seconds": 46
+}

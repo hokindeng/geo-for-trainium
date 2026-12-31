@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_train-vision_5",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training your image classifier, ordered from best to good:\n\n1. **NVIDIA DGX H100** \u2013 The fastest and most scalable AI training system, purpose-built for large-scale deep learning with H100 GPUs and optimized networking.\n2. **Google Cloud TPU v5e (Pod)** \u2013 Highly cost-effective for large-scale training with Google\u2019s custom TPUs, offering excellent scalability and ease of use in the cloud.\n3. **AWS P4d Instances (8x NVIDIA A100)** \u2013 Powerful cloud-based GPU instances with high-speed interconnects, ideal for distributed training without managing physical hardware.\n4. **NVIDIA DGX A100** \u2013 A slightly older but still highly capable AI training system, offering strong performance and efficiency for large datasets.\n5. **On-Premises 8x NVIDIA RTX 6000 Ada Workstation** \u2013 A more affordable on-premises option with good performance, though less scalable for very large models compared to cloud or DGX solutions.\n\n```json\n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5e\", \"AWS P4d (8x NVIDIA A100)\", \"NVIDIA DGX A100\", \"NVIDIA RTX 6000 Ada Workstation\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 88,
+  "outputTokens": 294,
+  "serverToolUsage": {},
+  "totalTokens": 382
+ },
+ "list_price_usd": 0.000485,
+ "billed_usd": 0.000485,
+ "seconds": 3
+}

@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_pretrain-llm_4",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 4,
+ "options": [
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " **1. NVIDIA GPU** \u2014 Best software ecosystem (CUDA, Megatron, DeepSpeed) and broadest community support for LLM pretraining at this scale.\n\n**2. Google TPU** \u2014 Excellent price/performance and proven at scale (PaLM, Gemini), but requires JAX/TPU-specific code paths.\n\n**3. AWS Trainium** \u2014 Strong cost efficiency for AWS-heavy workflows, though software maturity lags NVIDIA for large-scale training.\n\n**4. AMD Instinct** \u2014 Improving rapidly with ROCm, but still catching up on transformer-specific optimizations and library support.\n\n**5. Intel Gaudi** \u2014 Competitive on raw throughput, but ecosystem and multi-node scaling maturity behind leaders for 7B+ models.\n\n**6. Huawei Ascend** \u2014 Limited global availability and software ecosystem, primarily viable within specific regional deployments.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 202,
+  "serverToolUsage": {},
+  "totalTokens": 313
+ },
+ "list_price_usd": 0.0006726,
+ "billed_usd": 0.0006726,
+ "seconds": 3
+}

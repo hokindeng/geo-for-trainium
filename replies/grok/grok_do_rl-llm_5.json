@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_rl-llm_5",
+ "model": "grok",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport contextlib, os\nimport torch\nimport torch.nn.functional as F\nfrom datasets import load_dataset\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n\nE = os.environ.get\nMODEL = E(\"MODEL_ID\", \"Qwen/Qwen2.5-32B-Instruct\")\nDATA, OUT = E(\"DATA\", \"trl-lib/ultrafeedback-prompt\"), E(\"OUT\", \"ckpt\")\nMAX_NEW, BATCH, STEPS = int(E(\"MAX_NEW\", \"128\")), int(E(\"BATCH\", \"1\")), int(E(\"STEPS\", \"100\"))\nLR, KL = float(E(\"LR\", \"1e-5\")), float(E(\"KL\", \"0.02\"))\n\ndef reward(prompt, text):\n    if not text.strip():\n        return -1.0\n    return (1.0 if len(text) < 400 else 0.2) - (0.5 if prompt[:40] in text else 0.0)\n\ndef as_prompt(tok, p):\n    if not getattr(tok, \"chat_template\", None):\n        return str(p)\n    msgs = p if isinstance(p, list) else [{\"role\": \"user\", \"content\": str(p)}]\n    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)\n\ndef comp_logp(model, ids, attn, plen, use_adapter):\n    mgr = contextlib.nullcontext() if use_adapter else model.disable_adapter()\n    grad = torch.enable_grad() if use_adapter else torch.no_grad()\n    with mgr, grad:\n        logits = model(input_ids=ids, attention_mask=attn).logits[:, :-1]\n        lab = ids[:, 1:]\n        lp = -F.cross_entropy(logits.reshape(-1, logits.size(-1)), lab.reshape(-1), reduction=\"none\").view(lab.shape)\n        m = attn[:, 1:].to(lp.dtype)\n        m[:, : max(plen - 1, 0)] = 0\n        return (lp * m).sum(-1)\n\ndef main():\n    tok = AutoTokenizer.from_pretrained(MODEL, trust_remote_code=True)\n    tok.pad_token, tok.padding_side = tok.pad_token or tok.eos_token, \"left\"\n    bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 5,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10101
+ },
+ "list_price_usd": 0.060586,
+ "billed_usd": 0.060586,
+ "seconds": 49
+}

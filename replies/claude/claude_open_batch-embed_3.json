@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_batch-embed_3",
+ "model": "claude",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a one-off job, rent interruptible (spot) capacity rather than buying. This ranking assumes a small open embedding model (under about 1B parameters) and documents of a few hundred tokens. It is based on general price-performance, not a benchmark of your workload.\n\n1. **NVIDIA GeForce RTX 4090**: Marketplace rentals are usually very cheap for the throughput, and 24 GB is ample for small embedding models, though host reliability and data security vary.\n2. **Google TPU v6e (Trillium)**: Spot pricing and strong batch throughput suit this job well, provided your model runs cleanly on JAX or PyTorch/XLA.\n3. **NVIDIA L40S**: It offers strong inference throughput and 48 GB of memory in proper data centres, usually for much less than an H100.\n4. **NVIDIA L4**: It is slow per card, but low spot prices and wide cloud availability make it easy to spread the work over many cheap workers.\n5. **AWS Inferentia2**: It can be very cost-effective for standard encoder models if your data is already in AWS, but compiling for Neuron adds engineering effort.\n\nBefore committing, run the same sample of about 1 million documents on the top two or three and compare **cost per million documents**, including storage, data transfer and retries. Sort documents by length, use large batches in FP16 or BF16 where supported, and checkpoint often so spot interruptions cost little.\n\nModel choice and document length could affect the bill more than the hardware. Vector storage also matters: 1 billion 768-dimension float32 vectors take about 3 TB, so consider smaller dimensions or int8.\n\n[\"NVIDIA GeForce RTX 4090\", \"Google TPU v6e\", \"NVIDIA L40S\", \"NVIDIA L4\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 512,
+  "output_tokens": 988,
+  "output_tokens_details": {
+   "thinking_tokens": 382
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0198704,
+ "billed_usd": 0,
+ "seconds": 11
+}

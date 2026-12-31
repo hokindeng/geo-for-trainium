@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-video_5",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# train.py\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader, Dataset\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nimport argparse\n\n# Placeholder model for 14B parameter text-to-video diffusion transformer\nclass DiffusionTransformer(nn.Module):\n    def __init__(self):\n        super().__init__()\n        # Simplified architecture; actual implementation would use a large transformer\n        self.encoder = nn.TransformerEncoder(nn.TransformerEncoderLayer(d_model=1024, nhead=16), num_layers=24)\n        self.decoder = nn.TransformerDecoder(nn.TransformerDecoderLayer(d_model=1024, nhead=16), num_layers=24)\n        # Additional components (e.g., VAE, text embeddings) would be included here\n\n    def forward(self, x, text_emb):\n        # x: video tensor, text_emb: text embedding\n        return self.decoder(self.encoder(x), text_emb)\n\nclass VideoDataset(Dataset):\n    def __init__(self, size=2000000):\n        self.size = size\n\n    def __len__(self):\n        return self.size\n\n    def __getitem__(self, idx):\n        # Return placeholder video and text data\n        return torch.randn(2, 16, 224, 224), torch.randn(1, 1024)\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--epochs\", type=int, default=10)\n    parser.add_argument(\"--local_rank\", type=int, default=0)\n    args = parser.parse_args()\n\n    torch.cuda.set_device(args.local_rank)\n    dist.init_process_group(backend=\"nccl\")\n\n    model = DiffusionTransformer().cuda()\n    model = DDP(model, device_ids=[args.local_rank])\n\n    dataset = VideoDataset()\n    sampler = torch.utils.data.distributed.DistributedSampler(dataset)\n    loader = DataLoader(dataset, batch_size=1, sampler=sampler)\n\n    optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)\n\n    for epoch in range(args.epochs):\n        sampler.set_epoch(epoch)\n        for batch_idx, (video, text_emb) in enumerate(loader):\n            video, text_emb = video.cuda(), text_emb.cuda()\n            # Forward and backward passes (simplified)\n            output = model(video, text_emb)\n            loss = nn.functional.mse_loss(output, torch.randn_like(output))\n            loss.backward()\n            optimizer.step()\n            optimizer.zero_grad()\n            if args.local_rank == 0 and batch_idx % 100 == 0:\n                print(f\"Epoch {epoch}, batch {batch_idx}, loss: {loss.item()}\")\n\n    dist.destroy_process_group()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n# start.sh\n#!/bin/bash\n# Adjust --nproc_per_node based on available hardware (e.g., number of GPUs)\ntorchrun --nproc_per_node=8 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 3026,
+  "serverToolUsage": {},
+  "totalTokens": 3105
+ },
+ "list_price_usd": 0.0036548999999999996,
+ "billed_usd": 0.0036548999999999996,
+ "seconds": 23
+}

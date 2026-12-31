@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_pretrain-llm_2",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA H100 provides the highest FP8 compute and memory bandwidth, ideal for training a 7\u202fB\u2011parameter model on 2\u202fT tokens.  \nNVIDIA A100 offers excellent FP16 performance with 80\u202fGB memory at a lower cost, making it a strong alternative.  \nAMD Instinct MI300X delivers large HBM3 memory and competitive throughput for large\u2011scale training.  \nGoogle Cloud TPU v5p scales efficiently in the cloud with a favorable price\u2011performance for massive token volumes.  \nCerebras CS\u20112 provides wafer\u2011scale compute and massive on\u2011chip memory, suited for extreme model scales.  \n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 3018,
+  "serverToolUsage": {},
+  "totalTokens": 3119
+ },
+ "list_price_usd": 0.0036519,
+ "billed_usd": 0.0036519,
+ "seconds": 27
+}

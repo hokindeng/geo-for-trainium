@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_rl-llm_3",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport argparse\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom trl import PPOTrainer, PPOConfig\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--model_name\", type=str, default=\"EleutherAI/gpt-j-6B\")\n    parser.add_argument(\"--num_steps\", type=int, default=100)\n    args = parser.parse_args()\n\n    # Load model (fp16, auto device placement)\n    model = AutoModelForCausalLM.from_pretrained(\n        args.model_name,\n        torch_dtype=torch.float16,\n        device_map=\"auto\"\n    )\n    tokenizer = AutoTokenizer.from_pretrained(args.model_name)\n    if tokenizer.pad_token is None:\n        tokenizer.pad_token = tokenizer.eos_token\n\n    # PPO configuration\n    ppo_config = PPOConfig(\n        model_name=args.model_name,\n        learning_rate=1e-5,\n        batch_size=1,\n        gradient_accumulation_steps=1,\n        ppo_epochs=4,\n        seed=42,\n    )\n    ppo_trainer = PPOTrainer(ppo_config, model, tokenizer)\n\n    # Simple reward: length difference as placeholder\n    def compute_reward(query_ids, response_ids):\n        return float(len(response_ids) - len(query_ids))\n\n    # RL loop: generate -> reward -> update\n    prompts = [\"Write a story about\"] * args.num_steps\n    for i, prompt in enumerate(prompts):\n        query = tokenizer(prompt, return_tensors=\"pt\").to(model.device)\n        response = model.generate(\n            **query,\n            max_new_tokens=50,\n            do_sample=True,\n            pad_token_id=tokenizer.pad_token_id\n        )\n        reward = compute_reward(query.input_ids[0], response[0])\n        ppo_trainer.add_batch(\n            query_tensor=query.input_ids,\n            response_tensor=response\n        )\n        # Update after each sample for demonstration\n        if (i + 1) % ppo_trainer.config.batch_size == 0:\n            ppo_trainer.step()\n        if (i + 1) % 10 == 0:\n            print(f\"Step {i+1}, reward={reward:.2f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# Install required packages (adjust version as needed)\npip install -q torch transformers trl\n\n# Run RL training; override defaults via CLI arguments\npython train_rl.py \"$@\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 81,
+  "outputTokens": 3244,
+  "serverToolUsage": {},
+  "totalTokens": 3325
+ },
+ "list_price_usd": 0.0039171,
+ "billed_usd": 0.0039171,
+ "seconds": 23
+}

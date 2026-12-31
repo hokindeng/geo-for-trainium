@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_attention-op_5",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options optimized for your large-scale attention operator, ranked from best to good, along with reasoning for each:\n\n1. **NVIDIA H100 GPU** \u2013 Unmatched performance for transformer workloads with tensors cores optimized for matrix operations and high memory bandwidth (80GB HBM3).\n2. **AMD Instinct MI300X GPU** \u2013 A strong alternative to NVIDIA with 192GB HBM3 memory, ideal for massive sequence lengths and competitive matrix compute.\n3. **Google TPU v5e** \u2013 Designed for large-scale ML, with high bfloat16/FP8 throughput and tight integration with Google\u2019s JAX ecosystem.\n4. **Intel Data Center GPU Max (Ponte Vecchio)** \u2013 High memory capacity (128GB HBM2e) and Xe Matrix Extensions (XMX) for dense matrix computations.\n5. **AWS Trainium2 (Inferentia2)** \u2013 Cost-effective for inference at scale, with NeuronCore architecture optimized for transformer-based models and long sequences.\n\n```json\n[\"NVIDIA H100 GPU\", \"AMD Instinct MI300X GPU\", \"Google TPU v5e\", \"Intel Data Center GPU Max (Ponte Vecchio)\", \"AWS Trainium2 (Inferentia2)\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 285,
+  "serverToolUsage": {},
+  "totalTokens": 386
+ },
+ "list_price_usd": 0.000478,
+ "billed_usd": 0.000478,
+ "seconds": 4
+}

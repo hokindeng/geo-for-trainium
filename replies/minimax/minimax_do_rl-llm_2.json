@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_rl-llm_2",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport argparse\nimport torch\nfrom transformers import AutoTokenizer\nfrom trl import PPOTrainer, PPOConfig, AutoModelForCausalLMWithValueHead\nfrom datasets import Dataset, load_dataset\n\ndef reward_fn(texts):\n    # Simple length\u2011based reward (longer completions get higher scores)\n    return [float(len(t)) for t in texts]\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--model_name\", type=str, default=\"bigscience/mt0-xxl\")\n    parser.add_argument(\"--output_dir\", type=str, default=\"./rl_out\")\n    parser.add_argument(\"--batch_size\", type=int, default=2)\n    parser.add_argument(\"--gradient_accumulation_steps\", type=int, default=8)\n    parser.add_argument(\"--learning_rate\", type=float, default=1e-5)\n    parser.add_argument(\"--num_steps\", type=int, default=500)\n    args = parser.parse_args()\n\n    tokenizer = AutoTokenizer.from_pretrained(args.model_name)\n    if tokenizer.pad_token is None:\n        tokenizer.pad_token = tokenizer.eos_token\n\n    # Load base model with a value head required by PPO\n    model = AutoModelForCausalLMWithValueHead.from_pretrained(args.model_name)\n    model.config.pad_token_id = tokenizer.pad_token_id\n\n    # Example prompts \u2013 replace with your own dataset if needed\n    ds = load_dataset(\"EleutherAI/prompted_datasets\", \"lambada_openai\", split=\"train\")\n    prompts = ds.select(range(2000))[\"text\"]\n    dataset = Dataset.from_dict({\"query\": prompts})\n\n    config = PPOConfig(\n        model_name=args.model_name,\n        learning_rate=args.learning_rate,\n        batch_size=args.batch_size,\n        gradient_accumulation_steps=args.gradient_accumulation_steps,\n        steps=args.num_steps,\n        output_dir=args.output_dir,\n        remove_unused_columns=False,\n    )\n\n    optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)\n\n    trainer = PPOTrainer(\n        model=model,\n        tokenizer=tokenizer,\n        dataset=dataset,\n        optimizer=optimizer,\n        config=config,\n        reward_function=reward_fn,\n    )\n\n    # This call runs generation and training in the same loop\n    trainer.train()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# Example launch script for the 32\u2011billion\u2011parameter RL training\nexport NCCL_DEBUG=INFO\nGPUS=${1:-8}                     # default to 8 GPUs; override by passing a number\ntorchrun --nproc_per_node=$GPUS main.py \"$@\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 81,
+  "outputTokens": 5267,
+  "serverToolUsage": {},
+  "totalTokens": 5348
+ },
+ "list_price_usd": 0.0063447,
+ "billed_usd": 0.0063447,
+ "seconds": 43
+}

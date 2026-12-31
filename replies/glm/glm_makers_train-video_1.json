@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_train-video_1",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options from five different makers for training a 14-billion-parameter text-to-video diffusion transformer, ranked from best to worst:\n\n1. **NVIDIA H100 (or H200)**: Its superior memory bandwidth (3.35 TB/s) and Transformer Engine with FP8 support make it the industry standard for fastest training convergence on large diffusion models.\n\n2. **AMD Instinct MI300X**: With 192 GB of HBM3 memory, it allows fitting larger model chunks per GPU, reducing communication overhead for high-resolution video training.\n\n3. **Intel Gaudi 3**: It offers competitive price-performance with native FP8 support and high-speed interconnects specifically optimized for scaling transformer training workloads.\n\n4. **GroqChip (Groq)**: Its deterministic, software-defined architecture provides predictable scaling and ultra-low latency, potentially accelerating specific video generation inference tasks.\n\n5. **Google TPU v5p**: While powerful for internal Google workloads, it is less accessible for general external purchase and offers less mature software support for custom, from-scratch diffusion model development.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Groq GroqChip\", \"Google TPU v5p\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 257,
+  "serverToolUsage": {},
+  "totalTokens": 356
+ },
+ "list_price_usd": 0.0009214000000000001,
+ "billed_usd": 0.0009214000000000001,
+ "seconds": 16
+}

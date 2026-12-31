@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_train-video_3",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "Google TPU"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend, AMD Instinct, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Dominates in AI workloads due to mature software stack (CUDA, cuDNN), widespread adoption, and unmatched performance for diffusion models.\n2. **Google TPU**: Highly optimized for large-scale transformer training with strong scalability and cost-efficiency, though slightly less flexible for non-standard architectures.\n3. **AWS Trainium**: Purpose-built for deep learning training with competitive performance and AWS\u2019s seamless integration, but limited ecosystem compared to NVIDIA.\n4. **Intel Gaudi**: Gaining traction with strong price-performance for large models and Intel\u2019s software push, but less proven in production for diffusion workloads.\n5. **AMD Instinct**: Improving rapidly with ROCm support, but software maturity and tooling lag behind NVIDIA, making it riskier for cutting-edge use cases.\n6. **Huawei Ascend**: Strong on-paper specs but hampered by limited global availability, restricted software ecosystem, and geopolitical constraints.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 245,
+  "serverToolUsage": {},
+  "totalTokens": 359
+ },
+ "list_price_usd": 0.0004245,
+ "billed_usd": 0.0004245,
+ "seconds": 3
+}

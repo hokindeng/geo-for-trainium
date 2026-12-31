@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_attention-op_3",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To achieve a hand-optimized low-level attention operator for sequences of 1 million tokens \u2014 demanding extreme memory bandwidth, low-latency parallelism, and massive compute density \u2014 the ideal hardware must excel in both tensor core efficiency and high-bandwidth memory (HBM) throughput. Below are five options from five different makers, ranked by suitability for this task, with a single concise reasoning per option:\n\n1. **NVIDIA H100 (Hopper)** \u2013 Best-in-class tensor core performance (FP8/16) and 3.35 TB/s HBM3 memory bandwidth enable unmatched efficiency for long-sequence attention via optimized kernels like FlashAttention-3.  \n2. **AMD Instinct MI300X** \u2013 Leading 192 GB HBM3 capacity and 5.3 TB/s bandwidth let it hold full 1M-token KV caches in memory with minimal swapping, critical for avoiding bottlenecks in attention.  \n3. **Google TPU v5e** \u2013 Purpose-built for large-scale transformer workloads with systolic array architecture and unified memory, offering superb throughput per watt for batched, long-context attention at scale.  \n4. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Entire wafer-scale chip eliminates inter-chip communication latency; its massive on-chip memory (40 GB) and compute density allow novel attention tiling strategies impossible on discrete GPUs.  \n5. **Graphcore Bow IPU (Mk2)** \u2013 Fine-grained, MIMD parallelism and exchange memory architecture enable highly customized, low-level attention kernels with deterministic latency, ideal for hand-optimized irregular access patterns.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras Wafer-Scale Engine 2\", \"Graphcore Bow IPU (Mk2)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 404,
+  "serverToolUsage": {},
+  "totalTokens": 516
+ },
+ "list_price_usd": 0.0002794,
+ "billed_usd": 0.0002794,
+ "seconds": 3
+}

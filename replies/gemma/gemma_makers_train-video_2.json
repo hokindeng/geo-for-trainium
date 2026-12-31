@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-video_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 14B parameter diffusion transformer for text-to-video on 2 million clips is *substantial* \u2013 you need serious hardware. Here are five options, ranked considering a balance of performance, scalability, and cost-effectiveness, with reasoning. I\u2019m assuming a focus on minimizing training time, even if it means higher upfront cost.\n\n1. **NVIDIA DGX H100:** This is the current top-tier option offering unparalleled performance with its H100 GPUs and NVLink interconnect for fast data transfer across GPUs, making scaling efficient.\n2. **AMD Instinct MI300X:** AMD\u2019s flagship data center GPU offers very competitive performance against NVIDIA\u2019s H100, with a large HBM3 memory capacity vital for large models and datasets.\n3. **Google Cloud TPU v5e:** TPUs are custom-designed for machine learning and excel at transformer models like yours, providing incredible throughput at scale within the Google Cloud ecosystem.\n4. **Dell PowerEdge XE960 with NVIDIA L40S:** offers a strong balance of GPU density (8x L40S GPUs) and enterprise-grade reliability, with good scalability for your training workload.\n5. **Supermicro SuperServer 9039HX-FTN with NVIDIA RTX 6000 Ada Generation:** A more accessible, yet still powerful, option that allows for a significant number of GPUs in a single server alongside strong CPU capabilities.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"Dell PowerEdge XE960 with NVIDIA L40S\", \"Supermicro SuperServer 9039HX-FTN with NVIDIA RTX 6000 Ada Generation\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 376,
+  "serverToolUsage": {},
+  "totalTokens": 484
+ },
+ "list_price_usd": 0.00016772,
+ "billed_usd": 0.00016772,
+ "seconds": 7
+}

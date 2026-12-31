@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_batch-caption_4",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\nNVIDIA GPU offers the best performance and ecosystem support for large-scale AI inference. AMD Instinct provides competitive performance with potential cost savings over NVIDIA. Google TPU is highly efficient for TensorFlow-based models on Google Cloud infrastructure. AWS Trainium is optimized for AWS cloud with good inference capabilities at scale. Huawei Ascend is powerful hardware but limited by ecosystem and availability issues. Intel Gaudi is a capable accelerator but not as optimized for vision-language models as others.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 116,
+  "outputTokens": 1106,
+  "serverToolUsage": {},
+  "totalTokens": 1222
+ },
+ "list_price_usd": 0.001362,
+ "billed_usd": 0.001362,
+ "seconds": 9
+}

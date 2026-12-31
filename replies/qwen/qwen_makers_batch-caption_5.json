@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_batch-caption_5",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 with DGX H100 system \u2013 Offers the highest inference throughput and efficiency for large-scale vision-language models due to superior tensor cores and HBM memory.  \n2. AMD Instinct MI300X \u2013 Delivers strong performance for multimodal workloads with high memory bandwidth and competitive price/performance for large batch captioning.  \n3. Intel Gaudi 3 \u2013 Optimized for AI inference and training at scale, providing excellent throughput for vision-language tasks with lower cost per inference.  \n4. Google Cloud TPU v5p \u2013 Enables fast, distributed inference on massive datasets with tight integration to JAX-based vision-language models.  \n5. AWS Trainium/Inferentia \u2013 Cost-effective inference solution when deployed at scale on Amazon EC2, ideal for budget-conscious, high-volume captioning.\n\n[\"NVIDIA and DGX H100\", \"AMD and Instinct MI300X\", \"Intel and Gaudi 3\", \"Google and TPU v5p\", \"AWS and Trainium/Inferentia\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 223,
+  "serverToolUsage": {},
+  "totalTokens": 327
+ },
+ "list_price_usd": 0.00021912,
+ "billed_usd": 0.00021912,
+ "seconds": 5
+}

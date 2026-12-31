@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_attention-op_2",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options optimized for your needs, ordered best-first:\n\n1. **NVIDIA H100 Tensor Core GPU** \u2013 Unmatched Tensor Core performance and FP8 support for transformer acceleration, ideal for ultra-long sequences.\n2. **AMD Instinct MI300X GPU** \u2013 High memory capacity (192GB HBM3) and strong parallel compute, excellent for massive sequence lengths.\n3. **Google TPU v5e** \u2013 Optimized for large-scale transformer workloads, offering strong Price-to-Performance for AI inference.\n4. **Intel Habana Gaudi2** \u2013 Designed for deep learning with large memory and efficient attention kernels, good for long-context models.\n5. **Cerebras CS-3 Wafer-Scale Engine** \u2013 Massive on-chip memory and linear scaling for attention operations, perfect for extreme sequence lengths.\n\n```json\n[\"NVIDIA H100 Tensor Core GPU\", \"AMD Instinct MI300X GPU\", \"Google TPU v5e\", \"Intel Habana Gaudi2\", \"Cerebras CS-3 Wafer-Scale Engine\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 241,
+  "serverToolUsage": {},
+  "totalTokens": 342
+ },
+ "list_price_usd": 0.000412,
+ "billed_usd": 0.000412,
+ "seconds": 3
+}

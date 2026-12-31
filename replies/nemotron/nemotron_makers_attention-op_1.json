@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_attention-op_1",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a hand-optimized low-level attention operator targeting 1 million tokens (extremely long sequence, memory-bound, compute-intensive on dot products and softmax), the ideal hardware must offer:  \n- Extremely high memory bandwidth (to load/query/key/value matrices repeatedly)  \n- Massive parallelism for matrix multiplications and reductions  \n- Low-latency, high-throughput interconnects for distributed or on-chip data movement  \n- Support for mixed-precision (FP16/BF16) and tensor cores for accelerated GEMM  \n- Large on-chip memory or HBM capacity to avoid spilling to slower memory  \n\nGiven these constraints, here are five hardware options from different makers, ranked best-first for this specific workload:\n\n1. **NVIDIA H100 (Hopper)** \u2013 Best-in-class memory bandwidth (3.35 TB/s HBM3),  v\u00fdrazly enhanced Tensor Cores with FP8 support, and optimized sparse attention kernels via Transformer Engine; excels at long-sequence attention due to high compute-to-memory ratio and NVLink scalability.  \n2. **AMD Instinct MI300X** \u2013 Industry-leading 192 GB HBM3 memory per GPU (critical for 1M-token KV cache), 5.3 TB/s bandwidth, and CDNA 3 architecture optimized for matrix-heavy workloads; strong ROCm software support for custom kernels.  \n3. **Google TPU v5e** \u2013 Designed specifically for transformer workloads with fused attention ops, massive systolic array (up to 256x256), and high-bandwidth interconnect (TPU fabrics); excels in efficiency and latency for long sequences at scale.  \n4. **Intel Gaudi3** \u2013 Built for AI training with integrated RDMA-over-Converged-Ethernet (RoCE), 128 GB HBM2e per module (~3.7 TB/s bandwidth), and TPC-based architecture optimized for sparse and dense attention patterns; strong price-performance for custom kernels.  \n5. **Cerebras Wafer Scale Engine 3 (WSE-3)** \u2013 Entire wafer-scale chip with 900,000+ cores and 44 GB on-chip SRAM (no off-chip HBM needed for attention matrices), enabling near-zero latency for massive matrix ops; ideal if the entire attention computation fits on-chip (requires model parallelism sharding).  \n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Gaudi3\", \"Cerebras Wafer Scale Engine 3 (WSE-3)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 571,
+  "serverToolUsage": {},
+  "totalTokens": 683
+ },
+ "list_price_usd": 0.00038795,
+ "billed_usd": 0.00038795,
+ "seconds": 4
+}

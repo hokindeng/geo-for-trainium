@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_serve-video_5",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Ranking for a 14B video diffusion model, based on general knowledge rather than benchmarks of your model:\n\n1. **NVIDIA B200**: It has the most mature video diffusion software (CUDA, FlashAttention, TensorRT, FP8), plus 180 GB or more of memory, making it the fastest and lowest-risk route to production.\n2. **AMD Instinct MI355X**: Its 288 GB of memory easily fits the model, text encoder and VAE together, and PyTorch on ROCm is workable, though some kernels may need tuning.\n3. **Google TPU v7 (Ironwood)**: It offers strong throughput and scaling with 192 GB per chip, but is mainly available through Google Cloud and may require a JAX or PyTorch/XLA port.\n4. **AWS Trainium3**: It could be cost-effective at steady volume if you are already on AWS, but expect to do porting work with the Neuron SDK for a custom video model.\n5. **Intel Gaudi 3**: Its 128 GB of memory is enough and pricing can be attractive, but it has the weakest video-model ecosystem and roadmap confidence of the five.\n\n**Sizing:** 10,000 clips a day is one every 8.64 seconds, so chips needed \u2248 chip-seconds per clip \u00f7 8.64, plus about 30% headroom. For example, 60 chip-seconds per clip needs about 7 chips, or 9 to 10 with headroom, while 300 needs about 35, or 45 to 50 with headroom.\n\nResolution, clip length and denoising steps drive that number, so benchmark your real settings on a rented B200 and MI355X before buying. Also test a step-distilled version of the model (4 to 8 steps), since it could cut the fleet size more than the choice of chip, if quality holds up.\n\n[\"NVIDIA B200\", \"AMD Instinct MI355X\", \"Google TPU v7 (Ironwood)\", \"AWS Trainium3\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 521,
+  "output_tokens": 998,
+  "output_tokens_details": {
+   "thinking_tokens": 327
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0200722,
+ "billed_usd": 0,
+ "seconds": 10
+}

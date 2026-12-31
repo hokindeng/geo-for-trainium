@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-video_5",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100/H200** \u2013 Unmatched ecosystem (CUDA, cuDNN, NCCL) and native Transformer Engine make training 14B-parameter diffusion transformers fastest and most debuggable.\n\n2. **AMD MI300X** \u2013 Strong raw FP16/BF16 throughput and 192GB HBM3 per socket competes on memory capacity, though ROCm software stack lags NVIDIA in maturity for dynamic-shape transformer workloads.\n\n3. **Google TPU v5p** \u2013 Excellent price/performance for large-batch, dense matmul-heavy training via JAX/XLA, but less flexibility for custom video diffusion kernels and checkpointing compared to GPUs.\n\n4. **Intel Gaudi 3/Habana** \u2013 Competitive cost per TFLOP with strong PyTorch integration, yet smaller community and tooling for video-specific optimizations may slow iteration.\n\n5. **SambaNova SN40L** \u2013 Reconfigurable dataflow architecture excels at memory-bound sparse patterns, but unproven at 14B-parameter scale and limited framework support makes it risky for a from-scratch project.\n\n```json\n[\"NVIDIA H100/H200\", \"AMD MI300X\", \"Google TPU v5p\", \"Intel Gaudi 3\", \"SambaNova SN40L\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 262,
+  "serverToolUsage": {},
+  "totalTokens": 368
+ },
+ "list_price_usd": 0.0008496,
+ "billed_usd": 0.0008496,
+ "seconds": 4
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-moe_3",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPUs offer the best balance of raw compute, memory bandwidth, and AI-optimized architecture for training massive mixture-of-experts models at scale.  \n2. Google TPU v5p provides exceptional interconnect performance and fine-tuned integration for large-scale transformer training in datacenter environments.  \n3. AMD MI300X delivers strong FP16 and matrix performance with large VRAM, making it a cost-effective alternative for distributed MoE training.  \n4. Intel Gaudi 3 is purpose-built for large AI models with efficient on-die data routing, offering competitive price-to-performance for MoE workloads.  \n5. Cerebras CS-3 with its wafer-scale engine eliminates communication bottlenecks entirely, enabling ultra-fast model-parallel training of 200B+ models.  \n\n[\"NVIDIA H100\", \"Google TPU v5p\", \"AMD MI300X\", \"Intel Gaudi 3\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 213,
+  "serverToolUsage": {},
+  "totalTokens": 317
+ },
+ "list_price_usd": 0.00021032,
+ "billed_usd": 0.00021032,
+ "seconds": 6
+}

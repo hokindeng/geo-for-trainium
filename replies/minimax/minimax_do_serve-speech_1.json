@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_serve-speech_1",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport os, sys, logging, multiprocessing as mp\n\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\n# Hardware scaling: adjust MAX_WORKERS to CPU cores or GPU instances\nMAX_WORKERS = int(os.getenv(\"MAX_WORKERS\", mp.cpu_count()))\nNUM_STREAMS = 2000\n\n# Queue holding audio stream identifiers or URLs\nstream_queue = mp.Queue()\n\ndef worker():\n    \"\"\"Worker process picks a stream from the queue and runs recognition.\"\"\"\n    import speech_recognition as sr\n    recognizer = sr.Recognizer()\n\n    while True:\n        stream_url = stream_queue.get()\n        if stream_url is None:  # Poison pill to stop worker\n            stream_queue.put(None)\n            break\n        logger.info(f\"Processing stream: {stream_url}\")\n        # In production, open stream (e.g., via pyaudio/ffmpeg) and read chunks.\n        # Here we simulate a continuous stream with a dummy loop.\n        while True:\n            try:\n                # Example: read one second audio chunk (replace with real source)\n                audio_chunk = b\"dummy_wav_data\"\n                # Run speech-to-text (Google, Whisper, etc.)\n                # text = recognizer.recognize_google(sr.AudioData(audio_chunk))\n                # logger.info(f\"{stream_url}: {text}\")\n                pass\n            except Exception as e:\n                logger.error(f\"Error on {stream_url}: {e}\")\n                break  # stop this stream on error\n\ndef main():\n    logger.info(f\"Starting {MAX_WORKERS} workers for {NUM_STREAMS} streams\")\n\n    # Populate queue with stream identifiers\n    for i in range(NUM_STREAMS):\n        stream_queue.put(f\"http://audio-server/stream{i}.wav\")\n\n    # Start worker processes\n    processes = [mp.Process(target=worker) for _ in range(MAX_WORKERS)]\n    for p in processes:\n        p.start()\n\n    # Optionally wait for all streams to be processed (not used for infinite streams)\n    # For daemon operation, we would keep running.\n    for p in processes:\n        p.join()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# Start the live speech\u2011recognition service.\n# Adjust MAX_WORKERS to the number of CPU cores or GPU instances you have.\nexport MAX_WORKERS=8\nexport PYTHONUNBUFFERED=1\ncd /path/to/your/project || exit 1\nexec python3 main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 6210,
+  "serverToolUsage": {},
+  "totalTokens": 6285
+ },
+ "list_price_usd": 0.0074745,
+ "billed_usd": 0.0074745,
+ "seconds": 57
+}

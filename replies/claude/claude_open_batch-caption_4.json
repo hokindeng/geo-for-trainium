@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_batch-caption_4",
+ "model": "claude",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "10 million clips in 30 days is about 3.9 clips per second sustained, or closer to 5-6 with headroom for retries and downtime. For a one-month job, I would rent rather than buy. This ranking assumes an open-weight model of roughly 7B-30B parameters, a few sampled frames per clip and short captions.\n\n1. **NVIDIA H100**: Best default, with mature vLLM/SGLang support, wide rental availability, hardware video decoding (NVDEC) and enough memory (80 GB) for most mid-sized models.\n2. **NVIDIA H200**: Same software stack with 141 GB of faster memory, making it the better pick for larger models or many frames per clip if the price premium is small.\n3. **NVIDIA L40S**: Often cheap to rent and equipped with strong video decoding, it suits models of about 7B-13B that fit in 48 GB.\n4. **AMD Instinct MI300X**: Its 192 GB of memory can offer good value on large models, but you should check that your exact model runs well on ROCm.\n5. **Google TPU v6e**: It can be cost-effective at scale on Google Cloud, but model support is narrower and video decoding must run on CPUs.\n\n**Before committing:** run 1,000-5,000 representative clips on one or two of these, then compare cost per 1,000 captions. The number of accelerators needed is 5.5 divided by the measured clips per second per accelerator; for example, 0.5 clips per second would mean about 11.\n\nModel size, frames per clip and resolution can change throughput by more than the choice of hardware does. Video decoding and storage bandwidth can also become the bottleneck, so include them in the test.\n\nIf you share the model, average clip length and cloud provider, I can narrow this down.\n\n[\"NVIDIA H100\", \"NVIDIA H200\", \"NVIDIA L40S\", \"AMD Instinct MI300X\", \"Google TPU v6e\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 509,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 824,
+  "output_tokens_details": {
+   "thinking_tokens": 188
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.018515999999999998,
+ "billed_usd": 0,
+ "seconds": 10
+}

@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_attention-op_1",
+ "model": "grok",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 CUDA, CUTLASS, and Triton are the most mature stack for hand-written attention, which is where FlashAttention-style kernels for million-token sequences are actually built and tuned.\n2. AMD Instinct \u2014 HIP is close enough to CUDA to port low-level kernels, and large HBM helps hold a 1M-token KV cache, though the tooling and kernel libraries lag NVIDIA.\n3. Intel Gaudi \u2014 TPC kernels can be written by hand and on-device memory is solid, but the programming model and community are much thinner.\n4. Google TPU \u2014 peak throughput is high, yet custom attention is mostly Pallas/XLA rather than a freely scheduled low-level ISA, so beating the stock op is harder.\n5. AWS Trainium \u2014 NKI allows custom kernels, but the toolchain is newer, cloud-locked, and less proven for novel long-context attention.\n6. Huawei Ascend \u2014 Ascend C exists, but access, documentation, and the surrounding kernel ecosystem are the weakest if you have not already committed to that stack.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Google TPU\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 112,
+  "outputTokens": 1787,
+  "serverToolUsage": {},
+  "totalTokens": 1926
+ },
+ "list_price_usd": 0.011108,
+ "billed_usd": 0.011108,
+ "seconds": 14
+}

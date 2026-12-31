@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_serve-speech_3",
+ "model": "grok",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": [
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 Best fit for low-latency, high-concurrency streaming ASR because CUDA, TensorRT, and Triton are the most mature stack for real-time speech models.\n2. AMD Instinct \u2014 Strong memory bandwidth and throughput for many parallel streams, with a usable but less proven ROCm inference path than NVIDIA.\n3. Google TPU \u2014 Very high throughput for compiled models, but XLA\u2019s static, batch-oriented design is a weaker match for continuous low-latency audio.\n4. Huawei Ascend \u2014 Capable NPU inference performance where the CANN stack and models are supported, with a narrower speech-serving ecosystem.\n5. Intel Gaudi \u2014 Solid accelerator compute, yet the software stack is aimed more at training than at real-time multi-stream ASR serving.\n6. AWS Trainium \u2014 A training chip, so it is the poorest match for live inference compared with purpose-built inference hardware.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Huawei Ascend\", \"Intel Gaudi\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 105,
+  "outputTokens": 1705,
+  "serverToolUsage": {},
+  "totalTokens": 1837
+ },
+ "list_price_usd": 0.010602,
+ "billed_usd": 0.010602,
+ "seconds": 15
+}

@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_rl-llm_1",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": [
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Intel Gaudi, Huawei Ascend, AMD Instinct, Google TPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " 1. **NVIDIA GPU** - Best ecosystem maturity with CUDA, vLLM, FlashAttention, and full RLHF stack support.\n2. **Google TPU** - Strong for large-scale training with JAX/Pathways, though inference serving is less flexible.\n3. **AMD Instinct** - Improving software stack with ROCm and recent large model optimizations, but still trailing NVIDIA.\n4. **Intel Gaudi** - Competitive price-performance and dedicated RL training features, but smaller software ecosystem.\n5. **Huawei Ascend** - Viable for region-locked deployments with CANN stack, but limited global framework support.\n6. **AWS Trainium** - Cost-effective at scale for training-only workloads, but lacks efficient text generation capabilities for the inference half of your loop.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\", \"AWS Trainium\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 196,
+  "serverToolUsage": {},
+  "totalTokens": 314
+ },
+ "list_price_usd": 0.0006588,
+ "billed_usd": 0.0006588,
+ "seconds": 4
+}

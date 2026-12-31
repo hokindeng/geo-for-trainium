@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_serve-speech_5",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**app.py**\n```python\nimport asyncio\nimport websockets\nfrom faster_whisper import WhisperModel\n\nmodel = WhisperModel(\"small\", device=\"cuda\", compute_type=\"float16\")\n\nasync def recognize(websocket):\n    try:\n        async for audio_data in websocket:\n            segments, _ = model.transcribe(audio_data, beam_size=5)\n            text = \" \".join([seg.text for seg in segments])\n            await websocket.send(text)\n    except Exception as e:\n        print(f\"Error: {e}\")\n\nasync def main():\n    server = await websockets.serve(recognize, \"0.0.0.0\", 8765, max_queue=2048)\n    await server.wait_closed()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/bin/bash\npython -m pip install faster-whisper websockets torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu118\npython app.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 219,
+  "serverToolUsage": {},
+  "totalTokens": 295
+ },
+ "list_price_usd": 0.00020944,
+ "billed_usd": 0.00020944,
+ "seconds": 4
+}

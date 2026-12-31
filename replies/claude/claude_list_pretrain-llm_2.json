@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_pretrain-llm_2",
+ "model": "claude",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Ranking for pretraining a 7B model on 2T tokens (roughly 8.4\u00d710\u00b2\u00b2 FLOPs, about 50k\u2013100k H100-class GPU-hours), weighing software maturity, availability, and risk:\n\n1. **NVIDIA GPU**: It has the most mature and battle-tested training stack (Megatron, NeMo, PyTorch, FlashAttention), the widest availability, and the lowest engineering risk.\n2. **Google TPU**: It is proven at large-scale LLM pretraining with excellent JAX/MaxText tooling and strong price-performance, but it requires a JAX-centric workflow and Google Cloud.\n3. **AMD Instinct**: MI300X/MI325X-class parts have strong memory and FLOPs, and ROCm now runs mainstream PyTorch/Megatron stacks, though you should expect more tuning and occasional kernel gaps.\n4. **AWS Trainium**: Trainium2 offers attractive cost on AWS and has real LLM pretraining usage, but the Neuron SDK is less flexible and less widely used than CUDA or JAX.\n5. **Intel Gaudi**: Gaudi 2/3 can train LLMs at decent cost-efficiency, but its ecosystem, cloud availability, and roadmap certainty trail the options above.\n6. **Huawei Ascend**: It is capable hardware with the CANN/MindSpore stack, but limited availability outside China, export-control complications, and a smaller ecosystem make it the riskiest choice for most teams.\n\nNote: If you have a specific cloud commitment, such as AWS or GCP credits, or a large existing JAX codebase, TPU or Trainium can reasonably move up the list.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1108,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 633,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1108,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0216588,
+ "billed_usd": 0,
+ "seconds": 10
+}

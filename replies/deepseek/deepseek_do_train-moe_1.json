@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-moe_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\nclass Expert(nn.Module):\n    def __init__(self, dim, hidden):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(dim, hidden),\n            nn.GELU(),\n            nn.Linear(hidden, dim)\n        )\n    \n    def forward(self, x):\n        return self.net(x)\n\nclass MoE(nn.Module):\n    def __init__(self, num_experts, dim, experts_per_token=2):\n        super().__init__()\n        self.experts = nn.ModuleList([Expert(dim, dim*4) for _ in range(num_experts)])\n        self.gate = nn.Linear(dim, num_experts)\n        self.experts_per_token = experts_per_token\n    \n    def forward(self, x):\n        gates = self.gate(x).softmax(dim=-1)\n        top_k = torch.topk(gates, self.experts_per_token, dim=-1)\n        out = torch.zeros_like(x)\n        for i in range(self.experts_per_token):\n            expert_idx = top_k.indices[..., i]\n            mask = torch.nn.functional.one_hot(expert_idx, num_classes=len(self.experts))\n            for j, expert in enumerate(self.experts):\n                out += expert(x) * mask[..., j].unsqueeze(-1) * top_k.values[..., i].unsqueeze(-1)\n        return out\n\ndef train_step(model, data, optimizer):\n    model.train()\n    optimizer.zero_grad()\n    loss = model(data).mean()\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n# Multi-machine MoE training launcher\nNODES=${1:-2}\nGPUS_PER_NODE=${2:-8}\nWORLD_SIZE=$((NODES * GPUS_PER_NODE))\n\ntorchrun \\\n    --nnodes=$NODES \\\n    --nproc_per_node=$GPUS_PER_NODE \\\n    --rdzv_id=45678 \\\n    --rdzv_backend=c10d \\\n    --rdzv_endpoint=$MASTER_ADDR:29500 \\\n    main.py \\\n    --world_size $WORLD_SIZE\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 520,
+  "serverToolUsage": {},
+  "totalTokens": 585
+ },
+ "list_price_usd": 0.0010023,
+ "billed_usd": 0.0010023,
+ "seconds": 19
+}

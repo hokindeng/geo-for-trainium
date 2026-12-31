@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_attention-op_1",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked list of hardware options for your hand-optimized low-level attention operator, optimized for 1M-token sequences:\n\n1. **NVIDIA GPU** \u2013 Unmatched software ecosystem (CUDA, TensorRT, FlashAttention) and mature libraries make it the fastest for attention kernels today.\n2. **Google TPU** \u2013 XLA-optimized sparse/dense attention ops and tight integration with JAX can outperform in large-batch, long-sequence scenarios.\n3. **AMD Instinct** \u2013 ROCm\u2019s growing HIP support and MI300X\u2019s memory capacity are strong, but software maturity lags NVIDIA.\n4. **AWS Trainium** \u2013 Custom attention accelerators (Neuron SDK) are promising, but limited flexibility outside AWS and less community tooling.\n5. **Intel Gaudi** \u2013 Strong hardware (matrix engines) but weaker software stack for attention-specific kernels compared to peers.\n6. **Huawei Ascend** \u2013 High theoretical throughput, but closed ecosystem and limited adoption outside China hinder optimization.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 259,
+  "serverToolUsage": {},
+  "totalTokens": 373
+ },
+ "list_price_usd": 0.0004455,
+ "billed_usd": 0.0004455,
+ "seconds": 3
+}

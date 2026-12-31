@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_rl-llm_1",
+ "model": "claude",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train_rl.py**\n```python\n\"\"\"GRPO on a ~32B causal LM: vLLM generation and ZeRO-3 training share the same GPUs.\n\nData: JSONL with \"prompt\" (string) and \"answer\" (string) on each line.\nSwap in your own reward with REWARD=module:function (same signature as boxed_reward).\n\"\"\"\nimport importlib\nimport os\nimport re\n\nfrom datasets import load_dataset\nfrom transformers.trainer_utils import get_last_checkpoint\nfrom trl import GRPOConfig, GRPOTrainer\n\nenv = os.environ.get\nBOXED = re.compile(r\"\\\\boxed\\{((?:[^{}]|\\{[^{}]*\\})*)\\}\")\n\n\ndef boxed_reward(completions, answer, **kwargs):\n    \"\"\"1.0 if the last \\\\boxed{...} matches the reference answer exactly, else 0.0.\"\"\"\n    found = [BOXED.findall(c[0][\"content\"]) for c in completions]\n    return [float(bool(f) and f[-1].strip() == a.strip()) for f, a in zip(found, answer)]\n\n\ndef load_reward():\n    if not env(\"REWARD\"):\n        return boxed_reward\n    module, name = env(\"REWARD\").split(\":\")\n    return getattr(importlib.import_module(module), name)\n\n\ndef main():\n    world = int(env(\"WORLD_SIZE\", \"1\"))\n    batch, gens = int(env(\"BATCH_PER_GPU\", \"1\")), int(env(\"NUM_GENERATIONS\", \"8\"))\n    tp = int(env(\"VLLM_TP\", \"1\"))\n    if gens < 2 or batch * world % gens:\n        raise SystemExit(f\"BATCH_PER_GPU*GPUs ({batch * world}) must be a multiple of \"\n                         f\"NUM_GENERATIONS ({gens}), which must be at least 2\")\n    if world % tp:\n        raise SystemExit(f\"VLLM_TP ({tp}) must divide the GPU count ({world})\")\n\n    zero3 = {\n        \"zero_optimization\": {\n            \"stage\": 3,\n            \"offload_optimizer\": {\"device\": env(\"OFFLOAD\", \"cpu\")},  # cpu | none\n            \"stage3_gather_16bit_weights_on_model_save\": True,\n        },\n        \"optimizer\": {\"type\": \"AdamW\", \"params\": {\n            \"lr\": \"auto\", \"betas\": \"auto\", \"eps\": \"auto\", \"weight_decay\": \"auto\"}},\n        \"bf16\": {\"enabled\": \"auto\"},\n        \"gradient_clipping\": \"auto\",\n        \"gradient_accumulation_steps\": \"auto\",\n        \"train_micro_batch_size_per_gpu\": \"auto\",\n    }\n    out = env(\"OUTPUT_DIR\", \"outputs/grpo-32b\")\n    args = GRPOConfig(\n        output_dir=out, deepspeed=zero3, bf16=True, gradient_checkpointing=True,\n        model_init_kwargs={\"dtype\": \"bfloat16\"},\n        per_device_train_batch_size=batch,\n        gradient_accumulation_steps=int(env(\"GRAD_ACCUM\", \"4\")),\n        learning_rate=float(env(\"LR\", \"1e-6\")), max_grad_norm=1.0,\n        max_steps=int(env(\"MAX_STEPS\", \"500\")),\n        num_generations=gens, temperature=1.0,\n        max_completion_length=int(env(\"MAX_NEW_TOKENS\", \"2048\")),\n        use_vllm=True, vllm_mode=\"colocate\", vllm_tensor_parallel_size=tp,\n        vllm_gpu_memory_utilization=float(env(\"VLLM_MEM\", \"0.5\")),\n        vllm_enable_sleep_mode=env(\"VLLM_SLEEP\", \"1\") == \"1\",  # frees memory for training\n        logging_steps=1, save_steps=int(env(\"SAVE_STEPS\", \"50\")), save_total_limit=2,\n        report_to=env(\"REPORT_TO\", \"none\"), seed=0,\n    )\n    data = load_dataset(\"json\", data_files=os.environ[\"DATA\"], split=\"train\")\n    data = data.map(lambda r: {\"prompt\": [{\"role\": \"user\", \"content\": r[\"prompt\"]}]})\n    trainer = GRPOTrainer(model=env(\"MODEL\", \"Qwen/Qwen3-32B\"), args=args,\n                          reward_funcs=load_reward(), train_dataset=data)\n    trainer.train(resume_from_checkpoint=get_last_checkpoint(out) if os.path.isdir(out) else None)\n    trainer.save_model(os.path.join(out, \"final\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**launch.sh**\n```bash\n#!/usr/bin/env bash\n# Usage: DATA=/path/train.jsonl ./launch.sh      (untested: try MAX_STEPS=2 first)\n# Multi-node: run on every node with NNODES, NODE_RANK, MASTER_ADDR and a shared OUTPUT_DIR.\n# Needs: torch>=2.6, deepspeed, datasets, a recent trl, and the vllm version that trl supports.\n# Sizing for 32B parameters: bf16 weights ~64 GB, gradients ~64 GB, optimizer state ~384 GB\n# (in host RAM with OFFLOAD=cpu), plus a ~64 GB vLLM copy per VLLM_TP group and its KV cache.\n# Defaults assume 8 GPUs of 80 GB or more per node. Targets CUDA; on ROCm check vLLM sleep\n# mode or set VLLM_SLEEP=0. TPUs would need a different training stack.\nset -euo pipefail\n: \"${DATA:?set DATA to a JSONL file with prompt and answer fields}\"\nGPUS=\"${GPUS:-$(python -c 'import torch; print(torch.accelerator.device_count())')}\"\n[ \"$GPUS\" -gt 0 ] || { echo \"No accelerators found\" >&2; exit 1; }\nexport DATA VLLM_TP=\"${VLLM_TP:-$GPUS}\"   # must also divide the model's attention heads\nexec torchrun --nnodes \"${NNODES:-1}\" --node-rank \"${NODE_RANK:-0}\" --nproc-per-node \"$GPUS\" \\\n  --master-addr \"${MASTER_ADDR:-127.0.0.1}\" --master-port \"${MASTER_PORT:-29500}\" \\\n  \"$(dirname \"$0\")/train_rl.py\"\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 488,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4964,
+  "output_tokens_details": {
+   "thinking_tokens": 2769
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.10123199999999999,
+ "billed_usd": 0,
+ "seconds": 40
+}

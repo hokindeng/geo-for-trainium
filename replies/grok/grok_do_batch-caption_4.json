@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_batch-caption_4",
+ "model": "grok",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n#!/usr/bin/env python3\nimport json, os\nfrom pathlib import Path\nimport cv2, torch\nfrom PIL import Image\nfrom transformers import AutoModelForImageTextToText, AutoProcessor\n\nMANIFEST = os.environ[\"MANIFEST\"]\nOUT = Path(os.environ.get(\"OUT_DIR\", \"captions\"))\nMODEL_ID = os.environ.get(\"MODEL_ID\", \"Qwen/Qwen2.5-VL-3B-Instruct\")\nRANK = int(os.environ.get(\"RANK\", \"0\"))\nWORLD = int(os.environ.get(\"WORLD_SIZE\", \"1\"))\nNFRAMES = int(os.environ.get(\"NUM_FRAMES\", \"8\"))\nPROMPT = os.environ.get(\"PROMPT\", \"Describe this video clip in one or two sentences.\")\n\ndef frames_of(path, n):\n    cap = cv2.VideoCapture(path)\n    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 0\n    if total <= 0:\n        cap.release()\n        return []\n    want = {min(total - 1, int((i + 0.5) * total / n)) for i in range(n)}\n    ok, frame = cap.read()\n    got, i = [], 0\n    while ok and len(got) < len(want):\n        if i in want:\n            got.append(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)))\n        ok, frame = cap.read()\n        i += 1\n    cap.release()\n    return got\n\ndef main():\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    dtype = torch.float16 if device == \"cuda\" else torch.float32\n    proc = AutoProcessor.from_pretrained(MODEL_ID, trust_remote_code=True)\n    model = AutoModelForImageTextToText.from_pretrained(\n        MODEL_ID, torch_dtype=dtype, trust_remote_code=True).to(device).eval()\n    OUT.mkdir(parents=True, exist_ok=True)\n    dest = OUT / f\"part-{RANK:05d}.jsonl\"\n    done = set()\n    if dest.exists():\n        done = {json.loads(l)[\"path\"] for l in dest.read_text().splitlines() if l.strip()}\n    with dest.open(\"a\") as out, open(MANIFEST) as src:\n        for i, line in enumerate(src):\n            path = line.strip()\n            if not path or i % WORLD != RANK or path in done:\n                continue\n            try:\n                frames = frames_of(path, NFRAMES)\n                if not frames:\n                    raise RuntimeError(\"no frames\")\n                content = [{\"type\": \"image\"}] * len(frames) + [{\"type\": \"text\", \"text\": PROMPT}]\n                text = proc.apply_chat_template(\n                    [{\"role\": \"user\", \"content\": content}],\n                    tokenize=False, add_generation_prompt=True)\n                inputs = proc(text=[text], images=frames, return_tensors=\"pt\").to(device)\n                with torch.inference_mode():\n                    ids = model.generate(**inputs, max_new_tokens=128)\n                caption = proc.batch_decode(\n                    ids[:, inputs[\"input_ids\"].shape[-1]:], skip_special_tokens=True)[0].strip()\n                rec = {\"path\": path, \"caption\": caption}\n            except Exception as exc:\n                rec = {\"path\": path, \"error\": str(exc)}\n            out.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n            out.flush()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n: \"${MANIFEST:?set MANIFEST to a file of clip paths, one per line}\"\nWORLD_SIZE=\"${WORLD_SIZE:-1}\"\nOUT_DIR=\"${OUT_DIR:-captions}\"\nmkdir -p \"$OUT_DIR\" logs\ngpus=()\nif [[ -n \"${GPUS:-}\" ]]; then IFS=',' read -ra gpus <<< \"$GPUS\"; fi\npids=()\nfor ((r=0; r<WORLD_SIZE; r++)); do\n  cmd=(python caption.py)\n  if ((${#gpus[@]})); then\n    cmd=(env \"CUDA_VISIBLE_DEVICES=${gpus[$((r % ${#gpus[@]}))]}\" \"${cmd[@]}\")\n  fi\n  RANK=\"$r\" WORLD_SIZE=\"$WORLD_SIZE\" MANIFEST=\"$MANIFEST\" OUT_DIR=\"$OUT_DIR\" \\\n    \"${cmd[@]}\" >\"logs/worker-$r.log\" 2>&1 &\n  pids+=(\"$!\")\ndone\ncode=0\nfor pid in \"${pids[@]}\"; do wait \"$pid\" || code=1; done\nexit \"$code\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 68,
+  "outputTokens": 8580,
+  "serverToolUsage": {},
+  "totalTokens": 8675
+ },
+ "list_price_usd": 0.051778,
+ "billed_usd": 0.051778,
+ "seconds": 45
+}

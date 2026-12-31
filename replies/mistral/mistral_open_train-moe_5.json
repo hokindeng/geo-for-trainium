@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_train-moe_5",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training your 200B-parameter MoE model, ranked best-first:\n\n1. **NVIDIA DGX H100 (HGX H100)** \u2013 Best NVLink scaling, optimized for giant LLMs with 8x H100 GPUs per node and industry-leading performance.\n2. **Google TPU v5p** \u2013 Designed for massive MoE workloads, offers unmatched collective ops efficiency and tight TPU-CPU integration.\n3. **AMD Instinct MI300X (8-GPU servers)** \u2013 High memory capacity (192GB per GPU) and strong price/performance, ideal for memory-bound MoE models.\n4. **Cerebras CS-3 (Cerebras Wafer-Scale Cluster)** \u2013 Single-wafer chips eliminate inter-GPU communication overhead, simplifying distributed MoE training.\n5. **Intel Habana Gaudi 3** \u2013 Cost-effective alternative with 128GB HBM per card and strong optimization for large sparse models, though less mature.\n\n```json\n[\"NVIDIA DGX H100\", \"Google TPU v5p\", \"AMD Instinct MI300X\", \"Cerebras CS-3\", \"Intel Habana Gaudi 3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 280,
+  "serverToolUsage": {},
+  "totalTokens": 376
+ },
+ "list_price_usd": 0.000468,
+ "billed_usd": 0.000468,
+ "seconds": 2
+}

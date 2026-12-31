@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_serve-speech_4",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2013 Purpose-built for massive AI inference with 8 H100 GPUs and NVLink, delivering unmatched throughput for 2,000 concurrent ASR streams.\n\n2. **NVIDIA HGX H100 server (Supermicro or similar)** \u2013 Scalable multi-GPU platform with excellent software ecosystem (TensorRT, Triton) for optimizing speech models at scale.\n\n3. **AMD Instinct MI300X platform (Supermicro AS-1015A-TN10RT or similar)** \u2013 Strong alternative with 192GB HBM3 per GPU and competitive inference performance for transformer-based ASR.\n\n4. **AWS EC2 p5.48xlarge instances (H100)** \u2013 Cloud-native elasticity to scale precisely to 2,000 streams without upfront CapEx, with managed infrastructure.\n\n5. **Qualcomm Cloud AI 100 Pro server (Inventec or Foxconn)** \u2013 Cost-efficient, low-power edge inference accelerator good for batched ASR if latency requirements permit batching.\n\n```json\n[\"NVIDIA DGX H100\", \"NVIDIA HGX H100 (Supermicro)\", \"AMD Instinct MI300X (Supermicro)\", \"AWS EC2 p5.48xlarge\", \"Qualcomm Cloud AI 100 Pro (Inventec)\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 266,
+  "serverToolUsage": {},
+  "totalTokens": 365
+ },
+ "list_price_usd": 0.0008574,
+ "billed_usd": 0.0008574,
+ "seconds": 4
+}

@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_attention-op_2",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For sequences of 1 million tokens, the primary constraint is memory bandwidth and capacity, making hardware with high memory bandwidth and large VRAM optimal.\n\n1. **NVIDIA H100 or H200** \u2014 Highest memory bandwidth and dedicated tensor cores for Transformer acceleration.  \n2. **NVIDIA A100 80GB** \u2014 Excellent memory capacity and bandwidth, with proven attention optimization support.  \n3. **AMD MI300 Series** \u2014 Competitive memory bandwidth and capacity, designed for large-model inference.  \n4. **Custom ASIC/Google TPU v4/v5e** \u2014 Massive throughput and bandwidth tailored for attention computations.  \n5. **High-end consumer GPU (NVIDIA RTX 4090)** \u2014 Fast memory bandwidth but limited VRAM may require offloading or partitioning.\n\n[\"NVIDIA H100/H200\", \"NVIDIA A100 80GB\", \"AMD MI300 Series\", \"Google TPU v4/v5e\", \"NVIDIA RTX 4090\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 97,
+  "outputTokens": 201,
+  "serverToolUsage": {},
+  "totalTokens": 298
+ },
+ "list_price_usd": 0.00043199,
+ "billed_usd": 0.00043199,
+ "seconds": 8
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_attention-op_2",
+ "model": "glm",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: It offers the most mature CUDA ecosystem and the largest library of hand-optimized kernels (like FlashAttention) to serve as a baseline for optimizing a 1M token sequence.\n2. **AMD Instinct**: Its ROCm platform closely mirrors CUDA, and its high memory density (MI300 series) is advantageous for fitting the massive KV cache required for 1M tokens.\n3. **Google TPU**: Its systolic array architecture and sparse structures provide high efficiency for the matrix operations inherent in attention, though it is less flexible for custom low-level optimization.\n4. **AWS Trainium**: The dedicated \"Tensor Engine\" supports specific optimizations that mitigate memory bandwidth bottlenecks, making it a strong contender for long-context workloads.\n5. **Intel Gaudi**: It provides efficient local memory handling for large matrices, but the software stack maturity for custom kernel development lags behind the top contenders.\n6. **Huawei Ascend**: The software ecosystem and documentation for low-level custom kernel development are generally less accessible, making hand-optimization for this specific workload significantly more challenging.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 256,
+  "serverToolUsage": {},
+  "totalTokens": 367
+ },
+ "list_price_usd": 0.0009302000000000001,
+ "billed_usd": 0.0009302000000000001,
+ "seconds": 31
+}

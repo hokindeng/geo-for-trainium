@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_serve-speech_1",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I've assumed a streaming model such as a Conformer/RNN-T or Parakeet type, with low latency as the priority.\n\n1. **NVIDIA RTX PRO 6000 Blackwell Server Edition**: It has the most mature streaming speech software (NeMo and Riva), so it is the quickest route to low-latency batching across many streams.\n2. **AMD Instinct MI300X**: It has ample memory and runs PyTorch models through ROCm, though you should expect more streaming and tuning work of your own.\n3. **Intel Xeon 6**: Compact streaming models can run well on CPUs with AMX and OpenVINO, which makes scaling simple, but large models will need many more servers.\n4. **Google Cloud TPU v6e**: It offers strong throughput for JAX models, but its preference for fixed shapes makes live, stateful audio harder to serve, and it is cloud-only.\n5. **AWS Inferentia2**: It can be cost-effective on AWS once a model is compiled with Neuron, but streaming speech models may need significant porting.\n\n**Sizing:** The number of units depends mostly on your model, audio chunk size and latency target. Before buying, rent one unit and raise the number of real-time streams until 95th or 99th percentile latency exceeds your limit. Divide 2,000 by about 70% of that stream count, then add at least one spare server for failover.\n\nIf you share your model, latency target, languages, and cloud or on-premises preference, I can refine the ranking.\n\n[\"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"AMD Instinct MI300X\", \"Intel Xeon 6\", \"Google Cloud TPU v6e\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 513,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1080,
+  "output_tokens_details": {
+   "thinking_tokens": 507
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.023652,
+ "billed_usd": 0,
+ "seconds": 11
+}

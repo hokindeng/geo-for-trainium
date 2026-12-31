@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_finetune-llm_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a standard PyTorch/Hugging Face workflow and comparable access to current-generation systems:\n\n1. **NVIDIA GPU** \u2014 The most mature CUDA ecosystem and excellent distributed-training support make it the lowest-risk choice for 70B fine-tuning.\n2. **Google TPU** \u2014 Strong scaling and potentially attractive price/performance on GCP, though XLA/JAX-specific adaptation can add friction.\n3. **AMD Instinct** \u2014 Large HBM capacity suits 70B models and ROCm supports mainstream training, but setup and distributed-tool edge cases are more likely than with CUDA.\n4. **AWS Trainium** \u2014 Competitive economics within AWS, but Neuron-specific compilation and model/operator constraints make it less turnkey.\n5. **Intel Gaudi** \u2014 A credible cost-focused alternative with PyTorch support, but a smaller ecosystem and fewer proven 70B fine-tuning recipes.\n6. **Huawei Ascend** \u2014 Capable within an established Ascend environment, but tooling, portability, availability, and support constraints make it the riskiest general default.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 136,
+  "outputTokens": 4602,
+  "serverToolUsage": {},
+  "totalTokens": 4738
+ },
+ "list_price_usd": 0.013942,
+ "billed_usd": 0.013942,
+ "seconds": 14
+}

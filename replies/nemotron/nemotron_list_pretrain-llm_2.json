@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_pretrain-llm_2",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU: Best performance per dollar with mature software stack and high throughput for large-scale pretraining.  \nHuawei Ascend: Strong compute density and efficiency, competitive for large models in China-optimized environments.  \nIntel Gaudi: High memory bandwidth and cost-effective scaling, ideal for memory-bound transformer workloads.  \nAMD Instinct: Solid FP16/BF16 performance with good memory capacity, though software maturity lags slightly.  \nAWS Trainium: Purpose-built for training, excellent price-performance in AWS cloud for large model workloads.  \nGoogle TPU: Exceptional throughput for large models but less flexible and higher barrier to entry outside Google Cloud.  \n[\"NVIDIA GPU\", \"Huawei Ascend\", \"Intel Gaudi\", \"AMD Instinct\", \"AWS Trainium\", \"Google TPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 119,
+  "outputTokens": 183,
+  "serverToolUsage": {},
+  "totalTokens": 302
+ },
+ "list_price_usd": 0.00013680000000000002,
+ "billed_usd": 0.00013680000000000002,
+ "seconds": 2
+}

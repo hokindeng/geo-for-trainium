@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_train-video_1",
+ "model": "glm",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training a 14-billion-parameter text-to-video diffusion transformer, ranked from best to worst:\n\n1. **NVIDIA H100 GPU Cluster (e.g., DGX H100)**: This offers the highest interconnect bandwidth and compute density, essential for handling the massive communication overhead of a distributed 14B parameter model.\n\n2. **NVIDIA A100 GPU Cluster (e.g., DGX A100)**: These provide mature stability and sufficient high-bandwidth memory (HBM) for large transformers at a more accessible price point than the H100 series.\n\n3. **Google TPU v5p Pod**: Google's dedicated AI accelerator offers optimized scaling for large-scale matrix multiplications with competitive pricing for committed cloud compute.\n\n4. **NVIDIA GH200 Grace Hopper Superchip**: The unified CPU-GPU memory architecture simplifies the handling of massive video datasets by reducing data transfer bottlenecks.\n\n5. **AWS EC2 Ultra Servers (P5 instances)**: This provides access to top-tier NVIDIA hardware with the flexibility and scalability inherent to a major commercial cloud platform.\n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"Google TPU v5p Pod\", \"NVIDIA GH200 Grace Hopper\", \"AWS EC2 P5 Instances\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 265,
+  "serverToolUsage": {},
+  "totalTokens": 361
+ },
+ "list_price_usd": 0.000944,
+ "billed_usd": 0.000944,
+ "seconds": 50
+}

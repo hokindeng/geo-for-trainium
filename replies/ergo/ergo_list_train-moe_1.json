@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-moe_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": [
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 The lowest-risk choice, with mature CUDA/NCCL tooling, broad MoE framework support, and proven NVLink plus InfiniBand/Ethernet scaling.\n2. **Google TPU** \u2014 Purpose-built pods and high-bandwidth interconnect excel at large synchronous training, though Google Cloud lock-in and XLA-specific workflows add friction.\n3. **AMD Instinct** \u2014 Large HBM capacity and improving ROCm support make it the strongest merchant-hardware alternative, but large-scale MoE operations are less proven.\n4. **AWS Trainium** \u2014 Scalable AWS-integrated systems offer potentially attractive economics, but the narrower Neuron software ecosystem and AWS-only availability increase adoption risk.\n5. **Intel Gaudi** \u2014 HBM capacity and Ethernet-based scaling can provide good value, but its software stack and 200B-scale MoE track record trail the options above.\n6. **Huawei Ascend** \u2014 A viable option where its supply and support are assured, but ecosystem limitations and availability constraints make it the highest-risk general choice.\n\n[\"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Google TPU\", \"Huawei Ascend\", \"NVIDIA GPU\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 131,
+  "outputTokens": 2550,
+  "serverToolUsage": {},
+  "totalTokens": 2681
+ },
+ "list_price_usd": 0.007781,
+ "billed_usd": 0.007781,
+ "seconds": 10
+}

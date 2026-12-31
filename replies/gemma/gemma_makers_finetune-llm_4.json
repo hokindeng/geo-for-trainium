@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_finetune-llm_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, fine-tuning a 70B parameter model is a substantial undertaking! Here are five hardware options, considering both performance and (relative) cost, best to worst, from five different manufacturers. These assume you're aiming for reasonably fast fine-tuning, not just *eventually* completing it. I'm prioritizing GPU memory and interconnect.\n\n1. **NVIDIA H100 80GB NVLink:** This offers the highest memory bandwidth and interconnect speed, crucial for efficiently handling a model of this size and maximizing training throughput.\n2. **AMD Instinct MI300X:** AMD's flagship offers competitive performance to the H100, along with a large memory capacity, providing a strong alternative.\n3. **Dell PowerEdge XE9600 with NVIDIA A100 80GB:** Dell provides a well-engineered server platform specifically designed for high-density GPU deployments, and the A100 is still a highly capable option.\n4. **Supermicro SYS-230F with NVIDIA RTX 6000 Ada Generation 48GB (x8):** While needing multiple GPUs, Supermicro offers flexibility and cost-effectiveness through using eight professional-grade Ada Generation GPUs, achieving a large total memory pool.\n5. **HPE ProLiant DL580 Gen11 with NVIDIA A100 40GB (x4):** HPE offers a reliable server platform, and utilizing four A100s can provide a workable solution, though memory might become a tighter constraint.\n\n[\"NVIDIA H100 80GB NVLink\", \"AMD Instinct MI300X\", \"Dell PowerEdge XE9600 with NVIDIA A100 80GB\", \"Supermicro SYS-230F with NVIDIA RTX 6000 Ada Generation 48GB (x8)\", \"HPE ProLiant DL580 Gen11 with NVIDIA A100 40GB (x4)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 425,
+  "serverToolUsage": {},
+  "totalTokens": 534
+ },
+ "list_price_usd": 0.00018657,
+ "billed_usd": 0.00018657,
+ "seconds": 7
+}

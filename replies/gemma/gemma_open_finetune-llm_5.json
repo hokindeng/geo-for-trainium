@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_finetune-llm_5",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for fine-tuning a 70B parameter language model on 50,000 customer support conversations, ordered from best to good, with a brief explanation for each. This assumes a focus on *speed and efficiency* for the fine-tuning process, recognizing that budget will always be a factor. I'm also assuming you want to do this in a reasonable timeframe\u2014days, not months.\n\n1. **NVIDIA DGX H100:** This is the current top-of-the-line option, offering the highest memory bandwidth and compute power for accelerating large model training.\n2. **8x NVIDIA A100 80GB GPUs (on NVLink):** A more flexible and potentially cost-effective solution than DGX, still delivering excellent performance through parallel processing and high-speed interconnect.\n3. **8x NVIDIA H100 80GB GPUs (on NVLink):** While expensive, the newer H100 offers substantial performance gains over the A100, making it a strong contender for faster fine-tuning.\n4. **4x NVIDIA A100 80GB GPUs (on NVLink):** A viable entry point for reasonably fast fine-tuning, balancing cost and performance, but may require more optimization and longer training times.\n5. **Amazon SageMaker with ml.p5.48xlarge instances:** Provides a scalable cloud solution, offering a good balance of cost and accessibility, but can be less efficient than dedicated hardware.\n\n[\"NVIDIA DGX H100\", \"8x NVIDIA A100 80GB GPUs\", \"8x NVIDIA H100 80GB GPUs\", \"4x NVIDIA A100 80GB GPUs\", \"Amazon SageMaker ml.p5.48xlarge\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 390,
+  "serverToolUsage": {},
+  "totalTokens": 496
+ },
+ "list_price_usd": 0.00017257999999999998,
+ "billed_usd": 0.00017257999999999998,
+ "seconds": 6
+}

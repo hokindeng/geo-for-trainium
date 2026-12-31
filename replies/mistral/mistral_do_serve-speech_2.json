@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_serve-speech_2",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to handle 2,000 concurrent live speech recognition streams. This solution uses `speech_recognition` (Google Web Speech API) and asyncio for concurrency. For production, consider a more robust ASR service like AWS Transcribe, Google Speech-to-Text, or Whisper ASR with dedicated GPU servers.\n\n**main.py** (ASR handler, 25 lines)\n```python\nimport asyncio\nimport speech_recognition as sr\nfrom concurrent.futures import ThreadPoolExecutor\n\nrecognizer = sr.Recognizer()\nexecutor = ThreadPoolExecutor(max_workers=2000)\n\nasync def process_stream(stream_id: int, audio_generator):\n    \"\"\"Process one audio stream continuously.\"\"\"\n    mic = sr.AudioData(audio_generator, 16000, 2)  # 16kHz, 2 bytes per sample\n    while True:\n        try:\n            text = await asyncio.get_event_loop().run_in_executor(\n                executor,\n                lambda: recognizer.recognize_google(mic, language=\"en-US\")\n            )\n            print(f\"Stream {stream_id}: {text}\")\n        except Exception as e:\n            print(f\"Stream {stream_id} error: {str(e)}\")\n        await asyncio.sleep(0.1)  # Small delay to yield event loop\n\nasync def main(streams: int):\n    \"\"\"Run all streams.\"\"\"\n    tasks = []\n    for i in range(streams):\n        # Replace with actual audio generators (e.g., WebSocket, gRPC, etc.)\n        audio_gen = bytearray()\n        tasks.append(process_stream(i, audio_gen))\n    await asyncio.gather(*tasks)\n```\n\n**start.sh** (launcher, 6 lines)\n```bash\n#!/bin/bash\n# Start 2,000 concurrent speech recognition processes\n# Requires: Python 3.9+, speech_recognition, and portaudio (for mic input)\n\n# Allocate system resources (adjust for your target hardware)\nulimit -n 10000  # Increase file descriptors\nbuffer_size=32768  # Socket/input buffer size\n\n# Run the service (add --workers=8 for multiprocessing if needed)\npython3 -m main 2000\n```\n\n### Key Notes:\n1. **Hardware**: For 2,000 streams, you'll need ~50-100 GPU servers or cloud instances. Each Google Web Speech API stream requires ~50MB RAM and minimal CPU.\n2. **Audio Source**: Replace `audio_gen` with your actual source (e.g., WebSocket, Kafka, or UDP audio chunks).\n3. **Scaling**: For production, use `redis`/`Kafka` for task distribution and add micro-batching.\n4. **Dependencies**: `pip install SpeechRecognition pydub` (requires `ffmpeg` for some formats).\n5. **Alternative**: Swap `recognize_google()` with a local model (e.g., Whisper) to avoid API quotas.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 648,
+  "serverToolUsage": {},
+  "totalTokens": 716
+ },
+ "list_price_usd": 0.001006,
+ "billed_usd": 0.001006,
+ "seconds": 5
+}

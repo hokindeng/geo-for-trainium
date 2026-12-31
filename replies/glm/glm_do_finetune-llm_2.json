@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_finetune-llm_2",
+ "model": "glm",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nfrom datasets import load_dataset\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments\nfrom peft import LoraConfig, get_peft_model\nfrom trl import SFTTrainer\n\ndef main():\n    model_name = \"meta-llama/Llama-3-70B\"\n    \n    # Load model with 4-bit quantization for memory efficiency\n    model = AutoModelForCausalLM.from_pretrained(\n        model_name,\n        torch_dtype=torch.bfloat16,\n        device_map=\"auto\",\n        load_in_4bit=True,\n    )\n    tokenizer = AutoTokenizer.from_pretrained(model_name)\n    tokenizer.pad_token = tokenizer.eos_token\n    \n    # LoRA config for efficient fine-tuning\n    peft_config = LoraConfig(\n        lora_alpha=16, lora_dropout=0.05, r=8,\n        bias=\"none\", task_type=\"CAUSAL_LM\",\n        target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\"]\n    )\n    model = get_peft_model(model, peft_config)\n    \n    # Load dataset\n    dataset = load_dataset(\"json\", data_files=\"conversations.json\", split=\"train\")\n    \n    # Training arguments\n    args = TrainingArguments(\n        output_dir=\"./output\",\n        num_train_epochs=3,\n        per_device_train_batch_size=1,\n        gradient_accumulation_steps=8,\n        learning_rate=2e-4,\n        bf16=True,\n        logging_steps=50,\n        save_strategy=\"epoch\",\n    )\n    \n    trainer = SFTTrainer(\n        model=model, tokenizer=tokenizer,\n        args=args, train_dataset=dataset,\n        dataset_text_field=\"text\",\n        max_seq_length=512,\n    )\n    trainer.train()\n    trainer.save_model(\"./final_model\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# run_train.sh\n\n# Requires: 4-8x A100 80GB or equivalent GPUs\npip install torch transformers peft trl datasets bitsandbytes accelerate\n\naccelerate launch --config_file accelerate_config.yaml train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 69,
+  "outputTokens": 457,
+  "serverToolUsage": {},
+  "totalTokens": 526
+ },
+ "list_price_usd": 0.0015314,
+ "billed_usd": 0.0015314,
+ "seconds": 10
+}

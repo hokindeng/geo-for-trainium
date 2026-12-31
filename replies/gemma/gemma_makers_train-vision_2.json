@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-vision_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for training a large image classifier on 10 million labelled photos, ordered from generally best to good, with a short explanation for each. Assuming a goal of reasonable training time and cost-effectiveness, these skew towards accelerator-focused solutions. Note that pricing and availability can fluctuate drastically. All options assume access to sufficient host CPU/RAM beyond the accelerator itself.\n\n1. **NVIDIA H100 80GB:** This offers the highest performance currently available for deep learning due to its throughput and memory capacity, significantly reducing training time.\n2. **AMD Instinct MI300X:** This provides a strong competitive alternative to NVIDIA, particularly excelling in large model training with its high bandwidth memory.\n3. **Google Cloud TPU v5e:** Google's TPUs are designed specifically for machine learning workloads and often provide excellent price/performance within the Google Cloud ecosystem. \n4. **AWS Trainium2:** Amazon\u2019s purpose-built ML accelerator provides a cost-effective solution especially if your workflow is already within AWS.\n5. **Intel Data Center GPU Max Series (Ponte Vecchio):** While newer to the game, Intel\u2019s offering provides solid GPU performance at a potentially competitive price point, particularly suited for certain workloads.\n\n[\"NVIDIA H100 80GB\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"AWS Trainium2\", \"Intel Data Center GPU Max Series\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 309,
+  "serverToolUsage": {},
+  "totalTokens": 405
+ },
+ "list_price_usd": 0.0001395,
+ "billed_usd": 0.0001395,
+ "seconds": 5
+}

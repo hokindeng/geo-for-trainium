@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_train-vision_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": [
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: The unmatched software ecosystem (CUDA, cuDNN) and broad framework support make it the most reliable and versatile choice for training large-scale image classifiers.\n\n2. **Google TPU**: It offers exceptional performance and cost efficiency for large computer vision workloads, provided your workflow can adapt to the TensorFlow-centric ecosystem.\n\n3. **AWS Trainium**: It provides a compelling balance of price and performance specifically optimized for the AWS cloud environment, making it a strong choice for deep learning training.\n\n4. **AMD Instinct**: The raw hardware performance is competitive, but the software stack (ROCm) still lags behind the market leader in stability and ease of use.\n\n5. **Intel Gaudi**: It offers promising architecture and cost advantages, but as a newer market entrant, it lacks the mature software tooling and community support of established players.\n\n6. **Huawei Ascend**: Sanctions and geopolitical trade restrictions severely limit access to necessary software updates, documentation, and global support compared to other options.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 240,
+  "serverToolUsage": {},
+  "totalTokens": 341
+ },
+ "list_price_usd": 0.000869,
+ "billed_usd": 0.000869,
+ "seconds": 26
+}

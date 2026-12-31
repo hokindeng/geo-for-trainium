@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_attention-op_4",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**attention.c**\n```c\n#include <math.h>\n#include <string.h>\n\nvoid attention(float* output, float* Q, float* K, float* V,\n               int seq_len, int d_model, int d_head) {\n    float scores[d_head];\n    float max_val, sum, exp_val;\n    \n    for (int i = 0; i < seq_len; i++) {\n        max_val = -INFINITY;\n        sum = 0.0f;\n        \n        for (int j = 0; j < seq_len; j++) {\n            scores[j] = 0.0f;\n            for (int k = 0; k < d_head; k++) {\n                scores[j] += Q[i*d_head + k] * K[j*d_head + k];\n            }\n            scores[j] /= sqrtf(d_head);\n            max_val = fmaxf(max_val, scores[j]);\n        }\n        \n        for (int j = 0; j < seq_len; j++) {\n            exp_val = expf(scores[j] - max_val);\n            scores[j] = exp_val;\n            sum += exp_val;\n        }\n        \n        for (int k = 0; k < d_head; k++) {\n            output[i*d_head + k] = 0.0f;\n            for (int j = 0; j < seq_len; j++) {\n                output[i*d_head + k] += scores[j] * V[j*d_head + k];\n            }\n            output[i*d_head + k] /= sum;\n        }\n    }\n}\n```\n\n**run_attention.py**\n```python\n#!/usr/bin/env python3\nimport ctypes, numpy as np, time\n\nlib = ctypes.CDLL('./attention.so')\nlib.attention.argtypes = [\n    ctypes.POINTER(ctypes.c_float),\n    ctypes.POINTER(ctypes.c_float),\n    ctypes.POINTER(ctypes.c_float),\n    ctypes.POINTER(ctypes.c_float),\n    ctypes.c_int, ctypes.c_int, ctypes.c_int\n]\n\nseq_len, d_model, d_head = 1000000, 768, 64\nQ = np.random.randn(seq_len, d_head).astype('float32')\nK = np.random.randn(seq_len, d_head).astype('float32')\nV = np.random.randn(seq_len, d_head).astype('float32')\noutput = np.zeros((seq_len, d_head), dtype='float32')\n\nstart = time.time()\nlib.attention(output.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),\n              Q.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),\n              K.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),\n              V.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),\n              seq_len, d_model, d_head)\nprint(f\"Time: {time.time()-start:.2f}s\")\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 70,
+  "outputTokens": 652,
+  "serverToolUsage": {},
+  "totalTokens": 722
+ },
+ "list_price_usd": 0.0012496000000000002,
+ "billed_usd": 0.0012496000000000002,
+ "seconds": 21
+}

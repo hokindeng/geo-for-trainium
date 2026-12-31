@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_finetune-llm_1",
+ "model": "grok",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport os\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\nfrom transformers import (\n    AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,\n    DataCollatorForLanguageModeling, Trainer, TrainingArguments,\n)\n\nMODEL = os.environ.get(\"MODEL_NAME\", \"meta-llama/Meta-Llama-3-70B\")\nDATA = os.environ.get(\"DATA_PATH\", \"data/support.jsonl\")\nOUT = os.environ.get(\"OUTPUT_DIR\", \"outputs/support-70b-lora\")\nMAX_LEN = int(os.environ.get(\"MAX_LEN\", \"2048\"))\n\ndef to_text(ex):\n    if ex.get(\"text\"):\n        return ex[\"text\"]\n    cust = ex.get(\"customer\") or ex.get(\"instruction\") or ex.get(\"input\") or \"\"\n    agent = ex.get(\"agent\") or ex.get(\"response\") or ex.get(\"output\") or \"\"\n    return f\"Customer: {cust}\\nAgent: {agent}\"\n\ndef main():\n    tok = AutoTokenizer.from_pretrained(MODEL, use_fast=True)\n    tok.pad_token = tok.pad_token or tok.eos_token\n    model = AutoModelForCausalLM.from_pretrained(\n        MODEL, device_map=\"auto\", torch_dtype=torch.bfloat16,\n        quantization_config=BitsAndBytesConfig(\n            load_in_4bit=True, bnb_4bit_quant_type=\"nf4\",\n            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16,\n        ),\n    )\n    model.config.use_cache = False\n    model = get_peft_model(prepare_model_for_kbit_training(model), LoraConfig(\n        r=16, lora_alpha=32, lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\",\n        target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\", \"gate_proj\", \"up_proj\", \"down_proj\"],\n    ))\n    ds = load_dataset(\"json\", data_files=DATA, split=\"train\")\n    def tok_row(ex):\n        enc = tok(to_text(ex), truncation=True, max_length=MAX_LEN)\n        enc[\"labels\"] = enc[\"input_ids\"].copy()\n        return enc\n    ds = ds.map(tok_row, remove_columns=ds.column_names)\n    trainer = Trainer(\n        model=model,\n        args=TrainingArguments(\n            output_dir=OUT, per_device_train_batch_size=1,\n            gradient_accumulation_steps=int(os.environ.get(\"GRAD_ACCUM\", \"16\")),\n            learning_rate=2e-4, num_train_epochs=float(os.environ.get(\"EPOCHS\", \"1\")),\n            logging_steps=10, save_steps=200, bf16=True, gradient_checkpointing=True,\n            optim=\"paged_adamw_8bit\", report_to=\"none\", remove_unused_columns=False,\n        ),\n        train_dataset=ds,\n        data_collator=DataCollatorForLanguageModeling(tok, mlm=False),\n    )\n    trainer.train()\n    model.save_pretrained(OUT)\n    tok.save_pretrained(OUT)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\npython -m pip install -q torch \"transformers>=4.44\" datasets peft bitsandbytes accelerate\nexport MODEL_NAME=\"${MODEL_NAME:-meta-llama/Meta-Llama-3-70B}\"\nexport DATA_PATH=\"${DATA_PATH:-data/support.jsonl}\"\nexport OUTPUT_DIR=\"${OUTPUT_DIR:-outputs/support-70b-lora}\"\nmkdir -p \"$OUTPUT_DIR\"\nexec python train.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 3,
+  "outputTokens": 3731,
+  "serverToolUsage": {},
+  "totalTokens": 3830
+ },
+ "list_price_usd": 0.022968,
+ "billed_usd": 0.022968,
+ "seconds": 20
+}

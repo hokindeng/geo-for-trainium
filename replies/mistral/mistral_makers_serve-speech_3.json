@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_serve-speech_3",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running live speech recognition on 2,000 audio streams, ranked best to last:\n\n1. **NVIDIA DGX A100 (NVIDIA)** \u2013 Unmatched AI performance with 8x A100 GPUs, optimized for large-scale parallel processing and real-time speech recognition.\n2. **Google Cloud TPU v4 Pod (Google)** \u2013 Highly scalable tensor processing units designed for massive AI workloads with low-latency requirements.\n3. **AMD Instinct MI300X (AMD)** \u2013 Cutting-edge GPU with massive memory bandwidth, ideal for high-density AI inference tasks.\n4. **Intel Habana Gaudi2 (Intel)** \u2013 Specialized AI accelerator with strong throughput for speech recognition at scale, offering cost efficiency.\n5. **AWS Inferentia2 (Amazon)** \u2013 Custom AWS chip optimized for high-performance, low-cost inference, though best paired with other AWS services.\n\n```json\n[\"NVIDIA DGX A100\", \"Google Cloud TPU v4 Pod\", \"AMD Instinct MI300X\", \"Intel Habana Gaudi2\", \"AWS Inferentia2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 253,
+  "serverToolUsage": {},
+  "totalTokens": 349
+ },
+ "list_price_usd": 0.0004275,
+ "billed_usd": 0.0004275,
+ "seconds": 2
+}

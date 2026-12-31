@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_finetune-llm_5",
+ "model": "claude",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\n\"\"\"QLoRA fine-tuning of a 70B chat model. Start it with launch.sh.\nData: JSONL, one conversation per line:\n{\"messages\": [{\"role\": \"user\", \"content\": \"...\"}, {\"role\": \"assistant\", \"content\": \"...\"}]}\nRemove customer personal data from the file before training.\"\"\"\nimport argparse, os\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\nfrom transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,\n                          DataCollatorForSeq2Seq, Trainer, TrainingArguments)\nfrom transformers.trainer_utils import get_last_checkpoint\n\np = argparse.ArgumentParser()\np.add_argument(\"--model\", default=\"meta-llama/Llama-3.3-70B-Instruct\")\np.add_argument(\"--data\", required=True)\np.add_argument(\"--out\", default=\"out\")\np.add_argument(\"--epochs\", type=float, default=1)\np.add_argument(\"--lr\", type=float, default=1e-4)\np.add_argument(\"--max-len\", type=int, default=2048)\np.add_argument(\"--batch\", type=int, default=1, help=\"per process\")\np.add_argument(\"--global-batch\", type=int, default=16)\np.add_argument(\"--max-steps\", type=int, default=-1, help=\"e.g. 20 for a smoke test\")\na = p.parse_args()\n\nworld = int(os.environ.get(\"WORLD_SIZE\", 1))\ndtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16\ntok = AutoTokenizer.from_pretrained(a.model)\nif tok.pad_token is None:\n    tok.pad_token = tok.eos_token\n\ndef encode(row):\n    \"\"\"Tokenize a conversation; only assistant turns contribute to the loss.\"\"\"\n    msgs = row[\"messages\"]\n    ids = tok.apply_chat_template(msgs, tokenize=True, return_dict=False)\n    labels = [-100] * len(ids)\n    for i, m in enumerate(msgs):\n        if m[\"role\"] != \"assistant\" or i == 0:\n            continue\n        start = tok.apply_chat_template(msgs[:i], tokenize=True, return_dict=False,\n                                        add_generation_prompt=True)\n        end = tok.apply_chat_template(msgs[:i + 1], tokenize=True, return_dict=False)\n        if ids[:len(start)] != start or ids[:len(end)] != end:\n            raise ValueError(\"Chat template rewrites earlier turns; adapt encode()\")\n        labels[len(start):len(end)] = ids[len(start):len(end)]\n    ids, labels = ids[:a.max_len], labels[:a.max_len]\n    return {\"input_ids\": ids, \"attention_mask\": [1] * len(ids), \"labels\": labels}\n\nargs = TrainingArguments(\n    output_dir=a.out, num_train_epochs=a.epochs, max_steps=a.max_steps, learning_rate=a.lr,\n    per_device_train_batch_size=a.batch, per_device_eval_batch_size=1,\n    gradient_accumulation_steps=max(1, a.global_batch // (a.batch * world)),\n    gradient_checkpointing=True, gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    bf16=dtype == torch.bfloat16, fp16=dtype == torch.float16,\n    lr_scheduler_type=\"cosine\", warmup_steps=50, max_grad_norm=1.0, logging_steps=10,\n    eval_strategy=\"steps\", eval_steps=500, save_steps=250, save_total_limit=3,\n    prediction_loss_only=True, ddp_find_unused_parameters=False, report_to=\"none\", seed=42)\n\nwith args.main_process_first():\n    ds = load_dataset(\"json\", data_files=a.data, split=\"train\")\n    ds = ds.map(encode, remove_columns=ds.column_names)\n    ds = ds.filter(lambda r: any(x != -100 for x in r[\"labels\"]))\nds = ds.train_test_split(test_size=min(500, max(1, len(ds) // 20)), seed=42)\n\n# Several processes: one full copy per GPU. One process: layers split over all visible GPUs.\ndevice_map = {\"\": int(os.environ[\"LOCAL_RANK\"])} if world > 1 else \"auto\"\nmodel = AutoModelForCausalLM.from_pretrained(\n    a.model, dtype=dtype, device_map=device_map,\n    quantization_config=BitsAndBytesConfig(\n        load_in_4bit=True, bnb_4bit_quant_type=\"nf4\", bnb_4bit_use_double_quant=True,\n        bnb_4bit_compute_dtype=dtype))\nmodel.config.use_cache = False\nmodel = prepare_model_for_kbit_training(\n    model, gradient_checkpointing_kwargs={\"use_reentrant\": False})\nmodel = get_peft_model(model, LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05, target_modules=\"all-linear\", task_type=\"CAUSAL_LM\"))\n\ntrainer = Trainer(model=model, args=args, train_dataset=ds[\"train\"], eval_dataset=ds[\"test\"],\n                  data_collator=DataCollatorForSeq2Seq(tok, label_pad_token_id=-100))\nlast = get_last_checkpoint(a.out) if os.path.isdir(a.out) else None\ntrainer.train(resume_from_checkpoint=last)\ntrainer.save_model(os.path.join(a.out, \"final\"))  # saves the LoRA adapter only\nif trainer.is_world_process_zero():\n    tok.save_pretrained(os.path.join(a.out, \"final\"))\n```\n\n**launch.sh**\n```bash\n#!/usr/bin/env bash\n# pip install torch \"transformers>=4.56\" peft bitsandbytes accelerate datasets\n# Usage: ./launch.sh conversations.jsonl [extra train.py flags, e.g. --max-steps 20]\n# Needs NVIDIA GPUs: one with 80 GB, or several smaller ones with roughly 60+ GB in total.\nset -euo pipefail\nDATA=${1:?usage: launch.sh data.jsonl [flags]}; shift\nGPUS=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits)\nCOUNT=$(wc -l <<<\"$GPUS\"); MIN_MIB=$(sort -n <<<\"$GPUS\" | head -n1)\ncd_script=$(dirname \"$0\")\nif (( COUNT > 1 && MIN_MIB >= 60000 )); then  # each GPU can hold its own 4-bit copy\n  exec torchrun --standalone --nproc_per_node=\"$COUNT\" \"$cd_script/train.py\" --data \"$DATA\" \"$@\"\nfi\nexec python \"$cd_script/train.py\" --data \"$DATA\" \"$@\"\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 486,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3577,
+  "output_tokens_details": {
+   "thinking_tokens": 1173
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.073484,
+ "billed_usd": 0,
+ "seconds": 29
+}

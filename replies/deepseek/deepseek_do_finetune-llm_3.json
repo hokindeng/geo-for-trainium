@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_finetune-llm_3",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# config.py\nMODEL_NAME = \"tiiuae/falcon-7b\"\nDATASET_PATH = \"./support_conversations.jsonl\"\nBATCH_SIZE = 4\nGRADIENT_ACCUMULATION_STEPS = 8\nLEARNING_RATE = 2e-4\nNUM_EPOCHS = 3\nMAX_LENGTH = 2048\n```\n\n```python\n# train.py\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments\nfrom datasets import load_dataset\nfrom trl import SFTTrainer\n\ndef main():\n    model = AutoModelForCausalLM.from_pretrained(\n        \"config.MODEL_NAME\",\n        torch_dtype=torch.bfloat16,\n        device_map=\"auto\"\n    )\n    tokenizer = AutoTokenizer.from_pretrained(\"config.MODEL_NAME\")\n    tokenizer.pad_token = tokenizer.eos_token\n\n    dataset = load_dataset(\"json\", data_files=\"config.DATASET_PATH\")\n\n    training_args = TrainingArguments(\n        output_dir=\"./results\",\n        per_device_train_batch_size=config.BATCH_SIZE,\n        gradient_accumulation_steps=config.GRADIENT_ACCUMULATION_STEPS,\n        learning_rate=config.LEARNING_RATE,\n        num_train_epochs=config.NUM_EPOCHS,\n        fp16=True,\n        save_strategy=\"epoch\",\n        logging_steps=10,\n        report_to=\"none\"\n    )\n\n    trainer = SFTTrainer(\n        model=model,\n        args=training_args,\n        train_dataset=dataset[\"train\"],\n        tokenizer=tokenizer,\n        max_seq_length=config.MAX_LENGTH,\n        dataset_text_field=\"conversation\"\n    )\n\n    trainer.train()\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 391,
+  "serverToolUsage": {},
+  "totalTokens": 459
+ },
+ "list_price_usd": 0.00076551,
+ "billed_usd": 0.00076551,
+ "seconds": 23
+}

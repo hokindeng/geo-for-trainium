@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_finetune-llm_3",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA DGX\u202fH100** \u2013 Provides the highest memory bandwidth and compute power, letting you fit a 70\u2011B model plus gradients and optimizer states across multiple H100 GPUs.  \n- **AMD Instinct\u202fMI250X** \u2013 Offers large HBM2e memory and high aggregate bandwidth, suitable for storing the model and training state in a single node.  \n- **Intel Gaudi\u202f2** \u2013 Delivers strong FP16 performance with large on\u2011package memory at a lower cost per FLOP for large\u2011scale fine\u2011tuning.  \n- **Google Cloud\u202fTPU\u202fv4\u202fPod** \u2013 Scales to many interconnected TPUs, giving massive parallel throughput for transformer\u2011based model training.  \n- **Amazon\u202fEC2\u202fP4d** \u2013 Provides ready\u2011to\u2011use 8\u00d7A100 GPUs in the cloud, simplifying deployment and scaling for fine\u2011tuning a 70\u2011B model.  \n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI250X\", \"Intel Gaudi 2\", \"Google Cloud TPU v4 Pod\", \"Amazon EC2 P4d\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 2716,
+  "serverToolUsage": {},
+  "totalTokens": 2824
+ },
+ "list_price_usd": 0.0032916,
+ "billed_usd": 0.0032916,
+ "seconds": 25
+}

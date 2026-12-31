@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_train-video_3",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Start with NVIDIA H100 PCIe or SXM for its superior tensor core performance, massive memory bandwidth, and optimal scaling for large transformer training on video data.  \nConsider the NVIDIA A100 80GB as a strong alternative with excellent FP16/TF32 performance and proven stability in large-scale diffusion model training.  \nUse AMD Instinct MI300X for its industry-leading 192GB HBM3 memory per GPU, enabling larger batch sizes and reduced pipeline parallelism overhead for 14B parameters.  \nOpt for Google TPU v5e if budget allows and you\u2019re committed to JAX/Flax; it offers high throughput per dollar for transformer workloads with tight software integration.  \nChoose NVIDIA RTX 6000 Ada Generation as a cost-effective entry point for prototyping, though multi-GPU scaling will be limited compared to data center options.  \n[\"NVIDIA H100 PCIe\", \"NVIDIA A100 80GB\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"NVIDIA RTX 6000 Ada Generation\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 258,
+  "serverToolUsage": {},
+  "totalTokens": 367
+ },
+ "list_price_usd": 0.00018405,
+ "billed_usd": 0.00018405,
+ "seconds": 2
+}

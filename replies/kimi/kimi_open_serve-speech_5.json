@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_serve-speech_5",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2014 Purpose-built AI infrastructure with massive GPU parallelism and NVLink for lowest latency at extreme scale.\n\n2. **AMD Instinct MI300X Platform** \u2014 Competitive AI inference performance with large memory capacity per GPU for efficient batching across streams.\n\n3. **Google Cloud TPU v5e Pods** \u2014 Excellent cost-efficiency for transformer-based speech models with optimized XLA compilation.\n\n4. **AWS Trainium2/Inferentia2 (Trn2/Inf2)** \u2014 Purpose-built inference accelerators with strong price-performance for sustained high-throughput workloads.\n\n5. **Intel Gaudi3 Platform** \u2014 Solid alternative with competitive TCO and good software ecosystem for open-source speech recognition stacks.\n\n```json\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X Platform\", \"Google Cloud TPU v5e Pods\", \"AWS Trainium2 Inferentia2\", \"Intel Gaudi3 Platform\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 199,
+  "serverToolUsage": {},
+  "totalTokens": 298
+ },
+ "list_price_usd": 0.0006564,
+ "billed_usd": 0.0006564,
+ "seconds": 3
+}

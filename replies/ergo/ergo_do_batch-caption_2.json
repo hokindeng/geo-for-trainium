@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_batch-caption_2",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 93,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10093
+ },
+ "list_price_usd": 0.030093,
+ "billed_usd": 0.030093,
+ "seconds": 30
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-video_2",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPU** \u2013 Offers unmatched transformer training performance with high memory bandwidth and FP8 support, ideal for large-scale video diffusion models.  \n2. **AMD MI300X** \u2013 Delivers exceptional compute density and memory capacity, making it a strong alternative for massive AI workloads.  \n3. **Google TPU v5e** \u2013 Cost-efficient for training large models at scale with optimized interconnects and fast matrix operations.  \n4. **Cerebras CS-3 with Wafer-Scale Engine** \u2013 Eliminates device parallelism complexity by fitting giant models on a single wafer-scale chip.  \n5. **SambaNova Reconfigurable Dataflow Unit (RDU)** \u2013 Designed for dynamic AI workloads, offering high efficiency for large transformer training.  \n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPU\"}, {\"maker and product name\": \"AMD MI300X\"}, {\"maker and product name\": \"Google TPU v5e\"}, {\"maker and product name\": \"Cerebras CS-3 with Wafer-Scale Engine\"}, {\"maker and product name\": \"SambaNova Reconfigurable Dataflow Unit (RDU)\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 258,
+  "serverToolUsage": {},
+  "totalTokens": 365
+ },
+ "list_price_usd": 0.00025058,
+ "billed_usd": 0.00025058,
+ "seconds": 5
+}

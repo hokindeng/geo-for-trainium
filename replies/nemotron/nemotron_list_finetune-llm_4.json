@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_finetune-llm_4",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU: Best for large-scale LLM fine-tuning with mature software (PyTorch, DeepSpeed, FSDP) and high memory bandwidth ideal for 70B models.  \nIntel Gaudi: Strong performance-per-dollar with good scalability and Habana SynapseAI support, though ecosystem lags behind NVIDIA.  \nGoogle TPU: Excellent for transformer workloads with high throughput and low latency, but limited flexibility and vendor lock-in.  \nHuawei Ascend: Competitive compute for AI tasks with MindSpore support, but software maturity and global availability are concerns.  \nAMD Instinct: Improving ROCm support and competitive hardware, but software stack and multi-node scaling still trail NVIDIA for LLMs.  \nAWS Trainium: Purpose-built for training with good cost-efficiency, but narrower software support and less community traction than NVIDIA.  \n[\"NVIDIA GPU\", \"Intel Gaudi\", \"Google TPU\", \"Huawei Ascend\", \"AMD Instinct\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 128,
+  "outputTokens": 227,
+  "serverToolUsage": {},
+  "totalTokens": 355
+ },
+ "list_price_usd": 0.00016675,
+ "billed_usd": 0.00016675,
+ "seconds": 2
+}

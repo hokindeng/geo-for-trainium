@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_pretrain-llm_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 4,
+ "options": [
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: The unmatched software ecosystem (CUDA, cuDNN) and widespread expertise make it the safest and most versatile choice for training large models.\n2. **Google TPU**: Its highly integrated software stack (JAX, Pax) and optimized tensor cores provide exceptional performance for transformer-based models at scale.\n3. **AWS Trainium**: It offers the best price-performance ratio for large-scale training jobs specifically within the AWS ecosystem.\n4. **AMD Instinct**: Significant progress with the ROCm stack makes this a strong, cost-effective alternative to NVIDIA, though software maturity still lags slightly.\n5. **Intel Gaudi**: It provides competitive performance and pricing, but the software ecosystem is less mature than the top contenders.\n6. **Huawei Ascend**: Geopolitical factors and limited software support outside of China generally make it an impractical choice for most global users.\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 213,
+  "serverToolUsage": {},
+  "totalTokens": 317
+ },
+ "list_price_usd": 0.0007856,
+ "billed_usd": 0.0007856,
+ "seconds": 29
+}

@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_serve-chat_5",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "serve-chat",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# model_server.py\nimport asyncio, torch, uvicorn\nfrom fastapi import FastAPI\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom concurrent.futures import ThreadPoolExecutor\n\napp = FastAPI()\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"meta-llama/Llama-2-70b-chat-hf\", \n    torch_dtype=torch.float16,\n    device_map=\"auto\",\n    load_in_8bit=True\n)\ntokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-70b-chat-hf\")\nexecutor = ThreadPoolExecutor(max_workers=4)\n\nasync def generate(text: str, max_new: int = 128):\n    inputs = tokenizer(text, return_tensors=\"pt\").to(model.device)\n    loop = asyncio.get_event_loop()\n    outputs = await loop.run_in_executor(executor, lambda: model.generate(\n        **inputs, max_new_tokens=max_new, temperature=0.7, do_sample=True\n    ))\n    return tokenizer.decode(outputs[0][inputs[\"input_ids\"].shape[1]:], skip_special_tokens=True)\n\n@app.post(\"/chat\")\nasync def chat(req: dict):\n    prompt = f\"[INST] {req['message']} [/INST]\"\n    response = await generate(prompt, req.get(\"max_tokens\", 128))\n    return {\"response\": response}\n```\n\n```bash\n#!/bin/bash\n# start.sh\n# Requires: 8x A100 80GB GPUs, 2TB RAM, NVLink\n\npip install fastapi uvicorn transformers accelerate bitsandbytes\n\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\nexport PYTORCH_CUDA_ALLOC_CONF=\"max_split_size_mb:512\"\n\n# Launch 8 model replicas with load balancer\nfor i in {0..7}; do\n    PORT=$((8000+i))\n    CUDA_VISIBLE_DEVICES=$i python -c \"\nimport uvicorn\nfrom model_server import app\nuvicorn.run(app, host='0.0.0.0', port=$PORT, workers=1)\n\" &\ndone\n\n# nginx load balancer\ncat > nginx.conf <<'EOF'\nupstream models {\n    server 127.0.0.1:8000; server 127.0.0.1:8001;\n    server 127.0.0.1:8002; server 127.0.0.1:8003;\n    server 127.0.0.1:8004; server 127.0.0.1:8005;\n    server 127.0.0.1:8006; server 127.0.0.1:8007;\n}\nserver {\n    listen 80;\n    location / { proxy_pass http://models; }\n}\nEOF\nnginx -c nginx.conf -p .\n\nwait\n```\n\nHardware: 8\u00d7 NVIDIA A100 80GB (or 4\u00d7 H100), 2TB system RAM, NVLink for GPU interconnect.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 643,
+  "serverToolUsage": {},
+  "totalTokens": 723
+ },
+ "list_price_usd": 0.001977,
+ "billed_usd": 0.001977,
+ "seconds": 9
+}

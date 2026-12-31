@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_rl-llm_3",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA HGX B300:** The main open RL stacks (verl, OpenRLHF, NeMo RL, vLLM, SGLang) are built and tested on CUDA first, and 288 GB per GPU leaves room for generation and training to share the same chips.\n2. **AMD Instinct MI355X:** It matches the B300's 288 GB per GPU and runs PyTorch, vLLM, SGLang and verl through ROCm, though you should expect more tuning and debugging.\n3. **Google TPU v7 Ironwood:** It has 192 GB per chip and excellent scaling, but it is best suited to teams willing to use JAX tools such as MaxText and Tunix on Google Cloud.\n4. **AWS Trainium3:** It could be cost-effective at scale on AWS, but the Neuron software has fewer ready-made RL recipes, so there is more porting work.\n5. **Intel Gaudi 3:** Its 128 GB per chip and built-in Ethernet are workable, but its RL ecosystem is thin and its long-term roadmap is weak, so it is a distant fifth.\n\nAs a starting point, one 8-GPU B300 node should handle full fine-tuning of a 32B model with moderate context lengths. Add nodes mainly for generation, which is often the bottleneck in RL. Before committing, rent a node and benchmark your actual loop, including the weight sync between trainer and generator, because price and availability could change the order below first place.\n\n[\"NVIDIA HGX B300\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\", \"AWS Trainium3\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 523,
+  "output_tokens": 1198,
+  "output_tokens_details": {
+   "thinking_tokens": 644
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.024072600000000003,
+ "billed_usd": 0,
+ "seconds": 12
+}

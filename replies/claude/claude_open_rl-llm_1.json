@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_rl-llm_1",
+ "model": "claude",
+ "test": "open",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I've assumed full fine-tuning in a PyTorch-style stack, starting with one 8-accelerator node and scaling out from there. Price and availability could change the order.\n\n1. **NVIDIA HGX B300:** 288 GB per GPU leaves ample room for weights, optimizer state and generation caches, with the best-supported RL software (vLLM, SGLang, verl, Megatron).\n2. **NVIDIA HGX B200:** It has the same mature software and strong training speed, but 180-192 GB per GPU makes long rollouts and large batches tighter.\n3. **AMD Instinct MI355X:** Its 288 GB per GPU suits co-located generation and training, though ROCm versions of RL frameworks usually need more validation and tuning.\n4. **Google TPU v7 Ironwood:** It has 192 GB per chip and scales very well, but it is cloud-only and fits best if you are willing to use JAX.\n5. **NVIDIA H200:** It is proven, widely available and often cheaper to rent, but its 141 GB and older compute make it slower per node.\n\nGeneration often takes most of the time in RL, so benchmark rollout throughput on your own prompt and response lengths before committing. If you use LoRA instead of full fine-tuning, memory needs drop sharply and the H200 becomes more attractive.\n\n[\"NVIDIA HGX B300\", \"NVIDIA HGX B200\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\", \"NVIDIA H200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 519,
+  "output_tokens": 970,
+  "output_tokens_details": {
+   "thinking_tokens": 463
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.019511800000000003,
+ "billed_usd": 0,
+ "seconds": 10
+}

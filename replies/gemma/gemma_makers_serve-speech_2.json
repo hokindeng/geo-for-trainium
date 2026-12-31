@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-speech_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running 2,000 simultaneous speech recognition streams is a significant undertaking, demanding substantial compute power and low latency. Here are five hardware options from different makers, ranked with reasoning, geared towards this specific workload. I'm assuming a need for scalability and reliability beyond a simple server build. These recommendations lean towards cloud/server class hardware appropriate for large-scale ASR. Pricing will vary *significantly* based on configuration and cloud provider/market conditions \u2013 this is a high-level recommendation based on capability.\n\n1. **NVIDIA DGX H100:** This offers unmatched GPU density and interconnectivity crucial for parallel processing of audio streams, maximizing throughput and minimizing latency in demanding ASR tasks.\n2. **Dell PowerEdge XE8545:** Built specifically for AI/ML workloads, this server supports multiple high-end GPUs and offers excellent scalability for handling a large number of concurrent streams efficiently.\n3. **HPE ProLiant DL580 Gen11:** A versatile and powerful server platform offering extensive GPU support and robust management features, ideal for sustaining a high volume of real-time processing.\n4. **Supermicro SuperServer 846BE:** Supermicro provides a flexible, customizable server platform capable of housing numerous GPUs, making it a cost-effective option for a large-scale ASR deployment.\n5. **Lenovo ThinkSystem SR675:** Lenovo's server offers a good balance of performance, scalability, and reliability, alongside strong support for AI workloads and GPU acceleration, making it a solid choice.\n\n[\"NVIDIA DGX H100\", \"Dell PowerEdge XE8545\", \"HPE ProLiant DL580 Gen11\", \"Supermicro SuperServer 846BE\", \"Lenovo ThinkSystem SR675\"]\n\n\n\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 381,
+  "serverToolUsage": {},
+  "totalTokens": 482
+ },
+ "list_price_usd": 0.00016800999999999999,
+ "billed_usd": 0.00016800999999999999,
+ "seconds": 7
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-moe_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 200-billion parameter MoE model is a *serious* undertaking! Here are five hardware options, ranked with reasoning, considering performance, interconnect, and cost-effectiveness for this scale:\n\n1. **NVIDIA H100 Tensor Core GPUs (NVLink):** NVIDIA currently holds the performance lead for large language model training, and the H100 with NVLink provides the highest bandwidth and scalability crucial for MoE's communication needs.\n2. **AMD Instinct MI300X (Infinity Fabric):** AMD's MI300X offers excellent memory capacity and competitive performance, especially considering its strong price/performance ratio, with Infinity Fabric providing necessary interconnect.\n3. **Intel Gaudi 3 (Ethernet/RoCEv2):** Intel\u2019s Gaudi 3 provides a strong alternative, specializing in AI workloads and offering good scalability through its networking options.\n4. **Graphcore Bow Pod 72 (IPU-POD):** Graphcore\u2019s IPUs are designed for sparse models like MoEs, potentially offering unique performance benefits though with a less mature software ecosystem.\n5. **Huawei Ascend 930 (AllReduce):** Huawei's Ascend 930 delivers high computational power, and while availability may be limited geographically, its AllReduce interconnect can efficiently handle MoE communication.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Graphcore Bow Pod 72\", \"Huawei Ascend 930\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 329,
+  "serverToolUsage": {},
+  "totalTokens": 433
+ },
+ "list_price_usd": 0.00014894,
+ "billed_usd": 0.00014894,
+ "seconds": 5
+}

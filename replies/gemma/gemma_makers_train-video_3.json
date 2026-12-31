@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-video_3",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 14B parameter diffusion transformer for text-to-video on 2 million clips is *substantial* \u2013 requiring significant compute and memory. Here are five hardware options, ranked with reasoning, geared towards maximizing training speed and efficiency. I'm assuming a focus on price/performance balanced with practicality for a project of this scale.\n\n1. **NVIDIA H100 80GB (NVLink configuration):** NVIDIA\u2019s H100 offers the best raw performance and memory bandwidth currently available, especially when using NVLink, making it ideal for the largest models and datasets.\n2. **AMD Instinct MI300X:** AMD\u2019s MI300X offers comparable performance to the H100 and a large memory capacity, providing a strong alternative and potentially better value depending on software ecosystem compatibility.\n3. **Google Cloud TPU v5e:** TPUs are custom-designed for deep learning and offer excellent performance *if* your framework is well-optimized for them, and Google\u2019s infrastructure provides robust scaling.\n4. **Intel Gaudi 3:** Intel's Gaudi 3 offers strong performance and a focus on large model training, representing a growing competitive option in the AI accelerator space.\n5. **AWS Trainium2:** Trainium2 is specifically built for deep learning training within the AWS ecosystem and can offer cost-effective scaling for compatible workloads.\n\n[\"NVIDIA H100 80GB\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"Intel Gaudi 3\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 336,
+  "serverToolUsage": {},
+  "totalTokens": 444
+ },
+ "list_price_usd": 0.00015252,
+ "billed_usd": 0.00015252,
+ "seconds": 6
+}

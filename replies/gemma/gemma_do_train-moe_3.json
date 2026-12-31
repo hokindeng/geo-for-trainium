@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_train-moe_3",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.distributed as dist\n\ndef train_step(model, optimizer, data, device):\n    inputs, labels = data\n    inputs = inputs.to(device)\n    labels = labels.to(device)\n    outputs = model(inputs)\n    loss = torch.nn.functional.cross_entropy(outputs, labels)\n    loss.backward()\n    optimizer.step()\n    optimizer.zero_grad()\n    return loss.item()\n\nif __name__ == \"__main__\":\n    dist.init_process_group(\"nccl\")\n    rank = dist.get_rank()\n    device = torch.device(f\"cuda:{rank}\")\n    \n    # Placeholder for model and optimizer. Replace with actual model/opt. \n    model = torch.nn.Linear(10, 2).to(device)\n    optimizer = torch.optim.Adam(model.parameters())\n    \n    # Placeholder data loading loop \n    for i in range(10):\n        data = (torch.randn(32, 10), torch.randint(0, 2, (32,)))\n        loss = train_step(model, optimizer, data, device)\n        print(f\"Rank {rank}: Step {i}, Loss: {loss}\")\n    dist.destroy_process_group()\n```\n\n```bash\n#!/bin/bash\n# launch.sh\n\n# Example using 8 GPUs. Adapt as needed.\npython train.py --nproc_per_node 8 &\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 351,
+  "serverToolUsage": {},
+  "totalTokens": 427
+ },
+ "list_price_usd": 0.00015085999999999998,
+ "billed_usd": 0.00015085999999999998,
+ "seconds": 6
+}

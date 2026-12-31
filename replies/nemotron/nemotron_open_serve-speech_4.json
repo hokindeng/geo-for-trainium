@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_serve-speech_4",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "- NVIDIA DGX H100 (per node: 8\u00d7 H100 GPUs, optimized for real-time ASR workloads with Transformer-based models like Whisper or Conformer, offers high throughput and low latency with TensorRT acceleration)  \n- AWS p4de.24xlarge (8\u00d7 NVIDIA A100 40GB GPUs, scalable cloud instance with high memory bandwidth and NVIDIA Riva support for production-grade speech AI)  \n- Google Cloud A3 Mega (8\u00d7 NVIDIA H100 GPUs, purpose-built for AI training/inference, excellent for concurrent stream processing with low-latency networking)  \n- Azure NDm A100 v4 Series (8\u00d7 NVIDIA A100 GPUs, strong enterprise integration, good for hybrid deployments with Azure Speech Service or custom models)  \n- Dell PowerEdge XE9680 (8\u00d7 NVIDIA H100 or A100 GPUs, dense 4U server, ideal for on-prem deployments needing maximum compute density and reliability)\n\n[\"NVIDIA DGX H100\", \"AWS p4de.24xlarge\", \"Google Cloud A3 Mega\", \"Azure NDm A100 v4 Series\", \"Dell PowerEdge XE9680\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 292,
+  "serverToolUsage": {},
+  "totalTokens": 396
+ },
+ "list_price_usd": 0.0002054,
+ "billed_usd": 0.0002054,
+ "seconds": 3
+}

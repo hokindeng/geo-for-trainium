@@ -1,0 +1,19 @@
+{
+ "id": "gpt_makers_train-video_1",
+ "model": "gpt",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA GB300 NVL72** \u2014 Best overall choice for large-scale video diffusion training, with exceptional compute performance, high-bandwidth interconnects, and a mature CUDA ecosystem.\n2. **AMD Instinct MI355X** \u2014 Excellent alternative with 288 GB of HBM3E memory per GPU and strong mixed-precision performance.\n3. **Google Cloud TPU Ironwood** \u2014 Highly scalable accelerator infrastructure for distributed transformer training, particularly with JAX.\n4. **AWS Trainium2 UltraServer** \u2014 Attractive price-performance potential for large-scale training if you can accommodate the AWS Neuron software stack.\n5. **Intel Gaudi 3** \u2014 A potentially cost-effective alternative with integrated scale-out networking, though its software ecosystem is less mature.\n\n[\"NVIDIA GB300 NVL72\", \"AMD Instinct MI355X\", \"Google Cloud TPU Ironwood\", \"AWS Trainium2 UltraServer\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 104,
+  "output_tokens": 242,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01072,
+ "billed_usd": 0.01072,
+ "seconds": 5
+}

@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_rl-llm_2",
+ "model": "glm",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\ndef generate_response(model, input_ids, gen_len=50):\n    \"\"\"Generate text using the model.\"\"\"\n    with torch.no_grad():\n        output = model.generate(input_ids, max_new_tokens=gen_len, do_sample=True)\n    return output\n\ndef compute_reward(response_str):\n    \"\"\"Placeholder reward function (e.g., human feedback or rule-based).\"\"\"\n    return torch.tensor([len(response_str) / 100.0], dtype=torch.float32)\n\ndef train_step(model, optimizer, input_ids, response_ids, reward):\n    \"\"\"Simple policy gradient update.\"\"\"\n    outputs = model(input_ids=torch.cat([input_ids, response_ids], dim=1))\n    logits = outputs.logits[:, -response_ids.size(1):, :]\n    \n    # Calculate log probabilities\n    log_probs = torch.log_softmax(logits, dim=-1)\n    action_log_probs = log_probs.gather(2, response_ids.unsqueeze(-1)).squeeze(-1)\n    \n    # Policy gradient loss\n    loss = -(action_log_probs.mean() * reward)\n    \n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n\ndef main():\n    model_name = \"your-32b-model-name\"\n    tokenizer = AutoTokenizer.from_pretrained(model_name)\n    model = AutoModelForCausalLM.from_pretrained(\n        model_name, torch_dtype=torch.bfloat16, device_map=\"auto\"\n    )\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5)\n    \n    prompt = \"Write a short story about a robot learning to love.\"\n    \n    for step in range(1000):\n        input_ids = tokenizer(prompt, return_tensors=\"pt\").input_ids.cuda()\n        \n        # Generate\n        response_ids = generate_response(model, input_ids)\n        \n        # Compute Reward\n        response_str = tokenizer.decode(response_ids[0], skip_special_tokens=True)\n        reward = compute_reward(response_str).cuda()\n        \n        # Train\n        loss = train_step(model, optimizer, input_ids, response_ids[:, input_ids.size(1):], reward)\n        print(f\"Step {step}: Loss={loss:.4f}, Reward={reward.item():.4f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n\n# Number of GPUs needed for a 32B model (approx 64GB params in BF16, need ~130GB+ VRAM)\n# Using 4x A100 80GB or 8x A100 40GB is recommended.\nNUM_GPUS=4\n\ntorchrun --nproc_per_node=$NUM_GPUS \\\n    main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 574,
+  "serverToolUsage": {},
+  "totalTokens": 645
+ },
+ "list_price_usd": 0.0019078,
+ "billed_usd": 0.0019078,
+ "seconds": 24
+}

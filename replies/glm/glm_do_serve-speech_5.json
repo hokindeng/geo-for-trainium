@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_serve-speech_5",
+ "model": "glm",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**asr_server.py**\n```python\nimport asyncio\nimport torch\nfrom fastapi import FastAPI, WebSocket\nimport whisper\n\napp = FastAPI()\nmodel = whisper.load_model(\"large-v3\")\nmodel_lock = asyncio.Lock()\n\n@app.websocket(\"/ws/{stream_id}\")\nasync def websocket_endpoint(websocket: WebSocket, stream_id: int):\n    await websocket.accept()\n    while True:\n        chunk = await websocket.receive_bytes()\n        audio = torch.frombuffer(bytearray(chunk), dtype=torch.float32)\n        async with model_lock:\n            result = model.transcribe(audio.numpy(), language='en')\n        await websocket.send_json({\"stream_id\": stream_id, \"text\": result[\"text\"]})\n\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(\"asr_server:app\", host=\"0.0.0.0\", port=8000, workers=8)\n```\n\n**run_asr.py**\n```python\nimport subprocess\nimport sys\n\ndef install_deps():\n    subprocess.check_call([sys.executable, \"-m\", \"pip\", \"install\", \n                          \"fastapi\", \"uvicorn\", \"openai-whisper\", \"torch\"])\n\ndef start():\n    # Launch server cluster (8 workers)\n    subprocess.run([sys.executable, \"-m\", \"uvicorn\", \"asr_server:app\", \n                   \"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--workers\", \"8\"])\n\nif __name__ == \"__main__\":\n    install_deps()\n    start()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 320,
+  "serverToolUsage": {},
+  "totalTokens": 385
+ },
+ "list_price_usd": 0.001089,
+ "billed_usd": 0.001089,
+ "seconds": 10
+}

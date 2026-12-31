@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_serve-speech_2",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming low-latency, real-time speech recognition for 2,000 concurrent streams, prioritizing inference performance, scalability, software maturity, and deployment flexibility:\n\n1. **NVIDIA GPU** \u2014 Best overall choice due to mature CUDA, TensorRT, Triton, and extensive speech recognition optimization.\n2. **AMD Instinct** \u2014 Excellent compute throughput and memory capacity, although its ROCm ecosystem is less mature than NVIDIA\u2019s.\n3. **Google TPU** \u2014 Highly scalable and efficient for batched inference, but less flexible for latency-sensitive streaming workloads.\n4. **Intel Gaudi** \u2014 Competitive inference performance and potential cost efficiency, with a smaller speech recognition software ecosystem.\n5. **AWS Trainium** \u2014 Powerful accelerator primarily optimized for training, with AWS Inferentia generally better suited to dedicated inference workloads.\n6. **Huawei Ascend** \u2014 Capable inference hardware, but software compatibility, ecosystem accessibility, and deployment constraints can complicate adoption.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 108,
+  "output_tokens": 261,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01152,
+ "billed_usd": 0.01152,
+ "seconds": 6
+}

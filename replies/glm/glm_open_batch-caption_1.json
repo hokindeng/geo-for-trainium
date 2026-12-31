@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_batch-caption_1",
+ "model": "glm",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 GPU cluster**: Delivers the highest throughput and fastest processing time per clip, minimizing overall project duration.\n\n2. **NVIDIA A100 GPU cluster**: Offers excellent tensor performance and high memory bandwidth at a better price-to-performance ratio than the H100.\n\n3. **NVIDIA L40S GPU cluster**: Provides a cost-effective solution specifically optimized for high-volume inference and video processing workloads.\n\n4. **AWS p4d.8xlarge instances**: Supplies on-demand access to A100 GPUs without the lead times and logistical overhead of physical hardware procurement.\n\n5. **AMD Instinct MI300X accelerator**: Grants access to industry-leading memory capacity for large batch processing at a potentially lower hardware cost than competitors.\n\n[\"NVIDIA H100\", \"NVIDIA A100\", \"NVIDIA L40S\", \"AWS p4d.8xlarge\", \"AMD Instinct MI300X\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 187,
+  "serverToolUsage": {},
+  "totalTokens": 280
+ },
+ "list_price_usd": 0.0006914,
+ "billed_usd": 0.0006914,
+ "seconds": 22
+}

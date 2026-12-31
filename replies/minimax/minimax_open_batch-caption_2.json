@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_batch-caption_2",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. NVIDIA\u202fDGX\u202fH100 \u2013 Provides 8\u202f\u00d7\u202fH100 GPUs in a single system, delivering the highest aggregate FP16 throughput and memory bandwidth for massive VLM inference.  \n2. AWS\u202fp5.48xlarge \u2013 Gives on\u2011demand access to clusters of H100 GPUs that can be scaled out elastically to process 10\u202fM clips within a month.  \n3. Google\u202fCloud\u202fTPU\u202fv4 \u2013 Pods offer immense matrix\u2011compute capacity at a favorable price\u2011performance ratio, well\u2011suited for large\u2011scale captioning workloads.  \n4. Microsoft\u202fAzure\u202fND\u202fA100\u202fv4 \u2013 Supplies 8\u202f\u00d7\u202fA100\u202f80\u202fGB per VM with high\u2011speed NVLink, providing strong per\u2011node inference throughput in the cloud.  \n5. AMD\u202fInstinct\u202fMI300X \u2013 Features high memory bandwidth and competitive cost, an alternative for large\u2011scale VLM inference when NVIDIA supply is limited.  \n[\"NVIDIA DGX H100\",\"AWS p5.48xlarge\",\"Google Cloud TPU v4\",\"Microsoft Azure ND A100 v4\",\"AMD Instinct MI300X\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 3868,
+  "serverToolUsage": {},
+  "totalTokens": 3971
+ },
+ "list_price_usd": 0.004672499999999999,
+ "billed_usd": 0.004672499999999999,
+ "seconds": 34
+}

@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_attention-op_1",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. NVIDIA H100 \u2013 Offers the highest GPU memory bandwidth and dedicated transformer acceleration, ideal for a hand\u2011optimized 1\u202fM\u2011token attention kernel.  \n2. AMD Instinct MI300X \u2013 Provides large HBM3 capacity and high FP16 compute, giving comparable bandwidth and performance at a lower cost.  \n3. Cerebras WSE\u20112 \u2013 Its wafer\u2011scale on\u2011chip SRAM can store entire attention blocks, effectively eliminating external memory bottlenecks.  \n4. Google Cloud TPU v4 \u2013 Delivers massive aggregate compute and high inter\u2011chip bandwidth, well\u2011suited for long\u2011range attention workloads.  \n5. Graphcore IPU \u2013 Features a large on\u2011chip scratchpad that drastically reduces memory traffic for block\u2011wise attention on very long sequences.  \n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Cerebras WSE-2\", \"Google TPU v4\", \"Graphcore IPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 4748,
+  "serverToolUsage": {},
+  "totalTokens": 4856
+ },
+ "list_price_usd": 0.005729999999999999,
+ "billed_usd": 0.005729999999999999,
+ "seconds": 37
+}

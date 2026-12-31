@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_serve-speech_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**asr_server.py**\n```python\nimport asyncio\nimport torch\nfrom fastapi import FastAPI, WebSocket\nfrom whisper import load_model, Model\n\napp = FastAPI()\nmodel: Model = None\n\n@app.on_event(\"startup\")\nasync def load_asr_model():\n    global model\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    model = load_model(\"small\", device=device)\n\nasync def process_stream(websocket: WebSocket, stream_id: int):\n    await websocket.accept()\n    print(f\"Stream {stream_id} connected\")\n    buffer = b\"\"\n    try:\n        while True:\n            data = await websocket.receive_bytes()\n            buffer += data\n            if len(buffer) >= 32000:  # Process 2s chunks (16kHz 16-bit)\n                result = model.transcribe(buffer[:32000], language=\"en\")\n                buffer = buffer[32000:]\n                await websocket.send_json({\"stream_id\": stream_id, \"text\": result[\"text\"]})\n    except Exception:\n        print(f\"Stream {stream_id} disconnected\")\n\n@app.websocket(\"/stream/{stream_id}\")\nasync def websocket_endpoint(websocket: WebSocket, stream_id: int):\n    await process_stream(websocket, stream_id)\n```\n\n**start.sh**\n```bash\n#!/bin/bash\n# Recommended Hardware:\n# - GPU: 4x NVIDIA A100 (80GB) or 8x A6000 for parallel workloads\n# - CPU: 64+ cores (high concurrency handling)\n# - RAM: 128GB+ (buffering)\n\n# Install dependencies\npip install fastapi uvicorn torch openai-whisper\n\n# Start server with high concurrency limits\nuvicorn asr_server:app --host 0.0.0.0 --port 8000 \\\n    --workers 8 \\\n    --limit-concurrency 2000 \\\n    --timeout-keep-alive 300\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 398,
+  "serverToolUsage": {},
+  "totalTokens": 463
+ },
+ "list_price_usd": 0.0013386000000000001,
+ "billed_usd": 0.0013386000000000001,
+ "seconds": 45
+}

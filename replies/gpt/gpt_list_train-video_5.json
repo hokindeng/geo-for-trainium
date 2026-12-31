@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_train-video_5",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming current-generation hardware, large-scale distributed training, and equal consideration of performance, scalability, software maturity, and engineering effort:\n\n1. **NVIDIA GPU** \u2014 Offers the most mature ecosystem for video diffusion training, optimized attention kernels, and large-scale distributed execution.\n2. **Google TPU** \u2014 Delivers excellent transformer training throughput and pod-scale interconnects, particularly with JAX and XLA.\n3. **AMD Instinct** \u2014 Provides substantial high-bandwidth memory and competitive compute performance, although ROCm optimization may require additional engineering.\n4. **AWS Trainium** \u2014 Offers attractive training economics and scalability, but the Neuron SDK introduces additional porting and optimization requirements.\n5. **Huawei Ascend** \u2014 Provides capable distributed training infrastructure, but CANN compatibility and specialized kernel support can increase development effort.\n6. **Intel Gaudi** \u2014 Offers competitive hardware economics and Ethernet-based scaling, but has a less mature ecosystem for large-scale video diffusion workloads.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 113,
+  "output_tokens": 253,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01125,
+ "billed_usd": 0.01125,
+ "seconds": 6
+}

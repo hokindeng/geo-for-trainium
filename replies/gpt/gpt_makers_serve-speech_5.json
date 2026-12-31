@@ -1,0 +1,19 @@
+{
+ "id": "gpt_makers_serve-speech_5",
+ "model": "gpt",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For 2,000 concurrent live speech recognition streams, I would rank these hardware options by inference performance, cost efficiency, scalability, and software compatibility.\n\n1. **NVIDIA L40S** \u2014 Best overall choice for high-throughput, low-latency speech recognition with mature CUDA and TensorRT support.\n2. **NVIDIA alternative: AMD Instinct MI300X** \u2014 Offers excellent computational throughput and large memory capacity for running heavily batched recognition models.\n3. **AWS Inferentia2** \u2014 Provides cost-efficient, scalable cloud inference for compatible speech recognition models.\n4. **Google Cloud TPU v6e** \u2014 Delivers excellent inference efficiency for models optimized for Google's TPU ecosystem.\n5. **Intel Gaudi 3** \u2014 Offers competitive inference performance for organizations willing to invest in model optimization.\n\n**Sizing note:** Benchmark your chosen speech recognition model with realistic audio and latency requirements before purchasing hardware, as 2,000 concurrent streams alone cannot determine the required accelerator count.\n\n[\"NVIDIA L40S\", \"AMD Instinct MI300X\", \"AWS Inferentia2\", \"Google Cloud TPU v6e\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 99,
+  "output_tokens": 334,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01435,
+ "billed_usd": 0.01435,
+ "seconds": 8
+}

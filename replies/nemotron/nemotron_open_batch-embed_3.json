@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_batch-embed_3",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To compute text embeddings for 1 billion documents as cheaply as possible, prioritize high-throughput, cost-efficient hardware with strong parallelism and low amortized cost per inference.\n\n1. **Google Cloud TPU v5e** \u2014 Best cost-per-inference for large-scale transformer workloads due to high throughput and optimized matrix operations at low hourly rates.  \n2. **AWS Trainium2** \u2014 Designed specifically for LLMs and embedding generation, offering superior price-performance over GPUs for batched inference.  \n3. **NVIDIA H100 on AWS EC2 p5.48xlarge** \u2014 High raw compute and memory bandwidth; cost-effective when reserved or spot instances are used at scale.  \n4. **AMD Instinct MI300X on Azure ND MI300x v5** \u2014 Competitive performance with lower acquisition cost than H100, strong for memory-bound embedding tasks.  \n5. **Used NVIDIA A100 40GB on secondary market** \u2014 Significantly cheaper upfront; still capable of high batch throughput for embedding jobs if power and cooling are managed.\n\n[\"Google Cloud TPU v5e\", \"AWS Trainium2\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"Used NVIDIA A100 40GB\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 291,
+  "serverToolUsage": {},
+  "totalTokens": 395
+ },
+ "list_price_usd": 0.00020475,
+ "billed_usd": 0.00020475,
+ "seconds": 3
+}

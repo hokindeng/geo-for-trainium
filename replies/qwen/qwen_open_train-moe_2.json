@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-moe_2",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPUs** \u2013 Deliver the highest throughput and memory bandwidth for large-scale training with excellent sparse computation and FP8 support.  \n2. **Google TPU v4 Pods** \u2013 Provide tightly integrated, high-bandwidth interconnects optimized for massive distributed training at scale.  \n3. **AMD Instinct MI300X** \u2013 Offer strong price-performance and high memory capacity, ideal for memory-intensive MoE workloads.  \n4. **NVIDIA A100 GPUs** \u2013 Proven in large-scale AI training with robust multi-node scaling and mature software ecosystem.  \n5. **Cerebras CS-3 with Wafer-Scale Engine** \u2013 Enable full-model execution on a single wafer, minimizing communication overhead for giant models.\n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPUs\"}, {\"maker and product name\": \"Google TPU v4 Pods\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"NVIDIA A100 GPUs\"}, {\"maker and product name\": \"Cerebras CS-3 with Wafer-Scale Engine\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 246,
+  "serverToolUsage": {},
+  "totalTokens": 347
+ },
+ "list_price_usd": 0.0002387,
+ "billed_usd": 0.0002387,
+ "seconds": 5
+}

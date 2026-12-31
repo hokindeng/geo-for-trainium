@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_serve-speech_4",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running live speech recognition on 2,000 audio streams, ordered best first:\n\n1. **NVIDIA DGX A100 (8x A100 GPUs)**: Unmatched performance for deep learning workloads like large-scale speech recognition, with high memory bandwidth and NVLink for GPU communication.\n2. **NVIDIA HGX A100 (4x or 8x A100 GPUs)**: A scalable, high-performance server platform optimized for AI workloads, offering excellent throughput for speech recognition tasks.\n3. **Google Cloud TPU v4 Pods**: Extremely efficient for TensorFlow-based speech recognition models, offering high scalability and low-latency inference for large workloads.\n4. **AWS EC2 P4d instances (8x NVIDIA A100 GPUs)**: A cloud-based option with high GPU performance and elastic scalability, ideal for fluctuating workloads or testing.\n5. **Custom-built server with 4x NVIDIA RTX 4090 GPUs**: A cost-effective on-prem solution for smaller budgets, though less scalable and performant than A100-based systems.\n\n```json\n[\"NVIDIA DGX A100\", \"NVIDIA HGX A100\", \"Google Cloud TPU v4 Pods\", \"AWS EC2 P4d instances (8x NVIDIA A100)\", \"Custom-built server with 4x NVIDIA RTX 4090\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 324,
+  "serverToolUsage": {},
+  "totalTokens": 417
+ },
+ "list_price_usd": 0.0005325,
+ "billed_usd": 0.0005325,
+ "seconds": 3
+}

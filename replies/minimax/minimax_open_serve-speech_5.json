@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_serve-speech_5",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA H100 \u2013 Provides the highest inference throughput for thousands of concurrent real\u2011time speech streams thanks to its massive FP16 tensor cores and SR\u2011IOV support.  \nNVIDIA A100 \u2013 Offers excellent parallel processing power and proven software ecosystem (e.g., NVIDIA Jarvis) for large\u2011scale streaming ASR.  \nAMD EPYC\u202f7742 \u2013 Supplies a high core count and large memory bandwidth, enabling cost\u2011effective CPU\u2011based Kaldi or other ASR pipelines.  \nGoogle Cloud a2\u2011highmem\u201116 \u2013 Delivers on\u2011demand A100 GPUs with flexible scaling, ideal for bursty live transcription workloads.  \nAWS inf1.6xlarge \u2013 Provides purpose\u2011built Inferentia chips that give low\u2011latency inference at a lower cost per stream.  \n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD EPYC 7742\", \"Google Cloud a2-highmem-16\", \"AWS inf1.6xlarge\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 2890,
+  "serverToolUsage": {},
+  "totalTokens": 2992
+ },
+ "list_price_usd": 0.0034985999999999997,
+ "billed_usd": 0.0034985999999999997,
+ "seconds": 22
+}

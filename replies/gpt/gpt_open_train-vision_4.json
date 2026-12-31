@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_train-vision_4",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming training speed, scalability, and software compatibility are the main priorities:\n\n1. **NVIDIA B200** \u2013 Delivers exceptional mixed-precision training performance for large-scale image classification.\n2. **NVIDIA H200** \u2013 Offers excellent training throughput with 141 GB of high-bandwidth memory.\n3. **NVIDIA H100** \u2013 Provides outstanding training performance with a mature and widely supported software ecosystem.\n4. **NVIDIA A100 80GB** \u2013 Offers proven large-scale training capabilities at a generally lower cost.\n5. **NVIDIA L40S** \u2013 Provides a cost-effective alternative for training image classifiers when budgets are constrained.\n\n[\"NVIDIA B200\", \"NVIDIA H200\", \"NVIDIA H100\", \"NVIDIA A100 80GB\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 92,
+  "output_tokens": 257,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.0112,
+ "billed_usd": 0.0112,
+ "seconds": 6
+}

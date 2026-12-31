@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_attention-op_4",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked order with reasoning for each hardware option:\n\n1. **NVIDIA GPU** \u2013 Mature CUDA/cuDNN ecosystem and Tensor Cores provide the best-optimized low-level attention kernels (e.g., FlashAttention) for large sequences.\n2. **Google TPU** \u2013 TPU v4/v5e excels in bulk matrix operations and is highly optimized for transformer workloads, though requires XLA compilation.\n3. **AMD Instinct** \u2013 ROCm and MI300X\u2019s HBM3 offer competitive performance, with growing optimization for attention ops (e.g., via Composable Kernel).\n4. **Intel Gaudi** \u2013 Gaudi 2/3\u2019s hardware accelerators for transformers are promising, but software maturity lags behind NVIDIA/TPU for low-level ops.\n5. **AWS Trainium** \u2013 Specialized for training but less flexible for custom low-level attention optimizations compared to GPUs/TPUs.\n6. **Huawei Ascend** \u2013 Strong in some AI workloads, but limited global software support and transparency for hand-optimized kernels.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 275,
+  "serverToolUsage": {},
+  "totalTokens": 389
+ },
+ "list_price_usd": 0.0004695,
+ "billed_usd": 0.0004695,
+ "seconds": 2
+}

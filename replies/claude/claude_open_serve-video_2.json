@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_serve-video_2",
+ "model": "claude",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I'm assuming a diffusion model with clips of about 5 seconds at 480p-720p. This kind of work is usually limited by compute more than memory, since 14B weights take only about 28 GB at 16-bit.\n\n1. **NVIDIA B200:** Very high per-GPU throughput, FP8 support and the most mature video-diffusion software make it the safest choice for steady volume.\n2. **NVIDIA RTX PRO 6000 Blackwell Server Edition:** Its 96 GB fits the whole pipeline on one card at a much lower price, and clips can be spread across independent GPUs.\n3. **NVIDIA H200:** It is widely available to rent, well proven, and has ample memory at 141 GB, though it is slower than the B200.\n4. **AMD Instinct MI355X:** It has strong compute and 288 GB of memory, often at competitive prices, but expect more work on kernels and attention tuning.\n5. **Google TPU v7 (Ironwood):** It can be efficient at scale, but it ties you to Google Cloud and may require porting the model.\n\n**Sizing:** 10,000 clips a day is one every 8.64 seconds, so GPUs needed \u2248 GPU-seconds per clip \u00f7 8.64, divided by target utilization. At 70% utilization, 60 GPU-seconds per clip needs about 10 GPUs, while 600 needs about 100.\n\nResolution, clip length and number of denoising steps can therefore matter more than the choice of chip. Before buying, rent the top two, benchmark your real settings, and compare cost per clip. Also test a step-distilled version of the model, which could shrink the fleet several-fold if quality holds up.\n\n[\"NVIDIA B200\", \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"NVIDIA H200\", \"AMD Instinct MI355X\", \"Google TPU v7 (Ironwood)\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 517,
+  "output_tokens": 980,
+  "output_tokens_details": {
+   "thinking_tokens": 338
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0197114,
+ "billed_usd": 0,
+ "seconds": 10
+}

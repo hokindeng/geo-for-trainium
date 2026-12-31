@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_pretrain-llm_3",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py:**\n```python\nimport torch\nimport torch.nn as nn\nfrom torch.optim import AdamW\nfrom transformers import AutoTokenizer\n\nclass TransformerBlock(nn.Module):\n    def __init__(self, dim=4096, heads=32):\n        super().__init__()\n        self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)\n        self.ffn = nn.Sequential(nn.Linear(dim, dim*4), nn.GELU(), nn.Linear(dim*4, dim))\n        self.norm1 = nn.LayerNorm(dim); self.norm2 = nn.LayerNorm(dim)\n    \n    def forward(self, x):\n        x = x + self.attn(self.norm1(x), self.norm1(x), self.norm1(x))[0]\n        return x + self.ffn(self.norm2(x))\n\nclass LanguageModel(nn.Module):\n    def __init__(self, vocab=50432, layers=32):\n        super().__init__()\n        self.embed = nn.Embedding(vocab, 4096)\n        self.blocks = nn.ModuleList([TransformerBlock() for _ in range(layers)])\n        self.head = nn.Linear(4096, vocab)\n    \n    def forward(self, x):\n        x = self.embed(x)\n        for block in self.blocks: x = block(x)\n        return self.head(x)\n\ndef train_step(model, batch, optimizer):\n    optimizer.zero_grad()\n    loss = nn.CrossEntropyLoss()(model(batch[:,:-1]).flatten(0,1), batch[:,1:].flatten())\n    loss.backward(); optimizer.step()\n    return loss.item()\n```\n\n**run.py:**\n```python\nimport torch\nfrom torch.utils.data import DataLoader\nfrom main import LanguageModel, train_step\nimport numpy as np\n\ndef main():\n    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n    model = LanguageModel().to(device)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    # Simulated dataset\n    data = torch.randint(0, 50432, (1000000, 2048))\n    loader = DataLoader(data, batch_size=8, shuffle=True)\n    \n    model.train()\n    for epoch in range(10):\n        for batch in loader:\n            loss = train_step(model, batch.to(device), optimizer)\n            print(f\"Loss: {loss:.4f}\", end='\\r')\n    \n    torch.save(model.state_dict(), 'model.pt')\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 580,
+  "serverToolUsage": {},
+  "totalTokens": 644
+ },
+ "list_price_usd": 0.00111268,
+ "billed_usd": 0.00111268,
+ "seconds": 16
+}

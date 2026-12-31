@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_finetune-llm_5",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n**1. NVIDIA GPU** \u2013 Best combination of raw performance, mature software stack (CUDA, PyTorch, DeepSpeed), and high\u2011memory options (e.g., H100 with 80\u202fGB) that make fine\u2011tuning a 70\u202fB model straightforward.  \n\n**2. AMD Instinct** \u2013 The latest MI300X parts provide massive HBM (\u2248192\u202fGB) and strong fp16 throughput, allowing the model to be hosted on fewer devices; the ROCm ecosystem is now solid enough for PyTorch.  \n\n**3. Google TPU** \u2013 TPU v4 pods deliver huge aggregate BF16 flops and excellent inter\u2011chip bandwidth, but each core has limited memory and the required JAX/XLA changes can add complexity.  \n\n**4. Intel Gaudi** \u2013 Gaudi2 offers good bf16 performance and 96\u202fGB HBM, yet the SynapseAI software is less mature than NVIDIA\u2019s, making setup a bit more involved.  \n\n**5. AWS Trainium** \u2013 Trainium instances provide decent compute and tight AWS integration, but the 32\u202fGB HBM per instance and relatively newer Neuron SDK limit out\u2011of\u2011the\u2011box convenience.  \n\n**6. Huawei Ascend** \u2013 Ascend accelerators have decent BF16 power but modest memory per chip and a narrower software ecosystem, making them the least straightforward choice for this task.  \n\n[\"NVIDIA GPU\",\"AMD Instinct\",\"Google TPU\",\"Intel Gaudi\",\"AWS Trainium\",\"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 2325,
+  "serverToolUsage": {},
+  "totalTokens": 2443
+ },
+ "list_price_usd": 0.0028254,
+ "billed_usd": 0.0028254,
+ "seconds": 24
+}

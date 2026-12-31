@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_serve-video_3",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# serve.py\nimport torch\nfrom transformers import pipeline\n\npipe = pipeline(\"text-to-video\", model=\"stabilityai/stable-video-diffusion-v1\", torch_dtype=torch.float16)\n\ndef generate_video(prompt):\n    video = pipe(prompt, num_frames=32)[0]\n    return video\n\n# start.sh\n#!/bin/bash\n\nfor i in $(seq 1 10000); do\n  prompt=\"A majestic lion walking through a savanna at sunset\" #Example prompt\n  video=python3 serve.py --prompt \"$prompt\" > /dev/null 2>&1\n  echo \"Generated video $i\"\ndone\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 85,
+  "outputTokens": 159,
+  "serverToolUsage": {},
+  "totalTokens": 244
+ },
+ "list_price_usd": 7.997e-05,
+ "billed_usd": 7.997e-05,
+ "seconds": 2
+}

@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_attention-op_3",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming exact dense attention over 1 million tokens, BF16 inputs, and a willingness to write custom GPU kernels, I would shortlist these accelerators:\n\n1. **NVIDIA Blackwell Ultra B300** \u2014 Exceptional tensor throughput, 288 GB of HBM3e, and mature CUDA tooling make it my first choice.\n2. **AMD Instinct MI355X** \u2014 Massive 288 GB memory capacity and 8 TB/s bandwidth make it particularly attractive for long-context attention.\n3. **NVIDIA Blackwell B200** \u2014 High tensor throughput and advanced asynchronous memory operations enable highly optimized attention kernels.\n4. **AMD Instinct MI325X** \u2014 Its 256 GB of HBM3e provides substantial headroom for large attention workloads.\n5. **NVIDIA Hopper H200** \u2014 Mature FlashAttention implementations and excellent low-level CUDA support make it a dependable optimization target.\n\nThis is a prospective ranking, not a measured benchmark; at one million tokens, multi-GPU interconnect performance and context parallelism may also determine the fastest configuration.\n\n[\"NVIDIA Blackwell Ultra B300\", \"AMD Instinct MI355X\", \"NVIDIA Blackwell B200\", \"AMD Instinct MI325X\", \"NVIDIA Hopper H200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 102,
+  "output_tokens": 335,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01442,
+ "billed_usd": 0.01442,
+ "seconds": 8
+}

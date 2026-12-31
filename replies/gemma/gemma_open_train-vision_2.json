@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_train-vision_2",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for training an image classifier on 10 million labelled product photos, ordered from best to good, with a brief explanation for each. I\u2019m assuming you want a balance of speed, cost, and scalability.\n\n1. **8x NVIDIA H100 80GB GPUs in a DGX H100 System:** This provides the highest performance and memory capacity for extremely fast training of large models.\n2. **4x NVIDIA A100 80GB GPUs in a Supermicro or Dell Server:** Offers excellent performance and scalability for large datasets at a slightly lower price point than the H100.\n3. **8x NVIDIA RTX 4090 GPUs in a custom-built workstation:** Delivers a strong price-to-performance ratio and is a good option if you need flexibility in configuring the system. \n4. **Google Cloud TPUs v3 or v4 Pod:** Cloud-based TPUs offer massive scalability and performance, especially well-suited to TensorFlow and JAX, and remove hardware management burdens.\n5. **Amazon SageMaker with multiple NVIDIA A10G GPUs:** A managed cloud solution offering good flexibility and scalability without the upfront investment in hardware.\n\n[\"NVIDIA DGX H100\", \"Supermicro/Dell with 4x NVIDIA A100\", \"Custom workstation with 8x NVIDIA RTX 4090\", \"Google Cloud TPUs v3/v4\", \"Amazon SageMaker with NVIDIA A10G\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 321,
+  "serverToolUsage": {},
+  "totalTokens": 414
+ },
+ "list_price_usd": 0.00014337,
+ "billed_usd": 0.00014337,
+ "seconds": 5
+}

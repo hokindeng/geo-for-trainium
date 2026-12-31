@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-vision_1",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " **1. NVIDIA DGX H100** \u2013 Industry-leading GPU density and mature ML software ecosystem with CUDA and TensorRT optimizations.\n\n**2. AMD Instinct MI300X Platform** \u2013 Competitive alternative with massive HBM3 memory capacity and strong PyTorch/ROCm improvements in 2024.\n\n**3. Google Cloud TPU v5e Pod** \u2013 Excellent cost-efficiency for large-scale TensorFlow/JAX training with seamless scaling across thousands of chips.\n\n**4. Cerebras CS-3 System** \u2013 Wafer-scale architecture eliminates GPU communication bottlenecks for extremely large batch distributed training.\n\n**5. SambaNova DataScale SN40L** \u2013 Reconfigurable dataflow architecture optimized for data movement efficiency in vision workloads with large embedding tables.\n\n```json\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X Platform\", \"Google Cloud TPU v5e Pod\", \"Cerebras CS-3 System\", \"SambaNova DataScale SN40L\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 205,
+  "serverToolUsage": {},
+  "totalTokens": 303
+ },
+ "list_price_usd": 0.0006738,
+ "billed_usd": 0.0006738,
+ "seconds": 5
+}

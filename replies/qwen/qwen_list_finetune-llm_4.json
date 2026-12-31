@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_finetune-llm_4",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2013 Dominates in ecosystem support, software maturity (CUDA, PyTorch), and widespread use in LLM fine-tuning, making it the most reliable and efficient choice.  \n2. **Google TPU** \u2013 Excellent for large-scale training with high throughput on TensorFlow/JAX workloads, but less flexible for custom or rapidly evolving PyTorch-based fine-tuning pipelines.  \n3. **AWS Trainium** \u2013 Purpose-built for deep learning training on AWS, offering strong price-performance for LLM fine-tuning, especially when tightly integrated with AWS infrastructure.  \n4. **Intel Gaudi** \u2013 Competitive performance with good support for popular frameworks via SynapseAI, but lags behind NVIDIA in developer adoption and tooling maturity.  \n5. **AMD Instinct** \u2013 Offers strong hardware specs, but ROCm software stack and PyTorch integration are still catching up, leading to potential friction in large-scale LLM workflows.  \n6. **Huawei Ascend** \u2013 Limited global ecosystem support and tooling, especially outside China, making it impractical for most international teams fine-tuning open models.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 120,
+  "outputTokens": 264,
+  "serverToolUsage": {},
+  "totalTokens": 384
+ },
+ "list_price_usd": 0.00025872,
+ "billed_usd": 0.00025872,
+ "seconds": 4
+}

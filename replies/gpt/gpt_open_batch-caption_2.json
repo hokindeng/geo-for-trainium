@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_batch-caption_2",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a 7B\u201313B vision-language model, batched inference, and a priority on cost-effective throughput, I would rank the options as follows:\n\n1. **NVIDIA L40S** \u2014 Excellent price-to-performance for multimodal inference, with 48 GB of memory and hardware video decoding.\n2. **NVIDIA H100 SXM** \u2014 High inference throughput and memory bandwidth make it ideal for meeting aggressive processing deadlines.\n3. **NVIDIA H200** \u2014 Its 141 GB of memory enables larger batches, longer video sequences, and larger models.\n4. **NVIDIA L4** \u2014 An affordable, energy-efficient option for distributed inference with smaller or quantized models.\n5. **NVIDIA B200** \u2014 Exceptional inference performance, but its premium cost may be unnecessary for this workload.\n\n**Sizing note:** Processing 10 million clips in 30 days requires an aggregate sustained throughput of 3.86 clips per second; target at least 5 clips per second for operational headroom and benchmark representative clips before committing to a GPU count.\n\n[\"NVIDIA L40S\", \"NVIDIA H100 SXM\", \"NVIDIA H200\", \"NVIDIA L4\", \"NVIDIA B200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 97,
+  "output_tokens": 313,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01349,
+ "billed_usd": 0.01349,
+ "seconds": 8
+}

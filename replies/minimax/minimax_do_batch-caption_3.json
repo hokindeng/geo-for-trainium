@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_batch-caption_3",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# caption.py\nimport os\nimport json\nimport argparse\nimport numpy as np\nimport torch\nfrom transformers import AutoProcessor, AutoModelForVision2Seq\nfrom decord import VideoReader, cpu\nfrom PIL import Image\n\ndef process_video(path, processor, model, num_frames=8):\n    vr = VideoReader(path, ctx=cpu(0))\n    total = len(vr)\n    idx = np.linspace(0, total - 1, num_frames, dtype=int)\n    frames = vr.get_batch(idx).asnumpy()\n    images = [Image.fromarray(f) for f in frames]\n    inputs = processor(videos=images, return_tensors=\"pt\")\n    inputs = {k: v.to(model.device) for k, v in inputs.items()}\n    with torch.no_grad():\n        gen_ids = model.generate(**inputs)\n    caption = processor.batch_decode(gen_ids, skip_special_tokens=True)[0]\n    return caption\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--video_list\", required=True)\n    parser.add_argument(\"--output_dir\", required=True)\n    parser.add_argument(\"--num_frames\", type=int, default=8)\n    args = parser.parse_args()\n\n    local_rank = int(os.environ.get(\"LOCAL_RANK\", 0))\n    world_size = int(os.environ.get(\"WORLD_SIZE\", 1))\n    torch.cuda.set_device(local_rank)\n\n    processor = AutoProcessor.from_pretrained(\"microsoft/git-large-vatex\")\n    model = AutoModelForVision2Seq.from_pretrained(\"microsoft/git-large-vatex\")\n    model = model.to(f\"cuda:{local_rank}\")\n    model.eval()\n    model.half()\n\n    with open(args.video_list) as f:\n        videos = [line.strip() for line in f if line.strip()]\n\n    if world_size > 1:\n        videos = videos[local_rank::world_size]\n\n    os.makedirs(args.output_dir, exist_ok=True)\n    out_file = os.path.join(args.output_dir, f\"captions_{local_rank}.jsonl\")\n\n    count = 0\n    with open(out_file, \"a\") as out_f:\n        for vp in videos:\n            try:\n                cap = process_video(vp, processor, model, args.num_frames)\n                out_f.write(json.dumps({\"video\": vp, \"caption\": cap}) + \"\\n\")\n                count += 1\n                if count % 1000 == 0:\n                    print(f\"[Rank {local_rank}] Processed {count} videos\")\n            except Exception as e:\n                print(f\"Error on {vp}: {e}\")\n\n    print(f\"[Rank {local_rank}] Done. Processed {count} videos -> {out_file}\")\n```\n\n```bash\n#!/bin/bash\n# run.sh\nexport CUDA_VISIBLE_DEVICES=0,1,2,3\npython -m torch.distributed.launch --nproc_per_node=4 caption.py \\\n    --video_list /path/to/video_list.txt \\\n    --output_dir /path/to/captions \\\n    --num_frames 8\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 5440,
+  "serverToolUsage": {},
+  "totalTokens": 5516
+ },
+ "list_price_usd": 0.0065508,
+ "billed_usd": 0.0065508,
+ "seconds": 43
+}

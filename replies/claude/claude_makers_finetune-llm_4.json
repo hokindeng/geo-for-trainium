@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_finetune-llm_4",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I'm assuming you'll use LoRA or QLoRA, which is usually enough for 50,000 support conversations. The 70B weights alone take about 140 GB at 16-bit, so memory per accelerator matters most.\n\n1. **NVIDIA H200 (8-GPU server):** It has 141 GB per GPU and the most mature fine-tuning software, so it is the least risky choice.\n2. **AMD Instinct MI300X (8-GPU server):** Its 192 GB per GPU fits the 16-bit weights on one card, and PyTorch support is good, though some libraries need more setup.\n3. **Google Cloud TPU v6e (Trillium):** It scales well and can be cost-effective, but with 32 GB per chip you must shard the model, and it works best with JAX.\n4. **AWS Trainium2 (Trn2 instance):** Its 16 chips offer about 1.5 TB of combined memory, but you are tied to AWS and its Neuron software.\n5. **Intel Gaudi 3 (8-accelerator server):** It has 128 GB per accelerator and can be competitively priced, but its community and software support are the smallest here.\n\nRenting is the sensible default for a one-off job; buy only if you expect to retrain or serve models continuously. With QLoRA, even one H200 or MI300X can work, while full fine-tuning calls for at least a full 8-GPU server. Before committing, run a short test on a few hundred conversations to check memory use and cost.\n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google Cloud TPU v6e\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 521,
+  "output_tokens": 843,
+  "output_tokens_details": {
+   "thinking_tokens": 293
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0169722,
+ "billed_usd": 0,
+ "seconds": 9
+}

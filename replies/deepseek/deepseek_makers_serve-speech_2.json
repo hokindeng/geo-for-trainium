@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_serve-speech_2",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA with DGX A100 systems** \u2014 Offers massive parallel processing with Tensor Cores optimized for AI workloads like speech recognition across thousands of streams.  \n2. **AMD with Instinct MI250X accelerators** \u2014 Provides high-throughput computing ideal for parallel inference tasks on multiple audio streams efficiently.  \n3. **Intel with Xeon Scalable processors and Habana Gaudi2** \u2014 Combines strong CPU performance with AI-specific accelerators designed for high-scale deep learning inference.  \n4. **Google Cloud with TPU v4 pods** \u2014 Delivers exceptional speed and scalability for trained speech models via dedicated tensor processing units.  \n5. **Amazon AWS with Inferentia2 instances** \u2014 Cost-effective inference-optimized hardware capable of handling many concurrent streams with low latency.  \n\n[\"NVIDIA DGX A100\", \"AMD Instinct MI250X\", \"Intel Xeon Scalable with Habana Gaudi2\", \"Google Cloud TPU v4\", \"Amazon AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 208,
+  "serverToolUsage": {},
+  "totalTokens": 301
+ },
+ "list_price_usd": 0.00044246000000000004,
+ "billed_usd": 0.00044246000000000004,
+ "seconds": 11
+}

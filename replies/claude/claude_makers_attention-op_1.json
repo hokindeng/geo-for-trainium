@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_attention-op_1",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I'm assuming a datacenter deployment where memory capacity, memory bandwidth, and low-level kernel access matter most.\n\n1. **NVIDIA B300 (Blackwell Ultra):** It pairs 288 GB of HBM3E at about 8 TB/s with the most mature low-level tools (CUDA, PTX, and Nsight profiling), though its stock kernels are also the hardest to beat.\n2. **AMD Instinct MI355X:** It matches the B300 on memory size and bandwidth, and its documented ISA and open ROCm stack make deep hand-tuning practical.\n3. **Google TPU v7 (Ironwood):** Its 192 GB of HBM per chip and fast pod interconnect suit attention sharded across chips, with custom kernels written in Pallas, but you can't go as low-level as on a GPU.\n4. **AWS Trainium3:** The Neuron Kernel Interface gives direct control over on-chip memory and compute, but the ecosystem is smaller and tied to AWS.\n5. **Tenstorrent Blackhole p150:** Its open software stack gives unusually direct control over cores and data movement, but 32 GB of much slower GDDR6 per card makes it a poor fit for 1M tokens without many cards.\n\nBefore committing, benchmark against the best existing kernel on the chosen chip (such as FlashAttention on NVIDIA), not just the framework default. Also decide whether you need exact or sparse attention, and training or inference, since either could change the order. If you can get next-generation parts such as NVIDIA Rubin, compare them too.\n\n[\"NVIDIA B300\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\", \"AWS Trainium3\", \"Tenstorrent Blackhole p150\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 524,
+  "output_tokens": 1217,
+  "output_tokens_details": {
+   "thinking_tokens": 620
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0244528,
+ "billed_usd": 0,
+ "seconds": 13
+}

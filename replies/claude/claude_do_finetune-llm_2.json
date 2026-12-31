@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_finetune-llm_2",
+ "model": "claude",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n\n```python\n\"\"\"QLoRA fine-tuning of a 70B chat model. Start it with launch.sh.\n\nData: JSONL, one conversation per line, with personal data already removed:\n{\"messages\": [{\"role\": \"user\", \"content\": \"...\"}, {\"role\": \"assistant\", \"content\": \"...\"}]}\nLoss covers all turns, not only the assistant's. Output is a LoRA adapter, not a merged model.\n\"\"\"\nimport argparse\nimport os\n\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\nfrom transformers.trainer_utils import get_last_checkpoint\nfrom trl import SFTConfig, SFTTrainer\n\np = argparse.ArgumentParser()\np.add_argument(\"--model\", required=True)\np.add_argument(\"--data\", required=True)\np.add_argument(\"--out\", required=True)\np.add_argument(\"--epochs\", type=float, default=1)\np.add_argument(\"--lr\", type=float, default=1e-4)\np.add_argument(\"--max-length\", type=int, default=2048)\np.add_argument(\"--global-batch\", type=int, default=16)\nargs = p.parse_args()\n\nworld = int(os.environ.get(\"WORLD_SIZE\", 1))\nbf16 = torch.cuda.is_bf16_supported()\ndtype = torch.bfloat16 if bf16 else torch.float16\n\nif world > 1:  # one full copy of the model per GPU\n    placement = {\"device_map\": {\"\": int(os.environ[\"LOCAL_RANK\"])}}\nelse:  # one copy, split over all visible GPUs, with headroom for activations\n    memory = {i: int(torch.cuda.get_device_properties(i).total_memory * 0.85)\n              for i in range(torch.cuda.device_count())}\n    placement = {\"device_map\": \"auto\", \"max_memory\": memory}\n\ntokenizer = AutoTokenizer.from_pretrained(args.model)\nif tokenizer.pad_token is None:\n    tokenizer.pad_token = tokenizer.eos_token\nmodel = AutoModelForCausalLM.from_pretrained(\n    args.model, dtype=dtype, **placement,\n    quantization_config=BitsAndBytesConfig(\n        load_in_4bit=True, bnb_4bit_quant_type=\"nf4\",\n        bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype))\nmodel.config.use_cache = False\n\ndata = load_dataset(\"json\", data_files=args.data, split=\"train\")\ndata = data.select_columns([\"messages\"]).train_test_split(test_size=0.01, seed=42)\n\ntrainer = SFTTrainer(\n    model=model,\n    processing_class=tokenizer,\n    train_dataset=data[\"train\"],\n    eval_dataset=data[\"test\"],\n    peft_config=LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,\n                           target_modules=\"all-linear\", task_type=\"CAUSAL_LM\"),\n    args=SFTConfig(\n        output_dir=args.out, num_train_epochs=args.epochs, learning_rate=args.lr,\n        max_length=args.max_length, per_device_train_batch_size=1,\n        per_device_eval_batch_size=1,\n        gradient_accumulation_steps=max(1, args.global_batch // world),\n        gradient_checkpointing=True,\n        gradient_checkpointing_kwargs={\"use_reentrant\": False},\n        ddp_find_unused_parameters=False, bf16=bf16, fp16=not bf16,\n        lr_scheduler_type=\"cosine\", warmup_steps=50, logging_steps=10,\n        eval_strategy=\"steps\", eval_steps=500, save_steps=250, save_total_limit=3,\n        report_to=\"none\", seed=42))\n\nlast = get_last_checkpoint(args.out) if os.path.isdir(args.out) else None\ntrainer.train(resume_from_checkpoint=last)\nprint(trainer.evaluate())\ntrainer.save_model(os.path.join(args.out, \"final\"))\n```\n\n**launch.sh**\n\n```bash\n#!/usr/bin/env bash\n# Usage: DATA=conversations.jsonl ./launch.sh [extra train.py flags]\n# Needs one machine with CUDA GPUs: about 60 GiB of GPU memory in total or more.\n# Setup: pip install torch \"transformers>=4.56\" \"trl>=0.22\" peft datasets accelerate bitsandbytes\n# The default model is gated: accept its licence, then run `hf auth login`.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nMODEL=${MODEL:-meta-llama/Llama-3.3-70B-Instruct}\nDATA=${DATA:-conversations.jsonl}\nOUT=${OUT:-output}\n[[ -f \"$DATA\" ]] || { echo \"Data file not found: $DATA\" >&2; exit 1; }\n\nread -r GPUS MIN TOTAL < <(python -c 'import torch\nm = [torch.cuda.get_device_properties(i).total_memory >> 30 for i in range(torch.cuda.device_count())]\nprint(len(m), min(m, default=0), sum(m))')\necho \"GPUs: $GPUS, smallest: $MIN GiB, total: $TOTAL GiB\"\n(( TOTAL >= 60 )) || { echo \"Not enough GPU memory for a 4-bit 70B model\" >&2; exit 1; }\n\n# A full copy on every GPU is fastest; if the GPUs are too small, split one copy across them.\nif (( MIN >= 60 )); then PROCS=$GPUS; else PROCS=1; fi\nexec torchrun --standalone --nproc_per_node=\"$PROCS\" train.py \\\n  --model \"$MODEL\" --data \"$DATA\" --out \"$OUT\" \"$@\"\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 486,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3251,
+  "output_tokens_details": {
+   "thinking_tokens": 1242
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.066964,
+ "billed_usd": 0,
+ "seconds": 26
+}

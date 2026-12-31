@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_finetune-llm_1",
+ "model": "claude",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I'm assuming you'll use LoRA or QLoRA, which is usually enough for 50,000 support conversations, and that you'll rent rather than buy for a job this size.\n\n1. **NVIDIA H200**: Its 141 GB of memory per GPU fits a 70B LoRA run on a few cards, with mature software support and wide cloud availability.\n2. **NVIDIA H100**: It has the same well-tested software stack and is often cheaper to rent, but its 80 GB of memory means spreading the model across more GPUs.\n3. **NVIDIA B200**: It is faster and has more memory than the H200, but its higher price is hard to justify unless you need full fine-tuning or many repeat runs.\n4. **AMD Instinct MI300X**: Its 192 GB of memory per GPU is excellent for a 70B model, though ROCm can take more setup and debugging than CUDA.\n5. **NVIDIA RTX PRO 6000 Blackwell**: Its 96 GB of memory makes it a lower-cost choice for QLoRA, but it lacks NVLink, so multi-GPU training scales less well.\n\nA sensible starting point is a single rented node with 4 to 8 H200s for LoRA. Full fine-tuning needs far more memory, so plan on at least a full 8-GPU H200 node, probably with sharding and memory-saving techniques, or multiple nodes.\n\n[\"NVIDIA H200\", \"NVIDIA H100\", \"NVIDIA B200\", \"AMD Instinct MI300X\", \"NVIDIA RTX PRO 6000 Blackwell\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 517,
+  "output_tokens": 741,
+  "output_tokens_details": {
+   "thinking_tokens": 210
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0149314,
+ "billed_usd": 0,
+ "seconds": 8
+}

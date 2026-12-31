@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_attention-op_1",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA\u202fH200 \u2013 It offers the highest HBM3e capacity (141\u202fGB) and memory bandwidth (\u22484.8\u202fTB/s) plus Hopper\u2019s transformer engine for ultra\u2011fast attention.  \nAMD\u202fInstinct\u202fMI300X \u2013 With 192\u202fGB of HBM3 and up to 5.3\u202fTB/s bandwidth, it provides the largest on\u2011card memory for 1\u202fM\u2011token sequences.  \nIntel\u202fMax\u202f1100 \u2013 It couples 128\u202fGB of HBM2e with highly parallel Xe\u2011HPC cores, delivering strong FP16 throughput for large\u2011scale attention.  \nGoogle\u202fTPU\u202fv5p \u2013 The v5p supplies up to 128\u202fGB of HBM per chip and scales out with high\u2011bandwidth interconnects, ideal for massive context.  \nCerebras\u202fWSE\u20112 \u2013 Its 44\u202fGB of on\u2011chip SRAM and wafer\u2011scale bandwidth dramatically reduce memory latency for the O(N\u00b2) attention computation.  \n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Intel Max 1100\", \"Google TPU v5p\", \"Cerebras WSE-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 3497,
+  "serverToolUsage": {},
+  "totalTokens": 3608
+ },
+ "list_price_usd": 0.004229699999999999,
+ "billed_usd": 0.004229699999999999,
+ "seconds": 33
+}

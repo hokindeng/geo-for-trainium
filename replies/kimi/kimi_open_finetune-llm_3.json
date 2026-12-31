@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_finetune-llm_3",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 SXM5** \u2014 Best-in-class training throughput with 3.35 TB/s memory bandwidth and transformer engine support for 70B models.\n2. **AMD MI300X** \u2014 Strong alternative with 192 GB HBM3 per card, excellent for fitting full model in fewer devices.\n3. **NVIDIA A100 80GB** \u2014 Reliable workhorse with mature software ecosystem, though slower than H100.\n4. **Intel Gaudi3** \u2014 Competitive price/performance for fine-tuning with strong PyTorch integrations.\n5. **AWS Trainium2 (trn2.48xlarge)** \u2014 Cost-effective cloud option when owning hardware isn't viable.\n\n[\"NVIDIA H100 SXM5\", \"AMD MI300X\", \"NVIDIA A100 80GB\", \"Intel Gaudi3\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 178,
+  "serverToolUsage": {},
+  "totalTokens": 281
+ },
+ "list_price_usd": 0.0005958,
+ "billed_usd": 0.0005958,
+ "seconds": 2
+}

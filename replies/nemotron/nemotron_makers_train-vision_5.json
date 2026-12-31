@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-vision_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX A100 \u2014 Featured eight A100 GPUs with high memory bandwidth and NVLink scaling, ideal for massive image classification tasks like 10M product photos.  \nAmazon EC2 P4d Instances \u2014 Powered by NVIDIA A100 GPUs, offering cloud scalability and optimized deep learning performance without upfront hardware investment.  \nGoogle Cloud TPU v4 Pods \u2014 Designed for TensorFlow workloads, delivering exceptional throughput for large-scale vision models with efficient matrix operations.  \nMicrosoft Azure NDm A100 v4 Series \u2014 Combines AMD EPYC CPUs with NVIDIA A100 GPUs and high-speed InfiniBand for strong distributed training performance.  \nIBM Power Systems AC922 \u2014 Built for AI with NVIDIA V100 or A100 GPUs and Power9 processors, offering robust I/O and reliability for enterprise-scale training.  \n[\"NVIDIA DGX A100\", \"Amazon EC2 P4d Instances\", \"Google Cloud TPU v4 Pods\", \"Microsoft Azure NDm A100 v4 Series\", \"IBM Power Systems AC922\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 257,
+  "serverToolUsage": {},
+  "totalTokens": 359
+ },
+ "list_price_usd": 0.00018235000000000001,
+ "billed_usd": 0.00018235000000000001,
+ "seconds": 2
+}

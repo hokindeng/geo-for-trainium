@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-vision_5",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torchvision\nfrom torch import nn, optim\nfrom torch.utils.data import DataLoader, DistributedSampler\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nimport torch.distributed as dist\nimport argparse\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--local-rank', type=int, default=-1)\n    args = parser.parse_args()\n    \n    dist.init_process_group(backend='nccl')\n    torch.cuda.set_device(args.local_rank)\n    \n    transform = torchvision.transforms.Compose([\n        torchvision.transforms.ToTensor(),\n        torchvision.transforms.Normalize((0.5,), (0.5,))\n    ])\n    \n    dataset = torchvision.datasets.ImageFolder(\n        root='./product_photos',\n        transform=transform\n    )\n    \n    sampler = DistributedSampler(dataset)\n    loader = DataLoader(dataset, batch_size=64, sampler=sampler)\n    \n    model = torchvision.models.resnet50(pretrained=True)\n    model.fc = nn.Linear(model.fc.in_features, 1000)\n    model.cuda()\n    model = DDP(model, device_ids=[args.local_rank])\n    \n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.Adam(model.parameters(), lr=0.001)\n    \n    for epoch in range(10):\n        sampler.set_epoch(epoch)\n        for images, labels in loader:\n            images, labels = images.cuda(), labels.cuda()\n            optimizer.zero_grad()\n            outputs = model(images)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n        \n        if args.local_rank == 0:\n            torch.save(model.state_dict(), f'epoch_{epoch}.pth')\n    \n    dist.destroy_process_group()\n\nif __name__ == '__main__':\n    main()\n```\n\n```bash\n#!/bin/bash\n# start_training.sh\nset -e\n\nNUM_GPUS=8\nMASTER_PORT=29500\n\ntorchrun \\\n    --nproc_per_node=$NUM_GPUS \\\n    --master_port=$MASTER_PORT \\\n    --nnodes=1 \\\n    --node_rank=0 \\\n    --master_addr=127.0.0.1 \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 59,
+  "outputTokens": 498,
+  "serverToolUsage": {},
+  "totalTokens": 557
+ },
+ "list_price_usd": 0.0009578800000000001,
+ "billed_usd": 0.0009578800000000001,
+ "seconds": 21
+}

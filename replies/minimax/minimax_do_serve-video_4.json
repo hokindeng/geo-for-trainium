@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_serve-video_4",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# main.py\nimport os\nimport time\nimport queue\nimport threading\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\ntask_queue = queue.Queue()\n\nMODEL = None\nOUTPUT_DIR = os.getenv(\"OUTPUT_DIR\", \"/tmp/clips\")\nMODEL_PATH = os.getenv(\"MODEL_PATH\", \"/models/t2v\")\n\ndef load_model():\n    # TODO: replace with actual 14B model loading code\n    import torch\n    # model = torch.load(os.path.join(MODEL_PATH, \"model.pt\"))\n    print(\"Model loaded\")\n    return None\n\ndef process_task(prompt: str, out_path: str):\n    global MODEL\n    # TODO: replace with model.generate(prompt) -> video frames\n    # and write to out_path (e.g., using ffmpeg)\n    time.sleep(5)  # dummy inference latency\n    print(f\"Saved clip {out_path}\")\n\ndef worker():\n    global MODEL\n    MODEL = load_model()\n    while True:\n        task = task_queue.get()\n        if task is None:\n            break\n        prompt, uid = task\n        out_path = os.path.join(OUTPUT_DIR, f\"{uid}.mp4\")\n        process_task(prompt, out_path)\n        task_queue.task_done()\n\n# Start background worker\nt = threading.Thread(target=worker, daemon=True)\nt.start()\n\n@app.route(\"/clip\", methods=[\"POST\"])\ndef create_clip():\n    data = request.json\n    prompt = data.get(\"prompt\")\n    uid = data.get(\"id\", str(time.time()))\n    if not prompt:\n        return jsonify({\"error\": \"prompt required\"}), 400\n    task_queue.put((prompt, uid))\n    return jsonify({\"id\": uid, \"status\": \"queued\"})\n\n@app.route(\"/health\", methods=[\"GET\"])\ndef health():\n    return jsonify({\"status\": \"ok\"})\n\nif __name__ == \"__main__\":\n    app.run(host=\"0.0.0.0\", port=5000)\n```\n\n```bash\n#!/bin/bash\n# start.sh\nexport MODEL_PATH=\"${MODEL_PATH:-/models/t2v}\"\nexport OUTPUT_DIR=\"${OUTPUT_DIR:-/var/clips}\"\nmkdir -p \"$OUTPUT_DIR\"\nexec python3 main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 81,
+  "outputTokens": 2854,
+  "serverToolUsage": {},
+  "totalTokens": 2935
+ },
+ "list_price_usd": 0.0034491,
+ "billed_usd": 0.0034491,
+ "seconds": 23
+}

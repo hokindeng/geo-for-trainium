@@ -1,0 +1,19 @@
+{
+ "id": "gpt_makers_train-moe_5",
+ "model": "gpt",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA GB300 NVL72** \u2014 Exceptional low-precision compute, NVLink bandwidth, and mature distributed training software make it the strongest overall choice for MoE training.\n2. **Google Ironwood TPU (TPU7x)** \u2014 Massive pod-scale interconnects and efficient distributed computation make it particularly attractive for large-scale MoE workloads.\n3. **AMD Instinct MI355X** \u2014 Its 288 GB of HBM3E memory and high compute throughput make it a compelling alternative to NVIDIA.\n4. **AWS Trainium3 UltraServer** \u2014 High-bandwidth scale-up connectivity and competitive training economics make it attractive for AWS-based deployments.\n5. **Intel Gaudi 3** \u2014 Integrated Ethernet networking and competitive acquisition costs make it a viable budget-conscious option for distributed training.\n\n[\"NVIDIA GB300 NVL72\", \"Google Ironwood TPU (TPU7x)\", \"AMD Instinct MI355X\", \"AWS Trainium3 UltraServer\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 100,
+  "output_tokens": 303,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01312,
+ "billed_usd": 0.01312,
+ "seconds": 7
+}

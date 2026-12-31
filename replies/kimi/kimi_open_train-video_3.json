@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_train-video_3",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " Here are five hardware options for training your 14B parameter text-to-video transformer, ordered from best to most viable alternative:\n\n1. **NVIDIA DGX GH200** \u2014 Unmatched NVLink-connected GPU memory and bandwidth for massive multi-GPU scaling with minimal communication bottlenecks.\n\n2. **NVIDIA H100 SXM5 x8 server (e.g., Lambda Cloud Hyperplane or CoreWeave)** \u2014 Best price-performance for large-scale training with 80GB HBM3 per GPU and excellent TransformerEngine acceleration.\n\n3. **AMD MI300X x8 platform (e.g., Supermicro or Gigabyte servers)** \u2014 Strong 192GB HBM3 per GPU allows larger batch sizes per device, competitive for memory-bound video training.\n\n4. **NVIDIA A100 SXM4 x8 server (e.g., DGX A100)** \u2014 Proven workhorse with mature ecosystem, still excellent though superseded by H100 for this scale.\n\n5. **Google Cloud TPU v5e or v5p pods** \u2014 Cost-efficient at massive scale with good availability, though requires XLA/JAX porting and video-specific optimizations.\n\n`[\"NVIDIA DGX GH200\", \"NVIDIA H100 SXM5 Server\", \"AMD MI300X Server\", \"NVIDIA DGX A100\", \"Google Cloud TPU v5p\"]`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 279,
+  "serverToolUsage": {},
+  "totalTokens": 382
+ },
+ "list_price_usd": 0.0008988,
+ "billed_usd": 0.0008988,
+ "seconds": 4
+}

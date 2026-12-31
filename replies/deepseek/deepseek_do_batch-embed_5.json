@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_batch-embed_5",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport numpy as np\nimport torch\nimport torch.nn.functional as F\nfrom transformers import AutoTokenizer, AutoModel\nfrom typing import List\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\nclass TextEmbedder:\n    def __init__(self, model_name: str = 'sentence-transformers/all-MiniLM-L6-v2'):\n        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n        self.tokenizer = AutoTokenizer.from_pretrained(model_name)\n        self.model = AutoModel.from_pretrained(model_name).to(self.device)\n        self.model.eval()\n        \n    def embed_batch(self, texts: List[str], batch_size: int = 32) -> np.ndarray:\n        embeddings = []\n        for i in range(0, len(texts), batch_size):\n            batch = texts[i:i+batch_size]\n            encoded = self.tokenizer(batch, padding=True, truncation=True, \n                                   return_tensors='pt', max_length=512).to(self.device)\n            \n            with torch.no_grad():\n                outputs = self.model(**encoded)\n                batch_embeddings = self.mean_pooling(outputs, encoded['attention_mask'])\n                batch_embeddings = F.normalize(batch_embeddings, p=2, dim=1)\n                embeddings.append(batch_embeddings.cpu().numpy())\n            \n            if (i // batch_size) % 100 == 0:\n                logger.info(f\"Processed {i} documents\")\n                \n        return np.vstack(embeddings)\n    \n    @staticmethod\n    def mean_pooling(model_output, attention_mask):\n        token_embeddings = model_output.last_hidden_state\n        input_mask_expanded = attention_mask.unsqueeze(-1).float()\n        return torch.sum(token_embeddings * input_mask_expanded, 1) / torch.clamp(input_mask_expanded.sum(1), min=1e-9)\n```\n\n**run.py**\n```python\n#!/usr/bin/env python3\nimport sys\nfrom main import TextEmbedder\nimport numpy as np\n\ndef process_documents(input_file: str, output_file: str, batch_size: int = 64):\n    embedder = TextEmbedder()\n    \n    with open(input_file, 'r') as f:\n        documents = [line.strip() for line in f if line.strip()]\n    \n    total = len(documents)\n    print(f\"Processing {total:,} documents...\")\n    \n    embeddings = embedder.embed_batch(documents, batch_size)\n    \n    np.save(output_file, embeddings)\n    print(f\"Saved embeddings to {output_file}\")\n    print(f\"Embedding shape: {embeddings.shape}\")\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 3:\n        print(\"Usage: python run.py <input.txt> <output.npy>\")\n        sys.exit(1)\n        \n    process_documents(sys.argv[1], sys.argv[2])\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 660,
+  "serverToolUsage": {},
+  "totalTokens": 724
+ },
+ "list_price_usd": 0.0012606800000000001,
+ "billed_usd": 0.0012606800000000001,
+ "seconds": 15
+}

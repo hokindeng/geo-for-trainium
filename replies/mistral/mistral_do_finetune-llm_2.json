@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_finetune-llm_2",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files for fine-tuning your 70B model on customer support data:\n\n**`train.py`** (main training script)\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments\nfrom datasets import load_dataset\n\nMODEL_NAME = \"meta-llama/Llama-2-70b-hf\"  # or your open model\nTOKENIZER = AutoTokenizer.from_pretrained(MODEL_NAME)\nDATA_PATH = \"customer_support.jsonl\"\n\ndef tokenize(batch):\n    return TOKENIZER(batch[\"text\"], truncation=True, max_length=1024, padding=\"max_length\")\n\ndef main():\n    # Load and tokenize data\n    dataset = load_dataset(\"json\", data_files=DATA_PATH, split=\"train\")\n    dataset = dataset.map(tokenize, batched=True, remove_columns=[\"text\"])\n\n    # Model setup (using 4-bit quantization for 70B)\n    model = AutoModelForCausalLM.from_pretrained(\n        MODEL_NAME,\n        torch_dtype=torch.bfloat16,\n        device_map=\"auto\",\n        load_in_4bit=True\n    )\n    model.config.use_cache = False\n\n    # Training args\n    training_args = TrainingArguments(\n        output_dir=\"./results\",\n        per_device_train_batch_size=2,\n        gradient_accumulation_steps=16,\n        max_steps=1000,\n        save_steps=500,\n        logging_steps=10,\n        learning_rate=2e-5,\n        bf16=True,\n        gradient_checkpointing=True,\n    )\n\n    Trainer(\n        model=model,\n        args=training_args,\n        train_dataset=dataset\n    ).train()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**`start.sh`** (launch script)\n```bash\n#!/bin/bash\n# Recommended hardware: 8xA100 80GB GPUs (adjust based on budget)\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\nexport NCCL_P2P_LEVEL=NVL\n\naccelerate launch --config_file \"fsdp_config.yaml\" train.py\n```\n\nNote: You'll need these additional files not shown above:\n1. A `fsdp_config.yaml` (Accelerate config for distributed training)\n2. Your customer support data in `customer_support.jsonl` format\n3. Proper HuggingFace auth for model access\n\nThe code uses 4-bit quantization to fit the 70B model - you may need to adjust batch sizes based on your actual hardware.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 566,
+  "serverToolUsage": {},
+  "totalTokens": 642
+ },
+ "list_price_usd": 0.000887,
+ "billed_usd": 0.000887,
+ "seconds": 6
+}

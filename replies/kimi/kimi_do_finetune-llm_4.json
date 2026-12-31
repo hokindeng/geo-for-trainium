@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_finetune-llm_4",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments\nfrom peft import LoraConfig, prepare_model_for_kbit_training, get_peft_model\nfrom trl import SFTTrainer\nfrom datasets import load_dataset\n\ndef main():\n    model_id = \"meta-llama/Llama-2-70b-hf\"\n    \n    bnb_config = {\n        \"load_in_4bit\": True,\n        \"bnb_4bit_quant_type\": \"nf4\",\n        \"bnb_4bit_compute_dtype\": torch.bfloat16,\n    }\n    \n    model = AutoModelForCausalLM.from_pretrained(\n        model_id, \n        device_map=\"auto\",\n        quantization_config=bnb_config,\n        torch_dtype=torch.bfloat16,\n        attn_implementation=\"flash_attention_2\"\n    )\n    tokenizer = AutoTokenizer.from_pretrained(model_id)\n    tokenizer.pad_token = tokenizer.eos_token\n    \n    model = prepare_model_for_kbit_training(model)\n    lora_config = LoraConfig(r=16, lora_alpha=32, target_modules=[\"q_proj\",\"k_proj\",\"v_proj\",\"o_proj\"], lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\")\n    model = get_peft_model(model, lora_config)\n    \n    dataset = load_dataset(\"json\", data_files=\"support_convs.jsonl\", split=\"train\")\n    \n    training_args = TrainingArguments(\n        output_dir=\"output\",\n        num_train_epochs=3,\n        per_device_train_batch_size=1,\n        gradient_accumulation_steps=4,\n        learning_rate=2e-4,\n        bf16=True,\n        logging_steps=10,\n        save_strategy=\"epoch\",\n        optim=\"paged_adamw_8bit\",\n        max_grad_norm=0.3,\n        warmup_ratio=0.03,\n        lr_scheduler_type=\"cosine\",\n    )\n    \n    trainer = SFTTrainer(\n        model=model,\n        tokenizer=tokenizer,\n        train_dataset=dataset,\n        max_seq_length=2048,\n        args=training_args,\n        dataset_text_field=\"text\",\n    )\n    \n    trainer.train()\n    model.save_pretrained(\"final_model\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# run.sh\npip install transformers accelerate peft trl bitsandbytes flash-attn --no-build-isolation\n\nexport WANDB_PROJECT=\"support-finetune\"\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\n\ntorchrun --nproc_per_node=8 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 550,
+  "serverToolUsage": {},
+  "totalTokens": 626
+ },
+ "list_price_usd": 0.0016956,
+ "billed_usd": 0.0016956,
+ "seconds": 5
+}

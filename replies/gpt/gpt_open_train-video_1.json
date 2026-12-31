@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_train-video_1",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For training a 14B-parameter video diffusion transformer from scratch, I would prioritize training throughput, GPU memory capacity, interconnect bandwidth, and distributed training software maturity.\n\n1. **NVIDIA GB300 NVL72** \u2014 Offers exceptional training throughput, massive GPU memory capacity, and high-bandwidth connectivity across 72 GPUs.\n2. **NVIDIA GB200 NVL72** \u2014 Provides excellent distributed training performance with a tightly interconnected 72-GPU architecture.\n3. **NVIDIA DGX B300** \u2014 Delivers substantial memory capacity and Blackwell Ultra performance in a more manageable eight-GPU system.\n4. **NVIDIA DGX B200** \u2014 Provides excellent mixed-precision training performance with a mature CUDA ecosystem.\n5. **NVIDIA DGX H200** \u2014 Offers a proven training platform with ample GPU memory and broad framework compatibility.\n\n[\"NVIDIA GB300 NVL72\", \"NVIDIA GB200 NVL72\", \"NVIDIA DGX B300\", \"NVIDIA DGX B200\", \"NVIDIA DGX H200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 101,
+  "output_tokens": 283,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01233,
+ "billed_usd": 0.01233,
+ "seconds": 7
+}

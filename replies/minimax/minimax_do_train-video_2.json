@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-video_2",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# train.py\n#!/usr/bin/env python3\nimport os, argparse, torch, torch.nn as nn, torch.optim as optim, torch.distributed as dist\nfrom torch.utils.data import DataLoader, Dataset\nfrom torch.utils.data.distributed import DistributedSampler\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\nclass ClipDataset(Dataset):\n    def __init__(self, root, n=2_000_000):\n        self.root, self.n = root, n\n    def __len__(self): return self.n\n    def __getitem__(self, i):\n        # dummy video & text tensors\n        return torch.randn(3, 16, 224, 224), torch.randint(0, 50000, (128,))\n\nclass DiffTransformer(nn.Module):\n    def __init__(self, embed_dim=3072, depth=80, heads=32):\n        super().__init__()\n        self.in_proj = nn.Linear(3*16*224*224, embed_dim)\n        encoder = nn.TransformerEncoderLayer(embed_dim, heads, dim_feedforward=4*embed_dim, batch_first=True, activation='gelu')\n        self.trans = nn.TransformerEncoder(encoder, depth)\n        self.out_proj = nn.Linear(embed_dim, 3*16*224*224)\n    def forward(self, x, t):\n        x = self.in_proj(x.flatten(1))\n        x = self.trans(x.unsqueeze(1))\n        return self.out_proj(x.squeeze(1))\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--epochs', type=int, default=10)\n    parser.add_argument('--batch_size', type=int, default=1)\n    args = parser.parse_args()\n\n    if 'RANK' in os.environ:\n        dist.init_process_group('nccl')\n        rank = int(os.environ['RANK'])\n        torch.cuda.set_device(rank)\n    else:\n        rank = 0\n\n    device = torch.device(f'cuda:{rank}' if torch.cuda.is_available() else 'cpu')\n    model = DiffTransformer().to(device)\n    if 'RANK' in os.environ:\n        model = DDP(model, device_ids=[rank])\n\n    if rank == 0:\n        print(f'Parameters: {sum(p.numel() for p in model.parameters())}')\n\n    dataset = ClipDataset('/data/clips')\n    sampler = None\n    if 'RANK' in os.environ:\n        sampler = DistributedSampler(dataset, shuffle=True)\n        loader = DataLoader(dataset, batch_size=args.batch_size, sampler=sampler)\n    else:\n        loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True)\n\n    opt = optim.AdamW(model.parameters(), lr=1e-4)\n    for epoch in range(args.epochs):\n        if sampler: sampler.set_epoch(epoch)\n        for i, (vid, txt) in enumerate(loader):\n            vid = vid.to(device)\n            noise = torch.randn_like(vid)\n            pred = model(vid, torch.tensor([0], device=device))\n            loss = (pred - noise).pow(2).mean()\n            opt.zero_grad()\n            loss.backward()\n            opt.step()\n            if rank == 0 and i % 10 == 0:\n                print(f'epoch {epoch} step {i} loss {loss.item():.3f}')\n\nif __name__ == '__main__':\n    main()\n```\n\n```bash\n# run.sh\n#!/bin/bash\n#SBATCH --job-name=train_14b\n#SBATCH --nodes=1\n#SBATCH --gpus=8\n#SBATCH --time=48:00:00\n\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\n\ntorchrun --nproc_per_node=8 train.py --epochs=10 --batch_size=1\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 8603,
+  "serverToolUsage": {},
+  "totalTokens": 8682
+ },
+ "list_price_usd": 0.0103473,
+ "billed_usd": 0.0103473,
+ "seconds": 63
+}

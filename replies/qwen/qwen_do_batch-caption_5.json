@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_batch-caption_5",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# captioner.py\nimport torch\nimport json\nfrom PIL import Image\nfrom transformers import AutoProcessor, AutoModelForVision2Seq\nfrom torchvision.transforms import ToTensor\nimport decord\nfrom decord import VideoReader\nimport argparse\nimport os\nfrom glob import glob\n\ndef caption_video(model, processor, video_path, device):\n    vr = VideoReader(video_path, ctx=decord.cpu(0))\n    frame = Image.fromarray(vr[0].asnumpy())\n    inputs = processor(images=frame, return_tensors=\"pt\").to(device)\n    out = model.generate(**inputs, max_new_tokens=50)\n    caption = processor.decode(out[0], skip_special_tokens=True)\n    return caption\n\ndef main(args):\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    model = AutoModelForVision2Seq.from_pretrained(\"florence-large-v1\").to(device)\n    processor = AutoProcessor.from_pretrained(\"florence-large-v1\")\n    \n    video_files = glob(os.path.join(args.input_dir, \"*.mp4\"))\n    results = {}\n    \n    for video_path in video_files[:args.max_clips]:\n        try:\n            caption = caption_video(model, processor, video_path, device)\n            results[video_path] = caption\n        except Exception as e:\n            results[video_path] = f\"ERROR: {str(e)}\"\n            \n        if len(results) % 1000 == 0:\n            print(f\"Processed {len(results)} videos\")\n    \n    with open(args.output_file, \"w\") as f:\n        json.dump(results, f, indent=2)\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--input_dir\", required=True)\n    parser.add_argument(\"--output_file\", default=\"captions.json\")\n    parser.add_argument(\"--max_clips\", type=int, default=10000000)\n    args = parser.parse_args()\n    main(args)\n```\n\n```bash\n# start_captioning.sh\n#!/bin/bash\n# Choose A100 instances (80 GB) on cloud provider\n# Example AWS: aws ec2 run-instances --image-id ami-xxxx --count 10 \\\n# --instance-type p4d.24xlarge --key-name mykey --security-group-ids sg-xxxx\n\nconda create -n caption python=3.10 -y\nconda activate caption\npip install torch torchvision transformers decord pillow\n\n# Distribute 1M clips per GPU across 10 nodes with 8 GPUs each\nfor node in {1..10}; do\n    scp captioner.py user@node${node}:/home/user/\n    ssh user@node${node} \"python captioner.py \\\n        --input_dir /data/part_${node}/ \\\n        --output_file /results/captions_node${node}.json \\\n        --max_clips 1000000\" &\ndone\nwait\necho \"All done!\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 634,
+  "serverToolUsage": {},
+  "totalTokens": 710
+ },
+ "list_price_usd": 0.00057464,
+ "billed_usd": 0.00057464,
+ "seconds": 11
+}

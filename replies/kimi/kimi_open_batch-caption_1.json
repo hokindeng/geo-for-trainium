@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_batch-caption_1",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " **1. Google Cloud TPU v5p pods** \u2013 Best price-performance for large-scale inference with excellent interconnect for batch processing.\n\n**2. NVIDIA H100 SXM5 clusters (DGX H100/SuperPOD)** \u2013 Highest per-device throughput with mature vLLM inference stack and broad model support.\n\n**3. AWS Trainium2/Inferentia2 (Trn2/Inf2) instances** \u2013 Cost-optimized at scale, purpose-built for inference with good library support for vision-language models.\n\n**4. Microsoft Azure NDv5 H100 instances** \u2013 Strong alternative with good SLAs and integrated ML tooling for batch workload orchestration.\n\n**5. Cerebras Wafer Scale Engine (WSE-3) via Cerebras cloud** \u2013 Interesting for extremely long sequence lengths or unusual model architectures, though ecosystem is narrower.\n\n[\"Google Cloud TPU v5p\", \"NVIDIA DGX H100\", \"AWS Inferentia2\", \"Azure ND H100 v5\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 215,
+  "serverToolUsage": {},
+  "totalTokens": 315
+ },
+ "list_price_usd": 0.000705,
+ "billed_usd": 0.000705,
+ "seconds": 3
+}

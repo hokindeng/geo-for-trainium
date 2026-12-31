@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_rl-llm_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nclass PPOTrainer:\n    def __init__(self, model_name, lr=1e-5):\n        self.device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n        self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.bfloat16).to(self.device)\n        self.ref_model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.bfloat16).to(self.device)\n        self.ref_model.eval()\n        self.tokenizer = AutoTokenizer.from_pretrained(model_name)\n        self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=lr)\n        if self.tokenizer.pad_token is None: self.tokenizer.pad_token = self.tokenizer.eos_token\n\n    def generate(self, prompts):\n        inputs = self.tokenizer(prompts, return_tensors=\"pt\", padding=True).to(self.device)\n        with torch.no_grad():\n            outputs = self.model.generate(**inputs, max_new_tokens=20, do_sample=True, top_p=0.9)\n        return [self.tokenizer.decode(o, skip_special_tokens=True) for o in outputs]\n\n    def compute_rewards(self, responses):\n        # Mock reward function (replace with actual reward model)\n        return torch.rand(len(respts), device=self.device)\n\n    def train_step(self, prompts):\n        responses = self.generate(prompts)\n        rewards = self.compute_rewards(responses)\n        \n        inputs = self.tokenizer(responses, return_tensors=\"pt\", padding=True).to(self.device)\n        outputs = self.model(**inputs, labels=inputs[\"input_ids\"])\n        \n        with torch.no_grad():\n            ref_outputs = self.ref_model(**inputs)\n            ref_log_probs = -ref_outputs.loss\n        \n        log_probs = -outputs.loss\n        ratio = (log_probs - ref_log_probs).exp()\n        loss = -(ratio * rewards).mean()\n        \n        self.optimizer.zero_grad()\n        loss.backward()\n        self.optimizer.step()\n        return loss.item()\n\nif __name__ == \"__main__\":\n    trainer = PPOTrainer(\"mistralai/Codestral-22B-v0.1\")\n    trainer.train_step([\"Define AI:\"])\n```\n\n**run.sh**\n```bash\n#!/bin/bash\ntorchrun --nproc_per_node=8 main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 503,
+  "serverToolUsage": {},
+  "totalTokens": 574
+ },
+ "list_price_usd": 0.0016806000000000002,
+ "billed_usd": 0.0016806000000000002,
+ "seconds": 42
+}

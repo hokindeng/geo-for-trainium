@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_serve-speech_1",
+ "model": "claude",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "This ranking assumes you'll use open or self-trained streaming models and have no regional or cloud constraints. It is based on general knowledge, not benchmarks of your workload.\n\n1. **NVIDIA GPU**: It has the most mature streaming speech stack (NeMo, Riva, TensorRT), with cache-aware models built for many concurrent low-latency streams.\n2. **AMD Instinct**: PyTorch speech models generally port well through ROCm and memory is ample, but you would have to build or tune more of the streaming serving layer yourself.\n3. **Google TPU**: It is efficient for large, fixed-shape batches, but streaming models often need JAX/XLA porting, and it ties you largely to Google Cloud.\n4. **AWS Trainium**: It can be cost-effective if you are already on AWS, but Neuron's ahead-of-time compilation and thinner streaming speech support add engineering work.\n5. **Intel Gaudi**: It can run common models such as Whisper, but its small ecosystem and uncertain roadmap make it a risky new choice.\n6. **Huawei Ascend**: It has some speech support, notably for Chinese-developed models, but export restrictions, limited availability and the CANN porting effort hurt it outside China. If you deploy in China, it could rank much higher.\n\n2,000 streams may need only a few GPUs with a compact streaming model, so engineering effort could matter more than chip price. Before buying, test your chosen model on one NVIDIA GPU with real-time-paced audio, and measure how many streams it holds within your p95/p99 latency target. Then add spare capacity for peaks and failover.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 549,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 831,
+  "output_tokens_details": {
+   "thinking_tokens": 230
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 549,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.02102,
+ "billed_usd": 0,
+ "seconds": 9
+}

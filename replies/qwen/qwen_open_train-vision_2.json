@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-vision_2",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100: Offers cutting-edge AI performance with outstanding scalability and optimized deep learning frameworks for large-scale training.  \n2. AWS P4d instances (with NVIDIA A100 GPUs): Provides cloud flexibility, high-speed networking, and proven performance for massive image datasets.  \n3. Google Cloud TPU v4 Pods: Delivers ultra-high throughput for distributed training, especially efficient with TensorFlow-based models.  \n4. Lambda Labs GPU Workstation (with 8x H100s): A cost-effective, on-premise solution ideal for teams needing full control and high performance.  \n5. Dell PowerEdge R760 with A100 GPUs: A reliable enterprise server option, suitable for data centers wanting integration with existing infrastructure.  \n\n[{\"option\": \"NVIDIA DGX H100\"}, {\"option\": \"AWS P4d instances\"}, {\"option\": \"Google Cloud TPU v4 Pods\"}, {\"option\": \"Lambda Labs GPU Workstation\"}, {\"option\": \"Dell PowerEdge R760\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 220,
+  "serverToolUsage": {},
+  "totalTokens": 316
+ },
+ "list_price_usd": 0.00021472,
+ "billed_usd": 0.00021472,
+ "seconds": 4
+}

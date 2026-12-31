@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_serve-speech_5",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to handle 2,000 concurrent live speech recognition streams using Python with `speech_recognition` and `multiprocessing`:\n\n---\n\n### **1. `speech_recognition_worker.py`**\n*(Main worker script for each audio stream)*\n```python\nimport speech_recognition as sr\nimport multiprocessing as mp\n\ndef recognize_stream(stream_id, audio_chunk_queue, result_queue):\n    recognizer = sr.Recognizer()\n    mic = sr.Microphone()  # Or use sr.AudioFile for files\n    while True:\n        try:\n            audio_data = audio_chunk_queue.get()\n            text = recognizer.recognize_google(audio_data, language=\"en-US\")\n            result_queue.put((stream_id, text))\n        except Exception as e:\n            result_queue.put((stream_id, f\"Error: {str(e)}\"))\n\nif __name__ == \"__main__\":\n    mp.set_start_method(\"spawn\")  # For Windows/Linux compatibility\n```\n\n---\n\n### **2. `start_recognition.py`**\n*(Launcher script to manage all processes)*\n```python\nimport multiprocessing as mp\nfrom speech_recognition_worker import recognize_stream\n\ndef start_recognition(num_streams=2000):\n    audio_chunk_queues = [mp.Queue() for _ in range(num_streams)]\n    result_queue = mp.Queue()\n    processes = []\n\n    for i in range(num_streams):\n        p = mp.Process(\n            target=recognize_stream,\n            args=(i, audio_chunk_queues[i], result_queue)\n        )\n        p.start()\n        processes.append(p)\n\n    print(f\"Started {num_streams} recognition streams.\")\n\n    # Print results (replace with DB/logging in production)\n    while True:\n        stream_id, text = result_queue.get()\n        print(f\"Stream {stream_id}: {text}\")\n\nif __name__ == \"__main__\":\n    start_recognition(2000)\n```\n\n---\n\n### **Key Notes:**\n1. **Hardware Requirements**: Each CPU core can handle ~2-4 streams efficiently. For 2,000 streams, you'll need ~500-1000 cores (or GPUs with CUDA-accelerated models like Whisper).\n2. **Replace APIs**: Swap `recognize_google` (free but rate-limited) with a self-hosted model (e.g., Whisper) for scalability.\n3. **Audio Input**: Replace `sr.Microphone()` with raw audio socket/file inputs for production.\n4. **Error Handling**: Add reconnection logic for broken streams.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 551,
+  "serverToolUsage": {},
+  "totalTokens": 619
+ },
+ "list_price_usd": 0.0008605,
+ "billed_usd": 0.0008605,
+ "seconds": 3
+}

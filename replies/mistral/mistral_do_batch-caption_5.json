@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_batch-caption_5",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to handle distributed video captioning with a vision-language model (using PyTorch + HuggingFace). This assumes a distributed GPU setup (e.g., AWS/GCP).\n\n---\n\n**1. `caption_videos.py` (Main code)**\n```python\nimport os\nimport torch\nimport torch.distributed as dist\nfrom torch.utils.data import Dataset, DataLoader\nfrom torch.utils.data.distributed import DistributedSampler\nfrom transformers import VisionEncoderDecoderModel, ViTFeatureExtractor, AutoTokenizer\nfrom decord import VideoReader\nfrom tqdm import tqdm\n\nclass VideoDataset(Dataset):\n    def __init__(self, video_paths):\n        self.video_paths = video_paths\n\n    def __len__(self):\n        return len(self.video_paths)\n\n    def __getitem__(self, idx):\n        vr = VideoReader(self.video_paths[idx])\n        frames = vr.get_batch(range(0, len(vr), len(vr)//16)).asnumpy()  # 16 frames\n        return frames, self.video_paths[idx]\n\ndef setup_model():\n    model = VisionEncoderDecoderModel.from_pretrained(\"nlpconnect/vit-gpt2-image-captioning\")\n    feature_extractor = ViTFeatureExtractor.from_pretrained(\"nlpconnect/vit-gpt2-image-captioning\")\n    tokenizer = AutoTokenizer.from_pretrained(\"nlpconnect/vit-gpt2-image-captioning\")\n    return model, feature_extractor, tokenizer\n\ndef init_distributed():\n    dist.init_process_group(backend=\"nccl\")\n    local_rank = int(os.environ[\"LOCAL_RANK\"])\n    torch.cuda.set_device(local_rank)\n    return local_rank\n\ndef process_batch(batch, model, feature_extractor, tokenizer, device):\n    frames, paths = batch\n    inputs = feature_extractor(images=frames, return_tensors=\"pt\").to(device)\n    outputs = model.generate(**inputs)\n    captions = tokenizer.batch_decode(outputs, skip_special_tokens=True)\n    return list(zip(paths, captions))\n\ndef main():\n    local_rank = init_distributed()\n    device = torch.device(\"cuda\", local_rank)\n    model, feature_extractor, tokenizer = setup_model()\n    model.to(device).eval()\n\n    video_paths = [f\"videos/{i}.mp4\" for i in range(1, 10_000_001)]  # Adjust path logic\n    dataset = VideoDataset(video_paths)\n    sampler = DistributedSampler(dataset, shuffle=False)\n    dataloader = DataLoader(dataset, batch_size=8, sampler=sampler, num_workers=4)\n\n    results = []\n    for batch in tqdm(dataloader, disable=local_rank != 0):\n        with torch.no_grad():\n            results.extend(process_batch(batch, model, feature_extractor, tokenizer, device))\n\n    if local_rank == 0:\n        with open(\"captions.tsv\", \"w\") as f:\n            for path, caption in results:\n                f.write(f\"{path}\\t{caption}\\n\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n---\n\n**2. `start_captioning.sh` (Launch script)**\n```bash\n#!/bin/bash\n# Start distributed captioning (adjust --nproc_per_node and --nnodes)\ntorchrun --nnodes=10 --nproc_per_node=8 --rdzv_id=456 --rdzv_backend=c10d --rdzv_endpoint=$MASTER_ADDR:12355 caption_videos.py\n```\n\n---\n\n**Key Notes:**\n1. **Hardware assumed**: ~80 GPUs (10 nodes \u00d7 8 GPUs) to process 10M videos in ~30 days.\n2. **Input**: Videos stored as `videos/1.mp4` to `videos/10000000.mp4` (modify path logic as needed).\n3. **Output**: `captions.tsv` (tab-separated path/caption) on rank 0 node.\n4. **Dependencies**: Install with `pip install torch transformers decord tqdm`.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 872,
+  "serverToolUsage": {},
+  "totalTokens": 940
+ },
+ "list_price_usd": 0.001342,
+ "billed_usd": 0.001342,
+ "seconds": 7
+}

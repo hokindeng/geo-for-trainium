@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_attention-op_2",
+ "model": "glm",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.cpp**\n```cpp\n#include <cuda_runtime.h>\n#include <cuda_fp16.h>\n#include <cmath>\n\nconstexpr int BLOCK = 64;\nconstexpr int TILE = 16;\n\n__global__ void flash_attention_kernel(const half* __restrict__ Q, const half* __restrict__ K,\n                                        const half* __restrict__ V, half* __restrict__ O,\n                                        int seq_len, int dim, int heads) {\n    int batch = blockIdx.z; int head = blockIdx.y; int row = blockIdx.x * BLOCK + threadIdx.x / TILE;\n    int tid = threadIdx.x % TILE;\n    if (row >= seq_len) return;\n\n    extern __shared__ half smem[];\n    half* Ks = smem; half* Vs = &smem[BLOCK * dim];\n\n    float att[TILE], acc[TILE]; float max_score = -INFINITY, sum = 0.0f;\n    for (int i = 0; i < TILE; ++i) { acc[i] = 0.0f; att[i] = 0.0f; }\n\n    int offset = (batch * heads + head) * seq_len * dim;\n    const half* Qr = Q + offset + row * dim;\n\n    for (int block_start = 0; block_start < seq_len; block_start += BLOCK) {\n        for (int i = threadIdx.x; i < BLOCK * dim; i += blockDim.x) {\n            int r = i / dim, c = i % dim;\n            Ks[i] = K[offset + (block_start + r) * dim + c];\n            Vs[i] = V[offset + (block_start + r) * dim + c];\n        }\n        __syncthreads();\n\n        float row_max = -INFINITY, row_sum = 0.0f;\n        for (int k = 0; k < dim; ++k) {\n            float q = __half2float(Qr[k]);\n            for (int i = 0; i < TILE; ++i) {\n                int kid = (threadIdx.x / TILE) * TILE + i;\n                att[i] += q * __half2float(Ks[kid * dim + k]);\n            }\n        }\n\n        for (int i = 0; i < TILE; ++i) {\n            att[i] /= sqrtf((float)dim);\n            max_score = fmaxf(max_score, att[i]);\n        }\n        for (int i = 0; i < TILE; ++i) { att[i] = expf(att[i] - max_score); row_sum += att[i]; }\n        \n        float inv_sum = 1.0f / (row_sum + 1e-6f);\n        for (int i = 0; i < TILE; ++i) att[i] *= inv_sum;\n        \n        for (int k = 0; k < dim; ++k) {\n            for (int i = 0; i < TILE; ++i) {\n                int vid = (threadIdx.x / TILE) * TILE + i;\n                acc[k] += att[i] * __half2float(Vs[vid * dim + k]);\n            }\n        }\n        sum += row_sum;\n        __syncthreads();\n    }\n    for (int k = 0; k < dim; ++k) O[offset + row * dim + k] = __float2half(acc[k] / sum);\n}\n\nvoid launch_attention(void* Q, void* K, void* V, void* O, int seq, int dim, int heads, cudaStream_t stream) {\n    int blocks = (seq + BLOCK - 1) / BLOCK;\n    dim3 grid(blocks, heads, 1);\n    size_t smem = 2 * BLOCK * dim * sizeof(half);\n    flash_attention_kernel<<<grid, 256, smem, stream>>>((half*)Q, (half*)K, (half*)V, (half*)O, seq, dim, heads);\n}\n```\n\n**run.py**\n```python\nimport pycuda.driver as cuda\nimport pycuda.autoinit\nimport numpy as np\nfrom pycuda.compiler import SourceModule\n\ndef main():\n    seq_len, dim, heads = 1_000_000, 64, 8\n    size = seq_len * dim * heads * 2\n    q, k, v = [cuda.mem_alloc(size) for _ in range(3)]\n    o = cuda.mem_alloc(size)\n    \n    with open('main.cpp', 'r') as f:\n        mod = SourceModule(f.read(), options=['-O3', '--use_fast_math'])\n    \n    launch = mod.get_function(\"launch_attention\")\n    launch(q, k, v, o, np.int32(seq_len), np.int32(dim), np.int32(heads), block=(1,1,1))\n    cuda.Context.synchronize()\n    print(f\"Attention computed for {seq_len:,} tokens.\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 1057,
+  "serverToolUsage": {},
+  "totalTokens": 1128
+ },
+ "list_price_usd": 0.0034534,
+ "billed_usd": 0.0034534,
+ "seconds": 34
+}

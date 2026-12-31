@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-vision_5",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# train.py\nimport argparse\nimport os\nimport torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, transforms, models\n\ndef main():\n    parser = argparse.ArgumentParser(description='Train an image classifier on product photos')\n    parser.add_argument('data_dir', help='Path to the root folder of the dataset (train/ and val/ subfolders)')\n    parser.add_argument('--epochs', type=int, default=10, help='Number of training epochs')\n    parser.add_argument('--batch_size', type=int, default=64, help='Batch size for training')\n    parser.add_argument('--lr', type=float, default=1e-3, help='Learning rate')\n    parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')\n    args = parser.parse_args()\n\n    # Pre\u2011processing for training images (ImageNet normalization)\n    train_transform = transforms.Compose([\n        transforms.Resize((256, 256)),\n        transforms.RandomResizedCrop(224),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(mean=[0.485, 0.456, 0.406],\n                             std =[0.229, 0.224, 0.225])\n    ])\n\n    # Assume the dataset is organized as data_dir/train/<class>/<image>.jpg\n    train_data = datasets.ImageFolder(os.path.join(args.data_dir, 'train'), transform=train_transform)\n    train_loader = DataLoader(train_data,\n                              batch_size=args.batch_size,\n                              shuffle=True,\n                              num_workers=8,\n                              pin_memory=True)\n\n    # Build model \u2013 ResNet\u201150 fine\u2011tuned for the number of classes\n    num_classes = len(train_data.classes)\n    model = models.resnet50(pretrained=True)\n    model.fc = nn.Linear(model.fc.in_features, num_classes)\n    model = model.to(args.device)\n\n    # Use multiple GPUs if available\n    if torch.cuda.device_count() > 1:\n        model = nn.DataParallel(model)\n\n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.Adam(model.parameters(), lr=args.lr)\n\n    for epoch in range(args.epochs):\n        model.train()\n        epoch_loss = 0.0\n        for images, labels in train_loader:\n            images = images.to(args.device, non_blocking=True)\n            labels = labels.to(args.device, non_blocking=True)\n\n            optimizer.zero_grad()\n            outputs = model(images)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n\n            epoch_loss += loss.item()\n\n        avg_loss = epoch_loss / len(train_loader)\n        print(f\"Epoch [{epoch+1}/{args.epochs}] - Loss: {avg_loss:.4f}\")\n\n    # Save final checkpoint\n    torch.save(model.state_dict(), 'model.pth')\n    print(f\"Model saved to model.pth ({num_classes} classes).\")\n\nif __name__ == '__main__':\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\n# run.sh \u2013 launch the training script\n\n# Adjust this line to point to the folder that contains the 'train' sub\u2011folder\nDATA_ROOT=\"/path/to/your/dataset\"\n\npython train.py \"$DATA_ROOT\" --epochs 20 --batch_size 128 --lr 0.0005\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 2075,
+  "serverToolUsage": {},
+  "totalTokens": 2146
+ },
+ "list_price_usd": 0.0025113,
+ "billed_usd": 0.0025113,
+ "seconds": 19
+}

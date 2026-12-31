@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_batch-caption_3",
+ "model": "glm",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX H100** \u2013 Offers unparalleled throughput for large-scale AI inference with 8 H100 GPUs and optimized software stack for vision-language models.  \n2. **NVIDIA DGX A100** \u2013 Slightly older but still powerful with 8 A100 GPUs, providing excellent performance-per-dollar for batch processing.  \n3. **Google Cloud TPU v5 Pod** \u2013 Scalable cloud TPU pods excel at parallel processing of video frames with tight integration to Vertex AI workflows.  \n4. **AWS EC2 P5 Instances (H100)** \u2013 Flexible cloud option with on-demand scaling, avoiding upfront hardware costs while delivering high GPU throughput.  \n5. **NVIDIA RTX 4090 Workstation Cluster** \u2013 Cost-effective DIY approach using multiple consumer GPUs, suitable if upfront budget is limited and you can manage distributed inference.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"Google Cloud TPU v5 Pod\", \"AWS EC2 P5 Instances\", \"NVIDIA RTX 4090 Workstation Cluster\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 222,
+  "serverToolUsage": {},
+  "totalTokens": 315
+ },
+ "list_price_usd": 0.0008034000000000001,
+ "billed_usd": 0.0008034000000000001,
+ "seconds": 9
+}

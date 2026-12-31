@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_train-vision_3",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch, torch.nn as nn\nfrom torchvision import models, transforms\nfrom torch.utils.data import DataLoader\nimport os\n\ndef get_model():\n    model = models.efficientnet_b0(weights='IMAGENET1K_V1')\n    model.classifier[1] = nn.Linear(1280, 10000)  # adjust classes\n    return model\n\ndef train():\n    device = 'cuda' if torch.cuda.is_available() else 'cpu'\n    model = get_model().to(device)\n    \n    transform = transforms.Compose([\n        transforms.Resize(256),\n        transforms.CenterCrop(224),\n        transforms.ToTensor(),\n        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])\n    ])\n    \n    # Assume images in data/{class}/img.jpg structure\n    from torchvision.datasets import ImageFolder\n    dataset = ImageFolder('data', transform=transform)\n    loader = DataLoader(dataset, batch_size=256, shuffle=True, \n                       num_workers=8, pin_memory=True)\n    \n    criterion = nn.CrossEntropyLoss(label_smoothing=0.1)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)\n    scaler = torch.cuda.amp.GradScaler()\n    \n    model.train()\n    for epoch in range(10):\n        for i, (images, labels) in enumerate(loader):\n            images, labels = images.to(device), labels.to(device)\n            optimizer.zero_grad()\n            with torch.cuda.amp.autocast():\n                outputs = model(images)\n                loss = criterion(outputs, labels)\n            scaler.scale(loss).backward()\n            scaler.step(optimizer)\n            scaler.update()\n            if i % 100 == 0:\n                print(f\"ep{epoch} batch{i} loss:{loss.item():.3f}\")\n        torch.save(model.state_dict(), f\"checkpoint_{epoch}.pt\")\n\nif __name__ == '__main__':\n    train()\n```\n\n```bash\n#!/bin/bash\n# run.sh\npython -m torch.distributed.launch --nproc_per_node=8 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 460,
+  "serverToolUsage": {},
+  "totalTokens": 528
+ },
+ "list_price_usd": 0.0014208,
+ "billed_usd": 0.0014208,
+ "seconds": 5
+}

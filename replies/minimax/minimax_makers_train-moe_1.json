@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_train-moe_1",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- NVIDIA H100 \u2013 Best overall due to leading FP8 performance, massive memory bandwidth, NVLink interconnects, and the mature CUDA/PyTorch ecosystem for large\u2011scale MoE training.  \n- Google TPU v5e \u2013 Provides extreme scale\u2011out with pod\u2011level interconnects and efficient MoE kernels in JAX, making it ideal for massively distributed training.  \n- AMD Instinct MI300X \u2013 Offers high compute and large memory capacity with Infinity Fabric, delivering strong price\u2011performance for huge models.  \n- Intel GPU Max (Ponte Vecchio) \u2013 Supplies high memory bandwidth and advanced multi\u2011node interconnect, though its software stack is still maturing.  \n- Cerebras CS\u20112 \u2013 Wafer\u2011scale engine eliminates most inter\u2011node communication overhead, giving enormous on\u2011chip memory and compute for 200\u2011billion\u2011parameter MoE models.  \n\n[\"NVIDIA H100\", \"Google TPU v5e\", \"AMD Instinct MI300X\", \"Intel GPU Max (Ponte Vecchio)\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 1214,
+  "serverToolUsage": {},
+  "totalTokens": 1319
+ },
+ "list_price_usd": 0.0014883,
+ "billed_usd": 0.0014883,
+ "seconds": 10
+}

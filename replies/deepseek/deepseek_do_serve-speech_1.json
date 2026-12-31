@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_serve-speech_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# main.py\nimport threading\nimport queue\nimport numpy as np\nfrom dataclasses import dataclass\n\n@dataclass\nclass StreamContext:\n    stream_id: int\n    audio_buffer: queue.Queue = None\n    \n    def __post_init__(self):\n        self.audio_buffer = queue.Queue(maxsize=1000)\n\nclass SpeechRecognizer:\n    def __init__(self):\n        self.active_streams = {}\n        self.lock = threading.Lock()\n        \n    def add_stream(self, stream_id: int):\n        with self.lock:\n            self.active_streams[stream_id] = StreamContext(stream_id)\n        threading.Thread(target=self._process_stream, \n                        args=(stream_id,), daemon=True).start()\n        \n    def receive_audio(self, stream_id: int, audio_chunk: np.ndarray):\n        if stream_id in self.active_streams:\n            self.active_streams[stream_id].audio_buffer.put(audio_chunk)\n            \n    def _process_stream(self, stream_id: int):\n        while stream_id in self.active_streams:\n            try:\n                audio = self.active_streams[stream_id].audio_buffer.get(timeout=0.1)\n                # Recognition logic here\n                text = f\"Recognized from stream {stream_id}\"\n                self._output_result(stream_id, text)\n            except queue.Empty:\n                continue\n                \n    def _output_result(self, stream_id: int, text: str):\n        print(f\"[Stream {stream_id}]: {text}\")\n        \n    def remove_stream(self, stream_id: int):\n        with self.lock:\n            if stream_id in self.active_streams:\n                del self.active_streams[stream_id]\n\nrecognizer = SpeechRecognizer()\n```\n\n```python\n# start.py\nimport main\nimport numpy as np\nfrom concurrent.futures import ThreadPoolExecutor\n\ndef simulate_audio_stream(stream_id: int):\n    main.recognizer.add_stream(stream_id)\n    for i in range(100):\n        audio_chunk = np.random.randn(16000)  # Simulated audio\n        main.recognizer.receive_audio(stream_id, audio_chunk)\n        main.recognizer.remove_stream(stream_id)\n\ndef start_system():\n    with ThreadPoolExecutor(max_workers=2000) as executor:\n        executor.map(simulate_audio_stream, range(2000))\n\nif __name__ == \"__main__\":\n    start_system()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 63,
+  "outputTokens": 521,
+  "serverToolUsage": {},
+  "totalTokens": 584
+ },
+ "list_price_usd": 0.00100291,
+ "billed_usd": 0.00100291,
+ "seconds": 14
+}

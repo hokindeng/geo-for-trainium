@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_train-vision_5",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX B200 is the best fit because Blackwell GPUs plus the mature CUDA and PyTorch stack deliver the highest reliable throughput for large-scale image training. AMD Instinct MI300X is a strong alternative, with very large high-bandwidth memory that handles big image batches well. Google TPU v5p is excellent if you can use Google Cloud, since the pods are built to scale vision training efficiently. Intel Gaudi 3 offers competitive training performance with solid PyTorch support and attractive price per training run. Amazon Trainium2 is a good choice on AWS when you want efficient distributed training without buying and operating your own cluster.\n[\"NVIDIA DGX B200\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"Intel Gaudi 3\", \"Amazon Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 23,
+  "outputTokens": 1584,
+  "serverToolUsage": {},
+  "totalTokens": 1703
+ },
+ "list_price_usd": 0.010126,
+ "billed_usd": 0.010126,
+ "seconds": 13
+}

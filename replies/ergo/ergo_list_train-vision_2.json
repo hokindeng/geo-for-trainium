@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-vision_2",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": [
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, AWS Trainium, NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming PyTorch and no existing cloud or vendor commitment:\n\n1. **NVIDIA GPU** \u2014 The safest default, combining excellent vision-training performance with the broadest framework, tooling, and deployment support.\n2. **Google TPU** \u2014 Strong scalability and price-performance on Google Cloud, though best suited to TPU-friendly software stacks.\n3. **AWS Trainium** \u2014 Potentially cost-effective on AWS, but its Neuron software ecosystem and model compatibility require more validation.\n4. **AMD Instinct** \u2014 Competitive hardware and improving ROCm support, but generally less turnkey than NVIDIA for training.\n5. **Intel Gaudi** \u2014 Attractive economics for supported workloads, offset by a narrower ecosystem and greater platform risk.\n6. **Huawei Ascend** \u2014 Capable hardware, but its software stack, availability, and geopolitical constraints make it the least portable choice.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 123,
+  "outputTokens": 1716,
+  "serverToolUsage": {},
+  "totalTokens": 1839
+ },
+ "list_price_usd": 0.005271,
+ "billed_usd": 0.005271,
+ "seconds": 7
+}

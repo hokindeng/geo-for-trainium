@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_batch-caption_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, captioning 10 million video clips in a month is a *significant* undertaking. This demands serious compute power and scalability. Here are five hardware options, ranked with rationale, keeping cost-effectiveness and performance for vision-language models in mind (assuming you'll likely be using a model like BLIP, Flamingo, or similar - requiring both GPU and substantial memory):\n\n1. **NVIDIA DGX H100:** This system offers the highest performance and largest memory capacity, critical for large models and efficient batch processing of video, minimizing overall completion time.\n2. **AMD Instinct MI300X:** AMD\u2019s top-tier accelerator provides strong price/performance ratio versus NVIDIA\u2019s H100 and boasts very high bandwidth memory, which is ideal for the memory demands of video processing.\n3. **Google Cloud TPU v5e Pod:** Google\u2019s TPUs are specifically designed for machine learning workloads and offer excellent performance *if* your model is well-suited to the TPU architecture, with significant scaling capabilities.\n4. **Microsoft Azure NDm A100 v4 Series:** Azure provides readily available, high-performance VMs equipped with NVIDIA A100 GPUs, with the benefit of a complete cloud ecosystem if you're already invested in Azure.\n5. **Lambda Labs GPU Cloud \u2013 A100/H100:** Lambda offers dedicated GPU servers at competitive pricing, providing a good balance of performance and cost for focused machine learning tasks without cloud overhead.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e Pod\", \"Microsoft Azure NDm A100 v4 Series\", \"Lambda Labs GPU Cloud \u2013 A100/H100\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 370,
+  "serverToolUsage": {},
+  "totalTokens": 472
+ },
+ "list_price_usd": 0.00016406,
+ "billed_usd": 0.00016406,
+ "seconds": 7
+}

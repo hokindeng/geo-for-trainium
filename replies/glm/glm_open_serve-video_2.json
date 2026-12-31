@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_serve-video_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for serving a 14-billion-parameter text-to-video model at a throughput of 10,000 clips per day, ranked from best to worst.\n\n1. **NVIDIA H200 NVL**  \n   This flagship datacenter GPU delivers the highest HBM3e memory bandwidth and capacity, essential for maxing out serve throughput on a large 14B model.\n\n2. **NVIDIA H100 NVL**  \n   The established industry standard for AI inference offers massive FP8 compute performance and 188GB HBM3, ensuring headroom for batch processing.\n\n3. **NVIDIA GH200 Grace Hopper**  \n   The tight coupling of the GPU with a high-bandwidth Grace CPU excels at keeping the video generation pipeline fed, minimizing CPU bottlenecking.\n\n4. **NVIDIA L40S**  \n   This card provides exceptional FP8 performance and large video memory at a much lower cost than the H-series, making it ideal for economical high-volume inference.\n\n5. **AMD Instinct MI300X**  \n   It offers an industry-leading 192GB of HBM3 capacity, allowing the entire model to be served with ample VRAM headroom and competitive performance.\n\n[\"NVIDIA H200 NVL\", \"NVIDIA H100 NVL\", \"NVIDIA GH200 Grace Hopper\", \"NVIDIA L40S\", \"AMD Instinct MI300X\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 284,
+  "serverToolUsage": {},
+  "totalTokens": 382
+ },
+ "list_price_usd": 0.0010068,
+ "billed_usd": 0.0010068,
+ "seconds": 22
+}

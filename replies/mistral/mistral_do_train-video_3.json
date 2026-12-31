@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_train-video_3",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files for your project:\n\n**train.py**\n```python\nimport torch\nfrom torch import nn, optim\nfrom torch.utils.data import DataLoader\nfrom diffusers import Transformer2DModel\nfrom datasets import load_dataset\nfrom accelerate import Accelerator\n\nclass VideoDiffusionTransformer(nn.Module):\n    def __init__(self, num_frames=16, resolution=128):\n        super().__init__()\n        self.transformer = Transformer2DModel(\n            sample_size=resolution,\n            num_layers=32,\n            attention_head_dim=128,\n            num_attention_heads=24,\n            in_channels=4,\n            out_channels=8\n        )\n\n    def forward(self, x, timestep):\n        return self.transformer(x, timestep).sample\n\ndef main():\n    accelerator = Accelerator(mixed_precision=\"bf16\")\n    model = VideoDiffusionTransformer().to(accelerator.device)\n    optimizer = optim.AdamW(model.parameters(), lr=1e-4)\n    dataset = load_dataset(\"your_dataset_name\", split=\"train\")\n    dataloader = DataLoader(dataset, batch_size=8, num_workers=8)\n\n    model, optimizer, dataloader = accelerator.prepare(model, optimizer, dataloader)\n\n    for epoch in range(100):\n        for step, batch in enumerate(dataloader):\n            videos = batch[\"video\"].to(accelerator.device)\n            loss = model(videos, torch.randint(0, 1000, (videos.shape[0],)).to(accelerator.device)).mean()\n            accelerator.backward(loss)\n            optimizer.step()\n            optimizer.zero_grad()\n            accelerator.log({\"loss\": loss}, step=step)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**launch.sh**\n```bash\n#!/bin/bash\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\naccelerate launch --config_file fsdp_config.yaml --num_processes 8 --main_process_port 29500 train.py \\\n    --mixed_precision bf16 \\\n    --gradient_accumulation_steps 4 \\\n    --learning_rate 1e-4\n```\n\nNotes:\n1. You'll need to create an `fsdp_config.yaml` for Fully Sharded Data Parallel training\n2. The dataset loading assumes 2M short clips in a format compatible with `datasets` library\n3. The model architecture is simplified - adjust layers/heads for 14B parameters\n4. For 14B parameters, you'll likely need ~512 A100 GPUs (16x 32-GPU nodes)\n5. This is a highly simplified version - add logging, checkpointing, and validation in production",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 602,
+  "serverToolUsage": {},
+  "totalTokens": 675
+ },
+ "list_price_usd": 0.0009395,
+ "billed_usd": 0.0009395,
+ "seconds": 4
+}

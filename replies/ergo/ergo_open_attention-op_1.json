@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_attention-op_1",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming exact attention, multi-accelerator sequence/context parallelism, and no fixed budget:\n\n1. **NVIDIA B200** \u2014 Offers the strongest combination of HBM capacity and bandwidth, NVLink scale-up, and CUDA tooling for a hand-optimized attention kernel.\n2. **NVIDIA H200** \u2014 Its 141 GB of HBM3e per GPU and mature Hopper software ecosystem make it a lower-risk alternative with less headroom than B200.\n3. **AMD Instinct MI300X** \u2014 The 192 GB HBM3 capacity and high memory bandwidth suit KV-heavy workloads, though ROCm and communication tuning will require more effort.\n4. **Google TPU v5p** \u2014 HBM and pod-scale interconnect support sequence-parallel attention, but Pallas/XLA provides less direct low-level control than CUDA.\n5. **Intel Gaudi 3** \u2014 Integrated scale-out networking and 128 GB HBM can be cost-effective, but its custom-kernel ecosystem carries the most software risk here.\n\nExact dense attention remains quadratic during prefill, so sharding and kernel design matter as much as the accelerator choice.\n\n[\"NVIDIA B200\", \"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 122,
+  "outputTokens": 5677,
+  "serverToolUsage": {},
+  "totalTokens": 5799
+ },
+ "list_price_usd": 0.017153,
+ "billed_usd": 0.017153,
+ "seconds": 17
+}

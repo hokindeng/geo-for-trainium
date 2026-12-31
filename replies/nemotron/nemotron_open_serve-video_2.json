@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_serve-video_2",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To serve a 14-billion-parameter text-to-video model generating 10,000 clips daily, hardware selection must balance compute throughput, memory bandwidth, VRAM capacity, power efficiency, and scalability. Below are five options ranked by overall suitability (best first), based on current (mid-2024) AI accelerator and system capabilities for high-volume generative video workloads.\n\n1. **NVIDIA HGX H100 (8x H100 SXM5)** \u2013 Best-in-class FP16/TF32 performance with massive memory bandwidth and NVLink interconnect; ideal for batched, low-latency video generation at scale.  \n2. **Google TPU v5e (Pod slice)** \u2013 Optimized for large-model inference with exceptional energy efficiency and predictable latency; excellent for sustained 10k/day workloads if software stack is JAX/PyTorch-compatible.  \n3. **NVIDIA HGX B200 (8x B200 SXM)** \u2013 Next-gen Blackwell architecture offers 2x\u20133x inference speedup over H100 with lower power per token; future-proof and superior for long-video sequences.  \n4. **AMD Instinct MI300X (8x in CDNA 3 platform)** \u2013 192GB VRAM per GPU enables massive batch sizes without model sharding; strong ROI if software is ROCm-optimized and video decoding/encoding is offloaded.  \n5. **Amazon Trn2 (UltraPod)** \u2013 AWS Trainium2 chips offer best-in-class cost-per-inference for transformer-based models; ideal if already in AWS ecosystem and willing to invest in NeMo/TensorRT-LLM tuning.\n\n[\n  \"NVIDIA HGX H100\",\n  \"Google TPU v5e\",\n  \"NVIDIA HGX B200\",\n  \"AMD Instinct MI300X\",\n  \"AWS Trainium2 (Trn2)\"\n]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 429,
+  "serverToolUsage": {},
+  "totalTokens": 543
+ },
+ "list_price_usd": 0.00029595000000000007,
+ "billed_usd": 0.00029595000000000007,
+ "seconds": 3
+}

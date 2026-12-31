@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-vision_1",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# train.py\nimport os, time, argparse\nimport torch, torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, transforms, models\n\ndef get_datasets():\n    train_t = transforms.Compose([\n        transforms.Resize(256), transforms.CenterCrop(224),\n        transforms.ToTensor(), transforms.Normalize([.485,.456,.406],[.229,.224,.225])])\n    return datasets.ImageFolder('data/train', train_t), datasets.ImageFolder('data/val', train_t)\n\ndef get_model(nc):\n    m = models.resnet50(weights='IMAGENET1K_V1')\n    m.fc = nn.Linear(m.fc.in_features, nc)\n    return m.cuda()\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument('--batch', type=int, default=64)\n    p.add_argument('--epochs', type=int, default=10)\n    p.add_argument('--lr', type=float, default=1e-4)\n    args = p.parse_args()\n    \n    train_ds, val_ds = get_datasets()\n    train_dl = DataLoader(train_ds, batch_size=args.batch, shuffle=True, num_workers=8, pin_memory=True)\n    val_dl = DataLoader(val_ds, batch_size=args.batch*2, num_workers=8, pin_memory=True)\n    \n    nclass = len(train_ds.classes)\n    model = get_model(nclass)\n    optimizer = torch.optim.Adam(model.parameters(), args.lr)\n    criterion = nn.CrossEntropyLoss()\n    \n    for ep in range(args.epochs):\n        model.train(); tot = 0\n        for im, lb in train_dl:\n            im, lb = im.cuda(), lb.cuda()\n            optimizer.zero_grad()\n            loss = criterion(model(im), lb)\n            loss.backward(); optimizer.step()\n            tot += len(im)\n        print(f'Epoch {ep+1}: trained {tot}')\n        \n        model.eval(); cor = 0\n        with torch.no_grad():\n            for im, lb in val_dl:\n                cor += (model(im.cuda()).argmax(1) == lb.cuda()).sum().item()\n        print(f'Val acc: {cor/len(val_ds):.4f}')\n        \n        torch.save(model.state_dict(), f'ckpt_{ep+1}.pt')\n\nif __name__ == '__main__':\n    main()\n```\n\n```bash\n#!/bin/bash\n# train.sh\nexport CUDA_VISIBLE_DEVICES=0,1,2,3\npython train.py --batch 128 --epochs 10\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 814,
+  "serverToolUsage": {},
+  "totalTokens": 885
+ },
+ "list_price_usd": 0.0009980999999999998,
+ "billed_usd": 0.0009980999999999998,
+ "seconds": 8
+}

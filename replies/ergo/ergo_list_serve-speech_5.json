@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_serve-speech_5",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming you\u2019re deploying your own low-latency ASR models and weighting software maturity heavily:\n\n1. **NVIDIA GPU** \u2014 Best default because its ASR libraries, optimized inference runtimes, and serving tools are the most mature.\n2. **Google TPU** \u2014 Strong scalable inference on Google Cloud, but custom streaming ASR often requires more XLA-specific engineering.\n3. **AMD Instinct** \u2014 Competitive hardware with improving ROCm support, though production ASR tooling and deployment experience lag NVIDIA\u2019s.\n4. **Intel Gaudi** \u2014 Attractive potential price/performance, but a smaller ASR ecosystem and fewer proven real-time speech deployments.\n5. **Huawei Ascend** \u2014 Viable in Huawei-centric environments, but CANN lock-in and availability/ecosystem constraints add risk.\n6. **AWS Trainium** \u2014 Possible through AWS Neuron, but its training/foundation-model focus makes it less natural for ASR inference than AWS Inferentia or GPUs.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 128,
+  "outputTokens": 4750,
+  "serverToolUsage": {},
+  "totalTokens": 4878
+ },
+ "list_price_usd": 0.014378,
+ "billed_usd": 0.014378,
+ "seconds": 15
+}

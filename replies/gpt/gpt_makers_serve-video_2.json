@@ -1,0 +1,19 @@
+{
+ "id": "gpt_makers_serve-video_2",
+ "model": "gpt",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a 14-billion-parameter text-to-video model generating 10,000 clips per day (one every 8.64 seconds on average), I would rank these accelerators by performance, software maturity, scalability, and deployment practicality.\n\n1. **NVIDIA B200** \u2014 Best overall choice for high-throughput video generation, with excellent AI performance, 180 GB of memory, and a mature CUDA ecosystem.\n2. **AMD Instinct MI355X** \u2014 A strong alternative with 288 GB of memory, enabling larger inference batches and potentially lower serving costs.\n3. **Google Ironwood TPU** \u2014 Excellent for large-scale inference if you can optimize your model for Google's TPU software ecosystem.\n4. **AWS Trainium2** \u2014 An attractive cloud-based option for cost-efficient, sustained inference workloads using the AWS Neuron SDK.\n5. **Intel Gaudi 3** \u2014 A potentially economical alternative, although its software ecosystem is less mature for video diffusion workloads.\n\n**Recommendation:** Start with NVIDIA B200 and benchmark against AMD MI355X before committing. The number of accelerators required depends on clip duration, resolution, frame rate, diffusion steps, numerical precision, and batching strategy; parameter count alone is insufficient for capacity planning.\n\n[\"NVIDIA B200\", \"AMD Instinct MI355X\", \"Google Ironwood TPU\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 106,
+  "output_tokens": 358,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01538,
+ "billed_usd": 0.01538,
+ "seconds": 9
+}

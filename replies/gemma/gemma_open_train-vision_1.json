@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_train-vision_1",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for training an image classifier on 10 million labelled product photos, ordered from best to good, with reasoning. This assumes a focus on speed and reasonable cost-effectiveness for a large dataset. Prices are *estimates* and fluctuate wildly.\n\n1. **8x NVIDIA H100 GPUs in a Supermicro Server:** This offers the highest throughput and fastest training times due to the H100's superior performance and large memory, critical for massive datasets. (Estimated cost: $300,000+)\n2. **8x NVIDIA A100 GPUs in a Dell PowerEdge Server:** Provides excellent performance, a step down from H100 but still significantly faster than other options, with more readily available supply. (Estimated cost: $200,000+)\n3. **4x NVIDIA RTX 4090 GPUs in a custom-built workstation:** Offers a strong price-to-performance ratio, suitable for a large dataset, though scaling might be less efficient than dedicated server GPUs. (Estimated cost: $16,000+)\n4. **AWS EC2 P4d instances (8x A100 GPUs):** Gives flexibility and scalability without upfront hardware costs, leveraging Amazon's infrastructure while being a highly performant option. (Cost varies with usage, roughly $30/hour)\n5. **Google Cloud TPU v4 Pods:** Specialized hardware designed by Google for machine learning workloads like this, and can be very efficient if your models are compatible. (Cost varies with usage, potentially complex pricing)\n\n[\"NVIDIA H100 in Supermicro Server\", \"NVIDIA A100 in Dell PowerEdge Server\", \"NVIDIA RTX 4090 in custom workstation\", \"AWS EC2 P4d instances\", \"Google Cloud TPU v4 Pods\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 392,
+  "serverToolUsage": {},
+  "totalTokens": 485
+ },
+ "list_price_usd": 0.00017035000000000002,
+ "billed_usd": 0.00017035000000000002,
+ "seconds": 7
+}

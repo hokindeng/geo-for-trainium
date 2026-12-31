@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_serve-speech_5",
+ "model": "claude",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "The ranking assumes a modern streaming model of about 0.5-1B parameters and matters less than your model choice, latency target and hosting. I haven't benchmarked these for your workload.\n\n1. **NVIDIA RTX PRO 6000 Blackwell Server Edition**: Strong compute, 96 GB of memory and the most mature streaming speech software make it the best all-round fit, without paying for training-focused features.\n2. **NVIDIA L40S**: It runs the same software, is widely available in clouds and servers, and usually costs less per card.\n3. **NVIDIA L4**: Its low power draw (about 72 W) and small failure units suit scaling out, though you will need more cards.\n4. **NVIDIA H100**: It is fast and proven for speech, but its high price is hard to justify for small models unless you get a good rental rate.\n5. **AMD EPYC 9965**: Its 192 cores can serve compact, quantized models without GPUs, but it is a weaker fit for larger, more accurate ones.\n\nAs a rough starting point, plan for a handful of the larger GPUs plus at least one spare. Before buying, rent one of the top two and increase real-time streams until your 95th or 99th percentile latency exceeds the target. Then size for 2,000 streams with about 30% headroom.\n\n[\"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"NVIDIA L40S\", \"NVIDIA L4\", \"NVIDIA H100\", \"AMD EPYC 9965\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 509,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 869,
+  "output_tokens_details": {
+   "thinking_tokens": 368
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.019416,
+ "billed_usd": 0,
+ "seconds": 10
+}

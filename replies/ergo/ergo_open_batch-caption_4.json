@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_batch-caption_4",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Rent cloud capacity rather than buying hardware for a one-month job, and size the fleet from sustained clips-per-second benchmarks because model size and frame sampling will determine the required GPU count.\n\n1. **NVIDIA H200** \u2014 Best overall default: 141 GB of HBM3e handles large VLMs and video batches well, while mature CUDA inference software minimizes deadline risk.\n2. **NVIDIA B200** \u2014 Potentially the fastest option, with 192 GB of memory for fewer-GPU deployments, but only worthwhile if rental pricing and capacity availability are favorable.\n3. **NVIDIA H100** \u2014 A widely available, well-supported fallback with strong throughput, though its 80 GB memory and lower performance versus H200 are disadvantages.\n4. **AMD Instinct MI300X** \u2014 Its 192 GB of memory is attractive for large models, but ROCm compatibility and tuning introduce more schedule risk than CUDA.\n5. **NVIDIA L40S** \u2014 Often cheaper for smaller or quantized VLMs, but 48 GB of memory and lower throughput make it unsuitable for the largest configurations.\n\n[\"NVIDIA H200\", \"NVIDIA B200\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 118,
+  "outputTokens": 4299,
+  "serverToolUsage": {},
+  "totalTokens": 4417
+ },
+ "list_price_usd": 0.013015,
+ "billed_usd": 0.013015,
+ "seconds": 13
+}

@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_train-video_1",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\nNVIDIA GPU: Best due to highest memory bandwidth, mature CUDA stack, and proven scalability.  \nGoogle TPU: Offers massive pod scale and high throughput, though less flexible for custom diffusion ops.  \nAWS Trainium: Good price\u2011performance for large training, but less mature software ecosystem.  \nAMD Instinct: Strong compute and memory, but ROCm support for diffusion is still maturing.  \nIntel Gaudi: Solid performance and growing software, yet less widespread for huge video models.  \nHuawei Ascend: Powerful hardware but limited global ecosystem and support for this scale.  \n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 119,
+  "outputTokens": 3653,
+  "serverToolUsage": {},
+  "totalTokens": 3772
+ },
+ "list_price_usd": 0.004419299999999999,
+ "billed_usd": 0.004419299999999999,
+ "seconds": 28
+}

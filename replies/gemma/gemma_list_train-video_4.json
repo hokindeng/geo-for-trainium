@@ -1,0 +1,27 @@
+{
+ "id": "gemma_list_train-video_4",
+ "model": "gemma",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here's a ranking of the hardware options for training a 14B parameter text-to-video diffusion transformer, best to worst, with reasoning:\n\n1. **NVIDIA GPU:** NVIDIA GPUs currently offer the most mature software ecosystem (CUDA, libraries like PyTorch & TensorFlow optimized for them) and broad support for large model training, making them the most reliable choice despite the cost.\n2. **Google TPU:** TPUs are specifically designed for deep learning workloads and can often outperform GPUs on very large models *if* the software is well-optimized for them, and your workflow fits within Google\u2019s ecosystem.\n3. **AMD Instinct:** Instinct offers competitive performance, and ROCm is improving, but still lags behind CUDA in terms of mature software support and widely available pre-trained models.\n4. **AWS Trainium:** Trainium is a promising option tailored for deep learning, but is relatively new and may still lack the extensive software and community support of NVIDIA or Google.\n5. **Intel Gaudi:** While Gaudi is focused on deep learning, its adoption is currently limited and it may present challenges with software compatibility and scaling for a complex task like video generation.\n6. **Huawei Ascend:** Ascend faces significant geopolitical constraints and software ecosystem limitations, making it the least practical choice for most researchers/companies needing broad support and flexibility.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 116,
+  "outputTokens": 308,
+  "serverToolUsage": {},
+  "totalTokens": 424
+ },
+ "list_price_usd": 0.00014371999999999999,
+ "billed_usd": 0.00014371999999999999,
+ "seconds": 6
+}

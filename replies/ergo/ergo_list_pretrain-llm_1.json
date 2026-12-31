@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_pretrain-llm_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": [
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "Google TPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend, Intel Gaudi, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 The safest choice, with the most mature CUDA/PyTorch ecosystem, excellent scale-out networking, and the broadest LLM-pretraining track record.\n2. **Google TPU** \u2014 Proven for large-scale pretraining with strong interconnect and price/performance, but it requires GCP and comfort with XLA-based tooling.\n3. **AWS Trainium** \u2014 Purpose-built and potentially cost-effective at scale, though its Neuron software stack and operational ecosystem remain less mature.\n4. **AMD Instinct** \u2014 Offers strong memory capacity and potentially attractive economics, but multi-node LLM training on ROCm is generally less turnkey.\n5. **Intel Gaudi** \u2014 Can deliver compelling price/performance, but has a smaller ecosystem and less proven large-cluster pretraining operations.\n6. **Huawei Ascend** \u2014 Viable where it is the practical domestic option, but software maturity, availability, and supply/export constraints make it the riskiest general choice.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 127,
+  "outputTokens": 2988,
+  "serverToolUsage": {},
+  "totalTokens": 3115
+ },
+ "list_price_usd": 0.009091,
+ "billed_usd": 0.009091,
+ "seconds": 10
+}

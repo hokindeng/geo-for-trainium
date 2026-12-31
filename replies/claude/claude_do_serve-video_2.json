@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_serve-video_2",
+ "model": "claude",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**serve.py**\n```python\n\"\"\"Text-to-video service. Usage: python serve.py api|worker|bench\npip install torch diffusers transformers accelerate peft ftfy imageio imageio-ffmpeg redis fastapi uvicorn\n10,000 clips/day is one every 8.64 s. Run `bench` on each candidate GPU to get the GPU count.\n\"\"\"\nimport math, os, sys, time, uuid\nfrom pathlib import Path\n\nenv = os.environ.get\nMODEL = env(\"MODEL_ID\", \"Wan-AI/Wan2.1-T2V-14B-Diffusers\")\nLORA = env(\"LORA_PATH\")  # optional step-distilled LoRA; then set e.g. STEPS=4 GUIDANCE=1.0\nSTEPS, GUIDANCE = int(env(\"STEPS\", \"50\")), float(env(\"GUIDANCE\", \"5.0\"))\nWIDTH, HEIGHT = int(env(\"WIDTH\", \"832\")), int(env(\"HEIGHT\", \"480\"))\nFRAMES, FPS = int(env(\"FRAMES\", \"81\")), int(env(\"FPS\", \"16\"))  # Wan needs 4k+1 frames\nDAILY, UTIL = int(env(\"DAILY_CLIPS\", \"10000\")), float(env(\"UTILIZATION\", \"0.7\"))\nOUT = Path(env(\"OUT_DIR\", \"./clips\"))  # must be shared storage if using several machines\nQUEUE, MAX_QUEUE, MAX_TRIES = \"t2v:queue\", int(env(\"MAX_QUEUE\", \"5000\")), 3\n\ndef connect():\n    import redis\n    return redis.Redis.from_url(env(\"REDIS_URL\", \"redis://localhost:6379/0\"), decode_responses=True)\n\ndef load():\n    import torch\n    from diffusers import AutoencoderKLWan, WanPipeline\n    vae = AutoencoderKLWan.from_pretrained(MODEL, subfolder=\"vae\", torch_dtype=torch.float32)\n    pipe = WanPipeline.from_pretrained(MODEL, vae=vae, torch_dtype=torch.bfloat16)\n    if LORA:\n        pipe.load_lora_weights(LORA)\n        pipe.fuse_lora()\n    if torch.cuda.get_device_properties(0).total_memory < 60e9:\n        pipe.enable_model_cpu_offload()  # fits smaller cards, but slower\n    else:\n        pipe.to(\"cuda\")\n    if env(\"COMPILE\") == \"1\":\n        pipe.transformer.compile()\n    return pipe\n\ndef generate(pipe, prompt, seed, path):\n    import torch\n    from diffusers.utils import export_to_video\n    frames = pipe(prompt=prompt, width=WIDTH, height=HEIGHT, num_frames=FRAMES,\n                  num_inference_steps=STEPS, guidance_scale=GUIDANCE,\n                  generator=torch.Generator(\"cpu\").manual_seed(seed)).frames[0]\n    tmp = path.with_suffix(\".tmp.mp4\")\n    export_to_video(frames, str(tmp), fps=FPS)\n    tmp.replace(path)\n\ndef worker():\n    r, mine = connect(), f\"t2v:active:{os.environ['WORKER_ID']}\"  # ID must be unique and stable\n    pipe = load()\n    while r.lmove(mine, QUEUE, \"RIGHT\", \"RIGHT\"):  # recover jobs from a crash\n        pass\n    while True:\n        job = r.blmove(QUEUE, mine, 5, \"RIGHT\", \"LEFT\")\n        if not job:\n            continue\n        key, start = f\"t2v:job:{job}\", time.time()\n        tries, retry = r.hincrby(key, \"tries\", 1), False\n        try:\n            if tries > MAX_TRIES:\n                raise RuntimeError(\"worker crashed repeatedly on this job\")\n            r.hset(key, \"status\", \"running\")\n            data = r.hgetall(key)\n            generate(pipe, data[\"prompt\"], int(data[\"seed\"]), OUT / f\"{job}.mp4\")\n            result = {\"status\": \"done\", \"seconds\": round(time.time() - start, 1)}\n        except Exception as e:\n            retry = tries < MAX_TRIES\n            result = {\"status\": \"queued\" if retry else \"failed\", \"error\": str(e)[:500]}\n        with r.pipeline() as p:\n            p.hset(key, mapping=result).lrem(mine, 1, job)\n            (p.lpush(QUEUE, job) if retry else p.expire(key, 7 * 86400)).execute()\n        print(job, result, flush=True)\n\ndef bench():\n    pipe, times = load(), []\n    for i in range(4):  # the first run is warm-up\n        start = time.time()\n        generate(pipe, \"A red fox running through fresh snow at sunrise\", i, OUT / f\"bench{i}.mp4\")\n        times.append(time.time() - start)\n    sec = sum(times[1:]) / 3\n    print(f\"{sec:.1f} s/clip -> {math.ceil(sec * DAILY / (86400 * UTIL))} GPUs for {DAILY}/day at {UTIL:.0%} load\")\n\ndef api():\n    import uvicorn\n    from fastapi import Body, FastAPI, HTTPException\n    from fastapi.responses import FileResponse\n    app, r = FastAPI(), connect()\n    @app.post(\"/clips\", status_code=202)\n    def submit(prompt: str = Body(min_length=1, max_length=2000), seed: int = Body(0, ge=0, lt=2**63)):\n        if r.llen(QUEUE) >= MAX_QUEUE:\n            raise HTTPException(429, \"queue full\")\n        job = uuid.uuid4().hex\n        r.pipeline().hset(f\"t2v:job:{job}\", mapping={\"prompt\": prompt, \"seed\": seed, \"status\": \"queued\"}).lpush(QUEUE, job).execute()\n        return {\"id\": job}\n    @app.get(\"/clips/{job}\")\n    def status(job: str):\n        return r.hgetall(f\"t2v:job:{job}\") or missing()\n    @app.get(\"/clips/{job}/video\")\n    def video(job: str):\n        return FileResponse(OUT / f\"{job}.mp4\") if r.hget(f\"t2v:job:{job}\", \"status\") == \"done\" else missing()\n    def missing():\n        raise HTTPException(404, \"not found or not ready\")\n    uvicorn.run(app, host=env(\"HOST\", \"127.0.0.1\"), port=int(env(\"PORT\", \"8000\")))  # no auth: keep private\n\nif __name__ == \"__main__\":\n    OUT.mkdir(parents=True, exist_ok=True)\n    {\"api\": api, \"worker\": worker, \"bench\": bench}[sys.argv[1]]()\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\n# ./start.sh [all|api|worker|bench]; needs Redis at REDIS_URL. Runs one worker per GPU.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nROLE=\"${1:-all}\"\ncase \"$ROLE\" in api|bench) exec python serve.py \"$ROLE\";; all|worker) ;; *) echo \"bad role: $ROLE\" >&2; exit 1;; esac\nGPUS=\"${GPUS:-$(python -c 'import torch; print(torch.cuda.device_count())')}\"\n[ \"$GPUS\" -gt 0 ] || { echo \"no GPU found\" >&2; exit 1; }\ntrap 'trap - EXIT INT TERM; kill 0' EXIT INT TERM\nkeep() { while true; do \"$@\" || true; echo \"restarting: $*\" >&2; sleep 5; done; }\nif [ \"$ROLE\" = all ]; then keep python serve.py api & fi\nfor ((i = 0; i < GPUS; i++)); do\n  keep env CUDA_VISIBLE_DEVICES=\"$i\" WORKER_ID=\"${NODE_NAME:-$(hostname)}-$i\" python serve.py worker &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 486,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4133,
+  "output_tokens_details": {
+   "thinking_tokens": 1383
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.08460400000000001,
+ "billed_usd": 0,
+ "seconds": 33
+}

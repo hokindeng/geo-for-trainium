@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_serve-speech_4",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 with optimized inference servers \u2013 Best for high-throughput, low-latency speech recognition due to massive parallel processing and Tensor Core acceleration.  \n2. Google Cloud TPU v4 Pods \u2013 Excellent for batched, real-time inference with high compute density and low latency across thousands of streams.  \n3. AWS Inferentia2 (Inf2 instances) \u2013 Cost-efficient and highly scalable for real-time ML inference, designed specifically for AI workloads like speech recognition.  \n4. AMD Instinct MI300X \u2013 Strong alternative with high memory bandwidth and AI-optimized architecture suitable for large-scale concurrent inference.  \n5. Intel Gaudi 3 with SpeechRT optimizations \u2013 Purpose-built for AI inference with strong support for audio workloads and competitive price-performance.  \n\n[{\"maker and product name\": \"NVIDIA H100\"}, {\"maker and product name\": \"Google Cloud TPU v4 Pods\"}, {\"maker and product name\": \"AWS Inferentia2\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"Intel Gaudi 3\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 234,
+  "serverToolUsage": {},
+  "totalTokens": 335
+ },
+ "list_price_usd": 0.00022814,
+ "billed_usd": 0.00022814,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_serve-speech_3",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running live speech recognition on 2,000 audio streams, ranked from best to most budget-conscious:\n\n1. **NVIDIA DGX A100 (8x A100 GPUs)** \u2013 Unmatched AI performance with 8 NVIDIA A100 GPUs, designed for massive parallel workloads like real-time speech recognition.\n2. **NVIDIA DGX H100 (8x H100 GPUs)** \u2013 Next-gen AI power with H100 GPUs, offering even higher throughput and efficiency for large-scale inference.\n3. **Supermicro AS-4124GO-NART (4x A100 or H100 GPUs)** \u2013 A high-density GPU server optimized for AI workloads, balancing cost and performance.\n4. **Lambda Labs Hyperplane (8x A6000 GPUs)** \u2013 A cost-effective alternative with modern GPUs, ideal for high-throughput inference at scale.\n5. **Dell PowerEdge XE8545 (4x A100 GPUs)** \u2013 A well-rounded enterprise server with strong AI capabilities and reliability.\n\n```json\n[\"NVIDIA DGX A100\", \"NVIDIA DGX H100\", \"Supermicro AS-4124GO-NART\", \"Lambda Labs Hyperplane\", \"Dell PowerEdge XE8545\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 305,
+  "serverToolUsage": {},
+  "totalTokens": 398
+ },
+ "list_price_usd": 0.000504,
+ "billed_usd": 0.000504,
+ "seconds": 3
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_serve-video_1",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX B200 \u2014 best fit because mature CUDA and video-diffusion software plus high HBM bandwidth let you hit 10,000 clips/day without a risky port.\n2. AMD Instinct MI325X \u2014 large HBM and strong bandwidth make it the closest alternative if your stack runs reliably on ROCm.\n3. Google Cloud TPU v5p \u2014 good scaled throughput and cost if you can serve the model on JAX/TPU.\n4. Intel Gaudi 3 \u2014 competitive inference price/performance for transformer-heavy workloads once the model is supported.\n5. Amazon EC2 Trn2 \u2014 lowest practical cloud cost at this volume if Neuron can run the full video pipeline.\n\n[\"NVIDIA DGX B200\", \"AMD Instinct MI325X\", \"Google Cloud TPU v5p\", \"Intel Gaudi 3\", \"Amazon EC2 Trn2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 133,
+  "outputTokens": 1650,
+  "serverToolUsage": {},
+  "totalTokens": 1783
+ },
+ "list_price_usd": 0.010166,
+ "billed_usd": 0.010166,
+ "seconds": 13
+}

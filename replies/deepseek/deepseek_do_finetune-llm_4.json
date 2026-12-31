@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_finetune-llm_4",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**1. main.py**\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, Trainer, TrainingArguments\nfrom datasets import Dataset\n\ndef load_data():\n    # Load 50k customer support conversations\n    # Format: [{\"messages\": [{\"role\": \"user\", \"content\": \"...\"}, ...]}]\n    return Dataset.from_list([{\"text\": f\"User: {conv['user']}\\nAssistant: {conv['assistant']}\"} \n                              for conv in YOUR_DATA])\n\ndef finetune():\n    model = AutoModelForCausalLM.from_pretrained(\n        \"meta-llama/Llama-2-70b-hf\",\n        torch_dtype=torch.float16,\n        device_map=\"auto\"\n    )\n    \n    training_args = TrainingArguments(\n        output_dir=\"./results\",\n        num_train_epochs=3,\n        per_device_train_batch_size=2,\n        gradient_accumulation_steps=32,\n        warmup_steps=100,\n        logging_steps=10,\n        save_strategy=\"epoch\",\n        fp16=True,\n        gradient_checkpointing=True,\n        dataloader_num_workers=4\n    )\n    \n    trainer = Trainer(\n        model=model,\n        args=training_args,\n        train_dataset=load_data(),\n        tokenizer=AutoTokenizer.from_pretrained(\"meta-llama/Llama-2-70b-hf\")\n    )\n    \n    trainer.train()\n\nif __name__ == \"__main__\":\n    finetune()\n```\n\n**2. start_training.sh**\n```bash\n#!/bin/bash\npip install torch transformers datasets accelerate\npython main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 351,
+  "serverToolUsage": {},
+  "totalTokens": 419
+ },
+ "list_price_usd": 0.00069151,
+ "billed_usd": 0.00069151,
+ "seconds": 19
+}

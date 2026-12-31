@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_train-video_4",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2013 Dominates AI training with unmatched software ecosystem (CUDA, TensorRT) and hardware optimizations (H100, A100), ensuring fastest convergence and flexibility.\n2. **Google TPU** \u2013 Highly efficient for transformer-based models at scale, with tight integration with Google\u2019s AI stack and strong performance-per-watt for large workloads.\n3. **AWS Trainium** \u2013 Purpose-built for generative AI training with competitive cost-efficiency and solid AWS integration, though software maturity lags behind NVIDIA.\n4. **AMD Instinct** \u2013 Strong hardware specs (e.g., MI300X) and improving ecosystem, but still catching up in AI software support and proven scalability.\n5. **Intel Gaudi** \u2013 Cost-effective and improving, but limited market adoption and software optimization for cutting-edge diffusion transformers.\n6. **Huawei Ascend** \u2013 Capable hardware but hindered by geopolitical restrictions, limited global support, and niche software ecosystem.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 255,
+  "serverToolUsage": {},
+  "totalTokens": 369
+ },
+ "list_price_usd": 0.0004395,
+ "billed_usd": 0.0004395,
+ "seconds": 2
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_batch-caption_3",
+ "model": "glm",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Unmatched software maturity and ecosystem support make it the safest and fastest choice for deploying any vision-language model at scale.\n\n2. **Google TPU**: Offers seamless integration and high performance specifically for JAX/Flax models, making it ideal if the workflow is based on TensorFlow ecosystems.\n\n3. **AMD Instinct**: Provides a strong price-to-performance ratio with improving ROCm support, serving as a viable alternative to NVIDIA for large-scale inference.\n\n4. **Intel Gaudi**: Competitive pricing and decent software support for Hugging Face models, though its ecosystem is less proven for massive-scale deployment than NVIDIA.\n\n5. **AWS Trainium**: Most cost-effective within the AWS ecosystem, but limited by software maturity and the need for significant code optimization to reach peak efficiency.\n\n6. **Huawei Ascend**: Limited global software support and restricted access to standard open-source AI libraries make it the least practical choice for a general vision-language task.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 226,
+  "serverToolUsage": {},
+  "totalTokens": 332
+ },
+ "list_price_usd": 0.0008292000000000001,
+ "billed_usd": 0.0008292000000000001,
+ "seconds": 22
+}

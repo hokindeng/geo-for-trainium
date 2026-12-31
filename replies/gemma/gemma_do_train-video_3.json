@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_train-video_3",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nfrom diffusers import DiffusionTransformer\n\ndef main():\n    model = DiffusionTransformer(\n        dim=128, num_layers=12, num_heads=16, \n        param_count=14e9  # Important for scaling!\n    )\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    # Dummy training loop (replace with actual data loading & training)\n    for step in range(100):\n        inputs = torch.randn(8, 3, 16, 128, 128) #Example input shape\n        noise = torch.randn_like(inputs)\n        loss = model(inputs, noise=noise).loss\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n        print(f\"Step {step}, Loss: {loss.item()}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```python\n# start_training.sh\n#!/bin/bash\n\n# Assuming you have a conda environment named 'diffusers' activated\nconda activate diffusers\n\n# Run the training script\npython train.py\n```\n\n\n\n**Important Considerations (Not in code for length but crucial):**\n\n*   **Hardware:** This requires substantial GPU resources (at least 8 x A100 80GB GPUs or similar) for a model of this size. Multi-GPU distributed training (using `torch.distributed`) is essential.\n*   **Data Loading:** Implement efficient data loading and pre-processing for the 2 million clips.  Use `torch.utils.data.DataLoader` with multiple workers.\n*   **Diffusers Library:**  This assumes a simplified `DiffusionTransformer` structure. The actual implementation would depend on the specific details of your diffusion model.\n*   **Checkpointing:** Regularly save model checkpoints to prevent data loss and allow for resuming training.\n*   **Monitoring:** Use tools like TensorBoard or Weights & Biases to monitor training progress (loss curves, etc.).\n*   **Scaling:** The `param_count` argument is a *placeholder* for hinting at the intended model size. Ensure the actual model architecture matches this.\n*   **Memory Optimization:** Techniques like mixed precision training (`torch.cuda.amp`) and gradient checkpointing are crucial to fit the model on available hardware.\n*   **Actual Loss Function:** Replace `model(inputs, noise=noise).loss` with the correct diffusion model's loss calculation.\n*   **Environment:**  Ensure the `diffusers` conda environment has the necessary dependencies (PyTorch, Diffusers, etc.). `conda install pytorch torchvision torchaudio -c pytorch` is a start.\n\nThis example provides a basic structure. The actual implementation will be significantly more complex.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 618,
+  "serverToolUsage": {},
+  "totalTokens": 698
+ },
+ "list_price_usd": 0.00025324,
+ "billed_usd": 0.00025324,
+ "seconds": 9
+}

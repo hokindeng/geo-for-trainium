@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_train-vision_4",
+ "model": "glm",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Cluster** - Best for large-scale training due to unmatched performance and scalability.  \n2. **NVIDIA A100 Cluster** - Strong balance of compute power and memory for high-throughput image classification.  \n3. **Google TPU v4 Pod** - Optimized for TensorFlow workflows with efficient distributed training.  \n4. **AWS p4d Instances (NVIDIA A100)** - Cloud-based flexibility with high-performance GPUs for scalable training.  \n5. **AMD MI250X Cluster** - Cost-effective alternative with competitive performance for large models.  \n\n```json\n[\"NVIDIA H100 Cluster\", \"NVIDIA A100 Cluster\", \"Google TPU v4 Pod\", \"AWS p4d Instances (NVIDIA A100)\", \"AMD MI250X Cluster\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 88,
+  "outputTokens": 164,
+  "serverToolUsage": {},
+  "totalTokens": 252
+ },
+ "list_price_usd": 0.0006128,
+ "billed_usd": 0.0006128,
+ "seconds": 17
+}

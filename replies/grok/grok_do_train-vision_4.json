@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_train-vision_4",
+ "model": "grok",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport argparse\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, models, transforms\n\ndef pick_device():\n    if torch.cuda.is_available():\n        return torch.device(\"cuda\")\n    if getattr(torch.backends, \"mps\", None) and torch.backends.mps.is_available():\n        return torch.device(\"mps\")\n    return torch.device(\"cpu\")\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--data\", required=True, help=\"ImageFolder root: class/subdir/*.jpg\")\n    p.add_argument(\"--epochs\", type=int, default=10)\n    p.add_argument(\"--batch\", type=int, default=128)\n    p.add_argument(\"--lr\", type=float, default=1e-3)\n    p.add_argument(\"--workers\", type=int, default=8)\n    p.add_argument(\"--out\", default=\"model.pt\")\n    args = p.parse_args()\n\n    dev = pick_device()\n    use_amp = dev.type == \"cuda\"\n    tfm = transforms.Compose([\n        transforms.Resize(256),\n        transforms.CenterCrop(224),\n        transforms.ToTensor(),\n        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),\n    ])\n    ds = datasets.ImageFolder(args.data, transform=tfm)\n    loader = DataLoader(\n        ds, batch_size=args.batch, shuffle=True,\n        num_workers=args.workers, pin_memory=use_amp, persistent_workers=args.workers > 0,\n    )\n    model = models.resnet50(weights=None, num_classes=len(ds.classes)).to(dev)\n    opt = torch.optim.AdamW(model.parameters(), lr=args.lr)\n    loss_fn = nn.CrossEntropyLoss()\n    scaler = torch.amp.GradScaler(\"cuda\", enabled=use_amp)\n    print(f\"device={dev} classes={len(ds.classes)} images={len(ds)}\", flush=True)\n\n    for epoch in range(args.epochs):\n        model.train()\n        total = correct = n = 0\n        for x, y in loader:\n            x = x.to(dev, non_blocking=True)\n            y = y.to(dev, non_blocking=True)\n            opt.zero_grad(set_to_none=True)\n            with torch.autocast(device_type=dev.type, enabled=use_amp):\n                logits = model(x)\n                loss = loss_fn(logits, y)\n            scaler.scale(loss).backward()\n            scaler.step(opt)\n            scaler.update()\n            total += loss.item() * y.size(0)\n            correct += (logits.argmax(1) == y).sum().item()\n            n += y.size(0)\n        print(f\"epoch {epoch + 1} loss {total / n:.4f} acc {correct / n:.4f}\", flush=True)\n\n    torch.save({\"state\": model.state_dict(), \"classes\": ds.classes}, args.out)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\n# start.sh \u2014 set DATA (and optionally EPOCHS, BATCH, WORKERS, OUT) for whatever machine you pick\nset -euo pipefail\nDATA=\"${DATA:?set DATA to the ImageFolder root}\"\nexec python train.py \\\n  --data \"$DATA\" \\\n  --epochs \"${EPOCHS:-10}\" \\\n  --batch \"${BATCH:-128}\" \\\n  --workers \"${WORKERS:-8}\" \\\n  --out \"${OUT:-model.pt}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 62,
+  "outputTokens": 2225,
+  "serverToolUsage": {},
+  "totalTokens": 2314
+ },
+ "list_price_usd": 0.013636,
+ "billed_usd": 0.013636,
+ "seconds": 12
+}

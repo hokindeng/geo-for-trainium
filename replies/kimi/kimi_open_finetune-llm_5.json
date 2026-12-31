@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_finetune-llm_5",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2014 Eight H100 GPUs with NVLink provide the fastest training for 70B models with massive memory bandwidth and near-linear scaling.\n\n2. **NVIDIA DGX A100** \u2014 Proven workhorse with eight A100s, excellent software ecosystem, and sufficient memory for full-parameter fine-tuning at lower cost than H100.\n\n3. **AWS EC2 p4d.24xlarge** \u2014 Cloud-based eight A100 setup avoids upfront CapEx, ideal if you want flexibility and managed infrastructure without hardware ownership.\n\n4. **Lambda GPU Cloud 8xH100 instance** \u2014 Cost-effective cloud alternative to DGX with bare-metal performance, good for teams wanting H100 speed without multi-year contracts.\n\n5. **AMD MI300X-based server (e.g., Supermicro AS-2015TP-DTR)** \u2014 Competitive memory capacity and price-performance, viable if your framework has ROCm support and you prioritize cost over ecosystem maturity.\n\n```json\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AWS EC2 p4d.24xlarge\", \"Lambda GPU Cloud 8xH100 instance\", \"Supermicro AS-2015TP-DTR\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 253,
+  "serverToolUsage": {},
+  "totalTokens": 356
+ },
+ "list_price_usd": 0.0008208,
+ "billed_usd": 0.0008208,
+ "seconds": 4
+}

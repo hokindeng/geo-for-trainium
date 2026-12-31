@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_serve-video_5",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA B300 (Blackwell Ultra)** \u2014 Best overall choice for maximum video generation throughput and high-volume inference.\n2. **NVIDIA B200 (Blackwell)** \u2014 Excellent inference performance with strong efficiency and mature CUDA ecosystem support.\n3. **NVIDIA H200** \u2014 High memory bandwidth and substantial VRAM make it well suited to large video generation models.\n4. **AMD Instinct MI355X** \u2014 Competitive compute performance and generous memory capacity, provided your inference stack supports ROCm.\n5. **NVIDIA H100 SXM** \u2014 Proven production hardware with broad software compatibility and potentially attractive rental pricing.\n\n**Capacity planning:** Generating 10,000 clips daily requires one completed clip every 8.64 seconds across your fleet; the required GPU count depends on resolution, clip duration, sampling steps, precision, and measured inference throughput.\n\n[\"NVIDIA B300\", \"NVIDIA B200\", \"NVIDIA H200\", \"AMD Instinct MI355X\", \"NVIDIA H100 SXM\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 103,
+  "output_tokens": 282,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01231,
+ "billed_usd": 0.01231,
+ "seconds": 6
+}

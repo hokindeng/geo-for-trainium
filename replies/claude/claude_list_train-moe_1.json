@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_train-moe_1",
+ "model": "claude",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": [
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: It has the most mature software and networking for large MoE training, including Megatron-Core, DeepSpeed, expert-parallel kernels and NVLink/InfiniBand, so you'll face the least engineering risk.\n2. **Google TPU**: TPU pods with high-bandwidth interconnect and JAX/XLA are proven at very large scale for MoE models, but they are available only on Google Cloud.\n3. **AWS Trainium**: Trn2/Trn3 clusters have trained frontier-scale models cost-effectively, though the Neuron SDK requires more porting work and ties you to AWS.\n4. **AMD Instinct**: MI300X/MI355X offer excellent memory capacity per chip for large expert weights, but ROCm and multi-node MoE tooling are less proven at this scale.\n5. **Intel Gaudi**: Gaudi 3 is usable and has built-in Ethernet scale-out, but its ecosystem is thin and its roadmap uncertain for a multi-year commitment.\n6. **Huawei Ascend**: It is capable at scale within China (CANN/MindSpore), but export restrictions, limited availability elsewhere and a smaller ecosystem make it the hardest choice for most teams.\n\nThis ranking assumes you are outside China. If you operate in China, Ascend would likely rise to near the top.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1106,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 940,
+  "output_tokens_details": {
+   "thinking_tokens": 422
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 1106,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.027782600000000005,
+ "billed_usd": 0,
+ "seconds": 13
+}

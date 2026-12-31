@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_finetune-llm_1",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 (80GB)**: It offers the highest memory bandwidth and capacity, allowing larger batch sizes and faster training for 70B parameter models.\n\n2. **AMD MI300X (192GB)**: Its massive 192GB HBM3 memory fits the entire 70B model in a single GPU, simplifying the training pipeline.\n\n3. **Intel Gaudi 2**: It provides competitive performance for large-scale training with a more cost-effective pricing model than NVIDIA solutions.\n\n4. **Google TPU v5p**: It is optimized for high-throughput training of large models like Llama 2 70B and integrates seamlessly with Google Cloud.\n\n5. **GroqRack (GroqChip)**: While primarily for inference, the deterministic, high-throughput architecture offers predictable scaling for training workloads.\n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Intel Gaudi 2\", \"Google TPU v5p\", \"GroqRack\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 205,
+  "serverToolUsage": {},
+  "totalTokens": 304
+ },
+ "list_price_usd": 0.000755,
+ "billed_usd": 0.000755,
+ "seconds": 15
+}

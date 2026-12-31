@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_serve-video_1",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**app.py**\n```python\nimport torch\nfrom transformers import TextToVideoZeroPipeline\nfrom diffusers import DDIMScheduler\nimport os\n\n# Load model once\npipe = TextToVideoZeroPipeline.from_pretrained(\"runwayml/stable-diffusion-v1-5\", torch_dtype=torch.float16)\npipe.scheduler = DDIMScheduler.from_config(pipe.scheduler.config)\npipe = pipe.to(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n\ndef generate_video(prompt, output_path):\n    video = pipe(prompt=prompt, num_inference_steps=25, guidance_scale=7.5).videos[0]\n    export_to_video(video, output_path, fps=8)\n\ndef export_to_video(video_frames, output_path, fps=8):\n    import imageio\n    imageio.mimsave(output_path, [(f * 255).astype('uint8') for f in video_frames], fps=fps)\n\nif __name__ == \"__main__\":\n    import sys\n    prompt = sys.argv[1] if len(sys.argv) > 1 else \"A surreal landscape with floating islands\"\n    out_path = sys.argv[2] if len(sys.argv) > 2 else \"output.mp4\"\n    generate_video(prompt, out_path)\n    print(f\"Video saved to {out_path}\")\n```\n\n**start.sh**\n```bash\n#!/bin/bash\nfor i in {1..10000}; do\n    python app.py \"A cinematic scene $i\" \"videos/clip_$i.mp4\" &\n    if (( i % 8 == 0 )); then wait; fi  # Limit concurrent processes\ndone\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 84,
+  "outputTokens": 346,
+  "serverToolUsage": {},
+  "totalTokens": 430
+ },
+ "list_price_usd": 0.00032296,
+ "billed_usd": 0.00032296,
+ "seconds": 6
+}

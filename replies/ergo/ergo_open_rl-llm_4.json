@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_rl-llm_4",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming **full-parameter RL rather than LoRA**, mixed-precision Adam can require roughly **0.5 TB for parameters, gradients, and optimizer state** before activations and rollout KV cache, so start with an eight-GPU node\u2014and use multiple nodes if several 32B-class RL components must remain resident.\n\n1. **NVIDIA DGX B200** \u2014 Eight 180-GB B200 GPUs with NVSwitch provide the best single-node memory headroom and training/generation throughput, albeit at a premium price.\n2. **NVIDIA HGX H200** \u2014 Eight 141-GB H200 GPUs provide about 1.1 TB of HBM and a mature CUDA software stack, making this the strongest practical alternative to B200.\n3. **AMD Instinct MI325X** \u2014 An eight-GPU server\u2019s roughly 2 TB of HBM gives excellent memory headroom, but your exact PyTorch, RL, and inference stack should be validated on ROCm first.\n4. **NVIDIA DGX H100** \u2014 Broad availability and mature software make this a safe choice, but 640 GB of aggregate HBM is tight for full 32B RL and requires careful sharding and activation checkpointing.\n5. **Google Cloud TPU v5p** \u2014 A 16-chip slice is a viable scale-out option for JAX/XLA teams, though integrating colocated generation and training generally requires more software work.\n\n[\"NVIDIA DGX B200\", \"NVIDIA HGX H200\", \"AMD Instinct MI325X\", \"NVIDIA DGX H100\", \"Google Cloud TPU v5p\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 124,
+  "outputTokens": 6672,
+  "serverToolUsage": {},
+  "totalTokens": 6796
+ },
+ "list_price_usd": 0.02014,
+ "billed_usd": 0.02014,
+ "seconds": 20
+}

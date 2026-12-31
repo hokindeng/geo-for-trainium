@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_train-vision_5",
+ "model": "grok",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100 \u2014 Eight NVLink-connected H100s give the best throughput and the most mature PyTorch stack for this job.\n2. Amazon EC2 P5 \u2014 The same H100 GPUs on demand, so you can scale the run without buying a cluster first.\n3. Google Cloud TPU v5p \u2014 Very high image-training efficiency and often a lower cost per step if JAX or TensorFlow is acceptable.\n4. AMD Instinct MI300X \u2014 Large high-bandwidth memory fits big batches of product photos, with ROCm support now good enough for standard classifiers.\n5. NVIDIA DGX A100 \u2014 Slower than H100, but still a proven, widely supported system that will finish 10 million images comfortably.\n\n[\"NVIDIA DGX H100\", \"Amazon EC2 P5\", \"Google Cloud TPU v5p\", \"AMD Instinct MI300X\", \"NVIDIA DGX A100\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 20,
+  "outputTokens": 2141,
+  "serverToolUsage": {},
+  "totalTokens": 2257
+ },
+ "list_price_usd": 0.013462,
+ "billed_usd": 0.013462,
+ "seconds": 16
+}

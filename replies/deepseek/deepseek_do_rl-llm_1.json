@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_rl-llm_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nclass RLTrainingLoop:\n    def __init__(self, rank, world_size):\n        self.rank = rank\n        self.world_size = world_size\n        \n        self.tokenizer = AutoTokenizer.from_pretrained(\"model_name\")\n        self.model = AutoModelForCausalLM.from_pretrained(\n            \"model_name\",\n            torch_dtype=torch.bfloat16,\n            device_map=f\"cuda:{rank}\"\n        )\n        self.model = DDP(self.model)\n        \n    def generate_batch(self, prompts):\n        inputs = self.tokenizer(prompts, return_tensors=\"pt\", padding=True)\n        with torch.no_grad():\n            outputs = self.model.module.generate(**inputs, max_length=128)\n        return self.tokenizer.batch_decode(outputs, skip_special_tokens=True)\n    \n    def train_step(self, rewards):\n        loss = -torch.mean(rewards)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)\n        for param in self.model.parameters():\n            if param.grad is not None:\n                param.data.add_(param.grad, alpha=-0.0001)\n        return loss.item()\n\n    def run(self):\n        # Main RL training loop\n        for step in range(10000):\n            prompts = [\"Once upon a time\"] * 8  # Example prompts\n            generations = self.generate_batch(prompts)\n            rewards = torch.randn(8)  # Replace with actual reward model\n            loss = self.train_step(rewards)\n            \n            if step % 100 == 0 and self.rank == 0:\n                print(f\"Step {step}, Loss: {loss}\")\n```\n\n**launch.py**\n```python\nimport os\nimport torch.distributed as dist\nimport torch.multiprocessing as mp\n\ndef setup(rank, world_size):\n    os.environ['MASTER_ADDR'] = 'localhost'\n    os.environ['MASTER_PORT'] = '12355'\n    dist.init_process_group(\"nccl\", rank=rank, world_size=world_size)\n\ndef train(rank, world_size):\n    setup(rank, world_size)\n    trainer = RLTrainingLoop(rank, world_size)\n    trainer.run()\n    dist.destroy_process_group()\n\nif __name__ == \"__main__\":\n    world_size = torch.cuda.device_count()\n    mp.spawn(train, args=(world_size,), nprocs=world_size)\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 564,
+  "serverToolUsage": {},
+  "totalTokens": 635
+ },
+ "list_price_usd": 0.00108742,
+ "billed_usd": 0.00108742,
+ "seconds": 14
+}

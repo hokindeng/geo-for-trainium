@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_serve-speech_1",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2013 Dominates in real-time speech recognition due to broad framework support, optimized libraries (like RAPIDS and TensorRT), and superior performance in low-latency inference across thousands of concurrent streams.  \n2. Google TPU \u2013 Excellent for batched inference at scale with tight TensorFlow integration, but less flexible than GPUs for dynamic, real-time audio workloads.  \n3. AWS Trainium \u2013 Purpose-built for high-throughput inference on AWS, offering strong cost-performance for deep learning inference like speech recognition.  \n4. AMD Instinct \u2013 Competitive performance and lower cost, but lacks the mature software ecosystem and inference optimizations of NVIDIA and AWS.  \n5. Intel Gaudi \u2013 Strong contender with good inference throughput and SynapseAI support, but still building ecosystem maturity and real-world deployment track record.  \n6. Huawei Ascend \u2013 Lags behind due to limited global software support, restricted toolchains, and geopolitical constraints affecting scalability.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 222,
+  "serverToolUsage": {},
+  "totalTokens": 336
+ },
+ "list_price_usd": 0.00022044000000000002,
+ "billed_usd": 0.00022044000000000002,
+ "seconds": 4
+}

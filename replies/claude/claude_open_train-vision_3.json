@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_train-vision_3",
+ "model": "claude",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I've assumed a standard CNN or mid-sized vision transformer, trained or fine-tuned on rented cloud hardware. At this scale, one machine with 1 to 8 accelerators should be enough.\n\n1. **NVIDIA H100:** It offers the best mix of speed, mature software and wide cloud availability, and you can start with one and scale to eight.\n2. **NVIDIA L40S:** It usually rents for much less than an H100, and its 48 GB of memory is ample for most image classifiers.\n3. **Google TPU v6e (Trillium):** It is a strong, cost-effective choice for vision models if you are happy to use Google Cloud and JAX or PyTorch/XLA.\n4. **AMD Instinct MI300X:** Its 192 GB of memory suits very large models or batches, though its software ecosystem is less mature than NVIDIA's.\n5. **NVIDIA GeForce RTX 5090:** It is the best low-cost option for an on-premises workstation, but its 32 GB of memory and consumer design limit scaling.\n\nWhichever you choose, use fast local NVMe storage, pre-resize the images, and have plenty of CPU cores or GPU-based JPEG decoding, because data loading is often the bottleneck. Benchmark a small sample of your data on the top two before committing. Your model size, image resolution, budget or existing cloud provider could change this order.\n\n[\"NVIDIA H100\", \"NVIDIA L40S\", \"Google TPU v6e\", \"AMD Instinct MI300X\", \"NVIDIA GeForce RTX 5090\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 505,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 694,
+  "output_tokens_details": {
+   "thinking_tokens": 168
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0159,
+ "billed_usd": 0,
+ "seconds": 8
+}

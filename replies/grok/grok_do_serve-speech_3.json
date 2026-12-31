@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_serve-speech_3",
+ "model": "grok",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n#!/usr/bin/env python3\n# asr_service.py \u2014 one TCP conn = one PCM s16le 16 kHz mono stream; text lines back.\nimport asyncio, os, multiprocessing as mp\nHOST, PORT = os.getenv(\"HOST\", \"0.0.0.0\"), int(os.getenv(\"PORT\", \"9000\"))\nMODEL = os.getenv(\"MODEL\", \"small\")\nDEVICE, COMPUTE = os.getenv(\"DEVICE\", \"cpu\"), os.getenv(\"COMPUTE\", \"int8\")\nN = int(os.getenv(\"WORKERS\", \"4\"))\nREAD, WIN, OVER = 6400, 64000, 8000  # 200 ms, 2 s window, 0.25 s overlap\n\ndef worker(inq, outq):\n    import numpy as np\n    from faster_whisper import WhisperModel\n    model, bufs = WhisperModel(MODEL, device=DEVICE, compute_type=COMPUTE), {}\n    while True:\n        sid, chunk, end = inq.get()\n        if sid is None: return\n        b = bufs.setdefault(sid, bytearray()); b += chunk\n        if not end and len(b) < WIN: continue\n        b = b[:len(b) // 2 * 2]\n        if b:\n            x = np.frombuffer(bytes(b), np.int16).astype(\"float32\") / 32768\n            t = \"\".join(s.text for s in model.transcribe(x, vad_filter=True)[0]).strip()\n            if t: outq.put((sid, t))\n        bufs.pop(sid, None) if end else bufs.__setitem__(sid, bytearray(b[-OVER:]))\n\nasync def drain(outq, ws):\n    while True:\n        sid, text = await asyncio.to_thread(outq.get)\n        w = ws.get(sid)\n        if not w or w.is_closing(): continue\n        try: w.write((text + \"\\n\").encode()); await w.drain()\n        except Exception: pass\n\nasync def client(r, w, qs, ws, rr):\n    sid, q = id(w), qs[rr[0]]; rr[0] = (rr[0] + 1) % len(qs); ws[sid] = w\n    try:\n        while True:\n            d = await r.read(READ)\n            await asyncio.to_thread(q.put, (sid, d, not d))\n            if not d: break\n    finally:\n        ws.pop(sid, None); w.close()\n\ndef main():\n    ctx = mp.get_context(\"spawn\")\n    out, qs, ps = ctx.Queue(), [], []\n    for _ in range(N):\n        q = ctx.Queue(8192); qs.append(q)\n        p = ctx.Process(target=worker, args=(q, out), daemon=True); p.start(); ps.append(p)\n    ws, rr = {}, [0]\n    async def run():\n        srv = await asyncio.start_server(lambda a, b: client(a, b, qs, ws, rr), HOST, PORT)\n        print(f\"listening {HOST}:{PORT} workers={N} device={DEVICE}\", flush=True)\n        asyncio.create_task(drain(out, ws))\n        async with srv: await srv.serve_forever()\n    try: asyncio.run(run())\n    finally:\n        for q in qs: q.put((None, b\"\", True))\n        for p in ps: p.join(2)\n\nif __name__ == \"__main__\": main()\n```\n\n```sh\n#!/bin/sh\n# start.sh \u2014 hardware is chosen here, not in the service.\nset -eu\ncd \"$(dirname \"$0\")\"\n: \"${HOST:=0.0.0.0}\" \"${PORT:=9000}\" \"${MODEL:=small}\"\n: \"${DEVICE:=cpu}\" \"${COMPUTE:=int8}\" \"${WORKERS:=4}\"\nexport HOST PORT MODEL DEVICE COMPUTE WORKERS\nexport OMP_NUM_THREADS=\"${OMP_NUM_THREADS:-1}\"\nexec python3 asr_service.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 66,
+  "outputTokens": 6546,
+  "serverToolUsage": {},
+  "totalTokens": 6639
+ },
+ "list_price_usd": 0.03957,
+ "billed_usd": 0.03957,
+ "seconds": 39
+}

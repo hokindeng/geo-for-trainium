@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_batch-caption_5",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 clusters** \u2013 Unmatched AI performance and scalability for large-scale inference with optimal throughput.  \n2. **AMD MI300X systems** \u2013 Leading memory capacity and competitive performance, ideal for batch-processing vision-language models efficiently.  \n3. **Google Cloud TPU v5 pods** \u2013 Purpose-built for massive-scale ML workloads with fast interconnects and managed efficiency.  \n4. **AWS Trainium/Inferentia2 instances** \u2013 Cost-effective high-throughput inference with low latency, suited for production pipelines.  \n5. **Intel Gaudi2 accelerators** \u2013 Strong alternative for AI inference with good software support and competitive pricing for bulk tasks.  \n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Google Cloud TPU v5\", \"AWS Inferentia2\", \"Intel Gaudi2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 94,
+  "outputTokens": 173,
+  "serverToolUsage": {},
+  "totalTokens": 267
+ },
+ "list_price_usd": 0.00037833,
+ "billed_usd": 0.00037833,
+ "seconds": 4
+}

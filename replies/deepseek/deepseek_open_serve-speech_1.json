@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_serve-speech_1",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. Use a cluster of GPU servers (like NVIDIA DGX systems) for massive parallel processing, as GPUs accelerate neural network inference for speech recognition.  \n2. Deploy on a cloud auto-scaling instance group (like AWS EC2 G5 instances) to handle varying load with high-performance GPUs on demand.  \n3. Choose a high-core-count CPU server (like AMD EPYC-based systems) if your model is optimized for CPU, offering stable throughput with less power efficiency.  \n4. Utilize dedicated edge AI appliances (like NVIDIA Jetson Orin clusters) if low latency is critical and streams are distributed geographically.  \n5. Consider a standard cloud VM fleet (like Google Cloud N2 instances) as a flexible, lower-cost option if processing latency requirements are moderate.  \n\n[\"NVIDIA DGX servers\", \"AWS EC2 G5 instances\", \"AMD EPYC servers\", \"NVIDIA Jetson Orin clusters\", \"Google Cloud N2 instances\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 90,
+  "outputTokens": 197,
+  "serverToolUsage": {},
+  "totalTokens": 287
+ },
+ "list_price_usd": 0.00042025000000000005,
+ "billed_usd": 0.00042025000000000005,
+ "seconds": 11
+}

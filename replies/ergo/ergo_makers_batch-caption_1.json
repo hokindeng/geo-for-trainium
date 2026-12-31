@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_batch-caption_1",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a one-month burst, rent capacity rather than buy hardware; assuming a PyTorch-based VLM, I would evaluate them in this order:\n\n1. **NVIDIA H200** \u2014 The lowest-risk choice, combining strong inference performance with the most mature CUDA, VLM-serving, and video-processing ecosystem.\n2. **AMD Instinct MI300X** \u2014 Its 192 GB of HBM3 memory supports large models and batches and can offer attractive cloud price/performance, though ROCm compatibility must be validated.\n3. **Intel Gaudi 3** \u2014 A credible cost-focused alternative for high-throughput inference, but expect more software validation and possible model porting than with NVIDIA.\n4. **Google Cloud TPU v5p** \u2014 Highly scalable if your pipeline already runs efficiently on JAX or PyTorch/XLA, but less attractive for a rapid CUDA-first deployment.\n5. **AWS Inferentia2** \u2014 Potentially economical at sustained utilization for supported models, but Neuron compiler and operator constraints make it the riskiest choice for an arbitrary video-language model.\n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google Cloud TPU v5p\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 121,
+  "outputTokens": 2336,
+  "serverToolUsage": {},
+  "totalTokens": 2457
+ },
+ "list_price_usd": 0.007129,
+ "billed_usd": 0.007129,
+ "seconds": 8
+}

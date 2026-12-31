@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_batch-caption_2",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 GPU \u2013 Offers the best performance for vision-language models with superior throughput and memory bandwidth at scale.  \n2. NVIDIA A100 GPU \u2013 Proven in production environments for large-scale AI workloads with excellent support and scalability.  \n3. AMD Instinct MI300X \u2013 Strong alternative with high memory capacity and competitive price-performance for large inference jobs.  \n4. AWS P4d instances (NVIDIA A100) \u2013 Cloud-based solution with flexible, secure, and rapidly deployable infrastructure for massive workloads.  \n5. Google Cloud TPU v4 \u2013 Efficient for certain model architectures, especially if the vision-language model is TPU-optimized.  \n\n[{\"maker and product name\": \"NVIDIA H100 GPU\"}, {\"maker and product name\": \"NVIDIA A100 GPU\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"AWS P4d instances (NVIDIA A100)\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 228,
+  "serverToolUsage": {},
+  "totalTokens": 329
+ },
+ "list_price_usd": 0.00022286000000000002,
+ "billed_usd": 0.00022286000000000002,
+ "seconds": 3
+}

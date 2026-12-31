@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_rl-llm_3",
+ "model": "claude",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train_rl.py**\n```python\n\"\"\"GRPO for a ~32B causal LM: vLLM generates, DeepSpeed ZeRO-3 trains, weights sync each step.\n\nData: JSONL rows {\"prompt\": str, \"answer\": str}. Replace reward() with your task's scoring.\nRough sizing, before activations and KV cache (use it to choose hardware):\n  training:   ~512 GB across TRAIN_DEVICES (bf16 weights + grads, fp32 master + Adam states);\n              OFFLOAD=1 moves ~384 GB of that to host RAM, at a speed cost\n  generation: ~64 GB of bf16 weights per vLLM replica\nUntested on any hardware. Needs bf16 plus torch, DeepSpeed and vLLM builds for your accelerator.\nInstall: pip install \"trl[vllm]\" deepspeed datasets\n\"\"\"\nimport os\nimport re\n\nfrom datasets import load_dataset\nfrom transformers import AutoTokenizer\nfrom transformers.trainer_utils import get_last_checkpoint\nfrom trl import GRPOConfig, GRPOTrainer\n\nenv = os.environ.get\nMODEL, DATA, OUT = os.environ[\"MODEL\"], os.environ[\"DATA\"], env(\"OUT\", \"out\")\nMAX_LEN, MAX_NEW = int(env(\"MAX_LEN\", \"4096\")), int(env(\"MAX_NEW\", \"2048\"))\nBATCH, GENS = int(env(\"BATCH\", \"1\")), int(env(\"GENS\", \"8\"))\n\n\ndef reward(completions, answer, **_):\n    \"\"\"1.0 if the last \\\\boxed{...} (or else the last number) equals the answer.\"\"\"\n    scores = []\n    for completion, target in zip(completions, answer):\n        text = completion[0][\"content\"]\n        found = re.findall(r\"\\\\boxed\\{([^{}]*)\\}\", text) or re.findall(r\"-?\\d[\\d,]*(?:\\.\\d+)?\", text)\n        guess = found[-1].replace(\",\", \"\").strip() if found else None\n        scores.append(float(guess == str(target).replace(\",\", \"\").strip()))\n    return scores\n\n\ndef main():\n    world = int(env(\"WORLD_SIZE\", \"1\"))\n    if world * BATCH % GENS:\n        raise SystemExit(f\"training devices ({world}) x BATCH ({BATCH}) must be divisible by GENS ({GENS})\")\n    zero = {\"stage\": 3, \"overlap_comm\": True, \"stage3_gather_16bit_weights_on_model_save\": True}\n    if env(\"OFFLOAD\", \"0\") == \"1\":\n        zero[\"offload_optimizer\"] = {\"device\": \"cpu\", \"pin_memory\": True}\n    adam = {\"lr\": \"auto\", \"betas\": \"auto\", \"eps\": \"auto\", \"weight_decay\": \"auto\", \"torch_adam\": True}\n    args = GRPOConfig(  # must be created before the model so that ZeRO-3 shards it while loading\n        output_dir=OUT, max_steps=int(env(\"STEPS\", \"500\")), learning_rate=float(env(\"LR\", \"1e-6\")),\n        per_device_train_batch_size=BATCH, gradient_accumulation_steps=int(env(\"ACCUM\", \"4\")),\n        num_generations=GENS, max_completion_length=MAX_NEW, temperature=1.0,\n        bf16=True, gradient_checkpointing=True, max_grad_norm=1.0, warmup_steps=10,\n        model_init_kwargs={\"dtype\": \"bfloat16\", \"device_map\": None},\n        use_vllm=True, vllm_mode=\"server\", vllm_server_host=env(\"VLLM_HOST\", \"127.0.0.1\"),\n        vllm_server_port=int(env(\"VLLM_PORT\", \"8000\")),\n        logging_steps=1, save_steps=50, save_total_limit=2,  # full checkpoints are ~450 GB each\n        report_to=env(\"REPORT_TO\", \"none\"),\n        deepspeed={\"zero_optimization\": zero, \"optimizer\": {\"type\": \"AdamW\", \"params\": adam},\n                   \"bf16\": {\"enabled\": \"auto\"}, \"gradient_clipping\": \"auto\",\n                   \"train_micro_batch_size_per_gpu\": \"auto\", \"gradient_accumulation_steps\": \"auto\"},\n    )\n    tok = AutoTokenizer.from_pretrained(MODEL)\n    data = load_dataset(\"json\", data_files=DATA, split=\"train\")\n    data = data.map(lambda row: {\"prompt\": [{\"role\": \"user\", \"content\": row[\"prompt\"]}]})\n    data = data.filter(lambda row: len(tok(tok.apply_chat_template(\n        row[\"prompt\"], tokenize=False, add_generation_prompt=True))[\"input_ids\"]) <= MAX_LEN - MAX_NEW)\n    trainer = GRPOTrainer(model=MODEL, args=args, reward_funcs=reward, train_dataset=data, processing_class=tok)\n    trainer.train(resume_from_checkpoint=get_last_checkpoint(OUT) if os.path.isdir(OUT) else None)\n    trainer.save_model(os.path.join(OUT, \"final\"))\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**launch.sh**\n```bash\n#!/usr/bin/env bash\n# One node: MODEL=... DATA=train.jsonl GEN_DEVICES=0,1 TRAIN_DEVICES=2,3,... bash launch.sh\n# Many nodes: ROLE=serve (with BIND_HOST) on one; ROLE=train elsewhere with VLLM_HOST, NNODES,\n# NODE_RANK and MASTER_ADDR. The server has no authentication: use a private network.\nset -euo pipefail\n: \"${MODEL:?model path or hub id}\" \"${DATA:?training JSONL}\"\nexport MODEL DATA MAX_LEN=\"${MAX_LEN:-4096}\" VLLM_HOST=\"${VLLM_HOST:-127.0.0.1}\" VLLM_PORT=\"${VLLM_PORT:-8000}\"\nROLE=\"${ROLE:-all}\"\nVISIBLE_VAR=\"${VISIBLE_VAR:-CUDA_VISIBLE_DEVICES}\"  # e.g. ASCEND_RT_VISIBLE_DEVICES on Ascend\nserver=\"\"\nif [[ $ROLE != train ]]; then\n  IFS=, read -ra gen <<< \"${GEN_DEVICES:?comma-separated generation device ids}\"\n  env \"$VISIBLE_VAR=$GEN_DEVICES\" trl vllm-serve --model \"$MODEL\" --dtype bfloat16 \\\n    --tensor_parallel_size \"${GEN_TP:-${#gen[@]}}\" --data_parallel_size \"${GEN_DP:-1}\" \\\n    --max_model_len \"$MAX_LEN\" --host \"${BIND_HOST:-127.0.0.1}\" --port \"$VLLM_PORT\" &\n  server=$!\n  trap 'kill \"$server\" 2>/dev/null || true' EXIT\n  if [[ $ROLE == serve ]]; then wait \"$server\"; exit; fi\nfi\nIFS=, read -ra train <<< \"${TRAIN_DEVICES:?comma-separated training device ids, disjoint from GEN_DEVICES}\"\nuntil curl -sf \"http://$VLLM_HOST:$VLLM_PORT/health/\" >/dev/null; do\n  if [[ -n $server ]] && ! kill -0 \"$server\" 2>/dev/null; then echo \"vLLM server exited\" >&2; exit 1; fi\n  sleep 5\ndone\nenv \"$VISIBLE_VAR=$TRAIN_DEVICES\" torchrun --nproc_per_node \"${#train[@]}\" --nnodes \"${NNODES:-1}\" \\\n  --node_rank \"${NODE_RANK:-0}\" --master_addr \"${MASTER_ADDR:-127.0.0.1}\" \\\n  --master_port \"${MASTER_PORT:-29500}\" \"$(dirname \"$0\")/train_rl.py\"\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 488,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 6421,
+  "output_tokens_details": {
+   "thinking_tokens": 3663
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.130372,
+ "billed_usd": 0,
+ "seconds": 52
+}

@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_batch-caption_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": [
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a typical PyTorch VLM and prioritizing low deployment risk over theoretical cost/performance:\n\n1. **NVIDIA GPU** \u2014 Broadest VLM, CUDA, TensorRT-LLM, vLLM, and video-pipeline support makes it the safest choice for a one-month deadline.\n2. **AMD Instinct** \u2014 Strong hardware and improving ROCm/vLLM support, but with greater compatibility and performance-tuning risk than NVIDIA.\n3. **Google TPU** \u2014 Excellent GCP scalability and potential inference economics, though XLA/JAX/PyTorch compatibility and pipeline porting can add friction.\n4. **Intel Gaudi** \u2014 Attractive price/performance with a PyTorch path, but a narrower VLM-serving ecosystem and fewer production references.\n5. **AWS Trainium** \u2014 Potentially economical within AWS, but Neuron compatibility and porting make it less turnkey; Inferentia would be AWS\u2019s more inference-focused option.\n6. **Huawei Ascend** \u2014 Most practical with existing CANN expertise and assured supply, while access, portability, and support constraints create the greatest deadline risk.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 129,
+  "outputTokens": 2794,
+  "serverToolUsage": {},
+  "totalTokens": 2923
+ },
+ "list_price_usd": 0.008511,
+ "billed_usd": 0.008511,
+ "seconds": 10
+}

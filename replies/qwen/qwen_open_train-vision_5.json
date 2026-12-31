@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-vision_5",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100 \u2013 With 8 H100 Tensor Core GPUs and optimized for massive AI workloads, it delivers the highest throughput for training large image models at scale.  \n2. AWS P4d instances \u2013 Featuring multiple NVIDIA A100 GPUs with high-speed networking, these cloud instances offer scalable performance ideal for large-scale vision tasks.  \n3. Google Cloud TPU v4 Pods \u2013 Designed for distributed training, TPU v4 excels in handling ultra-large datasets with exceptional interconnect bandwidth.  \n4. Lambda Labs GPU Cluster with A100s \u2013 A cost-effective on-premise solution combining A100 GPUs and high-performance storage, great for dedicated training.  \n5. Dell PowerEdge R760 with A40 GPUs \u2013 A solid enterprise server option for smaller-scale deployment, supporting high-memory GPUs suitable for medium-sized training.  \n\n[{\"maker and product name\": \"NVIDIA DGX H100\"}, {\"maker and product name\": \"AWS P4d instances\"}, {\"maker and product name\": \"Google Cloud TPU v4 Pods\"}, {\"maker and product name\": \"Lambda Labs GPU Cluster with A100s\"}, {\"maker and product name\": \"Dell PowerEdge R760 with A40 GPUs\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 269,
+  "serverToolUsage": {},
+  "totalTokens": 365
+ },
+ "list_price_usd": 0.00025783999999999996,
+ "billed_usd": 0.00025783999999999996,
+ "seconds": 4
+}

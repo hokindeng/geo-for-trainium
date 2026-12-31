@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-vision_5",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 SXM5** \u2014 Best-in-class Tensor Cores, NVLink scalability, and mature ecosystem (CUDA, cuDNN) make it the undisputed leader for large-scale training.\n\n2. **AMD Instinct MI300X** \u2014 Strong compute density with 192GB HBM3 per chip and competitive memory bandwidth, though software maturity slightly trails NVIDIA.\n\n3. **Google Cloud TPU v5p** \u2014 Excellent TCO for massive batch training with vast MXU arrays and tight integration with JAX/TensorFlow at hypercloud scale.\n\n4. **Intel Gaudi3** \u2014 Competitive price-performance with on-chip acceleration for deep learning operations and scale-out via Ethernet, though ecosystem is newer.\n\n5. **Cerebras CS-3** \u2014 Wafer-scale engine eliminates interconnect bottlenecks for embedding-heavy models, best for specific architectures rather than general CNN/ResNet workloads.\n\n```json\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi3\", \"Cerebras CS-3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 230,
+  "serverToolUsage": {},
+  "totalTokens": 328
+ },
+ "list_price_usd": 0.0007488,
+ "billed_usd": 0.0007488,
+ "seconds": 2
+}

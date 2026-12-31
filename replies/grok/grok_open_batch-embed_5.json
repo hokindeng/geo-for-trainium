@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_batch-embed_5",
+ "model": "grok",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GeForce RTX 4090 \u2014 Rent marketplace or spot 4090s; they give the most embedding throughput per dollar with normal PyTorch/CUDA.\n2. Amazon Inferentia2 \u2014 Once the encoder compiles for Neuron, this is one of the cheapest hyperscale chips for a one-shot batched job.\n3. NVIDIA L4 \u2014 A low-power inference GPU with strong spot pricing and no special compiler, so total job cost stays low.\n4. Google TPU v5e \u2014 High batch throughput per dollar for transformer embeddings if you can run the model on XLA.\n5. Intel Gaudi 2 \u2014 Accelerator hours are often priced below mainstream GPUs when the runtime supports your embedding model.\n\n[\"NVIDIA GeForce RTX 4090\", \"Amazon Inferentia2\", \"NVIDIA L4\", \"Google TPU v5e\", \"Intel Gaudi 2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 25,
+  "outputTokens": 2492,
+  "serverToolUsage": {},
+  "totalTokens": 2613
+ },
+ "list_price_usd": 0.015578,
+ "billed_usd": 0.015578,
+ "seconds": 20
+}

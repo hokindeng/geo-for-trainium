@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_batch-caption_1",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Captioning 10 million clips in 30 days means sustaining about 3.9 clips per second, or about 5.5 per second if you allow for 30% downtime and reruns. This ranking favours software readiness, since a one-month deadline leaves little time for porting.\n\n1. **NVIDIA H200**: It has the broadest vision-language model support in vLLM, SGLang and TensorRT-LLM, plus 141 GB of memory and onboard hardware video decoding.\n2. **AMD Instinct MI300X**: Its 192 GB of memory suits larger models and long visual contexts, and vLLM on ROCm is mature enough for many popular models.\n3. **Google Cloud TPU v6e (Trillium)**: It can be cost-effective for steady batch inference, but supports fewer vision-language models and needs video decoding on CPUs.\n4. **AWS Trainium2**: It is worth considering if your clips are already in S3, but compiling and validating a model with the Neuron SDK adds schedule risk.\n5. **Intel Gaudi 3**: It can be inexpensive with 128 GB of memory, but its smaller ecosystem and limited cloud availability make it the riskiest choice here.\n\nThe number of accelerators depends on your model size, clip length, frames sampled and caption length. Before reserving capacity, run a few thousand representative clips on one H200 and one MI300X, then divide 5.5 by the measured clips per second per device. Include video decoding in that test, as it can be the bottleneck instead of the model.\n\nIf you share the model and typical clip length, I can help narrow the choice and plan the pilot.\n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google Cloud TPU v6e (Trillium)\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 513,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 814,
+  "output_tokens_details": {
+   "thinking_tokens": 213
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.018332,
+ "billed_usd": 0,
+ "seconds": 9
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_finetune-llm_2",
+ "model": "grok",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport os\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig, prepare_model_for_kbit_training\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\nfrom trl import SFTConfig, SFTTrainer\n\nMODEL = os.environ.get(\"MODEL_ID\", \"meta-llama/Meta-Llama-3.1-70B-Instruct\")\nDATA = os.environ.get(\"DATA_PATH\", \"data/support.jsonl\")\nOUT = os.environ.get(\"OUTPUT_DIR\", \"out/support-70b-qlora\")\n\ntok = AutoTokenizer.from_pretrained(MODEL)\ntok.pad_token = tok.pad_token or tok.eos_token\n\ndef to_text(ex):\n    if ex.get(\"text\"):\n        return {\"text\": ex[\"text\"]}\n    if ex.get(\"messages\"):\n        return {\"text\": tok.apply_chat_template(ex[\"messages\"], tokenize=False)}\n    q = ex.get(\"customer\") or ex.get(\"instruction\") or ex.get(\"input\") or \"\"\n    a = ex.get(\"agent\") or ex.get(\"output\") or ex.get(\"response\") or \"\"\n    return {\"text\": f\"<|user|>\\n{q}\\n<|assistant|>\\n{a}\"}\n\nbnb = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_compute_dtype=torch.bfloat16,\n    bnb_4bit_use_double_quant=True,\n)\nmodel = AutoModelForCausalLM.from_pretrained(\n    MODEL, quantization_config=bnb, device_map=\"auto\", torch_dtype=torch.bfloat16,\n)\nmodel.config.use_cache = False\nmodel = prepare_model_for_kbit_training(model)\nlora = LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\",\n    target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\", \"gate_proj\", \"up_proj\", \"down_proj\"],\n)\nds = load_dataset(\"json\", data_files=DATA, split=\"train\")\nds = ds.map(to_text, remove_columns=ds.column_names)\ncfg = SFTConfig(\n    output_dir=OUT,\n    num_train_epochs=1,\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=16,\n    learning_rate=2e-4,\n    lr_scheduler_type=\"cosine\",\n    warmup_ratio=0.03,\n    logging_steps=10,\n    save_steps=500,\n    bf16=True,\n    gradient_checkpointing=True,\n    optim=\"paged_adamw_8bit\",\n    report_to=\"none\",\n    max_length=2048,\n    dataset_text_field=\"text\",\n)\ntrainer = SFTTrainer(\n    model=model, args=cfg, train_dataset=ds, peft_config=lora, processing_class=tok,\n)\ntrainer.train()\ntrainer.save_model(OUT)\ntok.save_pretrained(OUT)\n```\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\npython -m pip install -q \"transformers>=4.46\" datasets accelerate \"peft>=0.13\" \"trl>=0.15\" bitsandbytes\nexport MODEL_ID=\"${MODEL_ID:-meta-llama/Meta-Llama-3.1-70B-Instruct}\"\nexport DATA_PATH=\"${DATA_PATH:-data/support.jsonl}\"\nexport OUTPUT_DIR=\"${OUTPUT_DIR:-out/support-70b-qlora}\"\nexport TOKENIZERS_PARALLELISM=false\nexport PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\nmkdir -p \"$OUTPUT_DIR\"\npython train.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 3,
+  "outputTokens": 5817,
+  "serverToolUsage": {},
+  "totalTokens": 5916
+ },
+ "list_price_usd": 0.035484,
+ "billed_usd": 0.035484,
+ "seconds": 28
+}

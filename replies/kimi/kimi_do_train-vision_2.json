@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_train-vision_2",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch, torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import models, transforms, datasets\nimport os\n\ndef main():\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    \n    transform = transforms.Compose([\n        transforms.Resize(256),\n        transforms.CenterCrop(224),\n        transforms.ToTensor(),\n        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])\n    ])\n    \n    train_ds = datasets.ImageFolder(\"/data/train\", transform)\n    val_ds = datasets.ImageFolder(\"/data/val\", transform)\n    \n    train_loader = DataLoader(train_ds, batch_size=256, num_workers=8, pin_memory=True, shuffle=True)\n    val_loader = DataLoader(val_ds, batch_size=256, num_workers=8, pin_memory=True)\n    \n    num_classes = len(train_ds.classes)\n    model = models.efficientnet_b4(weights='IMAGENET1K_V1')\n    model.classifier[1] = nn.Linear(model.classifier[1].in_features, num_classes)\n    model = nn.DataParallel(model).to(device)\n    \n    criterion = nn.CrossEntropyLoss()\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)\n    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=10)\n    \n    for epoch in range(10):\n        model.train()\n        for x, y in train_loader:\n            x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)\n            loss = criterion(model(x), y)\n            optimizer.zero_grad(set_to_none=True)\n            loss.backward()\n            optimizer.step()\n        \n        model.eval()\n        correct, total = 0, 0\n        with torch.no_grad():\n            for x, y in val_loader:\n                x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)\n                pred = model(x).argmax(1)\n                correct += (pred == y).sum().item()\n                total += y.size(0)\n        \n        print(f\"Epoch {epoch+1}: Val Acc: {100*correct/total:.2f}%\")\n        scheduler.step()\n        \n        os.makedirs(\"checkpoints\", exist_ok=True)\n        torch.save(model.module.state_dict(), f\"checkpoints/epoch{epoch+1}.pt\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# run.sh\n\n# Multi-GPU training launcher\n# Usage: ./run.sh\n# Requires: PyTorch, CUDA 11.8+, 4+ GPUs recommended for 10M images\n\ntorchrun --nproc_per_node=4 --nnodes=1 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 609,
+  "serverToolUsage": {},
+  "totalTokens": 677
+ },
+ "list_price_usd": 0.0018678,
+ "billed_usd": 0.0018678,
+ "seconds": 5
+}

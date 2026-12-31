@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_train-vision_1",
+ "model": "grok",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AWS Trainium, NVIDIA GPU, AMD Instinct, Huawei Ascend, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2014 The most mature training stack for vision models, with the broadest PyTorch support, tooling, and pretrained-model ecosystem.\n2. Google TPU \u2014 Very strong throughput and efficiency for large-scale image classification once you are on its software path.\n3. AMD Instinct \u2014 Competitive training performance with a usable but less polished software stack than NVIDIA.\n4. Intel Gaudi \u2014 A credible training accelerator with improving PyTorch support, though a smaller ecosystem.\n5. AWS Trainium \u2014 Cost-effective on AWS for standard training jobs, but a narrower SDK and more platform lock-in.\n6. Huawei Ascend \u2014 Capable hardware whose software stack and limited availability make it the least practical default.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 101,
+  "outputTokens": 1044,
+  "serverToolUsage": {},
+  "totalTokens": 1172
+ },
+ "list_price_usd": 0.006628,
+ "billed_usd": 0.006628,
+ "seconds": 9
+}

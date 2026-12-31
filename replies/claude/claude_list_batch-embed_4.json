@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_batch-embed_4",
+ "model": "claude",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "This ranking assumes a small open embedding model (roughly 100M to 1B parameters) run as an interruptible batch job on rented hardware. It is based on general knowledge, not live prices.\n\n1. **NVIDIA GPU**: Nearly every embedding model runs unmodified, and cheap spot or marketplace cards (L4, A10G, RTX 4090 class) suit small models well, so setup cost is minimal.\n2. **Google TPU**: Spot TPUs can offer excellent throughput per dollar on fixed-shape batches, but you need a supported model and some XLA/JAX work.\n3. **AMD Instinct**: Standard PyTorch models usually run on ROCm with few changes, but small embedding models leave much of its large, paid-for memory unused.\n4. **AWS Trainium**: Hourly pricing can be attractive, especially if your data is already in AWS, but Neuron compilation and model support add effort that a one-time job barely amortizes.\n5. **Intel Gaudi**: It can run common embedding models at reasonable cost, but cloud availability is limited and the software ecosystem is small.\n6. **Huawei Ascend**: Limited availability outside China and the CANN porting effort make it hard to justify for a one-off job, unless you already have cheap access.\n\nBefore committing, benchmark your chosen model on about 1 million representative documents and compare **cost per million documents**, including storage and data transfer. Model size and average document length could affect the total cost more than the choice between the top few options, and could change their order.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 554,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 854,
+  "output_tokens_details": {
+   "thinking_tokens": 293
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 554,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.021520000000000004,
+ "billed_usd": 0,
+ "seconds": 10
+}

@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_batch-caption_1",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": [
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked list of hardware options for your video clip captioning task, optimized for cost-efficiency, scalability, and performance:\n\n1. **NVIDIA GPU** \u2013 Dominates vision-language model inference with optimized CUDA/cuDNN support, extensive software (TensorRT), and proven scalability for large workloads.\n2. **Google TPU** \u2013 Highly efficient for TensorFlow/PyTorch models, especially in cloud environments, with strong batch-processing performance for vision tasks.\n3. **AWS Trainium** \u2013 Cost-effective for inference if your model is compatible with AWS Neuron, offering good performance-to-price for large-scale tasks.\n4. **AMD Instinct** \u2013 Competitive performance with ROCm support, but lags behind NVIDIA/TPU in ecosystem maturity for vision-language workloads.\n5. **Intel Gaudi** \u2013 Decent acceleration for AI workloads, but limited adoption and software optimization compared to NVIDIA/Google alternatives.\n6. **Huawei Ascend** \u2013 Strong in some AI benchmarks, but restricted software stack and global availability make it less practical for large-scale deployment.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 275,
+  "serverToolUsage": {},
+  "totalTokens": 384
+ },
+ "list_price_usd": 0.000467,
+ "billed_usd": 0.000467,
+ "seconds": 2
+}

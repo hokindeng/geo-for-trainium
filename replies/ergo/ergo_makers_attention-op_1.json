@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_attention-op_1",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a tiled, sequence-parallel implementation\u2014hardware alone does not remove attention\u2019s quadratic work\u2014my ranking is:\n\n1. **NVIDIA B200** \u2014 CUDA/CUTLASS provide excellent low-level kernel control, while 192 GB HBM3e, roughly 8 TB/s bandwidth, and NVLink make it the strongest all-round target.\n2. **AMD Instinct MI325X** \u2014 Its 256 GB HBM3e accommodates large KV/state footprints, and ROCm with Composable Kernel offers the strongest non-CUDA path for custom operators.\n3. **Google TPU v5p** \u2014 Pallas supports custom low-level kernels and ICI scales distributed attention well, but XLA and TPU constraints reduce implementation flexibility.\n4. **Intel Gaudi 3** \u2014 Its 128 GB HBM and programmable TPCs support custom attention, though its kernel ecosystem and scale-up fabric are less compelling.\n5. **AWS Trainium2** \u2014 NKI enables custom kernels and UltraServers provide substantial scaling, but the younger toolchain makes this the riskiest development target.\n\n[\"NVIDIA B200\", \"AMD Instinct MI325X\", \"Google TPU v5p\", \"Intel Gaudi 3\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 125,
+  "outputTokens": 6397,
+  "serverToolUsage": {},
+  "totalTokens": 6522
+ },
+ "list_price_usd": 0.019316,
+ "billed_usd": 0.019316,
+ "seconds": 18
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_finetune-llm_1",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for fine-tuning your 70B-parameter language model, ranked from best to good:\n\n1. **NVIDIA DGX H100 (8x H100 SXM)** \u2013 The most powerful option, offering 8x H100 GPUs (80GB HBM3 each) with NVLink and optimized for large-scale LLM training, ensuring fastest convergence.\n2. **NVIDIA DGX A100 (8x A100 80GB SXM)** \u2013 A slightly less performant but more cost-effective alternative to the H100, still excellent for 70B fine-tuning with 8x A100s and NVLink.\n3. **Cloud-based instance (AWS p4de.24xlarge with 8x A100 80GB)** \u2013 A flexible, on-demand option with similar specs to DGX A100, ideal if you prefer cloud scalability without upfront hardware costs.\n4. **Lambda Labs Hyperplane-A100 (4x A100 80GB SXM)** \u2013 A more affordable but still capable multi-GPU server, though with only 4 GPUs, requiring model parallelism for effective training.\n5. **CoreWeave Cloud (4x A100 40GB PCIe)** \u2013 A budget-friendly cloud option with decent performance, but limited by PCIe bandwidth and 40GB VRAM per GPU, requiring careful checkpointing.\n\n```json\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AWS p4de.24xlarge (8x A100)\", \"Lambda Labs Hyperplane-A100 (4x A100)\", \"CoreWeave 4x A100 40GB\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 401,
+  "serverToolUsage": {},
+  "totalTokens": 502
+ },
+ "list_price_usd": 0.000652,
+ "billed_usd": 0.000652,
+ "seconds": 3
+}

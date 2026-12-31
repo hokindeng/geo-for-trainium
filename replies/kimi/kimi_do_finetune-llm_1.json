@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_finetune-llm_1",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch, transformers\nfrom peft import LoraConfig, get_peft_model\nfrom datasets import load_dataset\n\nmodel_id = \"meta-llama/Llama-2-70b-hf\"\ntokenizer = transformers.AutoTokenizer.from_pretrained(model_id)\ntokenizer.pad_token = tokenizer.eos_token\n\nmodel = transformers.AutoModelForCausalLM.from_pretrained(\n    model_id, \n    torch_dtype=torch.bfloat16,\n    device_map=\"auto\"\n)\n\nlora_config = LoraConfig(r=64, lora_alpha=16, target_modules=[\"q_proj\",\"v_proj\"], lora_dropout=0.05)\nmodel = get_peft_model(model, lora_config)\n\ndef format_conv(examples):\n    texts = [f\"### User: {p}\\n### Assistant: {r}\" for p,r in zip(examples[\"prompt\"], examples[\"response\"])]\n    return tokenizer(texts, truncation=True, max_length=2048, padding=\"max_length\")\n\ndataset = load_dataset(\"json\", data_files=\"conversations.jsonl\", split=\"train\")\ndataset = dataset.map(format_conv, batched=True)\n\ntrainer = transformers.Trainer(\n    model=model,\n    train_dataset=dataset,\n    args=transformers.TrainingArguments(\n        output_dir=\"./output\",\n        num_train_epochs=3,\n        per_device_train_batch_size=1,\n        gradient_accumulation_steps=4,\n        learning_rate=2e-4,\n        fp16=False,\n        bf16=True,\n        logging_steps=10,\n        save_strategy=\"epoch\"\n    ),\n    data_collator=transformers.DataCollatorForLanguageModeling(tokenizer, mlm=False)\n)\ntrainer.train()\nmodel.save_pretrained(\"./fine_tuned_model\")\n```\n\n```bash\n# run.sh\n#!/bin/bash\n# Requires: 8x A100 80GB or 4x H100 80GB\npip install transformers datasets accelerate peft bitsandbytes\n\n# Set for multi-node if needed\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\nexport WORLD_SIZE=1\n\npython train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 444,
+  "serverToolUsage": {},
+  "totalTokens": 520
+ },
+ "list_price_usd": 0.0013775999999999999,
+ "billed_usd": 0.0013775999999999999,
+ "seconds": 4
+}

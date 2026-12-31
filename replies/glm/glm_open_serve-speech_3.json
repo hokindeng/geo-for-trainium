@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_serve-speech_3",
+ "model": "glm",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX Station A100** \u2013 This system delivers massive GPU parallelism with four A100 GPUs, easily handling 2,000 concurrent streams in a single box.  \n\n2. **NVIDIA HGX A100 (4-GPU)** \u2013 A server-grade solution with the same GPU power as the DGX Station, ideal for datacenter deployments.  \n\n3. **AMD EPYC 7763 + NVIDIA A100 (2-GPU)** \u2013 A high-core CPU paired with two A100 GPUs balances compute and memory for scalable speech recognition.  \n\n4. **Intel Xeon Scalable (Icelake) + NVIDIA A10G** \u2013 A cost-effective option with strong CPU performance and GPU acceleration for moderate workloads.  \n\n5. **AWS p4d.24xlarge instance** \u2013 A cloud-based alternative with eight A100 GPUs, offering flexibility without upfront hardware costs.  \n\n[\"NVIDIA DGX Station A100\", \"NVIDIA HGX A100 (4-GPU)\", \"AMD EPYC 7763 + NVIDIA A100 (2-GPU)\", \"Intel Xeon Scalable + NVIDIA A10G\", \"AWS p4d.24xlarge instance\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 247,
+  "serverToolUsage": {},
+  "totalTokens": 339
+ },
+ "list_price_usd": 0.0008824000000000001,
+ "billed_usd": 0.0008824000000000001,
+ "seconds": 24
+}

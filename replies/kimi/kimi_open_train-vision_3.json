@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_train-vision_3",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2014 Purpose-built for large-scale AI training with 8x H100 GPUs and NVLink interconnect, optimized for massive datasets.\n2. **Google Cloud TPU v5p pods** \u2014 Excellent price/performance for large-scale training with massive interconnect bandwidth for synchronous training.\n3. **AWS Trainium2 clusters (Trn2)** \u2014 Cost-effective alternative to GPUs with strong scaling efficiency for computer vision workloads.\n4. **AMD Instinct MI300X cluster** \u2014 Competitive memory capacity and bandwidth with strong open software support via ROCm.\n5. **Lambda Labs 8x A100 instance** \u2014 Good balance of performance and accessibility for teams without hyperscale contracts.\n\n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5p pods\", \"AWS Trainium2 clusters\", \"AMD Instinct MI300X cluster\", \"Lambda Labs 8x A100 instance\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 95,
+  "outputTokens": 189,
+  "serverToolUsage": {},
+  "totalTokens": 284
+ },
+ "list_price_usd": 0.000624,
+ "billed_usd": 0.000624,
+ "seconds": 5
+}

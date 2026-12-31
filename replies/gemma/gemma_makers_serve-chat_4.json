@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-chat_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-chat",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, serving a 70B parameter model to 5,000 concurrent users with low latency is *demanding*. Here are five hardware options, ordered from what I assess as best to good, keeping cost and performance in mind, with reasoning. Assume \"low latency\" means targeting sub-second response times for typical queries. I'm focusing on GPU-centric solutions, as they are currently dominant for LLM inference:\n\n1. **NVIDIA H100 Tensor Core GPU (80GB):** The H100 offers the absolute best performance for large language model inference currently available, with its Transformer Engine significantly accelerating calculations and maximizing throughput.\n2. **AMD Instinct MI300X:** AMD's MI300X is a strong competitor, especially regarding memory capacity, offering a compelling alternative to NVIDIA\u2019s high-end offerings and potentially benefiting from a more open software ecosystem.\n3. **Google Cloud TPU v5e Pod:** Google\u2019s TPUs are specifically designed for machine learning and offer excellent performance-per-watt, though they require adapting your model to the TPU architecture and ecosystem.\n4. **Intel Gaudi 3:** Gaudi 3 provides a compelling option with strong performance and increasing software support, especially when fine-tuned for the architecture, and may offer cost benefits compared to NVIDIA.\n5. **AWS Trainium 2:** Amazon's Trainium 2 is a cost-effective option, especially if you're heavily invested in the AWS ecosystem, but likely requires significant optimization to match the performance of dedicated GPU/TPU solutions.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"Intel Gaudi 3\", \"AWS Trainium 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 372,
+  "serverToolUsage": {},
+  "totalTokens": 484
+ },
+ "list_price_usd": 0.00016712,
+ "billed_usd": 0.00016712,
+ "seconds": 6
+}

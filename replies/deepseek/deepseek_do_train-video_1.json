@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-video_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom transformers import GPT2Config, GPT2Model\n\nclass VideoDiffusionTransformer(nn.Module):\n    def __init__(self, num_frames=16, patch_size=14, latent_dim=1024):\n        super().__init__()\n        self.patch_embed = nn.Linear(3*patch_size**2, latent_dim)\n        \n        config = GPT2Config(\n            vocab_size=1,  # Unused\n            n_embd=latent_dim,\n            n_layer=40,\n            n_head=16,\n            n_positions=num_frames*256,  # Approx tokens\n        )\n        self.transformer = GPT2Model(config)\n        self.output_head = nn.Linear(latent_dim, 3*patch_size**2)\n        \n    def forward(self, x, timestep):\n        B, T, C, H, W = x.shape\n        x = x.reshape(B*T, C, H, W)\n        x = self.patch_embed(x.flatten(1))\n        x = x.reshape(B, -1, x.shape[-1])\n        \n        x = self.transformer(inputs_embeds=x).last_hidden_state\n        x = self.output_head(x)\n        return x.reshape(B, T, C, H, W)\n\ndef train_step(model, batch, optimizer, scheduler):\n    optimizer.zero_grad()\n    # Diffusion process (simplified)\n    noise = torch.randn_like(batch)\n    noisy = batch + noise * 0.1\n    pred = model(noisy, timestep=0.5)\n    loss = nn.functional.mse_loss(pred, batch)\n    loss.backward()\n    optimizer.step()\n    scheduler.step()\n    return loss.item()\n```\n\n**train_launch.sh**\n```bash\n#!/bin/bash\nexport CUDA_VISIBLE_DEVICES=\"0,1,2,3\"\npython -m torch.distributed.run \\\n    --nproc_per_node=4 \\\n    --master_port=29500 \\\n    train.py \\\n    --batch_size=4 \\\n    --num_frames=16 \\\n    --epochs=10 \\\n    --data_dir=\"/path/to/2M_clips/\" \\\n    --save_dir=\"./checkpoints\"\n```\n\n*Note: This is a minimal conceptual outline. Real implementation requires:*\n1. *Proper diffusion scheduler (DDPM/DDIM)*\n2. *VAE/CLIP encoding for video tokens*\n3. *Distributed data loading for 2M clips*\n4. *Mixed precision training and gradient checkpointing*\n*Total parameters would require ~28GB GPU memory per device with activation checkpointing.*",
+ "finished": true,
+ "usage": {
+  "inputTokens": 70,
+  "outputTokens": 585,
+  "serverToolUsage": {},
+  "totalTokens": 655
+ },
+ "list_price_usd": 0.0011256500000000002,
+ "billed_usd": 0.0011256500000000002,
+ "seconds": 18
+}

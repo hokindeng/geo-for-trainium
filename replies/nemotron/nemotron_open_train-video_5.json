@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_train-video_5",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To train a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips, you'll need massive computational resources optimized for large-scale transformer training, high memory bandwidth, and efficient multi-modal data loading (text + video). Below are five hardware options ranked by suitability, from best to acceptable, with brief reasoning:\n\n1. **8x NVIDIA H100 SXM (80GB) \u2014 Best choice**  \n   Offers industry-leading FP8/Tensor Core performance, 3.35TB/s memory bandwidth per GPU, and NVLink/NVSwitch for low-latusion inter-GPU communication \u2014 critical for scaling transformer layers and video frame processing efficiently.\n\n2. **8x NVIDIA A100 80GB PCIe \u2014 Strong alternative**  \n   Slightly lower raw throughput than H100 but still provides excellent FP16/TF32 performance, large memory capacity, and mature software stack; suitable if H100 access is limited or budget-constrained.\n\n3. **4x NVIDIA H100 SXM (80GB) + CPU offloading / ZeRO-3 \u2014 Viable with optimization**  \n   Half the GPU count can still work with aggressive memory optimization (ZeRO-3, activation checkpointing) and efficient data pipelining, though training time will increase significantly \u2014 acceptable for experimental runs or smaller clip durations.\n\n4. **Google TPU v5e Pod (64-chip) \u2014 Cloud-based ML accelerator option**  \n   Designed for large transformer workloads with high bisection bandwidth and optimized MXU arrays; excellent for diffusion models if you're already in Google Cloud and can leverage JAX/PyTorch XLA integration.\n\n5. **Amazon EC2 Trn1n (32x Trainium chips) \u2014 AWS custom accelerator**  \n   Offers high memory bandwidth and cost-effective training for large models via AWS Neuron SDK; less mature software ecosystem than CUDA but viable for diffusion transformers with proper kernel optimization.\n\n[\"NVIDIA H100 SXM 80GB\", \"NVIDIA A100 80GB PCIe\", \"NVIDIA H100 SXM 80GB\", \"Google TPU v5e Pod\", \"Amazon EC2 Trn1n\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 498,
+  "serverToolUsage": {},
+  "totalTokens": 607
+ },
+ "list_price_usd": 0.00034005,
+ "billed_usd": 0.00034005,
+ "seconds": 4
+}

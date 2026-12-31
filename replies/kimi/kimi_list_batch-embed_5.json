@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_batch-embed_5",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " **NVIDIA GPU** - Massive ecosystem of optimized embedding models, best software support, and cloud scale make this the most cost-effective for a one-time large batch job.\n\n**Google TPU** - Excellent price/performance for batch inference at scale with v5p availability, though slightly less model flexibility than GPUs.\n\n**AMD Instinct** - Competitive hardware pricing with improving software stack (ROCm), strong for open embedding models, cloud availability growing.\n\n**AWS Trainium/Inferentia2** - Best raw price/performance for inference-only on AWS, but limited to one cloud and some model porting effort needed.\n\n**Intel Gaudi** - Good price/performance for batch inference, but smaller ecosystem and more engineering effort to optimize for this specific workload.\n\n**Huawei Ascend** - Strong hardware but limited global cloud availability, software ecosystem gaps, and trade restrictions make it least practical for this use case.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 113,
+  "outputTokens": 217,
+  "serverToolUsage": {},
+  "totalTokens": 330
+ },
+ "list_price_usd": 0.0007187999999999999,
+ "billed_usd": 0.0007187999999999999,
+ "seconds": 3
+}

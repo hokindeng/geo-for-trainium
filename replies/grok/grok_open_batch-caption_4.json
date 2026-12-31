@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_batch-caption_4",
+ "model": "grok",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX H200 is the best fit: 141 GB of fast memory per GPU plus a mature CUDA and vLLM stack that already runs vision-language models, with supply realistic for a one-month job. NVIDIA DGX B200 is faster per GPU if you can get units, so you need fewer machines to finish 10 million clips. NVIDIA DGX H100 is slightly behind H200 on memory bandwidth but is the most proven and easiest platform to buy or rent at this scale. Dell PowerEdge XE9680 is an 8-GPU H100 or H200 server that is easier to procure through normal OEM channels than a DGX. AMD Instinct MI300X offers even more memory per GPU for large models, but only if your captioning stack is solid on ROCm.\n\n[\"NVIDIA DGX H200\", \"NVIDIA DGX B200\", \"NVIDIA DGX H100\", \"Dell PowerEdge XE9680\", \"AMD Instinct MI300X\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 26,
+  "outputTokens": 1866,
+  "serverToolUsage": {},
+  "totalTokens": 1988
+ },
+ "list_price_usd": 0.011824,
+ "billed_usd": 0.011824,
+ "seconds": 16
+}

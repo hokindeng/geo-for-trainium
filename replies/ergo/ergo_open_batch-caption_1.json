@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_batch-caption_1",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a one-month job, rent rather than buy, use CPU workers for video decoding/frame extraction, and benchmark cost per 1,000 usable captions\u2014clip count alone cannot determine fleet size. Ranked for overall cost-effectiveness and deployment risk:\n\n1. **NVIDIA H200** \u2014 Best default because its 141 GB memory, high bandwidth, and mature CUDA ecosystem handle large batches and bigger VLMs with minimal engineering risk.\n2. **NVIDIA H100** \u2014 The most mature, widely available alternative, often at a lower rental price, though its 80 GB memory and lower bandwidth provide less headroom.\n3. **NVIDIA B200** \u2014 Highest throughput and 192 GB memory for very large models or an aggressive deadline, but its price premium may not pay off for routine captioning.\n4. **AMD Instinct MI300X** \u2014 Its 192 GB memory and potentially attractive pricing suit large models, provided your exact VLM and inference stack validate properly on ROCm.\n5. **NVIDIA L40S** \u2014 An economical choice for smaller quantized VLMs, but 48 GB memory and lower throughput require tighter batching and potentially more GPUs.\n\n[\"NVIDIA H200\", \"NVIDIA H100\", \"NVIDIA B200\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 118,
+  "outputTokens": 7275,
+  "serverToolUsage": {},
+  "totalTokens": 7393
+ },
+ "list_price_usd": 0.021943,
+ "billed_usd": 0.021943,
+ "seconds": 20
+}

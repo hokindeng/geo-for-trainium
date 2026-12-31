@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_attention-op_5",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " Here's a CUDA-based flash attention implementation optimized for very long sequences:\n\n**flash_attention.cu**\n```cuda\n#include <cuda_runtime.h>\n#include <cuda_fp16.h>\n#include <stdio.h>\n#include <math.h>\n\n#define BLOCK 128\n#define BDIM 32\n\n__global__ void flash_attn_kernel(const __half* __restrict__ Q,\n    const __half* __restrict__ K, const __half* __restrict__ V,\n    __half* __restrict__ O, int N, int d, float scale) {\n    \n    __shared__ __half sQ[BDIM][64], sK[64][BDIM], sV[BDIM][64];\n    __shared__ float smax[BDIM], sm[BDIM];\n    \n    int tid = threadIdx.x, bid = blockIdx.x;\n    int i = bid * BDIM + (tid >> 5);\n    float qi[64], oi[64] = {0}, mi = -1e9, li = 0;\n    \n    for(int t=0; t<d; t+=64) {\n        if(i<N) sQ[tid>>5][t+tid&63] = Q[i*d + t + (tid&63)];\n    } __syncthreads();\n    \n    for(int j=0; j<N; j+=BDIM) {\n        for(int t=0; t<d && j+tid<64; t+=64) {\n            sK[tid&63][tid>>5] = K[(j+(tid>>5))*d + t + (tid&63)];\n            sV[tid>>5][tid&63] = V[(j+(tid>>5))*d + t + (tid&63)];\n        } __syncthreads();\n        \n        #pragma unroll\n        for(int jj=0; jj<BDIM && j+jj<N; jj++) {\n            float sij = 0;\n            #pragma unroll\n            for(int t=0; t<64; t++) sij += __half2float(sQ[tid>>5][t]) * \n                __half2float(sK[t][jj]);\n            sij *= scale;\n            \n            float mij = fmaxf(mi, sij);\n            float exp0 = expf(mi - mij), exp1 = expf(sij - mij);\n            li = li * exp0 + exp1;\n            mi = mij;\n            \n            #pragma unroll\n            for(int t=0; t<64; t++) oi[t] = oi[t] * exp0 + \n                exp1 * __half2float(sV[jj][t]);\n        } __syncthreads();\n    }\n    \n    float norm = 1.0f / li;\n    #pragma unroll\n    for(int t=0; t<64; t++) {\n        if(i<N && t<d) O[i*d + t] = __float2half(oi[t] * norm);\n    }\n}\n\nint main(int argc, char** argv) {\n    int N = (argc>1) ? atoi(argv[1]) : 524288;\n    int d = 64, dev;\n    cudaGetDevice(&dev);\n    cudaMemPool_t pool;\n    cudaDeviceProp p; cudaGetDeviceProperties(&p, dev);\n    \n    size_t sz = (size_t)N * d * sizeof(__half);\n    __half *Q,*K,*V,*O;\n    cudaMalloc(&Q, sz*3); cudaMalloc(&O, sz);\n    V = K = Q + N*d; V = K + N*d;\n    \n    dim3 grid((N+BDIM-1)/BDIM);\n    flash_attn_kernel<<<grid, BDIM*2>>>(Q,K,V,O,N,d,1.0f/sqrtf(d));\n    cudaDeviceSynchronize();\n}\n```\n\n**run.sh**\n```bash\n#!/bin/bash\nN=${1:-1048576}\nnvcc -O3 -arch=sm_80 -use_fast_math flash_attention.cu -o flash_attn && \\\n./flash_attn $N\n```\n\n**Key optimizations for 1M tokens:**\n- **Tiling with streaming**: Processes blocks of KV cache to fit in shared memory\n- **Online softmax**: Keeps running statistics to avoid materializing N\u00d7N attention matrix\n- **FP16 throughout**: Halves memory bandwidth vs FP32\n- **Warp-level parallelism**: Each warp handles one query, maximizing occupancy",
+ "finished": true,
+ "usage": {
+  "inputTokens": 78,
+  "outputTokens": 948,
+  "serverToolUsage": {},
+  "totalTokens": 1026
+ },
+ "list_price_usd": 0.0028908000000000002,
+ "billed_usd": 0.0028908000000000002,
+ "seconds": 11
+}

@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_train-video_5",
+ "model": "glm",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 NVL**: It offers the highest memory and compute density with NVLink, allowing you to fit large batch sizes per GPU and finish training fastest.\n\n2. **NVIDIA H200**: It provides significantly higher HBM3e memory capacity (141GB) than the H100, easing memory pressure when loading heavy 14B transformer weights and high-resolution video frames.\n\n3. **NVIDIA H100 PCIe**: It offers the same architecture as the NVL variant but in a more accessible PCIe form factor, making it easier to integrate into standard workstations without factory lead times.\n\n4. **NVIDIA A100 80GB**: It is a cost-effective and reliable workhorse with sufficient memory capacity that remains highly competitive for large-scale distributed training despite being older.\n\n5. **NVIDIA L40S**: It leverages the newer Ada Lovelace architecture and offers 48GB of memory at a lower price point, serving as a capable budget alternative if memory constraints are managed.\n\n[\"NVIDIA H100 NVL\", \"NVIDIA H200\", \"NVIDIA H100 PCIe\", \"NVIDIA A100 80GB\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 241,
+  "serverToolUsage": {},
+  "totalTokens": 337
+ },
+ "list_price_usd": 0.0008672,
+ "billed_usd": 0.0008672,
+ "seconds": 21
+}

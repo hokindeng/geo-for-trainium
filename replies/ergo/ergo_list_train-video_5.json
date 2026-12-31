@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-video_5",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 The safest choice, with mature CUDA/PyTorch tooling, optimized attention kernels, and the strongest track record for large diffusion-model training.\n2. **Google TPU** \u2014 Excellent pod-scale performance and interconnect, but typically requires more JAX/XLA-specific engineering and offers a less turnkey video-diffusion stack.\n3. **AMD Instinct** \u2014 Competitive compute and HBM capacity with improving ROCm support, though kernel coverage and large-cluster debugging remain riskier than on NVIDIA.\n4. **AWS Trainium** \u2014 Attractive AWS integration and scaling economics, but the Neuron software stack is less proven for highly customized video-diffusion workloads.\n5. **Intel Gaudi** \u2014 Potentially strong price/performance with a PyTorch-based workflow, but a smaller ecosystem and fewer proof points at this demanding scale.\n6. **Huawei Ascend** \u2014 Capable of large clusters, but software friction, framework-porting effort, and availability constraints make it the riskiest general-purpose default.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 135,
+  "outputTokens": 2433,
+  "serverToolUsage": {},
+  "totalTokens": 2568
+ },
+ "list_price_usd": 0.007434,
+ "billed_usd": 0.007434,
+ "seconds": 8
+}

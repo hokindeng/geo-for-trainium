@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_train-moe_3",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training your 200B-parameter MoE model, ranked best to good:\n\n1. **NVIDIA DGX H100 SuperPOD** \u2013 The gold standard for AI training, featuring H100 GPUs with NVLink and optimized software stacks for large-scale models.\n2. **Google Cloud TPU v5p** \u2013 Purpose-built for massive ML workloads, offering high memory bandwidth and seamless scaling in Google\u2019s ecosystem.\n3. **AMD Instinct MI300X (via OCP or OAM systems)** \u2013 A strong alternative to NVIDIA, with competitive memory and performance for large models at scale.\n4. **Intel Gaudi 3 Accelerator (e.g., via Habana Labs systems)** \u2013 Designed for training efficiency, with good price-to-performance for large clusters.\n5. **AWS Trainium2 (Trn2)** \u2013 A cost-effective choice for cloud-based training, with strong AWS integration and scalability.\n\n```json\n[\"NVIDIA DGX H100 SuperPOD\", \"Google Cloud TPU v5p\", \"AMD Instinct MI300X\", \"Intel Gaudi 3 Accelerator\", \"AWS Trainium2 (Trn2)\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 269,
+  "serverToolUsage": {},
+  "totalTokens": 368
+ },
+ "list_price_usd": 0.000453,
+ "billed_usd": 0.000453,
+ "seconds": 2
+}

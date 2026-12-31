@@ -1,0 +1,19 @@
+{
+ "id": "gpt_do_serve-speech_5",
+ "model": "gpt",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport asyncio\nimport hmac\nimport json\nimport os\n\nfrom websockets.asyncio.client import connect\nfrom websockets.asyncio.server import serve\nfrom websockets.exceptions import ConnectionClosed\n\nAPI_KEY = os.environ[\"DEEPGRAM_API_KEY\"]\nTOKEN = os.environ[\"STREAM_TOKEN\"]\nLIMIT = int(os.getenv(\"MAX_STREAMS\", \"2000\"))\nPORT = int(os.getenv(\"PORT\", \"8080\"))\nslots = asyncio.Semaphore(LIMIT)\n\n# Requires a Deepgram plan supporting the requested concurrent streams.\n# Input: binary 16 kHz mono signed 16-bit little-endian PCM.\n# Output: JSON recognition events, including interim and final transcripts.\nURL = (\n    \"wss://api.deepgram.com/v1/listen?\"\n    \"model=nova-3&encoding=linear16&sample_rate=16000&channels=1\"\n    \"&interim_results=true&punctuate=true&smart_format=true\"\n)\n\nasync def upload(client, recognizer):\n    async for audio in client:\n        if not isinstance(audio, bytes):\n            await client.close(1003, \"Binary PCM required\")\n            return\n        await recognizer.send(audio)\n\nasync def download(recognizer, client):\n    async for event in recognizer:\n        await client.send(event)\n\nasync def handle(client):\n    auth = client.request.headers.get(\"Authorization\", \"\")\n    if not hmac.compare_digest(auth.encode(), f\"Bearer {TOKEN}\".encode()):\n        return await client.close(1008, \"Unauthorized\")\n    if slots.locked():\n        return await client.close(1013, \"Capacity reached\")\n\n    async with slots:\n        try:\n            async with connect(\n                URL, additional_headers={\"Authorization\": f\"Token {API_KEY}\"},\n                compression=None, max_queue=16, open_timeout=10\n            ) as recognizer:\n                tasks = {\n                    asyncio.create_task(upload(client, recognizer)),\n                    asyncio.create_task(download(recognizer, client)),\n                }\n                try:\n                    await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)\n                finally:\n                    for task in tasks:\n                        task.cancel()\n                    await asyncio.gather(*tasks, return_exceptions=True)\n        except ConnectionClosed:\n            pass\n        except Exception as exc:\n            print(f\"Recognition error: {exc}\", flush=True)\n            await client.close(1011, \"Recognition unavailable\")\n\nasync def main():\n    async with serve(\n        handle, os.getenv(\"HOST\", \"127.0.0.1\"), PORT,\n        compression=None, max_size=65536, max_queue=16, backlog=4096\n    ):\n        print(f\"Listening on port {PORT}; capacity: {LIMIT}\", flush=True)\n        await asyncio.Future()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\n\n: \"${DEEPGRAM_API_KEY:?Set DEEPGRAM_API_KEY}\"\n: \"${STREAM_TOKEN:?Set STREAM_TOKEN to a strong shared secret}\"\n\nexport MAX_STREAMS=\"${MAX_STREAMS:-2000}\"\nexport PORT=\"${PORT:-8080}\"\n# Expose externally through a TLS-terminating WebSocket reverse proxy.\nexport HOST=\"${HOST:-127.0.0.1}\"\n\nulimit -n \"$((MAX_STREAMS * 2 + 2048))\"\n\npython3 -m venv .venv\n.venv/bin/python -m pip install --quiet 'websockets==15.0.1'\nexec .venv/bin/python -u main.py\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 69,
+  "output_tokens": 886,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.03613,
+ "billed_usd": 0.03613,
+ "seconds": 13
+}

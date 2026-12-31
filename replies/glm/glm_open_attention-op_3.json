@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_attention-op_3",
+ "model": "glm",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for a hand-optimized low-level attention operator for sequences of 1 million tokens, ordered from best to first:\n\n1. **NVIDIA H100 GPU** - Its massive memory bandwidth and specialized Transformer Engine make it ideal for handling the extreme memory-bound nature of million-token attention.  \n2. **AMD MI300X GPU** - Offers 192 GB of unified memory, crucial for fitting the entirety of a million-token context and key-value cache without offloading.  \n3. **Groq LPU (Language Processing Unit)** - Its deterministic, ultra-low-latency architecture excels at hand-optimized operators, reducing attention overhead significantly.  \n4. **Cerebras CS-3 Wafer-Scale Engine** - Its massive on-chip memory and parallelism eliminate the memory bottlenecks that plague attention for extremely long sequences.  \n5. **Google TPU v5p** - Its sparse attention optimizations and high memory bandwidth make it a strong contender for long-sequence workloads.  \n\n```json\n[\"NVIDIA H100 GPU\", \"AMD MI300X GPU\", \"Groq LPU\", \"Cerebras CS-3\", \"Google TPU v5p\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 247,
+  "serverToolUsage": {},
+  "totalTokens": 345
+ },
+ "list_price_usd": 0.0008884000000000001,
+ "billed_usd": 0.0008884000000000001,
+ "seconds": 15
+}

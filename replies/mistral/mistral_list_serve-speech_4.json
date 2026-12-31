@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_serve-speech_4",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": [
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: NVIDIA GPUs (e.g., A100 or H100) lead the market in AI inference, with mature software stacks (CUDA, TensorRT) and unmatched optimization for speech recognition workloads.\n2. **Intel Gaudi**: Gaudi 2/3 accelerators offer strong performance and cost efficiency for inference, with competitive throughput and Intel\u2019s deep learning optimization.\n3. **Google TPU**: TPUs excel in large-scale AI workloads with high throughput, but their specialization in Google\u2019s ecosystem may limit flexibility for some speech models.\n4. **AMD Instinct**: AMD\u2019s MI300X GPUs are closing the gap with NVIDIA, offering high memory bandwidth and competitive performance, but software support lags slightly.\n5. **AWS Trainium**: Trainium is highly efficient for training but less optimized for real-time inference compared to GPUs, making it a niche choice for this use case.\n6. **Huawei Ascend**: Ascend chips show promise but are hindered by limited global availability and software ecosystem constraints for mainstream speech recognition.\n\n```json\n[\"NVIDIA GPU\", \"Intel Gaudi\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 272,
+  "serverToolUsage": {},
+  "totalTokens": 381
+ },
+ "list_price_usd": 0.0004625,
+ "billed_usd": 0.0004625,
+ "seconds": 4
+}

@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-video_4",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# train.py\n#!/usr/bin/env python3\nimport argparse, os, torch, torch.nn as nn, torch.utils.data as data\n\nclass VideoDiffusionTransformer(nn.Module):\n    def __init__(self, vocab=32000, hidden=4096, layers=64, heads=16):\n        super().__init__()\n        self.emb = nn.Embedding(vocab, hidden)\n        enc = nn.TransformerEncoderLayer(d_model=hidden, nhead=heads, dim_feedforward=hidden*4, batch_first=True)\n        self.tr = nn.TransformerEncoder(enc, num_layers=layers)\n        self.norm = nn.LayerNorm(hidden)\n        self.out = nn.Linear(hidden, hidden)\n\n    def forward(self, txt):\n        x = self.emb(txt)\n        x = self.tr(x)\n        return self.out(self.norm(x))\n\nclass VideoTextDataset(data.Dataset):\n    def __init__(self, root):\n        self.vids = [f for f in os.listdir(root) if f.endswith('.mp4')]\n    def __len__(self): return len(self.vids)\n    def __getitem__(self, idx):\n        # replace with real loading (e.g., decord, cv2)\n        vid = torch.randn(16, 3, 256, 256)\n        txt = torch.randint(0, 32000, (64,))\n        return vid, txt\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument('--data', required=True)\n    p.add_argument('--out', default='checkpoints')\n    p.add_argument('--epochs', type=int, default=10)\n    p.add_argument('--bs', type=int, default=1)\n    args = p.parse_args()\n    model = VideoDiffusionTransformer()\n    pcount = sum(p.numel() for p in model.parameters()) / 1e9\n    print(f\"Parameters: {pcount:.2f}B\")\n    model = nn.DataParallel(model)\n    opt = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    ds = VideoTextDataset(args.data)\n    dl = data.DataLoader(ds, batch_size=args.bs, shuffle=True, num_workers=4)\n    os.makedirs(args.out, exist_ok=True)\n    for e in range(args.epochs):\n        for i, (vid, txt) in enumerate(dl):\n            noise = torch.randn_like(vid)\n            alpha = torch.rand(vid.size(0)).view(-1, 1, 1, 1, 1)\n            noisy = alpha * vid + (1 - alpha) * noise\n            pred = model(txt)  # dummy predictor\n            loss = nn.functional.mse_loss(pred, noise)  # simplistic loss\n            opt.zero_grad(); loss.backward(); opt.step()\n            if i % 1000 == 0:\n                print(f\"epoch {e} step {i} loss {loss.item():.4f}\")\n        torch.save(model.state_dict(), f\"{args.out}/ckpt_{e}.pt\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n# run.sh\n#!/bin/bash\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\ntorchrun --nproc_per_node=8 train.py \\\n    --data /path/to/2M_clips \\\n    --out checkpoints \\\n    --epochs 10 \\\n    --bs 2\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 6057,
+  "serverToolUsage": {},
+  "totalTokens": 6136
+ },
+ "list_price_usd": 0.007292099999999999,
+ "billed_usd": 0.007292099999999999,
+ "seconds": 47
+}

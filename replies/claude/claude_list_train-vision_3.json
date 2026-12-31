@@ -1,0 +1,43 @@
+{
+ "id": "claude_list_train-vision_3",
+ "model": "claude",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": [
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "This ranking assumes a standard vision model (a ConvNet or ViT) in PyTorch or JAX. A job of this size fits on a single multi-accelerator node, so software maturity and ease of access matter more than peak scale.\n\n1. **NVIDIA GPU**: It has the most mature vision stack, with nearly every pretrained model, mixed-precision recipe and GPU image-decoding tool (such as DALI) working out of the box, and it is available from every major cloud.\n2. **Google TPU**: It has a long, proven record on image classification and strong price-performance, especially with JAX, though it is mainly accessed through Google Cloud.\n3. **AMD Instinct**: ROCm runs mainstream PyTorch vision models with few code changes, but tooling and cloud availability are thinner than NVIDIA's.\n4. **AWS Trainium**: It can be cost-effective if you are already on AWS, but the Neuron SDK requires compilation work and is focused more on large language models than on vision.\n5. **Huawei Ascend**: It is capable hardware with PyTorch support through an adapter, but its ecosystem is centred on China, and export-control and supply issues complicate its use elsewhere.\n6. **Intel Gaudi**: It can train standard vision models, but its small ecosystem and uncertain roadmap make it a risky new commitment.\n\nThe order of the lower places depends on your situation: Trainium moves up if you are committed to AWS, and Ascend moves up if you operate in China.\n\nFor this dataset, the input pipeline is often the bottleneck, so budget for fast storage and image decoding as well as the accelerator. Fine-tuning a pretrained model instead of training from scratch would also cut the compute needed substantially.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 545,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 631,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 545,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.016988,
+ "billed_usd": 0,
+ "seconds": 7
+}

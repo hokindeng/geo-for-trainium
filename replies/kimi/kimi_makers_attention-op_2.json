@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_attention-op_2",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **Cerebras CS-3** \u2013 Massive wafer-scale processor with 900MB of on-chip SRAM eliminates external memory bottlenecks entirely for million-token sequences.\n\n2. **Groq LPU** \u2013 Software-scheduled Tensor Streaming Architecture delivers deterministic, memory-bound-attention-breaking throughput with no HBM dependencies.\n\n3. **SambaNova DataScale SN40L** \u2013 Reconfigurable dataflow with 1.5TB of near-memory compute handles long-context attention via spatial tiling without off-chip traffic.\n\n4. **AMD MI300X GPU** \u2013 Largest available HBM3 capacity (192GB) and bandwidth (5.3TB/s) among conventional accelerators, with open ROCm stack for custom kernels.\n\n5. **NVIDIA H200** \u2013 Highest HBM3e bandwidth (4.8TB/s) and mature custom CUDA kernel ecosystem, though memory capacity lags AMD for this specific workload.\n\n```json\n[\"Cerebras CS-3\", \"Groq LPU\", \"SambaNova DataScale SN40L\", \"AMD MI300X\", \"NVIDIA H200\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 231,
+  "serverToolUsage": {},
+  "totalTokens": 339
+ },
+ "list_price_usd": 0.0007578,
+ "billed_usd": 0.0007578,
+ "seconds": 2
+}

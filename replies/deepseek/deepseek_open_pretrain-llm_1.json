@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_pretrain-llm_1",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 clusters** \u2014 Best performance and scalability for large-scale pretraining with optimized tensor cores and high memory bandwidth.  \n2. **NVIDIA A100 clusters** \u2014 Proven efficiency for billion-parameter models, widely available in cloud and on-prem with strong software support.  \n3. **AMD MI300X clusters** \u2014 Competitive raw performance and memory capacity, cost-effective alternative to NVIDIA\u2019s latest.  \n4. **Google Cloud TPU v5p** \u2014 Highly optimized for tensor workloads with fast interconnects, provided you adapt to TPU-specific software stack.  \n5. **AWS Trainium instances (Trn1/Trn2)** \u2014 Purpose-built for training LLMs on AWS, potentially cost-efficient if fully integrated with AWS services.  \n\n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD MI300X\", \"Google TPU v5p\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 91,
+  "outputTokens": 190,
+  "serverToolUsage": {},
+  "totalTokens": 281
+ },
+ "list_price_usd": 0.00040792000000000004,
+ "billed_usd": 0.00040792000000000004,
+ "seconds": 5
+}

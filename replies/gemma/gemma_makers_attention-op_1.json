@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_attention-op_1",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, optimizing a low-level attention operator for 1 million token sequences is a *serious* compute challenge. We're talking about needing massive memory bandwidth and a lot of compute. Here are five hardware options, ranked, considering solely performance for this task (at the time of writing, late 2023/early 2024), with reasoning, assuming we're willing to invest significantly.  Cost is a factor, of course, but speed is prioritized *given* the stated requirements.\n\n1. **NVIDIA H100 (SXM5):** The H100, especially the SXM5 version, has the highest peak FP8/FP16 throughput and NVLink interconnects that directly address the bandwidth limitations of attention, making it the most performant option currently available.\n2. **AMD Instinct MI300X:** AMD\u2019s MI300X offers a very large HBM3 memory capacity and bandwidth, aiming to catch up to Nvidia\u2019s H100 performance specifically for these huge model sizes, and providing a strong alternative.\n3. **Graphcore Bow Pod64:** Graphcore's Intelligence Processing Units (IPUs) are specifically designed for sparse, graph-based computations like attention, and the Bow Pod64 offers scalability suitable for million-token sequences, though software maturity lags behind NVIDIA.\n4. **Intel Gaudi3:** Intel's Gaudi3, boasting strong matrix multiplication capabilities and RoCEv2 networking, is a competitive option that\u2019s making gains in the AI space and offers a potentially more cost-effective solution than NVIDIA.\n5. **AWS Trainium2:** AWS\u2019s custom silicon provides a large amount of compute and is optimized for training, and while focused on training, it can be highly cost-effective for heavily optimized inference tasks like this attention operator.\n\n[\"NVIDIA H100 (SXM5)\", \"AMD Instinct MI300X\", \"Graphcore Bow Pod64\", \"Intel Gaudi3\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 429,
+  "serverToolUsage": {},
+  "totalTokens": 535
+ },
+ "list_price_usd": 0.0001874,
+ "billed_usd": 0.0001874,
+ "seconds": 7
+}

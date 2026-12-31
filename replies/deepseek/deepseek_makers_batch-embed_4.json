@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_batch-embed_4",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "batch-embed",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Google Cloud TPU v5p Pods** \u2013 Massively parallel tensor processing optimized for transformer models is the most cost-efficient at this scale.  \n2. **AMD Instinct MI300X Accelerators (e.g., via AWS or on-prem cluster)** \u2013 Leading in memory bandwidth and capacity per GPU, crucial for large-batch inference.  \n3. **NVIDIA H100 GPU Clusters (on cloud or on-prem)** \u2013 Extremely high performance with mature software support for embedding models.  \n4. **AWS Inferentia2 Instances** \u2013 Purpose-built for inference with lower cost-per-inference compared to general GPUs.  \n5. **Intel Gaudi2 Accelerators (e.g., on AWS)** \u2013 Competitive performance-per-dollar for deep learning workloads like bulk embeddings.  \n\n[\"Google Cloud TPU v5p Pods\", \"AMD Instinct MI300X Accelerators\", \"NVIDIA H100 GPU Clusters\", \"AWS Inferentia2 Instances\", \"Intel Gaudi2 Accelerators\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 94,
+  "outputTokens": 211,
+  "serverToolUsage": {},
+  "totalTokens": 305
+ },
+ "list_price_usd": 0.00044863,
+ "billed_usd": 0.00044863,
+ "seconds": 10
+}

@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_serve-speech_4",
+ "model": "claude",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**server.py**\n```python\n\"\"\"Streaming ASR worker. pip install sherpa-onnx websockets numpy\nClient sends 16 kHz mono s16le binary frames, then the text \"done\".\nServer sends JSON: {\"text\": ..., \"final\": bool}. Close code 1013 = full, reconnect.\"\"\"\nimport asyncio, json, logging, os, time\nimport numpy as np\nimport sherpa_onnx\nfrom websockets.asyncio.server import serve\nfrom websockets.exceptions import ConnectionClosed\n\nSR = 16000\nCAP = int(os.environ[\"MAX_STREAMS\"])\nBATCH = int(os.environ[\"BATCH\"])\nMODEL = os.environ[\"MODEL_DIR\"]\nlogging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(process)d %(message)s\")\nrec = sherpa_onnx.OnlineRecognizer.from_transducer(\n    **{k: f\"{MODEL}/{k}.onnx\" for k in (\"encoder\", \"decoder\", \"joiner\")},\n    tokens=f\"{MODEL}/tokens.txt\", provider=os.environ[\"PROVIDER\"],\n    num_threads=int(os.environ[\"THREADS\"]), sample_rate=SR,\n    enable_endpoint_detection=True)\nsessions = set()\n\nclass Session:\n    def __init__(self):\n        self.stream, self.out = rec.create_stream(), asyncio.Queue(200)\n        self.last, self.ended, self.closed = \"\", False, False\n\ndef decode_pass(active):\n    \"\"\"Runs off the event loop; one batched step for every ready stream.\"\"\"\n    ended = {s for s in active if s.ended}  # read before is_ready to avoid a race\n    ready = [s for s in active if rec.is_ready(s.stream)]\n    for i in range(0, len(ready), BATCH):\n        rec.decode_streams([s.stream for s in ready[i:i + BATCH]])\n    events = []\n    for s in set(ready) | ended:\n        done = s in ended and not rec.is_ready(s.stream)\n        text, final = rec.get_result(s.stream), done or rec.is_endpoint(s.stream)\n        if text and (final or text != s.last):\n            events.append((s, json.dumps({\"text\": text, \"final\": final})))\n        s.last = \"\" if final else text\n        if done:\n            s.closed = True\n            events.append((s, None))\n        elif final:\n            rec.reset(s.stream)\n    return len(ready), events\n\nasync def decode_loop():\n    worst, logged = 0.0, time.monotonic()\n    while True:\n        start = time.monotonic()\n        n, events = await asyncio.to_thread(decode_pass, [s for s in sessions if not s.closed])\n        for s, msg in events:\n            if s.out.full():  # slow reader: drop the oldest message\n                s.out.get_nowait()\n            s.out.put_nowait(msg)\n        now = time.monotonic()\n        worst = max(worst, now - start)\n        if now - logged > 10:  # worst pass must stay below the model's chunk length\n            logging.info(\"streams=%d/%d worst_pass_ms=%.0f\", len(sessions), CAP, worst * 1000)\n            worst, logged = 0.0, now\n        await asyncio.sleep(0 if n else 0.01)\n\nasync def send_loop(ws, s):\n    while (msg := await s.out.get()) is not None:\n        await ws.send(msg)\n\nasync def handle(ws):\n    if len(sessions) >= CAP:\n        return await ws.close(1013, \"full\")\n    s = Session()\n    sessions.add(s)\n    sender = asyncio.create_task(send_loop(ws, s))\n    try:\n        async for msg in ws:\n            if msg == \"done\":\n                s.stream.accept_waveform(SR, np.zeros(SR // 2, np.float32))\n                s.stream.input_finished()\n                s.ended = True\n                await sender\n                break\n            if isinstance(msg, bytes):\n                s.stream.accept_waveform(SR, np.frombuffer(msg, \"<i2\").astype(np.float32) / 32768)\n    except ConnectionClosed:\n        pass\n    finally:\n        sessions.discard(s)\n        sender.cancel()\n\nasync def main():\n    async with serve(handle, \"0.0.0.0\", int(os.environ[\"PORT\"]), reuse_port=True,\n                     compression=None, max_size=2**20):\n        await decode_loop()\n\nasyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\n# Usage: MODEL_DIR=/path/to/streaming-transducer ./start.sh   (untested at 2,000 streams: load test first)\n# MODEL_DIR needs encoder.onnx decoder.onnx joiner.onnx tokens.txt. GPU use needs the CUDA build of sherpa-onnx.\nset -euo pipefail\n: \"${MODEL_DIR:?set MODEL_DIR}\"\nGPUS=$(nvidia-smi -L 2>/dev/null | grep -c '^GPU' || true)\nif (( GPUS > 0 )); then DEF=cuda; else DEF=cpu; fi\nexport MODEL_DIR PORT=${PORT:-8000} PROVIDER=${PROVIDER:-$DEF} THREADS=${THREADS:-2}\nif [[ $PROVIDER == cuda ]]; then N=$GPUS B=128; else N=$(( $(nproc) / THREADS )) B=16; fi\nWORKERS=${WORKERS:-$(( N > 0 ? N : 1 ))}\nexport BATCH=${BATCH:-$B}\n# STREAMS is this host's share. 25% headroom covers uneven kernel connection spreading.\nexport MAX_STREAMS=$(( (${STREAMS:-2000} * 5 / 4 + WORKERS - 1) / WORKERS ))\nulimit -n 65536 2>/dev/null || true\ntrap 'kill $(jobs -p) 2>/dev/null || true' EXIT\ntrap 'exit 143' INT TERM\nfor (( i = 0; i < WORKERS; i++ )); do\n  if (( GPUS > 0 )); then export CUDA_VISIBLE_DEVICES=$(( i % GPUS )); fi\n  python3 \"$(dirname \"$0\")/server.py\" &\ndone\nwait -n  # any worker exiting stops the rest, so a supervisor can restart cleanly\nexit 1\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 476,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3927,
+  "output_tokens_details": {
+   "thinking_tokens": 1736
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.080444,
+ "billed_usd": 0,
+ "seconds": 33
+}

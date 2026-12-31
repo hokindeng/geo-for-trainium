@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_pretrain-llm_5",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom torch.optim import AdamW\nfrom torch.utils.data import DataLoader\n\nclass TransformerBlock(nn.Module):\n    def __init__(self, dim=4096, heads=32):\n        super().__init__()\n        self.attn = nn.MultiheadAttention(dim, heads, batch_first=True)\n        self.ff = nn.Sequential(\n            nn.Linear(dim, dim*4), nn.GELU(),\n            nn.Linear(dim*4, dim)\n        )\n        self.norm1 = nn.LayerNorm(dim)\n        self.norm2 = nn.LayerNorm(dim)\n\n    def forward(self, x):\n        x = self.norm1(x + self.attn(x, x, x)[0])\n        return self.norm2(x + self.ff(x))\n\nclass LanguageModel(nn.Module):\n    def __init__(self, vocab=50257, layers=32, dim=4096):\n        super().__init__()\n        self.embed = nn.Embedding(vocab, dim)\n        self.blocks = nn.Sequential(*[TransformerBlock(dim) for _ in range(layers)])\n        self.head = nn.Linear(dim, vocab)\n        \n    def forward(self, x):\n        x = self.embed(x)\n        return self.head(self.blocks(x))\n\ndef train_step(model, batch, optimizer, device):\n    inputs, targets = batch[:, :-1].to(device), batch[:, 1:].to(device)\n    logits = model(inputs)\n    loss = nn.functional.cross_entropy(logits.transpose(1,2), targets)\n    optimizer.zero_grad()\n    loss.backward()\n    optimizer.step()\n    return loss.item()\n```\n\n**run.py**\n```python\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom main import LanguageModel, train_step\nimport argparse\n\ndef train():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--local_rank', type=int)\n    args = parser.parse_args()\n    \n    dist.init_process_group(backend='nccl')\n    device = torch.device(f'cuda:{args.local_rank}')\n    torch.cuda.set_device(device)\n    \n    model = LanguageModel().to(device)\n    model = DDP(model)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)\n    \n    # Training loop stub\n    for step in range(1000000):\n        batch = torch.randint(0, 50257, (16, 2048)).to(device)\n        loss = train_step(model, batch, optimizer, device)\n        if step % 100 == 0 and args.local_rank == 0:\n            print(f\"Step {step}, Loss: {loss:.4f}\")\n    \n    dist.destroy_process_group()\n\nif __name__ == \"__main__\":\n    train()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 644,
+  "serverToolUsage": {},
+  "totalTokens": 708
+ },
+ "list_price_usd": 0.00123108,
+ "billed_usd": 0.00123108,
+ "seconds": 22
+}

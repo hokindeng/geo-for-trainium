@@ -1,0 +1,19 @@
+{
+ "id": "gpt_makers_attention-op_1",
+ "model": "gpt",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming **exact dense attention at 1 million tokens**, I\u2019d prioritize compute throughput, memory bandwidth, interconnect speed, and low-level kernel programmability. This is a prospective ranking, not a benchmark result.\n\n1. **NVIDIA B300 (Blackwell Ultra)** \u2014 Exceptional tensor throughput, NVLink bandwidth, and mature CUDA/CUTLASS tooling make it my first choice for hand-optimized attention.\n2. **AMD Instinct MI355X** \u2014 Its 288 GB of HBM3E, 8 TB/s memory bandwidth, and ROCm kernel programmability make it a strong alternative.\n3. **Google Ironwood TPU** \u2014 High matrix throughput and fast inter-chip communication make it attractive for distributed attention using custom Pallas kernels.\n4. **AWS Trainium3** \u2014 Its scalable architecture and Neuron Kernel Interface (NKI) support custom attention kernels with potentially attractive price-performance.\n5. **Intel Gaudi 3** \u2014 Programmable tensor processor cores and integrated high-speed networking offer another viable platform for distributed custom attention.\n\n**Important:** At this sequence length, dense attention's quadratic computation makes multi-accelerator scaling critical, so benchmark your custom kernel against each platform's optimized stock implementation before purchasing.\n\n[\"NVIDIA B300\", \"AMD Instinct MI355X\", \"Google Ironwood TPU\", \"AWS Trainium3\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 105,
+  "output_tokens": 409,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01741,
+ "billed_usd": 0.01741,
+ "seconds": 10
+}

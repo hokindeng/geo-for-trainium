@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_serve-speech_4",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport argparse\nimport logging\nimport json\nfrom concurrent.futures import ThreadPoolExecutor\nfrom functools import partial\nfrom vosk import Model, KaldiRecognizer\n\nlogging.basicConfig(\n    level=logging.INFO,\n    format=\"%(asctime)s %(levelname)s %(message)s\"\n)\n\ndef transcribe_stream(audio_path, model, sample_rate=16000):\n    \"\"\"Run Vosk recognizer on a single audio stream (file).\"\"\"\n    recognizer = KaldiRecognizer(model, sample_rate)\n    with open(audio_path, \"rb\") as audio_file:\n        while True:\n            chunk = audio_file.read(4096)\n            if not chunk:\n                break\n            if recognizer.AcceptWaveform(chunk):\n                result = json.loads(recognizer.Result())\n                logging.info(f\"[{audio_path}] {result.get('text', '')}\")\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Live transcription of many audio streams.\")\n    parser.add_argument(\"model_path\", help=\"Path to the Vosk model directory\")\n    parser.add_argument(\"streams_file\", help=\"Text file listing one audio file path per line\")\n    parser.add_argument(\"-w\", \"--workers\", type=int, default=2000,\n                        help=\"Number of concurrent worker threads\")\n    args = parser.parse_args()\n\n    # Load the Vosk model once; each worker re\u2011uses it.\n    model = Model(args.model_path)\n\n    # Read list of stream sources (file paths or URLs that can be opened).\n    with open(args.streams_file) as f:\n        streams = [line.strip() for line in f if line.strip()]\n\n    logging.info(f\"Starting transcription of {len(streams)} streams with {args.workers} workers.\")\n\n    # Use a thread pool to process streams concurrently.\n    with ThreadPoolExecutor(max_workers=args.workers) as executor:\n        executor.map(partial(transcribe_stream, model=model), streams)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# start.sh \u2013 Set up environment and launch the transcription system.\n\nset -e\n\n# Ensure Python 3 is available\ncommand -v python3 >/dev/null 2>&1 || { echo \"Python3 is required but not installed.\" >&2; exit 1; }\n\n# Create a virtual environment if it does not exist\n[ -d venv ] || python3 -m venv venv\nsource venv/bin/activate\n\n# Install required dependencies\npip install --quiet vosk\n\n# Run the transcription script. Provide the model directory and streams file as arguments.\npython3 main.py \"$@\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 3310,
+  "serverToolUsage": {},
+  "totalTokens": 3385
+ },
+ "list_price_usd": 0.0039945,
+ "billed_usd": 0.0039945,
+ "seconds": 28
+}

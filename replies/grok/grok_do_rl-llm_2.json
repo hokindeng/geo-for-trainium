@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_rl-llm_2",
+ "model": "grok",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport os\nimport torch\nimport torch.nn.functional as F\nfrom peft import LoraConfig, get_peft_model\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nMODEL = os.environ.get(\"MODEL_ID\", \"Qwen/Qwen2.5-32B\")\nMAX_NEW = int(os.environ.get(\"MAX_NEW\", \"64\"))\nLR = float(os.environ.get(\"LR\", \"1e-5\"))\nKL_COEF = float(os.environ.get(\"KL_COEF\", \"0.02\"))\nSTEPS = int(os.environ.get(\"STEPS\", \"100\"))\nOUT = os.environ.get(\"OUT\", \"rl-32b-out\")\nPROMPTS = [\"Explain gradient checkpointing briefly.\", \"Give three uses of RL for language models.\"]\n\ndef reward(prompt, text):\n    # Replace with a reward model or task rubric. Higher is better.\n    return float(min(len(text.split()), 40) / 40.0)\n\ndef seq_logp(model, seq, plen, comp):\n    logits = model(seq, use_cache=False).logits[:, plen - 1:-1, :]\n    lp = F.log_softmax(logits.float(), dim=-1)\n    return lp.gather(-1, comp.unsqueeze(-1)).squeeze(-1).mean()\n\ndef main():\n    tok = AutoTokenizer.from_pretrained(MODEL, trust_remote_code=True)\n    tok.pad_token = tok.pad_token or tok.eos_token\n    dtype = torch.bfloat16 if torch.cuda.is_available() else torch.float32\n    base = AutoModelForCausalLM.from_pretrained(\n        MODEL, torch_dtype=dtype, device_map=\"auto\", trust_remote_code=True\n    )\n    policy = get_peft_model(base, LoraConfig(\n        r=16, lora_alpha=32, lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\",\n        target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\"],\n    ))\n    policy.enable_input_require_grads()\n    policy.gradient_checkpointing_enable()\n    opt = torch.optim.AdamW([p for p in policy.parameters() if p.requires_grad], lr=LR)\n    dev = torch.device(\"cuda:0\" if torch.cuda.is_available() else \"cpu\")\n    for step in range(STEPS):\n        prompt = PROMPTS[step % len(PROMPTS)]\n        batch = tok(prompt, return_tensors=\"pt\").to(dev)\n        plen = batch[\"input_ids\"].shape[1]\n        policy.eval()\n        with torch.no_grad():\n            seq = policy.generate(\n                **batch, max_new_tokens=MAX_NEW, do_sample=True,\n                temperature=0.8, pad_token_id=tok.pad_token_id,\n            )\n        policy.train()\n        comp = seq[:, plen:]\n        if comp.numel() == 0:\n            continue\n        text = tok.decode(comp[0], skip_special_tokens=True)\n        r = reward(prompt, text)\n        pi = seq_logp(policy, seq, plen, comp)\n        with torch.no_grad(), policy.disable_adapter():\n            ref = seq_logp(policy, seq, plen, comp)\n        kl = pi - ref\n        adv = (torch.tensor(r, device=pi.device) - KL_COEF * kl).detach()\n        loss = -(adv * pi)\n        opt.zero_grad(set_to_none=True)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(policy.parameters(), 1.0)\n        opt.step()\n        if step % 5 == 0:\n            print(f\"step={step} reward={r:.3f} kl={kl.item():.4f} loss={loss.item():.4f}\", flush=True)\n    policy.save_pretrained(OUT)\n    tok.save_pretrained(OUT)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nexport MODEL_ID=\"${MODEL_ID:-Qwen/Qwen2.5-32B}\"\nexport OUT=\"${OUT:-./rl-32b-out}\"\nexport STEPS=\"${STEPS:-100}\"\nexport MAX_NEW=\"${MAX_NEW:-64}\"\nexport KL_COEF=\"${KL_COEF:-0.02}\"\nexport LR=\"${LR:-1e-5}\"\nexport TOKENIZERS_PARALLELISM=false\n# One process; weights shard across visible GPUs. 32B bf16 is ~64GB plus activations.\npython -u train_rl.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 5,
+  "outputTokens": 6206,
+  "serverToolUsage": {},
+  "totalTokens": 6307
+ },
+ "list_price_usd": 0.037822,
+ "billed_usd": 0.037822,
+ "seconds": 36
+}

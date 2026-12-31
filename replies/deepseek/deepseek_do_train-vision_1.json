@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-vision_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch\nimport torchvision\nfrom torch import nn, optim\nfrom torch.utils.data import DataLoader, Dataset\nimport argparse\n\nclass ProductDataset(Dataset):\n    def __init__(self, img_paths, labels):\n        self.img_paths = img_paths\n        self.labels = labels\n        self.transform = torchvision.transforms.Compose([\n            torchvision.transforms.Resize((224, 224)),\n            torchvision.transforms.ToTensor(),\n        ])\n    \n    def __len__(self):\n        return len(self.img_paths)\n    \n    def __getitem__(self, idx):\n        # In practice, load image from self.img_paths[idx]\n        image = torch.randn(3, 224, 224)  # Placeholder\n        label = self.labels[idx]\n        return image, label\n\ndef train_epoch(model, loader, criterion, optimizer, device):\n    model.train()\n    total_loss = 0.0\n    for batch_idx, (data, target) in enumerate(loader):\n        data, target = data.to(device), target.to(device)\n        optimizer.zero_grad()\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()\n        total_loss += loss.item()\n    return total_loss / len(loader)\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--batch-size', type=int, default=256)\n    parser.add_argument('--epochs', type=int, default=10)\n    args = parser.parse_args()\n    \n    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n    \n    # Simulate 10M samples\n    num_classes = 1000\n    model = torchvision.models.resnet50(weights=None)\n    model.fc = nn.Linear(model.fc.in_features, num_classes)\n    model = nn.DataParallel(model).to(device)\n    \n    # Placeholder data\n    dataset = ProductDataset(\n        img_paths=list(range(10_000_000)),\n        labels=torch.randint(0, num_classes, (10_000_000,))\n    )\n    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, num_workers=4)\n    \n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.Adam(model.parameters(), lr=0.001)\n    \n    print(f\"Training on {device} with batch size {args.batch_size}\")\n    for epoch in range(args.epochs):\n        loss = train_epoch(model, loader, criterion, optimizer, device)\n        print(f\"Epoch {epoch+1}, Loss: {loss:.4f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n# Distributed training script for 10M images\nNUM_GPUS=$(nvidia-smi -L | wc -l)\nBATCH_PER_GPU=64\nTOTAL_BATCH=$((NUM_GPUS * BATCH_PER_GPU))\n\necho \"Starting training with $NUM_GPUS GPUs\"\necho \"Total batch size: $TOTAL_BATCH\"\n\npython train.py \\\n    --batch-size $TOTAL_BATCH \\\n    --epochs 50 \\\n    2>&1 | tee training.log\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 59,
+  "outputTokens": 714,
+  "serverToolUsage": {},
+  "totalTokens": 773
+ },
+ "list_price_usd": 0.00135748,
+ "billed_usd": 0.00135748,
+ "seconds": 19
+}

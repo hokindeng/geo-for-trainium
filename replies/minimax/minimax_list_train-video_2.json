@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_train-video_2",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\nNVIDIA GPU \u2013 best due to mature CUDA ecosystem, high\u2011memory bandwidth, NVLink scaling, and proven ability to train multi\u2011billion\u2011parameter diffusion models efficiently.  \nGoogle TPU \u2013 offers massive pod\u2011scale interconnect and high throughput for transformer\u2011style training, though it requires adaptation to XLA/JAX.  \nAWS Trainium \u2013 provides strong FP16 performance and tight AWS integration, but its per\u2011chip memory is lower than NVIDIA\u2019s, making large\u2011scale sharding more challenging.  \nAMD Instinct \u2013 delivers high compute with large HBM2e memory, yet the ROCm software stack is less mature for massive video diffusion workloads.  \nIntel Gaudi \u2013 competitive price/performance but has less memory bandwidth and a smaller ecosystem for the huge activation volumes needed for a 14\u2011billion\u2011parameter video model.  \nHuawei Ascend \u2013 decent local performance but limited global toolchain support and less proven at the scale required for a 14\u202fB text\u2011to\u2011video transformer.  \n\n[\"NVIDIA GPU\",\"Google TPU\",\"AWS Trainium\",\"AMD Instinct\",\"Intel Gaudi\",\"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 119,
+  "outputTokens": 2553,
+  "serverToolUsage": {},
+  "totalTokens": 2672
+ },
+ "list_price_usd": 0.0030992999999999997,
+ "billed_usd": 0.0030992999999999997,
+ "seconds": 23
+}

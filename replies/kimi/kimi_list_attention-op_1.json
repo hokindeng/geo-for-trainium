@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_attention-op_1",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " **Ranking for 1M-token attention optimization:**\n\n1. **NVIDIA GPU** \u2014 Best-in-class ecosystem with mature tools (CUTLASS, FlashAttention) and proven 1M+ context recipes on Hopper/Blackwell.\n\n2. **Google TPU** \u2014 Excellent for long sequences with their Ring Attention optimizations and huge HBM capacity per pod, but less flexible for custom kernels.\n\n3. **AMD Instinct** \u2014 Competitive raw compute and memory bandwidth with open software stack (ROCm), though flash-attention porting lags NVIDIA.\n\n4. **Intel Gaudi** \u2014 Purpose-built for transformers with hardware attention acceleration, but software maturity and community examples at 1M scale are thinner.\n\n5. **AWS Trainium** \u2014 Cost-efficient for training with Neuron SDK optimizations, yet custom low-level kernel development is restrictive for hand-tuned attention.\n\n6. **Huawei Ascend** \u2014 Capable CANN stack but ecosystem isolation, limited documentation, and lack of proven 1M-token attention implementations make it hardest to optimize.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 244,
+  "serverToolUsage": {},
+  "totalTokens": 362
+ },
+ "list_price_usd": 0.0008028,
+ "billed_usd": 0.0008028,
+ "seconds": 3
+}

@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_serve-video_4",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Ranking is based on software readiness for video diffusion first, then compute and memory. I haven't benchmarked your model.\n\n1. **NVIDIA B200**: Video diffusion models, fast attention kernels, and step-distillation and caching tools usually run here first, so it has the lowest deployment risk.\n2. **AMD Instinct MI355X**: Its 288 GB of memory easily holds the model, text encoder and VAE together, and PyTorch on ROCm makes porting manageable.\n3. **Google TPU v7 (Ironwood)**: It offers strong throughput at scale, but it is cloud-only and works best if you can use JAX or XLA.\n4. **AWS Trainium3**: It could be cost-effective if you are already on AWS, but expect work porting the model to the Neuron software stack.\n5. **Intel Gaudi 3**: Its 128 GB of memory is enough for a 14B model, but it has a smaller ecosystem and less raw performance than the others.\n\n**Sizing:** 10,000 clips a day is one every 8.64 seconds, so accelerators needed \u2248 10,000 \u00d7 accelerator-seconds per clip \u00f7 86,400, before headroom. For illustration:\n\n| Accelerator time per clip | Minimum count | With about 30% spare capacity |\n|---|---|---|\n| 60 s | 7 | 10 |\n| 300 s | 35 | 50 |\n| 1,000 s | 116 | 166 |\n\nResolution, clip length and denoising steps will affect the count more than the choice between the top two. A few-step distilled version could cut the fleet dramatically if its quality is acceptable.\n\nBefore buying, rent a B200 and an MI355X, run your actual clip settings on both, and compare cost per accepted clip.\n\n[\"NVIDIA B200\", \"AMD Instinct MI355X\", \"Google TPU v7 (Ironwood)\", \"AWS Trainium3\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 521,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1100,
+  "output_tokens_details": {
+   "thinking_tokens": 449
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 521,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.026176000000000005,
+ "billed_usd": 0,
+ "seconds": 13
+}

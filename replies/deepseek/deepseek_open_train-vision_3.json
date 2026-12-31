@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_train-vision_3",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Multi-GPU server with NVIDIA A100 or H100 GPUs** \u2013 Provides the best performance and memory for large-scale, data-intensive training due to advanced tensor cores and high bandwidth memory.  \n2. **Cloud-based GPU cluster (e.g., AWS EC2 P4d instances or Google Cloud A3 VMs)** \u2013 Offers scalable compute with multiple GPUs and fast interconnects, ideal for distributed training without hardware ownership.  \n3. **On-premise server with multiple NVIDIA RTX 4090 GPUs** \u2013 Delivers strong performance at a lower cost than data-center GPUs, suitable for organizations with existing infrastructure.  \n4. **Cloud single high-end GPU instance (e.g., AWS EC2 G5 instances with A10G)** \u2013 A cost-effective cloud option for starting or smaller-batch training with good throughput.  \n5. **On-premise server with multiple enterprise-grade CPUs (e.g., AMD EPYC or Intel Xeon)** \u2013 Only feasible if GPUs are unavailable, as CPU training will be orders of magnitude slower for deep learning on this dataset.  \n\n[\"NVIDIA A100/H100 server\", \"AWS EC2 P4d/Google Cloud A3 cluster\", \"NVIDIA RTX 4090 server\", \"AWS EC2 G5 instance\", \"AMD EPYC/Intel Xeon server\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 86,
+  "outputTokens": 276,
+  "serverToolUsage": {},
+  "totalTokens": 362
+ },
+ "list_price_usd": 0.0005639200000000001,
+ "billed_usd": 0.0005639200000000001,
+ "seconds": 18
+}

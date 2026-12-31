@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_batch-embed_3",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files to compute embeddings for 1 billion documents as cheaply as possible, using an efficient distributed setup with PyTorch and FSDP (Fully Sharded Data Parallel):\n\n### `embed.py`\n```python\nimport os\nimport torch\nimport torch.distributed as dist\nfrom torch.distributed.fsdp import FullyShardedDataParallel as FSDP\nfrom torch.utils.data import Dataset, DataLoader\nfrom transformers import AutoModel, AutoTokenizer\nfrom pathlib import Path\n\nclass DocDataset(Dataset):\n    def __init__(self, dir_path):\n        self.files = [f for f in Path(dir_path).glob(\"*.txt\")]\n\n    def __len__(self):\n        return len(self.files)\n\n    def __getitem__(self, idx):\n        return self.files[idx].read_text()\n\ndef setup_distributed():\n    dist.init_process_group(\"nccl\")\n    torch.cuda.set_device(int(os.environ[\"LOCAL_RANK\"]))\n\ndef embed(model, dataloader, device):\n    model.eval()\n    embeddings = []\n    for batch in dataloader:\n        inputs = tokenizer(batch, padding=True, truncation=True, return_tensors=\"pt\", max_length=512).to(device)\n        with torch.no_grad():\n            outputs = model(**inputs)\n        embeddings.append(outputs.last_hidden_state.mean(1).cpu())\n    return torch.cat(embeddings)\n\nif __name__ == \"__main__\":\n    setup_distributed()\n    rank = dist.get_rank()\n    device = torch.device(\"cuda\")\n\n    # Use a small model for cost efficiency\n    tokenizer = AutoTokenizer.from_pretrained(\"all-MiniLM-L6-v2\")\n    model = AutoModel.from_pretrained(\"all-MiniLM-L6-v2\").to(device)\n    model = FSDP(model)\n\n    dataset = DocDataset(\"/data/docs\")\n    dataloader = DataLoader(dataset, batch_size=1024, num_workers=8)\n\n    embeddings = embed(model, dataloader, device)\n    if rank == 0:\n        torch.save(embeddings, \"/output/embeddings.pt\")\n```\n\n### `launch.sh`\n```bash\n#!/bin/bash\nset -euo pipefail\n\n# Configure these based on your budget\nNODES=10\nGPUS_PER_NODE=8\nDATA_DIR=\"/data/docs\"\nOUTPUT_DIR=\"/output\"\n\n# Install dependencies\npip install torch transformers\n\n# Launch training\ntorchrun --nnodes=$NODES --nproc_per_node=$GPUS_PER_NODE \\\n    --rdzv_id=123 --rdzv_backend=c10d --rdzv_endpoint=$(hostname):29500 \\\n    embed.py\n```\n\n### Key optimizations:\n1. **FSDP** for efficient distributed training\n2. **Large batch size (1024)** to maximize GPU utilization\n3. **Small efficient model** (all-MiniLM-L6-v2) for cost savings\n4. **Multi-node support** for scaling to 1B documents\n5. **Simple I/O** - one text file per document\n\nFor 1B documents at ~1KB each, this would need ~1TB storage. Adjust NODES based on your budget - with 80 GPUs (10 nodes \u00d7 8 GPUs), it could process ~10-15M docs/hour.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 713,
+  "serverToolUsage": {},
+  "totalTokens": 781
+ },
+ "list_price_usd": 0.0011035,
+ "billed_usd": 0.0011035,
+ "seconds": 5
+}

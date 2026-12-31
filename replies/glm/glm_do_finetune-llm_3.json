@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_finetune-llm_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# finetune.py\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments\nfrom peft import LoraConfig, get_peft_model\nfrom trl import SFTTrainer\nfrom datasets import load_dataset\n\ndef main():\n    model_id = \"meta-llama/Llama-2-70b-hf\"\n    \n    tokenizer = AutoTokenizer.from_pretrained(model_id)\n    tokenizer.pad_token = tokenizer.eos_token\n    \n    model = AutoModelForCausalLM.from_pretrained(\n        model_id,\n        torch_dtype=torch.bfloat16,\n        device_map=\"auto\",\n        quantization_config={\"load_in_4bit\": True}\n    )\n    \n    lora_config = LoraConfig(\n        r=16, lora_alpha=32, lora_dropout=0.05,\n        bias=\"none\", task_type=\"CAUSAL_LM\"\n    )\n    model = get_peft_model(model, lora_config)\n    \n    dataset = load_dataset(\"json\", data_files=\"conversations.json\", split=\"train\")\n    \n    training_args = TrainingArguments(\n        output_dir=\"./output\",\n        num_train_epochs=3,\n        per_device_train_batch_size=1,\n        gradient_accumulation_steps=8,\n        learning_rate=2e-4,\n        bf16=True,\n        logging_steps=10,\n        save_strategy=\"epoch\"\n    )\n    \n    trainer = SFTTrainer(\n        model=model,\n        tokenizer=tokenizer,\n        args=training_args,\n        train_dataset=dataset,\n        dataset_text_field=\"text\",\n        max_seq_length=512\n    )\n    \n    trainer.train()\n    trainer.save_model(\"./final_model\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# run_finetune.sh\n\nGPUS=$(nvidia-smi -L | wc -l)\necho \"Detected $GPUS GPUs\"\n\ntorchrun --nproc_per_node=$GPUS finetune.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 69,
+  "outputTokens": 416,
+  "serverToolUsage": {},
+  "totalTokens": 485
+ },
+ "list_price_usd": 0.0014002,
+ "billed_usd": 0.0014002,
+ "seconds": 12
+}

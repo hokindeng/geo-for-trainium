@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_train-video_5",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files for your 14B parameter text-to-video diffusion transformer training:\n\n**train.py** (main training code):\n```python\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom torch.utils.data import DataLoader, DistributedSampler\nfrom torch.optim import AdamW\nfrom transformers import get_cosine_schedule_with_warmup\nfrom diffusion_model import VideoDiffusionTransformer\nfrom dataset import VideoDataset\n\ndef train(args):\n    dist.init_process_group(\"nccl\")\n    rank = dist.get_rank()\n    torch.cuda.set_device(rank)\n\n    model = VideoDiffusionTransformer(num_params=args.num_params).to(rank)\n    model = DDP(model, device_ids=[rank])\n\n    dataset = VideoDataset(args.data_path, args.resolution)\n    sampler = DistributedSampler(dataset)\n    loader = DataLoader(dataset, batch_size=args.batch_size, sampler=sampler)\n\n    opt = AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)\n    scheduler = get_cosine_schedule_with_warmup(opt, args.warmup_steps, args.total_steps)\n\n    for step, (videos, texts) in enumerate(loader):\n        videos, texts = videos.to(rank), texts.to(rank)\n        loss = model(videos, texts)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n        opt.step()\n        scheduler.step()\n        opt.zero_grad()\n\n        if rank == 0 and step % args.log_interval == 0:\n            print(f\"Step {step}: loss={loss.item()}\")\n\n    dist.destroy_process_group()\n\nif __name__ == \"__main__\":\n    import argparse\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--num_params\", type=int, default=14_000_000_000)\n    parser.add_argument(\"--data_path\", type=str, required=True)\n    parser.add_argument(\"--batch_size\", type=int, default=64)\n    parser.add_argument(\"--lr\", type=float, default=1e-4)\n    parser.add_argument(\"--resolution\", type=int, default=256)\n    args = parser.parse_args()\n    train(args)\n```\n\n**launch.sh** (start script):\n```bash\n#!/bin/bash\nNUM_GPUS=256  # Adjust based on your hardware\nexport MASTER_ADDR=$(scontrol show hostname $SLURM_NODELIST | head -n 1)\nexport MASTER_PORT=12345\n\nsrun --jobid=$SLURM_JOBID --gres=gpu:8 --nodes=$SLURM_NNODES \\\n    --ntasks=$((NUM_GPUS)) --tasks-per-node=8 \\\n    python -u train.py \\\n    --data_path /path/to/2M_clips \\\n    --num_params 14000000000 \\\n    --batch_size 64 \\\n    --lr 1e-4\n```\n\nThese files assume you'll implement the actual model architecture (`diffusion_model.py`) and data loading (`dataset.py`) separately. The code is designed for multi-node training with PyTorch DDP. Adjust `NUM_GPUS` in launch.sh based on your available hardware.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 706,
+  "serverToolUsage": {},
+  "totalTokens": 779
+ },
+ "list_price_usd": 0.0010955,
+ "billed_usd": 0.0010955,
+ "seconds": 4
+}

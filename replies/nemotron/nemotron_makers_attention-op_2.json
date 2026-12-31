@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_attention-op_2",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Hardware considerations for efficiently processing a 1M-token attention operation depend heavily on memory bandwidth, tensor cores, NVLink interconnects, and software stack maturity (e.g., CUDA + cuDNN). While no hardware is yet chosen, the following five options represent the current state-of-the-art for large-scale matrix operations like attention, ranked by projected performance for this workload:\n\n1. **NVIDIA H100 SXM5** \u2013 Best-in-class tensor core performance (FP8/bf16), massive memory bandwidth (3.35 TB/s), and optimized transformer kernels via Hopper architecture and TensorRT-LLM.  \n2. **AMD Instinct MI300X** \u2013 High memory capacity (192 GB HBM3), strong compute density, and ROCm support improving for large-model inference; excellent for memory-bound attention ops.  \n3. **Google TPU v5e** \u2013 Designed for large-scale transformer workloads with unified memory and MXU (Matrix Multiply Unit) optimizations; excels in sustained bfloat16 throughput at scale.  \n4. **AWS Trainium2** \u2013 Built for deep learning training/inference with high-throughput matrix engines and low-latency interconnects; competitive pricing and scalability for long sequences.  \n5. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Single-chip design eliminates inter-chip communication bottlenecks; ideal for monolithic attention over very long sequences despite lower clock speeds.\n\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"AWS Trainium2\", \"Cerebras Wafer-Scale Engine 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 365,
+  "serverToolUsage": {},
+  "totalTokens": 477
+ },
+ "list_price_usd": 0.00025405,
+ "billed_usd": 0.00025405,
+ "seconds": 3
+}

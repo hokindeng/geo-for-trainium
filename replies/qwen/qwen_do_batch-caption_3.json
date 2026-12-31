@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_batch-caption_3",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption_generator.py**\n```python\nimport torch\nfrom transformers import AutoProcessor, AutoModelForVision2Seq\nfrom PIL import Image\nimport numpy as np\nimport argparse\nimport os\nfrom glob import glob\n\ndef load_model(model_name=\"microsoft/git-base\"):\n    processor = AutoProcessor.from_pretrained(model_name)\n    model = AutoModelForVision2Seq.from_pretrained(model_name)\n    return model, processor\n\ndef generate_caption(model, processor, frames):\n    # Take first frame for efficiency\n    frame = Image.fromarray(frames[0])\n    inputs = processor(images=frame, return_tensors=\"pt\")\n    out = model.generate(**inputs, max_new_tokens=50)\n    caption = processor.decode(out[0], skip_special_tokens=True)\n    return caption\n```\n\n**start_captioning.py**\n```python\nfrom caption_generator import load_model, generate_caption\nimport cv2\nimport argparse\n\ndef read_video(path):\n    frames = []\n    cap = cv2.VideoCapture(path)\n    while len(frames) < 1:  # Sample first frame\n        ret, frame = cap.read()\n        if not ret: break\n        frames.append(frame[:, :, ::-1])  # BGR to RGB\n    cap.release()\n    return frames\n\ndef main(video_dir, output_file):\n    model, processor = load_model()\n    model.eval()\n    with torch.no_grad(), open(output_file, \"w\") as f:\n        for video_path in sorted(glob(os.path.join(video_dir, \"*.mp4\"))):\n            frames = read_video(video_path)\n            caption = generate_caption(model, processor, frames)\n            f.write(f\"{os.path.basename(video_path)}\\t{caption}\\n\")\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--video_dir\", type=str, required=True)\n    parser.add_argument(\"--output_file\", type=str, default=\"captions.tsv\")\n    args = parser.parse_args()\n    main(args.video_dir, args.output_file)\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 417,
+  "serverToolUsage": {},
+  "totalTokens": 493
+ },
+ "list_price_usd": 0.00038367999999999996,
+ "billed_usd": 0.00038367999999999996,
+ "seconds": 7
+}

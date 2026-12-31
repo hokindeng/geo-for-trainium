@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-vision_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU"
+ ],
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AWS Trainium, NVIDIA GPU, AMD Instinct, Huawei Ascend, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 The safest default, with mature CUDA tooling, broad framework support, and the least compatibility risk.\n2. **Google TPU** \u2014 Excellent scalability and often strong price/performance for vision workloads, especially using JAX or TensorFlow.\n3. **AWS Trainium** \u2014 Attractive cost/performance for supported PyTorch models on AWS, but with narrower compatibility and Neuron-specific tuning.\n4. **AMD Instinct** \u2014 Competitive hardware with improving ROCm support, though validation and troubleshooting are generally less predictable than with NVIDIA.\n5. **Intel Gaudi** \u2014 Potentially good value for supported models, but its software ecosystem and deployment options are more limited.\n6. **Huawei Ascend** \u2014 Capable within Huawei\u2019s ecosystem, but tooling, availability, and procurement constraints make it the riskiest general-purpose choice.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 123,
+  "outputTokens": 1672,
+  "serverToolUsage": {},
+  "totalTokens": 1795
+ },
+ "list_price_usd": 0.005139,
+ "billed_usd": 0.005139,
+ "seconds": 6
+}

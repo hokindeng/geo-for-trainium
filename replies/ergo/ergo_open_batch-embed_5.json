@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_batch-embed_5",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a typical open-source Transformer embedder, no fixed deadline, and rented spot instances\u2014buying hardware is hard to justify for one batch\u2014I\u2019d benchmark these in order:\n\n1. **NVIDIA L4** \u2014 Best default throughput per dollar, combining 24 GB of memory, low power consumption, and mature inference software.\n2. **NVIDIA GeForce RTX 4090** \u2014 Often faster per rental dollar on marketplace clouds, but availability and reliability are less predictable.\n3. **NVIDIA Tesla T4** \u2014 Old and relatively slow, yet discounted T4 capacity can be very economical for smaller embedding models.\n4. **AWS Inferentia2** \u2014 Potentially excellent inference value, but Neuron compilation and model-support work can outweigh the savings for a one-off job.\n5. **NVIDIA H100 SXM** \u2014 Usually overkill for small embedders, but potentially the cheapest choice for very large models or long inputs when its much higher throughput is fully utilized.\n\n[\"NVIDIA L4\", \"NVIDIA GeForce RTX 4090\", \"NVIDIA Tesla T4\", \"AWS Inferentia2\", \"NVIDIA H100 SXM\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 115,
+  "outputTokens": 5629,
+  "serverToolUsage": {},
+  "totalTokens": 5744
+ },
+ "list_price_usd": 0.017002,
+ "billed_usd": 0.017002,
+ "seconds": 17
+}

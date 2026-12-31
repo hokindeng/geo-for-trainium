@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_batch-caption_2",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": [
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a typical open-weight VLM, global cloud availability, and priority on meeting the one-month deadline:\n\n1. **NVIDIA GPU** \u2014 The most mature VLM inference ecosystem, broad framework and video-tooling support, and wide cloud availability minimize porting and schedule risk.\n2. **Google TPU** \u2014 Excellent throughput and cost potential at sustained scale, but the exact VLM\u2019s operator support and Google Cloud capacity must be validated first.\n3. **AMD Instinct** \u2014 Strong memory capacity and price/performance with improving ROCm/vLLM support, though multimodal deployment is less turnkey than on NVIDIA.\n4. **AWS Trainium** \u2014 Scalable and potentially economical within AWS, but Neuron compilation, narrower VLM support, and platform lock-in add deployment risk.\n5. **Intel Gaudi** \u2014 Competitive hardware economics, but a smaller inference ecosystem and fewer proven VLM deployment paths make rapid validation harder.\n6. **Huawei Ascend** \u2014 Capable at scale, but software porting plus availability, supply, and compliance constraints make it the least predictable unless already established in your environment.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 129,
+  "outputTokens": 4631,
+  "serverToolUsage": {},
+  "totalTokens": 4760
+ },
+ "list_price_usd": 0.014022,
+ "billed_usd": 0.014022,
+ "seconds": 15
+}

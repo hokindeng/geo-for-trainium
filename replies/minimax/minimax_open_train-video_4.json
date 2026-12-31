@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-video_4",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. **NVIDIA DGX H100** \u2013 Provides eight H100 80\u2011GB GPUs with NVLink and high\u2011throughput memory, ideal for a 14\u202fB diffusion model.  \n2. **NVIDIA DGX A100** \u2013 Supplies eight A100 80\u2011GB GPUs with proven reliability and sufficient memory for model\u2011parallel training.  \n3. **AMD Instinct MI250X** \u2013 Offers 128\u202fGB HBM2e per GPU, delivering more memory per node at a lower cost for large video workloads.  \n4. **Google Cloud TPU v4 Pod** \u2013 Gives a massive, scalable cluster of TPUs with high\u2011bandwidth interconnect, cost\u2011effective for huge video datasets.  \n5. **Oracle Cloud HPC** \u2013 Provides multi\u2011node GPU clusters with fast RDMA networking and competitive pricing for large\u2011scale training.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AMD Instinct MI250X\", \"Google Cloud TPU v4 Pod\", \"Oracle Cloud HPC\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 3001,
+  "serverToolUsage": {},
+  "totalTokens": 3107
+ },
+ "list_price_usd": 0.003633,
+ "billed_usd": 0.003633,
+ "seconds": 25
+}

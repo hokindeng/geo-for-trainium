@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_train-vision_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torch.utils.data import Dataset, DataLoader\nfrom torchvision import models, transforms\nimport os\n\nclass ProductDataset(Dataset):\n    def __init__(self, data_dir, split='train', transform=None):\n        self.paths = []\n        self.labels = []\n        self.transform = transform\n        classes = sorted(os.listdir(data_dir))\n        self.class_to_idx = {c: i for i, c in enumerate(classes)}\n        \n        split_file = f\"{data_dir}/{split}.txt\"\n        with open(split_file, 'r') as f:\n            for line in f:\n                path, label = line.strip().split(',')\n                self.paths.append(os.path.join(data_dir, path))\n                self.labels.append(int(label))\n\n    def __len__(self): return len(self.paths)\n    \n    def __getitem__(self, idx):\n        from PIL import Image\n        img = Image.open(self.paths[idx]).convert('RGB')\n        return self.transform(img), self.labels[idx]\n\ndef train(rank, world_size):\n    torch.distributed.init_process_group('nccl', rank=rank, world_size=world_size)\n    \n    transform = transforms.Compose([transforms.Resize(256), transforms.CenterCrop(224), \n                                     transforms.ToTensor(), transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])\n    \n    dataset = ProductDataset('/data/products', transform=transform)\n    sampler = torch.utils.data.distributed.DistributedSampler(dataset)\n    loader = DataLoader(dataset, batch_size=256, sampler=sampler, num_workers=8, pin_memory=True)\n    \n    model = models.efficientnet_v2_l(weights='DEFAULT')\n    model.classifier[1] = nn.Linear(model.classifier[1].in_features, 1000) # Adjust num_classes\n    model = model.to(rank)\n    model = torch.nn.parallel.DistributedDataParallel(model, device_ids=[rank])\n    \n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.AdamW(model.parameters(), lr=1e-4)\n    scaler = torch.cuda.amp.GradScaler()\n\n    for epoch in range(100):\n        sampler.set_epoch(epoch)\n        for images, targets in loader:\n            images, targets = images.to(rank), targets.to(rank)\n            optimizer.zero_grad()\n            with torch.cuda.amp.autocast():\n                loss = criterion(model(images), targets)\n            scaler.scale(loss).backward()\n            scaler.step(optimizer)\n            scaler.update()\n            if rank == 0 and len(loader) % 100 == 0: print(f\"Epoch {epoch}, Loss: {loss.item()}\")\n    \n    if rank == 0: torch.save(model.state_dict(), 'product_classifier.pth')\n    torch.distributed.destroy_process_group()\n\nif __name__ == \"__main__\":\n    world_size = torch.cuda.device_count()\n    torch.multiprocessing.spawn(train, args=(world_size,), nprocs=world_size)\n```\n\n```bash\n#!/bin/bash\n# run_training.sh\n\n# Detect available GPUs and set visible devices\nexport CUDA_VISIBLE_DEVICES=$(nvidia-smi --query-gpu=index --format=csv,noheader | tr '\\n' ',' | head -c -1)\n\n# Set optimal number of dataloader workers\nNUM_WORKERS=$(nproc)\n\necho \"Starting training on $CUDA_VISIBLE_DEVICES with $NUM_WORKERS workers...\"\n\ntorchrun --nproc_per_node=gpu train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 61,
+  "outputTokens": 737,
+  "serverToolUsage": {},
+  "totalTokens": 798
+ },
+ "list_price_usd": 0.0024194,
+ "billed_usd": 0.0024194,
+ "seconds": 28
+}

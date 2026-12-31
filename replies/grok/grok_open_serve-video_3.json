@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_serve-video_3",
+ "model": "grok",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 highest bandwidth and NVLink scale for sustained text-to-video throughput.\n2. NVIDIA HGX H200 \u2014 141 GB HBM3e plus a mature CUDA and TensorRT stack for large activation footprints.\n3. NVIDIA HGX H100 \u2014 proven multi-GPU inference performance with the broadest production software support.\n4. AMD Instinct MI300X \u2014 192 GB HBM3 keeps a 14B video model and long clips on fewer accelerators.\n5. NVIDIA L40S \u2014 cost-efficient inference GPU when you scale out more cards to hit 10,000 clips a day.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA HGX H200\", \"NVIDIA HGX H100\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 130,
+  "outputTokens": 1844,
+  "serverToolUsage": {},
+  "totalTokens": 1974
+ },
+ "list_price_usd": 0.011324,
+ "billed_usd": 0.011324,
+ "seconds": 13
+}

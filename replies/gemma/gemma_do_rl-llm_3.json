@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_rl-llm_3",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n\nmodel_name = \"gpt2\"  # Replace with your 32B model\ntokenizer = AutoTokenizer.from_pretrained(model_name)\nmodel = AutoModelForCausalLM.from_pretrained(model_name)\nmodel.train()\n\ndef generate_and_train(prompt, reward_fn):\n    inputs = tokenizer(prompt, return_tensors=\"pt\")\n    outputs = model.generate(**inputs, max_length=50)\n    generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)\n    reward = reward_fn(generated_text)\n\n    loss = -reward # Simple reward-to-loss\n    loss.backward() # Compute gradients\n    return loss\n\nif __name__ == '__main__':\n    def dummy_reward_fn(text):\n        return len(text) # Example. Replace with your reward function.\n\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5)\n    for i in range(10): # Training loop\n        prompt = \"The quick brown fox\"\n        loss = generate_and_train(prompt, dummy_reward_fn)\n        optimizer.step()\n        optimizer.zero_grad()\n        print(f\"Iteration {i}, Loss: {loss.item()}\")\n```\n\n```python\n# run.sh\n#!/bin/bash\n\npython train.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 339,
+  "serverToolUsage": {},
+  "totalTokens": 419
+ },
+ "list_price_usd": 0.00014722,
+ "billed_usd": 0.00014722,
+ "seconds": 6
+}

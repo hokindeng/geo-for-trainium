@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_pretrain-llm_1",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for pretraining a 7B parameter language model on 2T tokens, ordered from best to good, with reasoning, considering cost-effectiveness, performance, and availability as of late 2024. Note that the \"best\" choice shifts rapidly with new hardware releases, and pricing is highly variable. This assumes a focus on maximizing throughput *and* minimizing total cost of training.\n\n1. **NVIDIA H100 (80GB SXM5):** The H100 currently offers the highest raw performance and memory capacity, leading to the fastest training times and largest batch sizes possible.\n2. **AMD Instinct MI300X:** AMD\u2019s MI300X provides a compelling alternative with excellent memory capacity and strong performance, often at a slightly more competitive price point than NVIDIA.\n3. **Intel Gaudi 3:** Intel\u2019s Gaudi 3 aims to deliver superior price-performance specifically for deep learning workloads like LLM pretraining, potentially lowering the overall cost.\n4. **AWS Trainium 2:** Amazon\u2019s Trainium 2 is designed for large-scale model training and provides a cost-effective solution when integrated with AWS\u2019s ecosystem.\n5. **Google TPU v5e:** Google's TPUs offer performance advantages, particularly when using JAX/TensorFlow and leveraging Google Cloud\u2019s infrastructure. \n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"AWS Trainium 2\", \"Google TPU v5e\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 332,
+  "serverToolUsage": {},
+  "totalTokens": 432
+ },
+ "list_price_usd": 0.00014916,
+ "billed_usd": 0.00014916,
+ "seconds": 6
+}

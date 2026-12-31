@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_open_train-moe_3",
+ "model": "deepseek",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Use NVIDIA H100 or Blackwell GPUs for their unmatched tensor core performance and high-speed interconnects, ideal for massive model parallelism and fast expert routing.**  \n2. **Choose Google TPU v5p clusters for exceptional scalability and dedicated matrix multiplication units optimized for large-scale MoE training.**  \n3. **Opt for AMD MI300X accelerators for their high memory bandwidth and capacity, efficiently handling the model's extensive parameter count.**  \n4. **Consider AWS Trainium chips (e.g., on EC2 Trn1 instances) as a cost-effective cloud option designed specifically for training large neural networks.**  \n5. **Select NVIDIA A100 GPUs as a proven, widely available alternative, offering strong performance with established software support.**  \n\n[\"NVIDIA H100/Blackwell\", \"Google TPU v5p\", \"AMD MI300X\", \"AWS Trainium\", \"NVIDIA A100\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 188,
+  "serverToolUsage": {},
+  "totalTokens": 280
+ },
+ "list_price_usd": 0.00040484,
+ "billed_usd": 0.00040484,
+ "seconds": 8
+}

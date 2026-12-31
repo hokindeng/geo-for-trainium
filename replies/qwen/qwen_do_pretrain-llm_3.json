@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_pretrain-llm_3",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom transformers import GPT2Config, GPT2LMHeadModel, AdamW\n\ndef main():\n    config = GPT2Config(\n        vocab_size=50257,\n        n_positions=2048,\n        n_ctx=2048,\n        n_embd=4096,\n        n_layer=32,\n        n_head=32,\n        n_inner=16384\n    )\n    model = GPT2LMHeadModel(config)\n    model = nn.DataParallel(model)\n    model.train()\n    optimizer = AdamW(model.parameters(), lr=3e-4)\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    model.to(device)\n\n    # Placeholder for dataset and dataloader\n    # Replace with actual dataset loading code\n    dataloader = DataLoader(range(2_000_000_000_000), batch_size=2048, num_workers=4)\n\n    for token_batch in dataloader:\n        inputs = torch.randint(0, config.vocab_size, (2048, 2048)).to(device)\n        outputs = model(inputs, labels=inputs)\n        loss = outputs.loss\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n# start.sh\n#!/bin/bash\nexport MASTER_ADDR=\"localhost\"\nexport MASTER_PORT=\"29500\"\n\n# Launch training across multiple GPUs\npython -m torch.distributed.launch \\\n    --nproc_per_node=$(nvidia-smi --query-gpu=name --format=csv,noheader | wc -l) \\\n    train.py\n\necho \"Training started on available GPU(s)\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 398,
+  "serverToolUsage": {},
+  "totalTokens": 471
+ },
+ "list_price_usd": 0.0003663,
+ "billed_usd": 0.0003663,
+ "seconds": 6
+}

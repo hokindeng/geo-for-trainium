@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_train-video_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 NVL** - Its 94GB HBM3 memory per GPU and Transformer Engine accelerate large-scale diffusion model training without constant out-of-memory issues.\n2. **NVIDIA H100 PCIe** - This offers the same compute architecture as the NVL but in a more accessible form factor, ideal if 80GB of memory is sufficient for your batch sizes.\n3. **NVIDIA H200** - The massive 141GB HBM3e memory capacity allows for larger batch sizes or longer sequence lengths, reducing communication overhead during training.\n4. **NVIDIA A100 80GB** - Its mature software ecosystem and ample memory make it a cost-effective workhorse for diffusion transformers if H100 availability is limited.\n5. **NVIDIA A100 40GB** - This is the budget-friendly entry point for training a 14B parameter model, though it will require aggressive optimization and likely slower training speeds.\n\n[\"NVIDIA H100 NVL\", \"NVIDIA H100 PCIe\", \"NVIDIA H200\", \"NVIDIA A100 80GB\", \"NVIDIA A100 40GB\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 231,
+  "serverToolUsage": {},
+  "totalTokens": 327
+ },
+ "list_price_usd": 0.0008352,
+ "billed_usd": 0.0008352,
+ "seconds": 19
+}

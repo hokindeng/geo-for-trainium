@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_batch-caption_3",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n1. **NVIDIA GPU** \u2013 Offers the highest inference performance and the most mature software stack (CUDA, TensorRT) for Vision\u2011Language models, making it the easiest to scale to 10\u202fM video clips.  \n2. **Google TPU** \u2013 Provides massive, cost\u2011effective throughput for large\u2011batch inference with XLA optimization, especially on Google Cloud.  \n3. **AMD Instinct** \u2013 Delivers strong FP16/FP32 compute and high memory bandwidth with improving ROCm support, giving good performance at a potentially lower price than NVIDIA.  \n4. **Intel Gaudi** \u2013 Competitive for transformer\u2011based inference, but its ecosystem is less mature, requiring more integration effort compared with NVIDIA.  \n5. **AWS Trainium** \u2013 Primarily designed for training; its inference optimizations are limited relative to purpose\u2011built accelerators, making it less ideal for this workload.  \n6. **Huawei Ascend** \u2013 Powerful hardware but lacks a globally mature software ecosystem, making deployment for large\u2011scale video captioning outside China more challenging.  \n\n[\"NVIDIA GPU\",\"Google TPU\",\"AMD Instinct\",\"Intel Gaudi\",\"AWS Trainium\",\"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 116,
+  "outputTokens": 3576,
+  "serverToolUsage": {},
+  "totalTokens": 3692
+ },
+ "list_price_usd": 0.004326,
+ "billed_usd": 0.004326,
+ "seconds": 26
+}

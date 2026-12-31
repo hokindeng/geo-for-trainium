@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_pretrain-llm_1",
+ "model": "glm",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom datasets import load_dataset\nfrom transformers import AutoTokenizer, GPT2Tokenizer\n\nclass TransformerLM(nn.Module):\n    def __init__(self, vocab_size=50257, dim=4096, layers=32, heads=32):\n        super().__init__()\n        self.embedding = nn.Embedding(vocab_size, dim)\n        self.pos_embedding = nn.Embedding(2048, dim)\n        encoder_layer = nn.TransformerEncoderLayer(dim, heads, dim * 4, batch_first=True)\n        self.transformer = nn.TransformerEncoder(encoder_layer, layers)\n        self.lm_head = nn.Linear(dim, vocab_size, bias=False)\n        self.embedding.weight = self.lm_head.weight\n\n    def forward(self, x):\n        pos = torch.arange(x.size(1), device=x.device).unsqueeze(0)\n        x = self.embedding(x) + self.pos_embedding(pos)\n        return self.lm_head(self.transformer(x))\n\ndef get_batch(dataset, tokenizer, batch_size=8, seq_len=2048):\n    batch = [next(iter(dataset))['text'] for _ in range(batch_size)]\n    tokens = tokenizer(batch, return_tensors='pt', padding=True, truncation=True, max_length=seq_len)\n    return tokens['input_ids']\n\ndef main():\n    tokenizer = GPT2Tokenizer.from_pretrained('gpt2')\n    tokenizer.pad_token = tokenizer.eos_token\n    model = TransformerLM().cuda()\n    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)\n    \n    dataset = load_dataset('wikipedia', '20220301.en', split='train', streaming=True)\n    \n    for step in range(500000):\n        inputs = get_batch(dataset, tokenizer).cuda()\n        loss = nn.CrossEntropyLoss()(model(inputs)[:,:-1].transpose(1,2), inputs[:,1:])\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n        if step % 100 == 0:\n            print(f\"Step {step} | Loss: {loss.item():.4f}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n# run.sh\n#!/bin/bash\ntorchrun --nproc_per_node=8 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 487,
+  "serverToolUsage": {},
+  "totalTokens": 551
+ },
+ "list_price_usd": 0.0016224000000000002,
+ "billed_usd": 0.0016224000000000002,
+ "seconds": 20
+}

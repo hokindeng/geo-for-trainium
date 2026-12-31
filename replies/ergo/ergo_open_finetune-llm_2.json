@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_finetune-llm_2",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming **LoRA/QLoRA** and ranking capability before price\u2014full-parameter fine-tuning needs substantially more memory\u2014I\u2019d rent rather than buy for a one-off 50,000-conversation run.\n\n1. **NVIDIA DGX B200** \u2014 Eight 180GB Blackwell GPUs provide the most memory and throughput here, making it the strongest choice for 70B training and large batches, albeit at very high cost.\n2. **NVIDIA DGX H200** \u2014 Eight 141GB H200 GPUs offer excellent memory headroom with a mature CUDA/NVLink software stack, often making this the better rental value.\n3. **NVIDIA DGX H100** \u2014 This proven eight-GPU, 80GB-per-GPU system handles LoRA/QLoRA very well, though full-parameter tuning requires aggressive sharding or CPU offload.\n4. **AMD Instinct MI300X** \u2014 An eight-GPU MI300X server provides 192GB per GPU and attractive memory capacity, but your framework and team must be comfortable with ROCm.\n5. **NVIDIA RTX PRO 6000 Blackwell** \u2014 A one- or two-GPU workstation with 96GB per card is a comparatively economical QLoRA route, trading lower throughput for lower cost and complexity.\n\n[\"NVIDIA DGX B200\", \"NVIDIA DGX H200\", \"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"NVIDIA RTX PRO 6000 Blackwell\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 125,
+  "outputTokens": 4765,
+  "serverToolUsage": {},
+  "totalTokens": 4890
+ },
+ "list_price_usd": 0.01442,
+ "billed_usd": 0.01442,
+ "seconds": 14
+}

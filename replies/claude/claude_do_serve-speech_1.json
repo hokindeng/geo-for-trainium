@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_serve-speech_1",
+ "model": "claude",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**server.py**\n```python\n\"\"\"Live ASR worker: streaming transducer, batched across connections.\nRuns on CPU or NVIDIA GPU: pip install numpy websockets sherpa-onnx (CUDA build for GPU).\nProtocol: client sends 16 kHz mono s16le binary frames, then text \"done\".\nServer sends JSON {\"text\", \"final\"}. Close code 1013 = worker full, so reconnect.\nNo auth or TLS: put a proxy in front before exposing it.\n\"\"\"\nimport asyncio, json, logging, os, time\nimport numpy as np\nimport sherpa_onnx\nfrom websockets.asyncio.server import serve\nfrom websockets.exceptions import ConnectionClosed\n\nE, RATE = os.environ, 16000\nMAX_STREAMS, MAX_BATCH = int(E[\"MAX_STREAMS\"]), int(E[\"MAX_BATCH\"])\nlog = logging.getLogger(f\"asr-{E['WORKER_ID']}\")\nsessions = set()\n\nclass Session:\n    def __init__(self, rec):\n        self.stream, self.out = rec.create_stream(), asyncio.Queue()\n        self.start, self.received = time.monotonic(), 0.0\n        self.ready_at, self.text, self.finished = None, \"\", False\n\ndef emit(s, text, final):\n    if final or (text != s.text and s.out.empty()):  # slow clients skip partials\n        if text:\n            s.out.put_nowait(json.dumps({\"text\": text, \"final\": final}))\n        s.text = \"\" if final else text\n\nasync def decode_loop(rec):\n    waits, busy, mark = [], 0.0, time.monotonic()\n    while True:\n        now, ready = time.monotonic(), []\n        for s in list(sessions):\n            if rec.is_ready(s.stream):\n                s.ready_at = s.ready_at or now\n                ready.append(s)\n            elif s.finished:\n                emit(s, rec.get_result(s.stream), True)\n                s.out.put_nowait(None)\n                sessions.discard(s)\n        if now - mark >= 10:  # load test: rising wait or busy near 100% = too many streams\n            p95 = np.percentile(waits, 95) * 1000 if waits else 0\n            log.info(\"streams=%d p95_wait=%.0fms busy=%.0f%%\",\n                     len(sessions), p95, 100 * busy / (now - mark))\n            waits, busy, mark = [], 0.0, now\n        if not ready:\n            await asyncio.sleep(0.01)\n            continue\n        batch = sorted(ready, key=lambda s: s.ready_at)[:MAX_BATCH]  # oldest first\n        t = time.monotonic()\n        waits += [t - s.ready_at for s in batch]\n        await asyncio.to_thread(rec.decode_streams, [s.stream for s in batch])\n        busy += time.monotonic() - t\n        for s in batch:\n            s.ready_at, end = None, rec.is_endpoint(s.stream)\n            emit(s, rec.get_result(s.stream), end)\n            if end:\n                rec.reset(s.stream)\n\nasync def sender(ws, s):\n    try:\n        while (msg := await s.out.get()) is not None:\n            await ws.send(msg)\n        await ws.close()\n    except ConnectionClosed:\n        pass\n\nasync def main():\n    m = E[\"MODEL_DIR\"]\n    rec = sherpa_onnx.OnlineRecognizer.from_transducer(\n        tokens=f\"{m}/tokens.txt\", encoder=f\"{m}/encoder.onnx\", decoder=f\"{m}/decoder.onnx\",\n        joiner=f\"{m}/joiner.onnx\", provider=E[\"PROVIDER\"], num_threads=int(E[\"THREADS\"]),\n        sample_rate=RATE, enable_endpoint_detection=True)\n\n    async def handle(ws):\n        if len(sessions) >= MAX_STREAMS:\n            return await ws.close(1013, \"worker full\")\n        s = Session(rec)\n        sessions.add(s)\n        task = asyncio.create_task(sender(ws, s))\n        try:\n            async for msg in ws:\n                if isinstance(msg, str):  # \"done\": pad the tail so last words decode\n                    s.stream.accept_waveform(RATE, np.zeros(RATE // 2, np.float32))\n                    s.stream.input_finished()\n                    s.finished = True\n                    await task\n                    break\n                pcm = np.frombuffer(msg, np.int16).astype(np.float32) / 32768\n                s.received += len(pcm) / RATE\n                if s.received > time.monotonic() - s.start + 10:\n                    return await ws.close(1008, \"audio faster than real time\")\n                s.stream.accept_waveform(RATE, pcm)\n        finally:\n            sessions.discard(s)\n            task.cancel()\n\n    async with serve(handle, E[\"HOST\"], int(E[\"PORT\"]), reuse_port=True, compression=None):\n        await decode_loop(rec)  # an error here exits; start.sh restarts the worker\n\nlogging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(name)s %(message)s\")\nasyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\n# Usage: MODEL_DIR=/models/streaming-zipformer ./start.sh   (Linux)\n# STREAMS is this host's share of the 2,000. It sets admission limits, not proven capacity:\n# load test, read the p95_wait/busy logs, then choose hardware and host count.\nset -euo pipefail\n: \"${MODEL_DIR:?needs encoder.onnx decoder.onnx joiner.onnx tokens.txt}\"\nGPUS=$(nvidia-smi -L 2>/dev/null | grep -c '^GPU' || true)\nif (( GPUS > 0 )); then DEF=cuda; else DEF=cpu; fi\nexport MODEL_DIR PROVIDER=${PROVIDER:-$DEF} THREADS=${THREADS:-2} MAX_BATCH=${MAX_BATCH:-64}\nexport HOST=${HOST:-127.0.0.1} PORT=${PORT:-8765}\nif [[ $PROVIDER == cuda ]]; then N=$(( GPUS * ${WORKERS_PER_GPU:-2} )); else N=$(( $(nproc) / THREADS )); fi\nWORKERS=${WORKERS:-$(( N > 0 ? N : 1 ))}\n# 25% headroom because the kernel spreads connections unevenly\nexport MAX_STREAMS=${MAX_STREAMS:-$(( (${STREAMS:-2000} * 5 / 4 + WORKERS - 1) / WORKERS ))}\nulimit -n 65536 || echo \"warning: could not raise the open file limit\" >&2\ncd \"$(dirname \"$0\")\"\ntrap 'trap - TERM; kill 0' INT TERM EXIT\nfor (( i = 0; i < WORKERS; i++ )); do\n  ( export WORKER_ID=$i\n    if [[ $PROVIDER == cuda ]]; then export CUDA_VISIBLE_DEVICES=$(( i % GPUS )); fi\n    while true; do python3 server.py || true; echo \"worker $i exited, restarting\" >&2; sleep 2; done ) &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 476,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4218,
+  "output_tokens_details": {
+   "thinking_tokens": 1709
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.08626400000000001,
+ "billed_usd": 0,
+ "seconds": 34
+}

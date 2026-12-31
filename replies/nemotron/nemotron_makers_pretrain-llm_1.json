@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_pretrain-llm_1",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To pretrain a 7-billion-parameter model on 2 trillion tokens efficiently, you need hardware that offers high compute throughput, large memory bandwidth, scalable interconnects, and strong software support for distributed training. Below are five top-tier options from different makers, ordered from best to acceptable for this scale, based on performance, ecosystem maturity, and scalability.\n\n1. **NVIDIA H100 Tensor Core GPU (in DGX H100 systems)** \u2013 Best-in-class FP8/TF32 performance with fourth-gen Tensor Cores, NVLink, and Hopper architecture optimized for massive LLM training; widely used in production for models like Llama 3 and GPT-4\u2013scale pretraining.  \n2. **Google Cloud TPU v5e (or v5p pods)** \u2013 Purpose-built for transformer workloads with high memory bandwidth and efficient systolic array architecture; ideal for large-scale, synchronized training with strong JAX/TensorFlow integration.  \n3. **AMD Instinct MI300X APU** \u2013 Combines high-bandwidth HBM3 memory with excellent FP16/BF16 throughput and strong ROCm software support; offers competitive TCO and scalability for large language models when configured in multi-node setups.  \n4. **Cerebras CS-3 (Wafer-Scale Engine 2)** \u2013 Features a single massive chip with enormous on-chip memory and compute density, eliminating inter-chip communication bottlenecks; excels in training efficiency for dense models like 7B\u201370B LLMs.  \n5. **AWS Trainium2 (Trn2 instances)** \u2013 Custom AWS accelerator designed for cost-effective LLM training with high throughput and tight integration with SageMaker and Neuron SDK; best for cloud-native deployments seeking to minimize operational overhead.\n\n[\"NVIDIA H100 Tensor Core GPU\", \"Google TPU v5e\", \"AMD Instinct MI300X\", \"Cerebras CS-3\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 423,
+  "serverToolUsage": {},
+  "totalTokens": 529
+ },
+ "list_price_usd": 0.00029084999999999994,
+ "billed_usd": 0.00029084999999999994,
+ "seconds": 3
+}

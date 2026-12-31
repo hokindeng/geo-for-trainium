@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_pretrain-llm_3",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To pretrain a 7B-parameter model on 2 trillion tokens efficiently, you need high-throughput, scalable hardware optimized for large language model training \u2014 prioritizing GPU memory bandwidth, inter-GPU communication, and system-level scalability. Here are five options from different makers, ranked by suitability for this scale:\n\n**1. NVIDIA H100 Tensor Core GPU (in DGX SuperPOD)** \u2014 Best overall due to unmatched FP8 performance, NVLink 4.0 bandwidth, and proven scalability for trillion-token LLM pretraining at this parameter count.  \n**2. AMD Instinct MI300X** \u2014 Strong alternative with 192GB HBM3 per GPU, enabling larger batch sizes per device and competitive memory bandwidth, ideal for memory-bound transformer layers.  \n**3. Google TPU v5e** \u2014 Highly efficient for large-scale transformer training via custom MXU architecture and seamless integration with JAX/TensorFlow, offering excellent throughput per watt for homogeneous workloads.  \n**4. Cerebras WS-3 (Wafer Scale Engine 3)** \u2014 Excels in reducing communication overhead for large models by keeping the entire 7B model on a single chip, minimizing data movement latency during pretraining.  \n**5. Intel Gaudi3** \u2014 Cost-effective option with strong matrix math engines and 128GB HBM2e, offering good scaling for distributed training when paired with efficient software stacks like Habana\u2019s SynapseAI.  \n\n[\"NVIDIA H100 Tensor Core GPU (in DGX SuperPOD)\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras WS-3 (Wafer Scale Engine 3)\", \"Intel Gaudi3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 376,
+  "serverToolUsage": {},
+  "totalTokens": 482
+ },
+ "list_price_usd": 0.0002603,
+ "billed_usd": 0.0002603,
+ "seconds": 3
+}

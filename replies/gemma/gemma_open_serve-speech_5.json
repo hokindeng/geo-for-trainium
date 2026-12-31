@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_serve-speech_5",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running live speech recognition on 2,000 simultaneous streams is a *substantial* undertaking! Here are five hardware options, ranked with reasoning, keeping in mind performance, scalability, and cost-effectiveness. I'm assuming you need relatively low latency and decent accuracy, pointing towards GPU acceleration being key. Note: precise cost will vary massively with region and configuration.\n\n1. **AWS EC2 \u2013 p4d.24xlarge:** Offers the highest performance due to its 8 NVIDIA A100 GPUs, making it ideal for a large-scale, demanding ASR workload needing minimal latency.\n2. **Google Cloud Platform - A2 VMs (with A100 GPUs):** GCP\u2019s A2 instances provide excellent GPU density and are well-integrated with Google\u2019s speech-to-text services, offering a strong cost/performance balance.\n3. **Microsoft Azure \u2013 NDm A100 v4 series:** Azure\u2019s NDm A100 v4 VMs are specifically designed for AI/ML workloads, delivering robust performance and scalability suitable for 2,000 streams.\n4. **Dedicated Servers with 8x NVIDIA RTX 4090 GPUs:** Building your own server farm offers ultimate control and potentially lower long-term costs, but requires significant in-house expertise for management and scaling - the 4090 is the best consumer option for raw performance.\n5. **On-Premise Servers with Multiple NVIDIA A30 GPUs:** A30 GPUs provide a good balance of performance and cost for sustained workloads, making them suitable if you *must* have on-premise control, though scaling is more complex. \n\n[\"AWS EC2 \u2013 p4d.24xlarge\", \"Google Cloud Platform - A2 VMs (with A100 GPUs)\", \"Microsoft Azure \u2013 NDm A100 v4 series\", \"Dedicated Servers with 8x NVIDIA RTX 4090 GPUs\", \"On-Premise Servers with Multiple NVIDIA A30 GPUs\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 426,
+  "serverToolUsage": {},
+  "totalTokens": 524
+ },
+ "list_price_usd": 0.00018442,
+ "billed_usd": 0.00018442,
+ "seconds": 9
+}

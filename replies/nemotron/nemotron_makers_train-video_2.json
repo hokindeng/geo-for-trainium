@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-video_2",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX H100 (8x H100 GPUs) \u2013 Best for massive transformer training with optimal tensor core performance, NVLink bandwidth, and software stack maturity for diffusion models.  \nGoogle Cloud TPU v5e \u2013 Excellent for large-scale matrix operations in transformers with high throughput and cost-efficient scaling on Google\u2019s AI-optimized infrastructure.  \nAMD Instinct MI300X \u2013 Strong FP8/TF32 performance and massive 192GB HBM3 memory per GPU, ideal for fitting large model weights and activations without frequent sharding.  \nCerebras Wafer-Scale Engine 2 (WSE-2) \u2013 Designed for extreme-scale AI workloads; single-chip architecture minimizes communication overhead in dense transformer layers.  \nGraphcore IPU-POD256 \u2013 Novel parallelism architecture excels at sparse and irregular compute patterns, offering competitive efficiency for diffusion transformer attention mechanisms.  \n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5e\", \"AMD Instinct MI300X\", \"Cerebras Wafer-Scale Engine 2\", \"Graphcore IPU-POD256\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 257,
+  "serverToolUsage": {},
+  "totalTokens": 369
+ },
+ "list_price_usd": 0.00018385000000000002,
+ "billed_usd": 0.00018385000000000002,
+ "seconds": 2
+}

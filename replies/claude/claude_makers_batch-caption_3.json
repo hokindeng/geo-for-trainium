@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_batch-caption_3",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Ten million clips in 30 days is about 3.9 clips per second sustained, so plan for 5 to 6 to leave room for retries and downtime. With only a month, I weighted software maturity, rental availability and video decoding above theoretical cost per token.\n\n1. **NVIDIA H200**: It has the broadest vision-language model support, 141 GB of memory and hardware video decoding, so it carries the least setup risk.\n2. **AMD Instinct MI300X**: Its 192 GB of memory and solid vLLM support make it the strongest alternative, though you should test your exact model on ROCm first.\n3. **Google TPU v6e (Trillium)**: It can be cost-effective at scale on Google Cloud, but supports fewer models and needs video decoded on CPUs.\n4. **AWS Trainium2**: It is worth considering if your clips already sit in S3, but porting to the Neuron software could eat into your month.\n5. **Intel Gaudi 3**: It has built-in media decoding and can be inexpensive, but its smaller ecosystem and limited availability make it the riskiest choice.\n\nRent rather than buy, since procurement alone could use up the month. Before committing, run a few thousand representative clips on one H200 and divide your target rate by the measured clips per second to get the number of accelerators. Clip length, frames sampled, model size and caption length can change that number by more than the choice of chip does.\n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v6e (Trillium)\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 513,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 872,
+  "output_tokens_details": {
+   "thinking_tokens": 345
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.019492000000000002,
+ "billed_usd": 0,
+ "seconds": 10
+}

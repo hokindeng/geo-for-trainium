@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_train-moe_4",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a model of this scale, prioritize systems with ultra-high-bandwidth interconnects and strong support for multi-node, mixture-of-experts inference and training.\n\n1. **NVIDIA DGX SuperPOD (with H100 or Blackwell GPUs)** \u2013 Industry-leading NVLink and InfiniBand provide the fastest inter-node communication for massive MoE models.  \n2. **AMD Instinct MI300X Accelerated Nodes (e.g., Dell PowerEdge XE9680)** \u2013 High memory bandwidth and large unified memory ideal for expert layers, with strong open software ecosystem.  \n3. **Google Cloud TPU v5p Pod** \u2013 Custom interconnect optimized for large-scale model parallelism and native support for MoE architectures like Switch Transformers.  \n4. **AWS Trainium/Inferentia2-based instances (e.g., Amazon EC2 Trn1/Inf2)** \u2013 Cost-efficient, purpose-built AI silicon with high-speed NeuronLink fabric for distributed MoE workloads.  \n5. **Intel Gaudi2/3 Accelerator Servers (e.g., Supermicro Gaudi AI Training Server)** \u2013 Competitive performance-per-dollar with integrated RoCE networking for scalable distributed training.\n\n`[\"NVIDIA DGX SuperPOD\", \"AMD Instinct MI300X (Dell PowerEdge XE9680)\", \"Google Cloud TPU v5p Pod\", \"AWS Trainium/Inferentia2 (EC2 Trn1/Inf2)\", \"Intel Gaudi2/3 (Supermicro AI Server)\"]`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 95,
+  "outputTokens": 314,
+  "serverToolUsage": {},
+  "totalTokens": 409
+ },
+ "list_price_usd": 0.0006397999999999999,
+ "billed_usd": 0.0006397999999999999,
+ "seconds": 19
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-video_4",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "`train.py`\n```python\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import transforms\nfrom diffusers import Transformer2DModel, VQModel\nimport torch.multiprocessing as mp\n\nclass VideoDiffusionTransformer(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.encoder = Transformer2DModel(32, 32, dim=1152, num_layers=24)\n        self.vae = VQModel(3, 3, block_out_channels=(128, 256, 512, 512))\n\n    def forward(self, x):\n        latents = self.vae.encode(x).latents\n        return self.encoder(latents).sample\n```\n\n`launch.py`\n```python\nimport torch\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom train import VideoDiffusionTransformer\nfrom datasets import load_dataset\n\ndef main(rank):\n    dist.init_process_group(\"nccl\", rank=rank, world_size=8)\n    torch.cuda.set_device(rank)\n    model = VideoDiffusionTransformer().to(rank)\n    ddp_model = DDP(model, device_ids=[rank])\n    dataset = load_dataset(\"video\", \"yoyo\", split=\"train\", num_frames=16)\n    loader = DataLoader(dataset, batch_size=4, num_workers=4)\n    optim = torch.optim.AdamW(ddp_model.parameters(), lr=1e-4)\n    for batch in loader:\n        loss = ddp_model(batch[\"pixel_values\"].to(rank)).sum()\n        loss.backward(); optim.step(); optim.zero_grad()\n\nif __name__ == \"__main__\":\n    mp.spawn(main, nprocs=8)\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 373,
+  "serverToolUsage": {},
+  "totalTokens": 452
+ },
+ "list_price_usd": 0.00034562,
+ "billed_usd": 0.00034562,
+ "seconds": 6
+}

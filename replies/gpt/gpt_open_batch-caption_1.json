@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_batch-caption_1",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a modern open-weight vision-language model and prioritizing throughput, cost efficiency, and deployment practicality:\n\n1. **NVIDIA H200** \u2014 Best overall balance of inference throughput, memory capacity, and software maturity.\n2. **NVIDIA B200** \u2014 Highest raw performance, but potentially more expensive and harder to procure.\n3. **NVIDIA H100 SXM** \u2014 Excellent inference performance with broad cloud availability and mature tooling.\n4. **NVIDIA L40S** \u2014 Cost-effective for smaller or quantized models with strong video-processing capabilities.\n5. **NVIDIA A100 80GB** \u2014 A proven, widely available alternative with competitive rental pricing.\n\n**Sizing:** You need approximately 3.86 clips per second continuously over 30 days; benchmark your chosen model on representative clips before committing to a GPU count.\n\n[\"NVIDIA H200\", \"NVIDIA B200\", \"NVIDIA H100 SXM\", \"NVIDIA L40S\", \"NVIDIA A100 80GB\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 97,
+  "output_tokens": 250,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01097,
+ "billed_usd": 0.01097,
+ "seconds": 6
+}

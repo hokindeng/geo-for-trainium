@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-vision_1",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. AWS p5.48xlarge \u2013 Provides 8 NVIDIA\u202fH100 GPUs with high bandwidth and scalable cloud resources, ideal for fast training on a 10\u2011million\u2011image dataset.  \n2. Azure ND\u202fA100\u202fv4 \u2013 Offers 8\u202f\u00d7\u202f80\u202fGB A100 GPUs in a cloud instance, giving large GPU memory and good cost\u2011performance balance.  \n3. Google Cloud TPU\u202fv4\u202fPod \u2013 Delivers massive parallel compute with TPU v4 cores, suited for very large image workloads and high throughput.  \n4. NVIDIA DGX\u202fH100 \u2013 A dedicated on\u2011premises server with 8 H100 GPUs, providing top\u2011tier performance and lowest latency for repeated training runs.  \n5. Graphcore IPU\u202fM2000 \u2013 Features a high\u2011throughput IPU cluster that can handle large\u2011scale model training with unique data\u2011parallel efficiency.  \n\n[\"AWS p5.48xlarge\", \"Azure ND A100 v4\", \"Google Cloud TPU v4 Pod\", \"NVIDIA DGX H100\", \"Graphcore IPU M2000\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 2988,
+  "serverToolUsage": {},
+  "totalTokens": 3086
+ },
+ "list_price_usd": 0.003615,
+ "billed_usd": 0.003615,
+ "seconds": 25
+}

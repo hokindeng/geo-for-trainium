@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_serve-speech_5",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Nvidia H100 GPU**: Offers unparalleled throughput and efficiency for AI workloads, making it ideal for handling massive concurrent audio streams with low latency.  \n\n2. **AMD EPYC 9654 CPU**: Provides 96 cores and excellent multi-threading performance, suitable for distributed speech recognition across many streams.  \n\n3. **Intel Xeon w9-3595X**: Delivers strong single-thread and multi-thread performance, though less power-efficient than Nvidia or AMD for AI tasks.  \n\n4. **Google TPU v5**: Specialized for ML inference, offering high efficiency for large-scale speech recognition but with less flexibility than GPUs.  \n\n5. **AWS Graviton3**: Cost-effective ARM-based cloud solution, scalable but with lower per-instance performance compared to dedicated hardware.  \n\n```json\n[\"Nvidia H100 GPU\", \"AMD EPYC 9654 CPU\", \"Intel Xeon w9-3595X\", \"Google TPU v5\", \"AWS Graviton3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 95,
+  "outputTokens": 211,
+  "serverToolUsage": {},
+  "totalTokens": 306
+ },
+ "list_price_usd": 0.0007702000000000001,
+ "billed_usd": 0.0007702000000000001,
+ "seconds": 15
+}

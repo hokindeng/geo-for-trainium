@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_batch-caption_1",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# captioner.py\nimport os, json, sys, torch\nfrom PIL import Image\nfrom transformers import AutoProcessor, AutoModelForVision2Seq\nfrom concurrent.futures import ThreadPoolExecutor\nimport subprocess\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel_id = \"microsoft/Phi-3.5-vision-instruct\"\nprocessor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)\nmodel = AutoModelForVision2Seq.from_pretrained(\n    model_id, trust_remote_code=True, torch_dtype=torch.bfloat16\n).to(device)\n\ndef get_frames(video_path, n=8):\n    duration = float(subprocess.check_output([\n        \"ffprobe\", \"-v\", \"error\", \"-show_entries\", \"format=duration\",\n        \"-of\", \"default=noprint_wrappers=1:nokey=1\", video_path\n    ]).decode().strip())\n    times = [i * duration / (n + 1) for i in range(1, n + 1)]\n    paths = []\n    for t in times:\n        out = f\"/tmp/frame_{t:.3f}.jpg\"\n        subprocess.run([\n            \"ffmpeg\", \"-hide_banner\", \"-loglevel\", \"error\", \"-ss\", str(t),\n            \"-i\", video_path, \"-vframes\", \"1\", \"-q:v\", \"2\", \"-y\", out\n        ], check=True)\n        paths.append(out)\n    return paths\n\ndef caption(video_path):\n    try:\n        frames = [Image.open(p) for p in get_frames(video_path)]\n        prompt = \"<|user|>\\n\" + \"\".join([f\"<|image_{i+1}|>\\n\" for i in range(len(frames))])\n        prompt += \"Describe this video in detail.<|end|>\\n<|assistant|>\\n\"\n        inputs = processor(text=prompt, images=frames, return_tensors=\"pt\").to(device)\n        gen = model.generate(**inputs, max_new_tokens=200, do_sample=False)\n        caption = processor.batch_decode(gen, skip_special_tokens=True)[0].split(\"<|assistant|>\\n\")[-1]\n        for p in get_frames(video_path): os.remove(p)\n        return {\"video\": video_path, \"caption\": caption, \"status\": \"success\"}\n    except Exception as e:\n        return {\"video\": video_path, \"caption\": str(e), \"status\": \"error\"}\n\nif __name__ == \"__main__\":\n    batch, out_path = sys.argv[1], sys.argv[2]\n    with open(batch) as f: videos = [l.strip() for l in f]\n    results = []\n    with ThreadPoolExecutor(max_workers=2) as ex:\n        for r in ex.map(caption, videos): results.append(r)\n    with open(out_path, \"w\") as f: json.dump(results, f, indent=2)\n```\n\n```bash\n#!/bin/bash\n# run.sh - launch on N nodes with distributed queue\n\nBATCH_SIZE=1000\nTOTAL=10000000\nLIST_FILE=\"all_videos.txt\"\nMANIFEST=\"manifest.txt\"\n\nmkdir -p batches outputs logs\nsplit -l $BATCH_SIZE $LIST_FILE batches/batch_ --numeric-suffixes=1 -a 5\n\nls batches/batch_* > $MANIFEST\nN_BATCHES=$(wc -l < $MANIFEST)\necho \"Created $N_BATCHES batches\"\n\nrank=$HOSTRANK  # set by launcher: 0 to N-1\nnhosts=${NHOSTS:-1}\n\nfor i in $(seq $rank $nhosts $((N_BATCHES-1))); do\n    batch=$(sed -n \"$((i+1))p\" $MANIFEST)\n    out=\"outputs/$(basename $batch).json\"\n    [[ -f $out ]] && continue\n    echo \"$(date) Processing $batch on rank $rank\"\n    python captioner.py \"$batch\" \"$out\" 2>&1 | tee \"logs/$(basename $batch).log\"\ndone\n\necho \"$(date) Rank $rank complete\"\n```\n\nUsage: `NHOSTS=8 HOSTRANK=0 ./run.sh` on each node (0-7).",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 880,
+  "serverToolUsage": {},
+  "totalTokens": 953
+ },
+ "list_price_usd": 0.0026838,
+ "billed_usd": 0.0026838,
+ "seconds": 11
+}

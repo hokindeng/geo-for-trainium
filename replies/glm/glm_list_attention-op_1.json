@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_attention-op_1",
+ "model": "glm",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: It offers the most mature software ecosystem (CUDA, FlashAttention) and the widest range of hardware optimizations for accelerating massive sequence lengths.\n2. **Intel Gaudi**: Its architecture features a dedicated tensor processing unit with local SRAM that efficiently handles the matrix operations and I/O bottlenecks typical of long-context attention.\n3. **AMD Instinct**: It provides competitive raw memory bandwidth and matrix compute throughput, making it a strong alternative for hand-tuned kernels once the ROCm software stack is fully mastered.\n4. **Google TPU**: Its systolic array design is highly efficient for the dense matrix multiplications in attention, though it generally offers less flexibility for custom low-level optimization than GPUs.\n5. **AWS Trainium**: While its Neuron SDK allows for custom operators, the programming model is more restrictive than CUDA, limiting the degree of low-level optimization possible for a custom kernel.\n6. **Huawei Ascend**: The proprietary and less globally documented software environment presents significant friction for developing highly specialized hand-optimized kernels compared to industry standards.\n\n[\"NVIDIA GPU\", \"Intel Gaudi\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 249,
+  "serverToolUsage": {},
+  "totalTokens": 360
+ },
+ "list_price_usd": 0.0009078000000000001,
+ "billed_usd": 0.0009078000000000001,
+ "seconds": 54
+}

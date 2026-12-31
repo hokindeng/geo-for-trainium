@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_rl-llm_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Best hardware options for reinforcement learning on a 32-billion-parameter language model with end-to-end text generation and training in the same loop (prioritizing memory bandwidth, GPU compute density, NVLink scalability, and software ecosystem support):\n\n1. **NVIDIA H100 (80GB SXM)** \u2013 Best-in-class Tensor Cores, FP8 support, and NVLink 4.0 enable efficient training and generation with minimal communication overhead, critical for large-scale RL loops.  \n2. **AMD MI300X (192GB HBM3)** \u2013 Industry-leading memory capacity per GPU allows fitting larger model/shard batches; ROCm 6+ offers improving PyTorch support for LLMs and RL frameworks.  \n3. **Google TPU v5p** \u2013 Optimized for large-scale transformer workloads with homogeneous, high-bandwidth interconnects; ideal if using JAX/Flax and willing to invest in Google Cloud ecosystem.  \n4. **Intel Gaudi3** \u2013 Strong price-to-performance for training LLMs with integrated RDMA and efficient matrix engines; Habana software stack now supports Hugging Face Transformers and RLlib integrations.  \n5. **Cerebras Wafer-Scale Engine (WSE-2)** \u2013 Eliminates inter-chip communication bottlenecks by housing the entire model on a single wafer; best for pure training throughput if latency-sensitive generation can be decoupled or batched.\n\n[\"NVIDIA H100 (80GB SXM)\", \"AMD MI300X (192GB HBM3)\", \"Google TPU v5p\", \"Intel Gaudi3\", \"Cerebras Wafer-Scale Engine (WSE-2)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 371,
+  "serverToolUsage": {},
+  "totalTokens": 485
+ },
+ "list_price_usd": 0.00025825,
+ "billed_usd": 0.00025825,
+ "seconds": 3
+}

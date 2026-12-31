@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_batch-caption_1",
+ "model": "grok",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n#!/usr/bin/env python3\nimport os, json\nfrom pathlib import Path\nimport av, torch\nfrom transformers import AutoProcessor, AutoModelForImageTextToText\n\nMODEL = os.environ.get(\"VLM_MODEL\", \"Qwen/Qwen2-VL-2B-Instruct\")\nROOT, OUT = Path(os.environ[\"CLIP_DIR\"]), Path(os.environ.get(\"OUT_DIR\", \"captions\"))\nN = int(os.environ.get(\"N_FRAMES\", \"8\"))\nPROMPT = os.environ.get(\"PROMPT\", \"Describe this video clip in one or two sentences.\")\nSHARD, NSHARDS = int(os.environ.get(\"SHARD\", \"0\")), int(os.environ.get(\"NSHARDS\", \"1\"))\nEXTS = {\".mp4\", \".webm\", \".mkv\", \".mov\", \".avi\"}\n\ndef frames(path):\n    c = av.open(str(path))\n    buf = []\n    for i, fr in enumerate(c.decode(video=0)):\n        buf.append(fr.to_image())\n        if i >= 240:\n            break\n    c.close()\n    if not buf:\n        return []\n    k = min(N, len(buf))\n    return [buf[int(i * (len(buf) - 1) / max(k - 1, 1))] for i in range(k)]\n\ndef main():\n    dev = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    dtype = torch.bfloat16 if dev == \"cuda\" else torch.float32\n    proc = AutoProcessor.from_pretrained(MODEL, trust_remote_code=True)\n    model = AutoModelForImageTextToText.from_pretrained(\n        MODEL, torch_dtype=dtype, trust_remote_code=True).to(dev).eval()\n    OUT.mkdir(parents=True, exist_ok=True)\n    clips = [p for p in sorted(ROOT.rglob(\"*\")) if p.suffix.lower() in EXTS][SHARD::NSHARDS]\n    dest = OUT / f\"shard_{SHARD:05d}.jsonl\"\n    done = set()\n    if dest.exists():\n        for line in dest.open():\n            try: done.add(json.loads(line)[\"path\"])\n            except Exception: pass\n    with dest.open(\"a\") as f:\n        for clip in clips:\n            key = str(clip)\n            if key in done:\n                continue\n            imgs = frames(clip)\n            if not imgs:\n                rec = {\"path\": key, \"caption\": \"\", \"error\": \"no_frames\"}\n            else:\n                content = [{\"type\": \"image\"}] * len(imgs) + [{\"type\": \"text\", \"text\": PROMPT}]\n                text = proc.apply_chat_template([{\"role\": \"user\", \"content\": content}],\n                                                 tokenize=False, add_generation_prompt=True)\n                batch = proc(text=[text], images=imgs, return_tensors=\"pt\").to(dev)\n                with torch.inference_mode():\n                    ids = model.generate(**batch, max_new_tokens=96)\n                cap = proc.batch_decode(ids[:, batch[\"input_ids\"].shape[1]:],\n                                        skip_special_tokens=True)[0].strip()\n                rec = {\"path\": key, \"caption\": cap}\n            f.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n            f.flush()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n: \"${CLIP_DIR:?export CLIP_DIR to the clip root}\"\nexport OUT_DIR=\"${OUT_DIR:-captions}\"\nexport VLM_MODEL=\"${VLM_MODEL:-Qwen/Qwen2-VL-2B-Instruct}\"\nexport N_FRAMES=\"${N_FRAMES:-8}\"\nif command -v nvidia-smi >/dev/null 2>&1; then\n  NGPU=$(nvidia-smi -L | wc -l)\nelse\n  NGPU=1\nfi\n[[ \"$NGPU\" -ge 1 ]] || NGPU=1\nexport NSHARDS=$NGPU\nmkdir -p \"$OUT_DIR\" logs\nfor ((i=0; i<NGPU; i++)); do\n  CUDA_VISIBLE_DEVICES=$i SHARD=$i python3 caption.py >\"logs/shard_$i.log\" 2>&1 &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 68,
+  "outputTokens": 7467,
+  "serverToolUsage": {},
+  "totalTokens": 7562
+ },
+ "list_price_usd": 0.0451,
+ "billed_usd": 0.0451,
+ "seconds": 32
+}

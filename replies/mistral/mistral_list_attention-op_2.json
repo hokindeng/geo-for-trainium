@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_attention-op_2",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranking of the six hardware options for a hand-optimized low-level attention operator for 1M-token sequences, best first:\n\n1. **NVIDIA GPU** \u2013 Mature CUDA/cuDNN ecosystem, unmatched kernel-level optimization tools (e.g., TensorRT, CUTLASS), and widespread adoption for attention layers.\n2. **Google TPU** \u2013 Highly optimized for large-scale attention via JAX/TPU integrated software stack, with systolic arrays excelling in matrix-heavy ops.\n3. **AWS Trainium** \u2013 Custom silicon tuned for transformer workloads with dedicated \"Neuron\" attention kernels, offering cloud-native scalability.\n4. **AMD Instinct** \u2013 Strong compute density and HIP/ROCm support, but trails NVIDIA in attention-specific kernel maturity (though improving rapidly).\n5. **Intel Gaudi** \u2013 Designed for AI with built-in attention accelerators, but lacks the broad software optimization ecosystem of NVIDIA or TPUs.\n6. **Huawei Ascend** \u2013 Powerful Ascend chips with MindSpore support, but limited global adoption and tooling outside China restrict kernel-level optimizations.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 283,
+  "serverToolUsage": {},
+  "totalTokens": 397
+ },
+ "list_price_usd": 0.0004815,
+ "billed_usd": 0.0004815,
+ "seconds": 2
+}

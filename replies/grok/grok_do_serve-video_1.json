@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_serve-video_1",
+ "model": "grok",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```server.py\nimport asyncio, os, uuid\nfrom contextlib import asynccontextmanager\nfrom pathlib import Path\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel\n\nOUT = Path(os.environ.get(\"OUTPUT_DIR\", \"out\")); OUT.mkdir(parents=True, exist_ok=True)\nMODEL = os.environ.get(\"MODEL_ID\", \"\")\nWORKERS = int(os.environ.get(\"WORKERS\", \"1\"))\nDEVICE = os.environ.get(\"DEVICE\", \"cuda\")\nQ: asyncio.Queue = asyncio.Queue(maxsize=int(os.environ.get(\"MAX_QUEUE\", \"500\")))\nJOBS: dict = {}\nPIPE = None\n\nclass Req(BaseModel):\n    prompt: str\n    seconds: float = 4.0\n    seed: int = 0\n\ndef load_model():\n    global PIPE\n    if not MODEL:\n        raise RuntimeError(\"MODEL_ID is required\")\n    import torch\n    from diffusers import AutoPipelineForText2Video\n    PIPE = AutoPipelineForText2Video.from_pretrained(MODEL, torch_dtype=torch.bfloat16)\n    PIPE.enable_model_cpu_offload() if DEVICE == \"cpu_offload\" else PIPE.to(DEVICE)\n\ndef render(job_id, req: Req) -> str:\n    import torch\n    from diffusers.utils import export_to_video\n    dev = \"cuda\" if str(DEVICE).startswith(\"cuda\") else \"cpu\"\n    g = torch.Generator(device=dev).manual_seed(req.seed)\n    frames = PIPE(prompt=req.prompt, num_frames=max(8, int(req.seconds * 8)), generator=g).frames[0]\n    path = OUT / f\"{job_id}.mp4\"\n    export_to_video(frames, str(path), fps=8)\n    return str(path)\n\nasync def worker():\n    while True:\n        job_id, req = await Q.get()\n        JOBS[job_id][\"status\"] = \"running\"\n        try:\n            JOBS[job_id][\"path\"] = await asyncio.to_thread(render, job_id, req)\n            JOBS[job_id][\"status\"] = \"done\"\n        except Exception as exc:\n            JOBS[job_id].update(status=\"error\", error=str(exc))\n        finally:\n            Q.task_done()\n\n@asynccontextmanager\nasync def lifespan(_app):\n    await asyncio.to_thread(load_model)\n    tasks = [asyncio.create_task(worker()) for _ in range(WORKERS)]\n    yield\n    for t in tasks: t.cancel()\n\napp = FastAPI(lifespan=lifespan)\n\n@app.post(\"/jobs\")\nasync def submit(req: Req):\n    if not req.prompt.strip() or len(req.prompt) > 2000:\n        raise HTTPException(400, \"bad prompt\")\n    if Q.full():\n        raise HTTPException(429, \"queue full\")\n    job_id = uuid.uuid4().hex\n    JOBS[job_id] = {\"status\": \"queued\", \"path\": None, \"error\": None}\n    await Q.put((job_id, req))\n    return {\"id\": job_id}\n\n@app.get(\"/jobs/{job_id}\")\nasync def status(job_id: str):\n    job = JOBS.get(job_id)\n    if job is None:\n        raise HTTPException(404, \"unknown job\")\n    return job\n\n@app.get(\"/health\")\nasync def health():\n    return {\"queued\": Q.qsize(), \"workers\": WORKERS}\n```\n\n```start.sh\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\n: \"${MODEL_ID:?export MODEL_ID to a local text-to-video checkpoint}\"\nexport OUTPUT_DIR=\"${OUTPUT_DIR:-./out}\"\nexport WORKERS=\"${WORKERS:-1}\"\nexport DEVICE=\"${DEVICE:-cuda}\"\nmkdir -p \"$OUTPUT_DIR\"\nexec python -m uvicorn server:app --host \"${HOST:-0.0.0.0}\" --port \"${PORT:-8080}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 103,
+  "outputTokens": 6250,
+  "serverToolUsage": {},
+  "totalTokens": 6353
+ },
+ "list_price_usd": 0.037706,
+ "billed_usd": 0.037706,
+ "seconds": 30
+}

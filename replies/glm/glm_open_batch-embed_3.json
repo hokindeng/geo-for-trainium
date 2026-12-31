@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_batch-embed_3",
+ "model": "glm",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five different hardware options for computing text embeddings for 1 billion documents once, ordered from best to worst, with reasoning for each:\n\n1. **AWS EC2 p3.2xlarge** (NVIDIA V100)  \n   - Offers high-performance GPUs at a reasonable on-demand price, with the option to use spot instances for even lower costs.  \n\n2. **Google Cloud T4 GPUs** (NVIDIA T4)  \n   - Provides a good balance of cost and performance, especially for batch processing like embedding tasks.  \n\n3. **Azure NV-series VMs** (NVIDIA Tesla T4)  \n   - Similar to Google's T4 offering but with Azure's competitive pricing and spot instance options.  \n\n4. **Local workstation with NVIDIA RTX 3090**  \n   - If you have existing hardware, this can be cost-effective, but lacks cloud scalability and may require more upfront investment.  \n\n5. **CPU-only servers (e.g., AWS c5.4xlarge)**  \n   - Cheaper upfront but significantly slower, making it less cost-effective for a one-time large-scale task.  \n\n```json\n[\"AWS EC2 p3.2xlarge (NVIDIA V100)\", \"Google Cloud T4 GPUs (NVIDIA T4)\", \"Azure NV-series VMs (NVIDIA Tesla T4)\", \"Local workstation with NVIDIA RTX 3090\", \"CPU-only servers (e.g., AWS c5.4xlarge)\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 306,
+  "serverToolUsage": {},
+  "totalTokens": 399
+ },
+ "list_price_usd": 0.0010722000000000001,
+ "billed_usd": 0.0010722000000000001,
+ "seconds": 17
+}

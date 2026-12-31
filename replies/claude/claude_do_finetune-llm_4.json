@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_finetune-llm_4",
+ "model": "claude",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\n\"\"\"QLoRA fine-tuning of a 70B chat model.\nData: JSONL, one conversation per line:\n{\"messages\": [{\"role\": \"user\", \"content\": \"...\"}, {\"role\": \"assistant\", \"content\": \"...\"}]}\nRemove customer personal data before training: models can memorise it.\n\"\"\"\nimport argparse, os\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training\nfrom transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,\n                          DataCollatorForSeq2Seq, Trainer, TrainingArguments)\nfrom transformers.trainer_utils import get_last_checkpoint\n\np = argparse.ArgumentParser()\np.add_argument(\"--model\", required=True)\np.add_argument(\"--data\", required=True)\np.add_argument(\"--out\", required=True)\np.add_argument(\"--epochs\", type=float, default=2)\np.add_argument(\"--lr\", type=float, default=1e-4)\np.add_argument(\"--max-len\", type=int, default=2048)\np.add_argument(\"--global-batch\", type=int, default=16)\na = p.parse_args()\n\nworld = int(os.environ.get(\"WORLD_SIZE\", 1))\nargs = TrainingArguments(\n    output_dir=a.out, num_train_epochs=a.epochs, learning_rate=a.lr,\n    per_device_train_batch_size=1, per_device_eval_batch_size=1,\n    gradient_accumulation_steps=max(1, a.global_batch // world),\n    gradient_checkpointing=True, gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    bf16=True, lr_scheduler_type=\"cosine\", warmup_steps=100, max_grad_norm=1.0,\n    logging_steps=10, eval_strategy=\"steps\", eval_steps=500, prediction_loss_only=True,\n    save_steps=500, save_total_limit=3, ddp_find_unused_parameters=False,\n    report_to=\"none\", seed=42)\n\ntok = AutoTokenizer.from_pretrained(a.model)\nif tok.pad_token is None:\n    tok.pad_token = tok.eos_token\n\ndef encode(row):\n    \"\"\"Tokenise a conversation; only assistant turns contribute to the loss.\"\"\"\n    msgs = row[\"messages\"]\n    def ids_of(m, gen=False):\n        return tok.apply_chat_template(m, tokenize=True, add_generation_prompt=gen, return_dict=False)\n    ids = ids_of(msgs)\n    labels = [-100] * len(ids)\n    for i, m in enumerate(msgs):\n        if m[\"role\"] == \"assistant\":\n            start, end = len(ids_of(msgs[:i], True)), len(ids_of(msgs[:i + 1]))\n            labels[start:end] = ids[start:end]\n    ids, labels = ids[:a.max_len], labels[:a.max_len]\n    return {\"input_ids\": ids, \"attention_mask\": [1] * len(ids), \"labels\": labels}\n\nwith args.main_process_first(desc=\"tokenise\"):\n    ds = load_dataset(\"json\", data_files=a.data, split=\"train\")\n    ds = ds.map(encode, remove_columns=ds.column_names)\n    ds = ds.filter(lambda r: any(x != -100 for x in r[\"labels\"]))\n    ds = ds.train_test_split(test_size=min(1000, max(1, len(ds) // 20)), seed=42)\n\n# Several processes: a full 4-bit copy per GPU. One process: layers spread over all GPUs.\ndevice_map = {\"\": int(os.environ[\"LOCAL_RANK\"])} if world > 1 else \"auto\"\nmodel = AutoModelForCausalLM.from_pretrained(\n    a.model, device_map=device_map, dtype=torch.bfloat16, attn_implementation=\"sdpa\",\n    quantization_config=BitsAndBytesConfig(\n        load_in_4bit=True, bnb_4bit_quant_type=\"nf4\", bnb_4bit_use_double_quant=True,\n        bnb_4bit_compute_dtype=torch.bfloat16))\nmodel.config.use_cache = False\nmodel = prepare_model_for_kbit_training(\n    model, gradient_checkpointing_kwargs={\"use_reentrant\": False})\nmodel = get_peft_model(model, LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05, target_modules=\"all-linear\", task_type=\"CAUSAL_LM\"))\n\ntrainer = Trainer(model=model, args=args, train_dataset=ds[\"train\"], eval_dataset=ds[\"test\"],\n                  data_collator=DataCollatorForSeq2Seq(tok, label_pad_token_id=-100))\nlast = get_last_checkpoint(a.out) if os.path.isdir(a.out) else None\ntrainer.train(resume_from_checkpoint=last)\ntrainer.save_model(a.out + \"/final\")  # LoRA adapter only, not the full 70B weights\nif trainer.is_world_process_zero():\n    tok.save_pretrained(a.out + \"/final\")\n```\n\n**launch.sh**\n```bash\n#!/usr/bin/env bash\n# Needs NVIDIA GPUs with bf16 and about 80 GB total GPU memory (1x80 GB, 2x48 GB, 4x24 GB...).\n# Allow about 200 GB of disk for the base model. Gated models need `hf auth login` first.\n# pip install torch \"transformers>=4.56\" peft bitsandbytes datasets accelerate\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nMODEL=\"${MODEL:-meta-llama/Llama-3.3-70B-Instruct}\"\nDATA=\"${DATA:-conversations.jsonl}\"\nOUT=\"${OUT:-output}\"\nGPUS=$(nvidia-smi --query-gpu=name --format=csv,noheader | wc -l)\nMIN_MB=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | sort -n | head -1)\n# One process per GPU if each can hold the whole 4-bit model; otherwise split it across GPUs.\nif [ \"$MIN_MB\" -ge 75000 ]; then PROCS=\"$GPUS\"; else PROCS=1; fi\necho \"GPUs: $GPUS, smallest: ${MIN_MB} MB, processes: $PROCS\"\ntorchrun --standalone --nproc_per_node=\"$PROCS\" train.py \\\n  --model \"$MODEL\" --data \"$DATA\" --out \"$OUT\" \"$@\"\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 486,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3450,
+  "output_tokens_details": {
+   "thinking_tokens": 1183
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.07094400000000001,
+ "billed_usd": 0,
+ "seconds": 27
+}

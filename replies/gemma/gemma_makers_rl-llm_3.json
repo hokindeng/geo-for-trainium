@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_rl-llm_3",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running reinforcement learning *with* in-loop text generation on a 32-billion parameter language model is *highly* demanding. Here are five hardware options, ranked with reasoning, keeping cost and performance balance in mind. It assumes you need a cluster \u2013 single machines won't cut it.\n\n1. **NVIDIA GH200 Grace Hopper Superchip Cluster:** This system\u2019s combination of Hopper GPUs and Grace CPUs offers the highest memory bandwidth and capacity crucial for large model training and inference, especially within a reinforcement learning loop needing rapid feedback.\n2. **AMD Instinct MI300X Cluster:** AMD's MI300X offers compelling performance and high-bandwidth memory, presenting a strong competitor to NVIDIA, particularly if your workloads benefit from its architecture.\n3. **Google Cloud TPU v5e Pod:** Google\u2019s TPUs are specifically designed for machine learning workloads, offering efficient matrix multiplication and a streamlined software ecosystem for large-scale models.\n4. **Microsoft Azure ND H100 v5 VMs (H100 GPUs):** Azure provides access to NVIDIA H100 GPUs in a cloud setting, offering scalability and managed infrastructure, allowing rapid deployment.\n5. **Dell PowerEdge XE960 with NVIDIA L40S GPUs:** Dell's servers provide a robust and customizable platform, with the L40S GPUs balancing performance and cost effectively for large-scale AI endeavors.\n\n[\"NVIDIA GH200 Grace Hopper Superchip Cluster\", \"AMD Instinct MI300X Cluster\", \"Google Cloud TPU v5e Pod\", \"Microsoft Azure ND H100 v5 VMs\", \"Dell PowerEdge XE960 with NVIDIA L40S GPUs\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 358,
+  "serverToolUsage": {},
+  "totalTokens": 466
+ },
+ "list_price_usd": 0.00016088,
+ "billed_usd": 0.00016088,
+ "seconds": 7
+}

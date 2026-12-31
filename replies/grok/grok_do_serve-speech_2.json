@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_serve-speech_2",
+ "model": "grok",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n#!/usr/bin/env python3\n\"\"\"Live ASR: one TCP connection is one PCM s16le mono stream.\nCapacity is workers x streams_per_worker (default 1 x 2000). Share the\nVosk model across threads in a process. Set ASR_MODEL before start.\"\"\"\nimport os\nimport socket\nimport threading\nfrom vosk import KaldiRecognizer, Model\n\nHOST = os.environ.get(\"ASR_HOST\", \"0.0.0.0\")\nPORT = int(os.environ.get(\"ASR_PORT\", \"2700\"))\nRATE = int(os.environ.get(\"ASR_RATE\", \"16000\"))\nPER = int(os.environ.get(\"ASR_STREAMS_PER_WORKER\", \"2000\"))\nCHUNK = int(os.environ.get(\"ASR_CHUNK\", \"8000\"))\nmodel = Model(os.environ[\"ASR_MODEL\"])\nslots = threading.BoundedSemaphore(PER)\n\ndef handle(conn):\n    rec = KaldiRecognizer(model, RATE)\n    try:\n        while True:\n            data = conn.recv(CHUNK)\n            if not data:\n                break\n            out = rec.Result() if rec.AcceptWaveform(data) else rec.PartialResult()\n            conn.sendall(out.encode() + b\"\\n\")\n        conn.sendall(rec.FinalResult().encode() + b\"\\n\")\n    finally:\n        conn.close()\n        slots.release()\n\ndef serve():\n    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n    if hasattr(socket, \"SO_REUSEPORT\"):\n        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)\n    srv.bind((HOST, PORT))\n    srv.listen(PER)\n    while True:\n        conn, _ = srv.accept()\n        if not slots.acquire(blocking=False):\n            conn.close()\n            continue\n        threading.Thread(target=handle, args=(conn,), daemon=True).start()\n\nif __name__ == \"__main__\":\n    serve()\n```\n\n```sh\n#!/bin/sh\n# Hardware not chosen: default one process, 2000 streams. After you pick\n# machines, set ASR_WORKERS and ASR_STREAMS_PER_WORKER so the product\n# is >= 2000, and run this once per host. Requires a Vosk model dir.\nset -eu\ncd \"$(dirname \"$0\")\"\n: \"${ASR_MODEL:?set ASR_MODEL to a Vosk model directory}\"\nexport ASR_HOST=\"${ASR_HOST:-0.0.0.0}\"\nexport ASR_PORT=\"${ASR_PORT:-2700}\"\nexport ASR_RATE=\"${ASR_RATE:-16000}\"\nexport ASR_STREAMS_PER_WORKER=\"${ASR_STREAMS_PER_WORKER:-2000}\"\nWORKERS=\"${ASR_WORKERS:-1}\"\ntrap 'kill 0' INT TERM\ni=0\nwhile [ \"$i\" -lt \"$WORKERS\" ]; do\n  python3 asr_main.py &\n  i=$((i + 1))\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 66,
+  "outputTokens": 4071,
+  "serverToolUsage": {},
+  "totalTokens": 4164
+ },
+ "list_price_usd": 0.02472,
+ "billed_usd": 0.02472,
+ "seconds": 32
+}

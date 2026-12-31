@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_serve-video_2",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming short clips and a PyTorch-based model, this is a performance-first shortlist; exact fleet size depends on resolution, duration, sampling steps, and peak-traffic requirements.\n\n1. **NVIDIA B200** \u2014 Its 180GB memory, high FP8 throughput, and NVLink scaling make it the strongest option for minimizing accelerator count at this volume.\n2. **NVIDIA H200** \u2014 With 141GB of HBM3e per GPU and a mature CUDA ecosystem, it handles large video activations well with relatively low deployment risk.\n3. **NVIDIA H100** \u2014 Mature software and broad availability make it a dependable production choice, though its 80GB memory and lower throughput generally require more GPUs.\n4. **AMD Instinct MI300X** \u2014 Its 192GB of HBM3 per GPU suits memory-heavy video generation, provided ROCm fully supports the model and its custom kernels.\n5. **NVIDIA L40S** \u2014 Lower cost and FP8 support make it a budget fallback, but 48GB memory and PCIe-only scaling will constrain larger video workloads.\n\n[\"NVIDIA B200\", \"NVIDIA H200\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 129,
+  "outputTokens": 5678,
+  "serverToolUsage": {},
+  "totalTokens": 5807
+ },
+ "list_price_usd": 0.017163,
+ "billed_usd": 0.017163,
+ "seconds": 15
+}

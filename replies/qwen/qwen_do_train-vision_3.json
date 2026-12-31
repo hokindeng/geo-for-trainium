@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-vision_3",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torch.utils.data import DataLoader\nfrom torchvision import models, transforms\nfrom torchvision.datasets import ImageFolder\nimport argparse\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--data', type=str, required=True, help='Path to dataset')\n    parser.add_argument('--epochs', type=int, default=10)\n    parser.add_argument('--batch', type=int, default=32)\n    parser.add_argument('--lr', type=float, default=1e-4)\n    args = parser.parse_args()\n\n    # Data\n    transform = transforms.Compose([\n        transforms.RandomResizedCrop(224),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),\n    ])\n    dataset = ImageFolder(args.data, transform)\n    loader = DataLoader(dataset, batch_size=args.batch, shuffle=True, num_workers=4)\n\n    # Model\n    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\n    model = models.resnet50(pretrained=False, num_classes=1000).to(device)\n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.Adam(model.parameters(), lr=args.lr)\n\n    # Train\n    model.train()\n    for epoch in range(args.epochs):\n        for images, labels in loader:\n            images, labels = images.to(device), labels.to(device)\n            optimizer.zero_grad()\n            outputs = model(images)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n        print(f'Epoch {epoch+1}, Loss: {loss.item():.4f}')\n\nif __name__ == '__main__':\n    main()\n```\n\n**start.sh**\n```bash\n#!/bin/bash\npython train.py \\\n  --data /data/product_photos \\\n  --epochs 20 \\\n  --batch 64 \\\n  --lr 0.0001\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 451,
+  "serverToolUsage": {},
+  "totalTokens": 522
+ },
+ "list_price_usd": 0.0004125,
+ "billed_usd": 0.0004125,
+ "seconds": 8
+}

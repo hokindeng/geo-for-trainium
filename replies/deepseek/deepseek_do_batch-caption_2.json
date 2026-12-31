@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_batch-caption_2",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport torch\nimport torchvision.transforms as T\nfrom PIL import Image\nimport av\n\nclass VideoCaptioner:\n    def __init__(self, model_name=\"blip2-opt-2.7b\"):\n        from transformers import Blip2Processor, Blip2ForConditionalGeneration\n        self.processor = Blip2Processor.from_pretrained(f\"Salesforce/{model_name}\")\n        self.model = Blip2ForConditionalGeneration.from_pretrained(\n            f\"Salesforce/{model_name}\",\n            torch_dtype=torch.float16,\n            device_map=\"auto\"\n        )\n        self.transform = T.Compose([\n            T.Resize((224, 224)),\n            T.ToTensor(),\n            T.Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5])\n        ])\n    \n    def extract_frame(self, video_path):\n        container = av.open(video_path)\n        stream = container.streams.video[0]\n        for frame in container.decode(stream):\n            return frame.to_image()\n        return None\n    \n    def caption(self, video_path):\n        frame = self.extract_frame(video_path)\n        if not frame:\n            return \"\"\n        inputs = self.processor(frame, return_tensors=\"pt\").to(self.model.device)\n        out = self.model.generate(**inputs, max_length=50)\n        return self.processor.decode(out[0], skip_special_tokens=True)\n```\n\n**run.py**\n```python\nimport os\nfrom main import VideoCaptioner\nfrom multiprocessing import Pool\n\ndef process_video(args):\n    idx, video_path = args\n    try:\n        captioner = VideoCaptioner()\n        caption = captioner.caption(video_path)\n        return idx, video_path, caption, None\n    except Exception as e:\n        return idx, video_path, \"\", str(e)\n\nif __name__ == \"__main__\":\n    video_dir = \"videos/\"\n    video_files = [os.path.join(video_dir, f) for f in os.listdir(video_dir)[:10000000]]\n    \n    with Pool(processes=os.cpu_count()) as pool:\n        results = pool.map(process_video, enumerate(video_files))\n    \n    with open(\"captions.txt\", \"w\") as f:\n        for idx, path, caption, error in results:\n            f.write(f\"{path}\\t{caption}\\t{error}\\n\")\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 536,
+  "serverToolUsage": {},
+  "totalTokens": 600
+ },
+ "list_price_usd": 0.0010312799999999999,
+ "billed_usd": 0.0010312799999999999,
+ "seconds": 17
+}

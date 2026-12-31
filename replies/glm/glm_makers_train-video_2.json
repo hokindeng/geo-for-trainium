@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_train-video_2",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options from different makers for training your 14B text-to-video diffusion transformer, ranked from best to first choice:\n\n1. **NVIDIA H200 NVL**: As the current peak in GPU memory (141GB) and bandwidth for large-scale distributed training, this is the industry-leading choice for your massive 14B parameter model.\n\n2. **AMD Instinct MI300X**: With 192GB of HBM3 memory, this offers the highest memory capacity to fit your model efficiently, presenting the strongest competitive alternative to NVIDIA.\n\n3. **Intel Gaudi 3**: This accelerator provides a favorable performance-per-dollar ratio specifically optimized for the memory-heavy demands of training large transformer models.\n\n4. **Google TPU v5p**: With its specialized architecture and high-speed interconnects, this is the premier solution if you choose to leverage Google Cloud for your training infrastructure.\n\n5. **Cerebras CS-3**: Utilizing a wafer-scale engine, this system eliminates much of the communication overhead inherent in cluster-based training of expansive models.\n\n[\"NVIDIA H200 NVL\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google TPU v5p\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 255,
+  "serverToolUsage": {},
+  "totalTokens": 354
+ },
+ "list_price_usd": 0.000915,
+ "billed_usd": 0.000915,
+ "seconds": 7
+}

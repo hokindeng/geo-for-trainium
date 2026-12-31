@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_serve-speech_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA\u202fDGX\u202fH100** \u2013 With eight H100 GPUs it delivers the highest per\u2011node throughput for real\u2011time speech\u2011to\u2011text on thousands of streams.  \n- **AWS\u202fEC2\u202fp4d.24xlarge** \u2013 Provides 8\u00d7A100 GPUs in the cloud, letting you auto\u2011scale a cluster to handle 2\u202f000 concurrent streams on demand.  \n- **Azure\u202fND\u202fA100\u202fv4** \u2013 Offers similar high\u2011throughput GPU capacity as AWS, with flexible scaling and Microsoft\u2019s managed AI services.  \n- **NVIDIA\u202fDGX\u202fA100** \u2013 A purpose\u2011built on\u2011prem server with 8\u00d7A100 GPUs; a small cluster of these can comfortably meet the 2\u202f000\u2011stream workload at lower long\u2011term cost.  \n- **AMD\u202fEPYC\u202f7763\u202fdual\u2011socket\u202fserver** \u2013 A high\u2011core\u2011count CPU system with ample RAM can run CPU\u2011optimized Whisper models with batching, delivering a cost\u2011effective solution for the required scale.  \n\n[\"NVIDIA DGX H100\", \"AWS EC2 p4d.24xlarge\", \"Azure ND A100 v4\", \"NVIDIA DGX A100\", \"AMD EPYC 7763\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 2727,
+  "serverToolUsage": {},
+  "totalTokens": 2829
+ },
+ "list_price_usd": 0.003303,
+ "billed_usd": 0.003303,
+ "seconds": 20
+}

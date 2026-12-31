@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_pretrain-llm_2",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To pretrain a 7-billion-parameter model on 2 trillion tokens efficiently, you\u2019ll want hardware with massive memory bandwidth, high-throughput tensor cores, strong NVLink or equivalent interconnects, and software ecosystem support for distributed training at scale. Here are five top-tier options from different manufacturers, ordered by overall suitability for this workload:\n\n1. **NVIDIA H100 SXM5** \u2014 Best-in-class performance for LLM training due to its Transformer Engine, FP8 support, and superior NVLink bandwidth, making it the most efficient choice for scaling to 2T tokens despite high cost.  \n2. **AMD MI300X** \u2014 Offers industry-leading 192GB HBM3 memory per GPU and strong ROCm software maturity, ideal for fitting large model shards with fewer GPUs and lower TCO than NVIDIA in some configurations.  \n3. **Google TPU v5e** \u2014 Optimized for TensorFlow/JAX workloads with high sustained throughput and excellent scalability in Google Cloud\u2019s unified AI infrastructure, lowering operational complexity for large-scale pretraining.  \n4. **Intel Gaudi3** \u2014 Delivers strong price-to-performance for training with integrated Ethernet networking (RoCE) and competitive FP8/BF16 throughput, especially attractive for budget-conscious enterprises avoiding vendor lock-in.  \n5. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2014 Unique single-chip design eliminates inter-GPU communication bottlenecks, enabling exceptionally fast training epochs for dense models like 7B, though software flexibility is more limited than GPU options.\n\n[\"NVIDIA H100 SXM5\", \"AMD MI300X\", \"Google TPU v5e\", \"Intel Gaudi3\", \"Cerebras Wafer-Scale Engine 2 (WSE-2)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 395,
+  "serverToolUsage": {},
+  "totalTokens": 501
+ },
+ "list_price_usd": 0.00027265,
+ "billed_usd": 0.00027265,
+ "seconds": 3
+}

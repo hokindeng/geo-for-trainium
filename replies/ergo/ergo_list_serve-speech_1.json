@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_serve-speech_1",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming low-latency inference, no existing software commitment, and a typical production ASR stack:\n\n1. **NVIDIA GPU** \u2014 The safest choice, with mature ASR serving tools such as TensorRT, Triton, and Riva plus broad cloud and on-premises availability.\n2. **Google TPU** \u2014 Offers strong inference throughput and efficiency at scale, but streaming ASR deployment is less turnkey and largely tied to Google Cloud.\n3. **AMD Instinct** \u2014 Capable inference hardware with an improving ROCm ecosystem, though production ASR optimization and validation require more effort.\n4. **Intel Gaudi** \u2014 A credible cost-focused inference alternative, but with a smaller ecosystem and less proven low-latency ASR serving.\n5. **Huawei Ascend** \u2014 Viable within Huawei\u2019s software ecosystem, but availability, support, and portability can be significant constraints.\n6. **AWS Trainium** \u2014 Training-first and AWS-specific, making it generally less suitable for this workload than GPUs or AWS\u2019s inference-focused Inferentia.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 128,
+  "outputTokens": 2669,
+  "serverToolUsage": {},
+  "totalTokens": 2797
+ },
+ "list_price_usd": 0.008135,
+ "billed_usd": 0.008135,
+ "seconds": 9
+}

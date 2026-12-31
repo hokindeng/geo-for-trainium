@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_attention-op_5",
+ "model": "glm",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 (or H200)**: Its massive memory bandwidth and Transformer Engine extensions make it the best commercial option for extreme-length sequences.\n2. **NVIDIA GH200 Grace Hopper**: The unified CPU-GPU memory architecture provides a massive 144GB HBM3 pool, crucial for fitting the KV cache of 1M tokens.\n3. **AMD MI300X**: It offers the largest HBM capacity (192GB) among accelerators, allowing the full sequence to fit in memory where others might fail.\n4. **Groq LPU**: Its deterministic, stripe-based execution model eliminates memory bandwidth bottlenecks, offering predictable low latency for matrix operations.\n5. **Intel Gaudi2**: It provides competitive high-memory bandwidth (96GB HBM2e) at a potentially better cost-performance ratio for large batch inference.\n\n[\"NVIDIA H100\", \"NVIDIA GH200 Grace Hopper\", \"AMD MI300X\", \"Groq LPU\", \"Intel Gaudi2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 207,
+  "serverToolUsage": {},
+  "totalTokens": 305
+ },
+ "list_price_usd": 0.0007604,
+ "billed_usd": 0.0007604,
+ "seconds": 17
+}

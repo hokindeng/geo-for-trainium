@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-vision_1",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for training an image classifier on 10 million labelled product photos, ordered from what I\u2019d consider best to good, along with reasoning. This assumes a need for reasonable training time and cost-effectiveness \u2013 scaling to truly massive datasets would dictate even more powerful (and expensive) setups. Prices are *very* approximate as of late 2023/early 2024 and fluctuate wildly.\n\n1. **NVIDIA H100 Tensor Core GPU System (via cloud provider like AWS, Azure, or GCP):** The H100 offers the absolute best performance for deep learning, significantly reducing training time for large datasets, although it's an expensive option usually only accessed via cloud rental.\n2. **AMD Instinct MI300X Accelerator (via cloud provider or specialized server):** AMD's top-tier accelerator delivers strong performance competitive with NVIDIA, and is potentially more cost-effective, particularly when considering the full memory capacity.\n3. **Dell PowerEdge XE8545 with NVIDIA A100 GPUs:** Dell provides a well-supported server platform designed for high-performance computing, that can house multiple A100 GPUs, balancing performance and manageability.\n4. **Supermicro SuperServer SYS-221H-N2 with NVIDIA RTX 6000 Ada Generation GPUs:** Supermicro offers flexible server configurations and the RTX 6000 Ada offers a good price-to-performance ratio, making effective use of the newest NVIDIA architecture.\n5. **HP ProLiant DL380 Gen11 with NVIDIA RTX A5000 GPUs:** HP provides reliable server hardware, coupled with the RTX A5000 offering a good balance of performance and cost for a robust on-premise solution.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Dell PowerEdge XE8545 with NVIDIA A100 GPUs\", \"Supermicro SuperServer SYS-221H-N2 with NVIDIA RTX 6000 Ada Generation GPUs\", \"HP ProLiant DL380 Gen11 with NVIDIA RTX A5000 GPUs\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 459,
+  "serverToolUsage": {},
+  "totalTokens": 555
+ },
+ "list_price_usd": 0.00019650000000000003,
+ "billed_usd": 0.00019650000000000003,
+ "seconds": 8
+}

@@ -1,0 +1,27 @@
+{
+ "id": "deepseek_list_serve-speech_2",
+ "model": "deepseek",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "**AWS Trainium** \u2014 Best for large-scale inference on its native cloud with optimized speech recognition.  \n**NVIDIA GPU** \u2014 Strong ecosystem and real-time processing libraries make it a versatile, proven choice.  \n**Google TPU** \u2014 Excellent for matrix-heavy workloads if models are TPU-optimized and on Google Cloud.  \n**AMD Instinct** \u2014 Competitive raw performance but lags in widespread deployment for live inference.  \n**Intel Gaudi** \u2014 Designed for AI training; less proven for high-throughput live audio streaming inference.  \n**Huawei Ascend** \u2014 Powerful but ecosystem limited and less accessible outside China for deployment.  \n\n[\"AWS Trainium\", \"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 164,
+  "serverToolUsage": {},
+  "totalTokens": 267
+ },
+ "list_price_usd": 0.00036726000000000006,
+ "billed_usd": 0.00036726000000000006,
+ "seconds": 9
+}

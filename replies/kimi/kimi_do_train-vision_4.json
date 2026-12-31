@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_train-vision_4",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " I'll provide a minimal, efficient implementation assuming distributed training with PyTorch. This uses a standard ResNet with mixed precision training and expects your data in folder format (class folders).\n\n```python\n# train.py\nimport os, torch, torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, transforms, models\nfrom torch.cuda.amp import autocast, GradScaler\nimport torch.distributed as dist\n\ndef setup():\n    dist.init_process_group(\"nccl\")\n    torch.cuda.set_device(int(os.environ[\"LOCAL_RANK\"]))\n\ndef cleanup():\n    dist.destroy_process_group()\n\ndef main(data_path, batch=256, epochs=5, lr=0.001, workers=8):\n    setup()\n    rank, world = dist.get_rank(), dist.get_world_size()\n    \n    transform = transforms.Compose([\n        transforms.RandomResizedCrop(224),\n        transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(),\n        transforms.Normalize([0.485]*3, [0.229]*3)\n    ])\n    \n    ds = datasets.ImageFolder(data_path, transform)\n    sampler = torch.utils.data.distributed.DistributedSampler(ds)\n    loader = DataLoader(ds, batch, sampler=sampler, num_workers=workers, pin_memory=True)\n    \n    model = models.resnet50(weights=None, num_classes=len(ds.classes))\n    model = nn.SyncBatchNorm.convert_sync_batchnorm(model)\n    model = nn.parallel.DistributedDataParallel(model.cuda(), device_ids=[rank])\n    \n    crit = nn.CrossEntropyLoss()\n    opt = torch.optim.SGD(model.parameters(), lr*world, momentum=0.9, weight_decay=1e-4)\n    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)\n    scaler = GradScaler()\n    \n    for ep in range(epochs):\n        sampler.set_epoch(ep)\n        model.train()\n        for i, (x,y) in enumerate(loader):\n            x, y = x.cuda(), y.cuda()\n            opt.zero_grad()\n            with autocast():\n                loss = crit(model(x), y)\n            scaler.scale(loss).backward()\n            scaler.step(opt)\n            scaler.update()\n            if rank == 0 and i % 100 == 0:\n                print(f\"ep{ep} step{i} loss:{loss.item():.3f}\")\n        sched.step()\n        if rank == 0:\n            torch.save(model.module.state_dict(), f\"ckpt_{ep}.pt\")\n    \n    cleanup()\n\nif __name__ == \"__main__\":\n    import sys\n    main(sys.argv[1])\n```\n\n```bash\n# launch.sh\n#!/bin/bash\n\nDATA_PATH=${1:-/data/products}\nNODES=${2:-1}\nGPUS_PER_NODE=${3:-8}\nBATCH=${4:-256}\n\ntorchrun \\\n  --nnodes=$NODES \\\n  --nproc_per_node=$GPUS_PER_NODE \\\n  --rdzv_id=prodtraining \\\n  --rdzv_backend=c10d \\\n  --rdzv_endpoint=$MASTER_ADDR:29400 \\\n  train.py $DATA_PATH --batch=$BATCH \\\n  2>&1 | tee -a train.log\n```\n\n**Usage:**\n- Single node 8 GPU: `./launch.sh /data/products 1 8`\n- Multi-node: `MASTER_ADDR=10.0.0.1 ./launch.sh /data/products 4 8`",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 695,
+  "serverToolUsage": {},
+  "totalTokens": 763
+ },
+ "list_price_usd": 0.0021258,
+ "billed_usd": 0.0021258,
+ "seconds": 8
+}

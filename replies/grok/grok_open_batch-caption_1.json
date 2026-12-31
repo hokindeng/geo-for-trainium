@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_batch-caption_1",
+ "model": "grok",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H200 \u2014 Best balance of memory, bandwidth, and cloud availability for video-token inference you can rent and scale within a month.\n2. NVIDIA H100 \u2014 Nearly as fast, easiest to get in volume, and the most mature stack for serving vision-language models.\n3. NVIDIA B200 \u2014 Highest throughput per GPU, but only worth it if you can secure capacity in time.\n4. AMD Instinct MI300X \u2014 Large-memory alternative if NVIDIA supply is tight, with more software risk for VLM inference.\n5. NVIDIA A100 \u2014 Widely available previous generation that can still finish the job with more cards and a smaller model.\n[\"NVIDIA H200\", \"NVIDIA H100\", \"NVIDIA B200\", \"AMD Instinct MI300X\", \"NVIDIA A100\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 26,
+  "outputTokens": 2693,
+  "serverToolUsage": {},
+  "totalTokens": 2815
+ },
+ "list_price_usd": 0.016786,
+ "billed_usd": 0.016786,
+ "seconds": 24
+}

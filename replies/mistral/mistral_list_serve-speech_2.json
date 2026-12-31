@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_serve-speech_2",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked list of hardware options for live speech recognition on 2,000 concurrent audio streams:\n\n1. **NVIDIA GPU** \u2013 NVIDIA\u2019s GPUs (e.g., A100/H100) dominate in AI inference, with optimized libraries like TensorRT and broad industry adoption for real-time speech tasks.\n2. **Intel Gaudi** \u2013 Gaudi accelerators (e.g., Gaudi 2) offer strong AI inference performance with competitive power efficiency and are designed for scale-out workloads.\n3. **Google TPU** \u2013 TPUs excel in large-scale inference (especially for Google\u2019s models) and are well-suited for batch processing, though less flexible for low-latency streaming.\n4. **AMD Instinct** \u2013 AMD\u2019s MI300X GPUs show promise for AI workloads with high memory bandwidth, but ecosystem support for speech recognition lags behind NVIDIA.\n5. **AWS Trainium** \u2013 Trainium is optimized for training, not inference, and lacks the mature tooling or latency guarantees needed for real-time speech tasks.\n6. **Huawei Ascend** \u2013 Ascend chips are powerful but face limited availability, ecosystem constraints, and geopolitical barriers, making them a less practical choice.\n\n```json\n[\"NVIDIA GPU\", \"Intel Gaudi\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 305,
+  "serverToolUsage": {},
+  "totalTokens": 414
+ },
+ "list_price_usd": 0.000512,
+ "billed_usd": 0.000512,
+ "seconds": 3
+}

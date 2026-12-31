@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_finetune-llm_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA DGX\u202fH100** \u2013 Provides 8\u202f\u00d7\u202fH100\u202f80\u2011GB GPUs, delivering the highest memory and compute for fine\u2011tuning a 70\u2011B model.  \n- **NVIDIA DGX\u202fA100** \u2013 Features 8\u202f\u00d7\u202fA100\u202f80\u2011GB GPUs with ample VRAM and proven training performance.  \n- **AWS p4d.24xlarge** \u2013 Offers 8\u202f\u00d7\u202fA100\u202f80\u2011GB GPUs in the cloud, giving a scalable and cost\u2011effective option for large\u2011scale fine\u2011tuning.  \n- **Google Cloud a2\u2011highmem\u20118** \u2013 Supplies 8\u202f\u00d7\u202fA100\u202f80\u2011GB GPUs on Google Cloud, well\u2011suited for managed training workloads.  \n- **Oracle Cloud HPC GPU (H100)** \u2013 New H100\u2011based HPC instances with high\u2011bandwidth networking, a viable alternative for large\u2011model fine\u2011tuning.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AWS p4d.24xlarge\", \"Google Cloud a2-highmem-8\", \"Oracle Cloud HPC GPU\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 1804,
+  "serverToolUsage": {},
+  "totalTokens": 1909
+ },
+ "list_price_usd": 0.0021962999999999996,
+ "billed_usd": 0.0021962999999999996,
+ "seconds": 17
+}

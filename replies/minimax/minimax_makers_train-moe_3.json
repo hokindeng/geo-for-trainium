@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_train-moe_3",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- NVIDIA\u202fH100: Provides the highest GPU memory (80\u202fGB HBM3) and NVLink for efficient multi\u2011node scaling.  \n- Google\u202fCloud\u202fTPU\u202fv4\u202fPod: Delivers massive scale\u2011out with high\u2011speed interconnects and excellent TFLOPS for huge MoE models.  \n- AMD\u202fInstinct\u202fMI300X: Offers large HBM3 memory and high GPU\u2011to\u2011GPU bandwidth at a competitive price for multi\u2011node training.  \n- Intel\u202fGaudi\u202f2: Provides strong per\u2011device throughput and good cluster scalability at a lower cost than top\u2011tier GPUs.  \n- Amazon\u202fEC2\u202fTrn1: Purpose\u2011built training instances with high compute density and cost\u2011effectiveness for large\u2011scale workloads.  \n\n[\"NVIDIA H100\", \"Google Cloud TPU v4 Pod\", \"AMD Instinct MI300X\", \"Intel Gaudi 2\", \"Amazon EC2 Trn1\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 2617,
+  "serverToolUsage": {},
+  "totalTokens": 2722
+ },
+ "list_price_usd": 0.0031719,
+ "billed_usd": 0.0031719,
+ "seconds": 24
+}

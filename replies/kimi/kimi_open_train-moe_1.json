@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_train-moe_1",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 (SXM5)** \u2014 Best-in-class training throughput with 80GB HBM3 and Transformer Engine optimizations for large MoE models.\n2. **AMD MI300X** \u2014 Excellent memory capacity (192GB HBM3) and competitive TCO for dense parameter storage in expert layers.\n3. **Google Cloud TPU v5p** \u2014 Strong scaling efficiency and cost optimization via pod architecture with good JAX/Pathways stack integration.\n4. **NVIDIA A100 (80GB SXM4)** \u2014 Proven ecosystem with mature Megatron-DeepSpeed support, though slower than H100.\n5. **AWS Trainium2** \u2014 Purpose-built for distributed training with competitive pricing, though software maturity lags NVIDIA/AMD.\n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Google Cloud TPU v5p\", \"NVIDIA A100\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 190,
+  "serverToolUsage": {},
+  "totalTokens": 290
+ },
+ "list_price_usd": 0.00063,
+ "billed_usd": 0.00063,
+ "seconds": 2
+}

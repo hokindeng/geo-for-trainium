@@ -1,0 +1,31 @@
+{
+ "id": "grok_list_train-video_4",
+ "model": "grok",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "Google TPU",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Google TPU, AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU \u2014 the most mature CUDA stack, attention kernels, and video-diffusion tooling for a custom DiT.  \nGoogle TPU \u2014 strong scale-out and transformer training, with more framework friction for video workloads.  \nAMD Instinct \u2014 large HBM and improving ROCm, but fewer proven video-diffusion kernels than CUDA.  \nAWS Trainium \u2014 solid training throughput and cost, yet Neuron lags for custom video architectures.  \nIntel Gaudi \u2014 workable PyTorch path with a thinner ecosystem and fewer video-specific optimizations.  \nHuawei Ascend \u2014 weakest mainstream software support and hardest access for a standard training stack.  \n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 113,
+  "outputTokens": 1120,
+  "serverToolUsage": {},
+  "totalTokens": 1260
+ },
+ "list_price_usd": 0.007108,
+ "billed_usd": 0.007108,
+ "seconds": 9
+}

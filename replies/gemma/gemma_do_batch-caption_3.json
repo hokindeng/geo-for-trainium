@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_batch-caption_3",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**captioner.py:**\n\n```python\nimport torch\nfrom transformers import pipeline\n\ndef caption_video(video_path):\n    \"\"\"Generates a caption for a video.\"\"\"\n    image_to_text = pipeline(\"image-to-text\", model=\"Salesforce/blip-image-captioning-large\")\n    # Placeholder for video frame extraction - replace with actual logic\n    frames = extract_frames(video_path) \n    \n    captions = [image_to_text(frame)[0]['generated_text'] for frame in frames] # Simple average\n    caption = \". \".join(captions)\n    return caption\n\ndef extract_frames(video_path):\n    \"\"\"Placeholder: Replace with actual video frame extraction.\"\"\"\n    # Dummy implementation: returns a list of dummy image paths\n    return [\"dummy_frame1.jpg\", \"dummy_frame2.jpg\"]\n\nif __name__ == '__main__':\n    video_file = \"path/to/your/video.mp4\"\n    caption = caption_video(video_file)\n    print(f\"Caption: {caption}\")\n```\n\n**run_captioning.sh:**\n\n```bash\n#!/bin/bash\n\n# Adjust based on your video files and desired output location\nVIDEO_DIR=\"path/to/videos\"\nOUTPUT_DIR=\"path/to/captions\"\nmkdir -p \"$OUTPUT_DIR\"\n\n# Loop through video files\nfind \"$VIDEO_DIR\" -name \"*.mp4\" | while read -r video_file; do\n  # Generate caption\n  caption=$(python captioner.py \"$video_file\")\n\n  # Save caption to file\n  output_file=\"$OUTPUT_DIR/$(basename \"$video_file\").txt\"\n  echo \"$caption\" > \"$output_file\"\n  echo \"Caption saved to: $output_file\"\ndone\n\necho \"Captioning complete.\"\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 74,
+  "outputTokens": 419,
+  "serverToolUsage": {},
+  "totalTokens": 493
+ },
+ "list_price_usd": 0.00017624,
+ "billed_usd": 0.00017624,
+ "seconds": 7
+}

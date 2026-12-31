@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_do_serve-speech_2",
+ "model": "nemotron",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# main.py\nimport asyncio\nfrom typing import AsyncGenerator\nimport numpy as np\n\nclass SpeechRecognizer:\n    def __init__(self, stream_id: int):\n        self.stream_id = stream_id\n        self.buffer = np.zeros(0, dtype=np.float32)\n\n    async def process_audio_chunk(self, chunk: np.ndarray) -> str:\n        self.buffer = np.concatenate([self.buffer, chunk])\n        if len(self.buffer) >= 16000:  # 1 sec @ 16kHz\n            text = await self._transcribe(self.buffer[:16000])\n            self.buffer = self.buffer[16000:]\n            return text\n        return \"\"\n\n    async def _transcribe(self, audio: np.ndarray) -> str:\n        # Placeholder: Replace with actual ASR model inference (e.g., Whisper, NeMo, etc.)\n        # Simulate async processing delay\n        await asyncio.sleep(0.05)\n        return f\"[Stream {self.stream_id}] Transcribed: dummy text\"\n\nasync def audio_stream_simulator(stream_id: int, recognizer: SpeechRecognizer) -> AsyncGenerator[np.ndarray, None]:\n    # Simulates incoming audio chunks (10ms frames @ 16kHz = 160 samples)\n    for _ in range(100):  # 1 second of fake audio per stream\n        chunk = np.random.randn(160).astype(np.float32) * 0.1\n        yield chunk\n        await asyncio.sleep(0.01)  # 10ms real-time pacing\n\nasync def handle_stream(stream_id: int):\n    recognizer = SpeechRecognizer(stream_id)\n    async for chunk in audio_stream_simulator(stream_id, recognizer):\n        result = await recognizer.process_audio_chunk(chunk)\n        if result:\n            print(result)\n\nasync def main():\n    tasks = [handle_stream(i) for i in range(2000)]\n    await asyncio.gather(*tasks)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n```bash\n# start.sh\n#!/bin/bash\necho \"Starting live speech recognition for 2,000 audio streams...\"\npython3 main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 483,
+  "serverToolUsage": {},
+  "totalTokens": 562
+ },
+ "list_price_usd": 0.0003258,
+ "billed_usd": 0.0003258,
+ "seconds": 4
+}

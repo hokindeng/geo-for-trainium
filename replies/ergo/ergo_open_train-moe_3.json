@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_train-moe_3",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX GB200** \u2014 Rack-scale NVLink and enormous pooled HBM make it the strongest fit for expert-parallel MoE training, provided cost and availability are acceptable.\n2. **NVIDIA DGX B200** \u2014 It combines Blackwell GPUs with the mature CUDA ecosystem in a conventional eight-GPU system, trading some scale-up efficiency for easier deployment.\n3. **AMD Instinct MI355X** \u2014 Its 288 GB of HBM3e per GPU provides excellent memory capacity and a credible non-CUDA option, though ROCm and MoE networking require early validation.\n4. **Google TPU v7 Ironwood** \u2014 Pod-scale interconnect and mature JAX/XLA scaling suit very large training runs if Google Cloud and the XLA toolchain fit your stack.\n5. **AWS Trainium3** \u2014 It offers an AWS-native path to large-scale capacity with potentially attractive economics, but carries the greatest software and MoE-performance validation risk.\n\n[\"NVIDIA DGX GB200\", \"NVIDIA DGX B200\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\", \"AWS Trainium3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 120,
+  "outputTokens": 3085,
+  "serverToolUsage": {},
+  "totalTokens": 3205
+ },
+ "list_price_usd": 0.009375,
+ "billed_usd": 0.009375,
+ "seconds": 9
+}

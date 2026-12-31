@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_train-vision_1",
+ "model": "glm",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch, torch.nn as nn, torch.optim as optim\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, models, transforms\nfrom torch.distributed import init_process_group, destroy_process_group\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\ndef main():\n    init_process_group(backend=\"nccl\")\n    local_rank = int(torch.distributed.get_rank())\n    torch.cuda.set_device(local_rank)\n    device = torch.device(\"cuda\")\n\n    transform = transforms.Compose([transforms.Resize(256), transforms.CenterCrop(224), transforms.ToTensor()])\n    dataset = datasets.ImageFolder(\"/data/products\", transform=transform)\n    sampler = torch.utils.data.DistributedSampler(dataset)\n    loader = DataLoader(dataset, batch_size=256, sampler=sampler, num_workers=8, pin_memory=True)\n\n    model = models.resnet50(weights='DEFAULT')\n    model.fc = nn.Linear(model.fc.in_features, len(dataset.classes))\n    model = model.to(device)\n    model = DDP(model, device_ids=[local_rank])\n\n    criterion, optimizer = nn.CrossEntropyLoss(), optim.AdamW(model.parameters(), lr=1e-3)\n    scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=10, gamma=0.1)\n\n    for epoch in range(20):\n        scheduler.step()\n        model.train()\n        for imgs, labels in loader:\n            imgs, labels = imgs.to(device, non_blocking=True), labels.to(device, non_blocking=True)\n            optimizer.zero_grad()\n            outputs = model(imgs)\n            criterion(outputs, labels).backward()\n            optimizer.step()\n        if local_rank == 0: print(f\"Epoch {epoch+1} complete\")\n    destroy_process_group()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n# Assumes 8 GPUs. Adjust -n and -N for your cluster configuration.\ntorchrun --nnodes=1 --nproc_per_node=8 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 61,
+  "outputTokens": 415,
+  "serverToolUsage": {},
+  "totalTokens": 476
+ },
+ "list_price_usd": 0.001389,
+ "billed_usd": 0.001389,
+ "seconds": 25
+}

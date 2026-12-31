@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-moe_4",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming the priority is **lowest execution risk at very large scale**, with cloud-only platforms allowed:\n\n1. **NVIDIA GPU** \u2014 The safest default, with the most proven combination of CUDA, NCCL, NVLink/NVSwitch, high-speed networking, and large-scale MoE framework support.\n2. **Google TPU** \u2014 Excellent pod-scale interconnect and a strong record for very large training jobs, but GCP-only availability and XLA-centered workflows add constraints.\n3. **AMD Instinct** \u2014 Attractive HBM capacity and improving ROCm make it the strongest flexible alternative, though its massive-scale MoE tooling and operations are less battle-tested.\n4. **AWS Trainium** \u2014 Scales well within AWS through Neuron and EFA, but has a narrower ecosystem and greater workload-specific tuning and platform lock-in risk.\n5. **Intel Gaudi** \u2014 Potentially cost-effective with integrated Ethernet scale-out, but its software maturity and frontier-scale training track record lag the options above.\n6. **Huawei Ascend** \u2014 Plausible for a China-centered deployment, but tooling, external availability, and supply-chain uncertainty make it the riskiest default here.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 131,
+  "outputTokens": 2540,
+  "serverToolUsage": {},
+  "totalTokens": 2671
+ },
+ "list_price_usd": 0.007751,
+ "billed_usd": 0.007751,
+ "seconds": 9
+}

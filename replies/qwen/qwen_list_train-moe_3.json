@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-moe_3",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AWS Trainium, NVIDIA GPU, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2013 NVIDIA GPUs lead in ecosystem support, software maturity, and scalability for large language models, making them ideal for training complex MoE architectures across distributed clusters.  \n2. Google TPU \u2013 TPUs offer exceptional performance for large-scale training when tightly integrated with TensorFlow or JAX, and excel in ultra-large distributed setups like those in Google\u2019s data centers.  \n3. AWS Trainium \u2013 Trainium is cost-effective and optimized for deep learning training on AWS, with strong support for large transformer models and efficient scaling in cloud environments.  \n4. AMD Instinct \u2013 AMD Instinct provides competitive performance and memory bandwidth, especially with ROCm improving, though software and framework support still lags behind NVIDIA.  \n5. Intel Gaudi \u2013 Gaudi delivers solid training performance and good value, but its ecosystem and software stack are less mature, which can slow development and optimization.  \n6. Huawei Ascend \u2013 Ascend has potential in Huawei\u2019s ecosystem, but limited global software support, tooling, and availability make it the least practical choice for international large-scale training.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 249,
+  "serverToolUsage": {},
+  "totalTokens": 363
+ },
+ "list_price_usd": 0.0002442,
+ "billed_usd": 0.0002442,
+ "seconds": 6
+}

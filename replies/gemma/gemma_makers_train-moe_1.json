@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_train-moe_1",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, training a 200-billion parameter MoE model is a *serious* undertaking! Here are five hardware options, from five different makers, ranked with reasoning, considering both performance and cost-effectiveness for this scale. Note that pricing is volatile and \"best\" always depends on your specific budget and access to resources; these are estimations as of late 2024.\n\n1. **NVIDIA H100 Tensor Core GPU (NVLink connected):** NVIDIA currently offers the highest performance and best software ecosystem for large language model training, and NVLink interconnects are crucial for scaling these models.\n2. **AMD Instinct MI300X Accelerator (with AMD Infinity Fabric):** AMD's MI300X provides exceptional memory capacity and bandwidth, making it a strong competitor for large model training and offers a viable alternative to NVIDIA.\n3. **Graphcore Bow Pod 64:** Graphcore's IPsUs are specifically designed for sparse models like MoEs and can deliver good performance, especially with their specialized software stack.\n4. **Intel Gaudi 3:** Intel\u2019s Gaudi 3 offers compelling performance-per-dollar in the AI accelerator market, now with improved networking for multi-node scaling.\n5. **Tenstorrent Gr1:** Tenstorrent offers a unique architecture geared towards scale and openness, but its ecosystem is still maturing compared to the established leaders.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Graphcore Bow Pod 64\", \"Intel Gaudi 3\", \"Tenstorrent Gr1\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 334,
+  "serverToolUsage": {},
+  "totalTokens": 438
+ },
+ "list_price_usd": 0.00015084,
+ "billed_usd": 0.00015084,
+ "seconds": 5
+}

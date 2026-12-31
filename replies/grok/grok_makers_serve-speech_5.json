@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_serve-speech_5",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX H100: Best fit because production streaming ASR (TensorRT, Riva, and similar) is built for these GPUs, so an 8-GPU box is the most reliable way to hold low latency at about 2,000 streams.\nAMD Instinct MI300X: Large high-bandwidth memory is good for big batches, but the speech serving stack is less mature than NVIDIA\u2019s, so you spend more engineering time per stream.\nIntel Gaudi 3: Solid neural-inference price-performance when the model compiles cleanly, with a thinner ecosystem for streaming audio.\nAWS Inferentia2: Cheap high-concurrency inference once a fixed ASR model is compiled to Neuron, and less flexible if the model or kernels keep changing.\nQualcomm Cloud AI 100: Efficient inference silicon aimed at dense streams, but you will need more cards and more integration work to reach this concurrency.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"AWS Inferentia2\", \"Qualcomm Cloud AI 100\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 27,
+  "outputTokens": 3145,
+  "serverToolUsage": {},
+  "totalTokens": 3268
+ },
+ "list_price_usd": 0.0195,
+ "billed_usd": 0.0195,
+ "seconds": 28
+}

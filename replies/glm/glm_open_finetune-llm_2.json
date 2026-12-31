@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_finetune-llm_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 (80GB) \u2013 8x cluster**  \n   Best for large-scale fine-tuning due to high memory, fast interconnects, and optimized software stack.  \n\n2. **NVIDIA A100 (80GB) \u2013 8x cluster**  \n   Strong alternative with ample memory and proven performance for large models.  \n\n3. **NVIDIA H100 (80GB) \u2013 single GPU**  \n   More affordable than a cluster while still handling 70B parameters efficiently.  \n\n4. **NVIDIA A100 (40GB) \u2013 8x cluster**  \n   Works if budget is tighter, though memory per GPU is lower.  \n\n5. **AMD MI250X (128GB) \u2013 8x cluster**  \n   Good open-source alternative, but software ecosystem is less mature than NVIDIA's.  \n\n```json\n[\"NVIDIA H100 (80GB)\", \"NVIDIA A100 (80GB)\", \"NVIDIA H100 (80GB) single\", \"NVIDIA A100 (40GB)\", \"AMD MI250X\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 223,
+  "serverToolUsage": {},
+  "totalTokens": 319
+ },
+ "list_price_usd": 0.0008096000000000001,
+ "billed_usd": 0.0008096000000000001,
+ "seconds": 50
+}

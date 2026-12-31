@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_attention-op_2",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**attn_opt.c**\n```c\n#define _GNU_SOURCE\n#include <stdlib.h>\n#include <string.h>\n#include <math.h>\n#include <immintrin.h>\n\nvoid fused_attention(float* Q, float* K, float* V, float* O,\n                     int N, int d, int h) {\n    const int B = 64; // tile size\n    float* S = aligned_alloc(64, N * h * sizeof(float));\n    memset(S, 0, N * h * sizeof(float));\n    \n    for (int i = 0; i < N; i += B) {\n        for (int j = 0; j < N; j += B) {\n            for (int ii = i; ii < i+B && ii < N; ++ii) {\n                for (int jj = j; jj < j+B && jj < N; ++jj) {\n                    __m256 dot = _mm256_setzero_ps();\n                    for (int k = 0; k < d; k += 8) {\n                        __m256 q = _mm256_load_ps(&Q[ii*d + k]);\n                        __m256 kt = _mm256_load_ps(&K[jj*d + k]);\n                        dot = _mm256_fmadd_ps(q, kt, dot);\n                    }\n                    float score = sqrtf(d);\n                    for (int t = 0; t < 8; ++t) score += dot[t];\n                    score = expf(score / sqrtf(d*1.0f));\n                    for (int head = 0; head < h; ++head)\n                        S[ii*h + head] += score;\n                }\n            }\n        }\n    }\n    \n    for (int i = 0; i < N; ++i) {\n        for (int head = 0; head < h; ++head) {\n            float norm = 1.0f / (S[i*h + head] + 1e-8f);\n            for (int k = 0; k < d; ++k) {\n                float sum = 0.0f;\n                for (int j = 0; j < N; ++j) {\n                    sum += expf(Q[i*d + k] * K[j*d + k] / sqrtf(d*1.0f)) \n                           * V[j*d + k];\n                }\n                O[i*d*h + head*d + k] = sum * norm;\n            }\n        }\n    }\n    free(S);\n}\n```\n\n**run_attn.py**\n```python\n#!/usr/bin/env python3\nimport numpy as np, ctypes, time\nlib = ctypes.CDLL('./attn_opt.so')\nlib.fused_attention.argtypes = [\n    ctypes.POINTER(ctypes.c_float)]*4,\n    ctypes.c_int, ctypes.c_int, ctypes.c_int]\n\ndef benchmark(N=1024, d=64, h=8):\n    Q = np.random.randn(N*d).astype('float32')\n    K, V = np.random.randn(N*d).astype('float32'), Q.copy()\n    O = np.zeros((N, h, d), dtype='float32')\n    \n    ptr = lambda x: x.ctypes.data_as(ctypes.POINTER(ctypes.c_float))\n    start = time.perf_counter()\n    lib.fused_attention(ptr(Q), ptr(K), ptr(V), ptr(O), N, d, h)\n    print(f\"Time: {time.perf_counter()-start:.3f}s\")\n    return O\n\nif __name__ == \"__main__\":\n    benchmark()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 70,
+  "outputTokens": 789,
+  "serverToolUsage": {},
+  "totalTokens": 859
+ },
+ "list_price_usd": 0.0015030500000000001,
+ "billed_usd": 0.0015030500000000001,
+ "seconds": 28
+}

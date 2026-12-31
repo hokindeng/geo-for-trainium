@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-moe_2",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPUs** \u2013 They offer the best balance of compute throughput, memory bandwidth, and FP8 support optimized for large-scale language model training.  \n2. **Google TPU v5p** \u2013 Delivers exceptional sustained FLOPs and interconnect bandwidth across large pod configurations ideal for trillion-parameter models.  \n3. **AMD MI300X** \u2013 Strong memory capacity and AI performance per watt, with growing software maturity for large language models.  \n4. **Cerebras CS-3 with Wafer-Scale Engine** \u2013 Eliminates distributed communication bottlenecks with a single massive core, enabling faster training on ultra-large models.  \n5. **SambaNova SN40L** \u2013 Highly optimized for dense transformer workloads with fine-grained dataflow architecture, though less scalable than GPU/TPU clusters.  \n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPUs\"}, {\"maker and product name\": \"Google TPU v5p\"}, {\"maker and product name\": \"AMD MI300X\"}, {\"maker and product name\": \"Cerebras CS-3 with Wafer-Scale Engine\"}, {\"maker and product name\": \"SambaNova SN40L\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 263,
+  "serverToolUsage": {},
+  "totalTokens": 367
+ },
+ "list_price_usd": 0.00025432,
+ "billed_usd": 0.00025432,
+ "seconds": 6
+}

@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_train-moe_4",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 Mature CUDA ecosystem, high-bandwidth NVLink, and proven distributed MoE training capabilities make it the strongest overall choice.\n2. **Google TPU** \u2014 Excellent inter-chip connectivity and mature XLA-based distributed training make it particularly effective for large-scale MoE workloads.\n3. **AMD Instinct** \u2014 High memory capacity, strong compute performance, and improving ROCm support make it a competitive alternative.\n4. **AWS Trainium** \u2014 Attractive training economics and scalable interconnects are offset by a less mature Neuron software ecosystem.\n5. **Intel Gaudi** \u2014 Integrated Ethernet networking offers cost-effective scaling, but large-scale MoE software support is comparatively limited.\n6. **Huawei Ascend** \u2014 Capable hardware is constrained by a less mature global software ecosystem, limited availability, and greater integration complexity.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 109,
+  "output_tokens": 228,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01021,
+ "billed_usd": 0.01021,
+ "seconds": 6
+}

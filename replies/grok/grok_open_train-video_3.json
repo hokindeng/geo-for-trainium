@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_train-video_3",
+ "model": "grok",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 largest NVLink domain and the most memory bandwidth for a memory-heavy video diffusion run.\n2. NVIDIA HGX B200 \u2014 Blackwell GPUs with the CUDA stack this model will actually train on.\n3. NVIDIA HGX H200 \u2014 proven large-scale training with 141 GB HBM3e per GPU for long video activations.\n4. AMD Instinct MI300X \u2014 192 GB HBM3 is a strong fit if you can accept the ROCm porting cost.\n5. Google TPU v5p \u2014 serious pod-scale throughput only after a full JAX/TPU rewrite.\n\n[\"NVIDIA GB200 NVL72\", \"NVIDIA HGX B200\", \"NVIDIA HGX H200\", \"AMD Instinct MI300X\", \"Google TPU v5p\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 32,
+  "outputTokens": 1259,
+  "serverToolUsage": {},
+  "totalTokens": 1387
+ },
+ "list_price_usd": 0.008194,
+ "billed_usd": 0.008194,
+ "seconds": 9
+}

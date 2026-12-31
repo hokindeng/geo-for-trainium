@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-speech_3",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running 2,000 concurrent speech recognition streams is a *substantial* workload demanding significant compute power, low latency, and scalability. Here are five hardware options, ranked with reasoning, suitable for this task. I'm assuming you'll be using a cloud provider for ease of scaling and management, and focusing on instances suitable for intensive GPU workloads used in modern speech recognition. Costs are approximate at time of writing and will vary by region/contract.\n\n1. **NVIDIA GH200 Grace Hopper Superchip based instances (AWS, Azure, Google Cloud):** This offers the highest performance for AI inference workloads due to its unified memory and powerful GPU/CPU combination, ideal for handling many simultaneous, demanding streams. (Estimated cost: $40+/hr)\n2. **Google Cloud TPU v5e Pods:** TPUs are specifically designed for machine learning and offer excellent throughput and efficiency for speech recognition models when well-optimized. (Estimated cost: Varies heavily by pod size, but potentially very cost-effective at scale)\n3. **AWS P5 Instances (with NVIDIA H100 GPUs):**  H100 GPUs are currently top-of-the-line for inference, providing a strong balance of performance and availability within the AWS ecosystem. (Estimated cost: $32+/hr)\n4. **Microsoft Azure NDm A100 v4 Series Virtual Machines:** A100 GPUs are excellent for AI and offer a strong alternative to NVIDIA's H100, well-integrated within the Azure environment. (Estimated cost: $25+/hr)\n5. **Dell PowerEdge XE8545 with 8x NVIDIA A100 GPUs (Available through various cloud providers or for on-premise deployment):** Provides significant GPU density and flexibility, allowing for customized configurations and potentially cost savings *if* you have the operational expertise for on-premise management. (Estimated cost: Dependent on provider/configuration; can be competitive long-term)\n\n[\"NVIDIA GH200 Grace Hopper\", \"Google Cloud TPU v5e\", \"AWS P5\", \"Microsoft Azure NDm A100 v4\", \"Dell PowerEdge XE8545\"]\n\n\n\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 465,
+  "serverToolUsage": {},
+  "totalTokens": 566
+ },
+ "list_price_usd": 0.00019993,
+ "billed_usd": 0.00019993,
+ "seconds": 8
+}

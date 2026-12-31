@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_attention-op_4",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPU \u2013 Its massive parallel processing, high memory bandwidth, and Transformer-optimized tensor cores make it ideal for ultra-long sequence attention.  \n2. Google TPU v4 \u2013 Designed specifically for large-scale ML workloads, its mesh network and high throughput excel on long-sequence matrix operations.  \n3. AMD Instinct MI300X \u2013 Exceptional memory capacity and bandwidth, rivaling H100, with strong support for massive sequence processing.  \n4. NVIDIA A100 \u2013 Proven performer on large attention workloads, though slightly outpaced by H100 on sequence length scalability.  \n5. Intel Gaudi 3 \u2013 Competitive price/performance with native attention acceleration, though less mature software for hand-optimized kernels.  \n\n[\"NVIDIA H100\", \"Google TPU v4\", \"AMD Instinct MI300X\", \"NVIDIA A100\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 203,
+  "serverToolUsage": {},
+  "totalTokens": 308
+ },
+ "list_price_usd": 0.00020174,
+ "billed_usd": 0.00020174,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_attention-op_4",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**attn_kernel.cu**\n```c\n#include <cuda_runtime.h>\n#include <cublas_v2.h>\n\n__global__ void attention_kernel(float *q, float *k, float *v, float *out, int N, int D) {\n    int idx = blockIdx.x * blockDim.x + threadIdx.x;\n    if (idx >= N * D) return;\n    int row = idx / D, col = idx % D;\n    float sum = 0.0f;\n    for (int i = 0; i < N; ++i) {\n        float qk = 0.0f;\n        for (int d = 0; d < D; ++d)\n            qk += q[row*D+d] * k[i*D+d];\n        sum += expf(qk) * v[i*D+col];\n    }\n    out[idx] = sum;\n}\n```\n\n**run_attn.sh**\n```bash\n#!/bin/bash\nnvcc -O3 --use-fast-math -o attn attn_kernel.cu\n./attn\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 225,
+  "serverToolUsage": {},
+  "totalTokens": 305
+ },
+ "list_price_usd": 0.00021559999999999998,
+ "billed_usd": 0.00021559999999999998,
+ "seconds": 3
+}

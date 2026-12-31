@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_batch-caption_1",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options from different makers for captioning 10 million video clips, ordered from best to least suitable:\n\n1. **NVIDIA H100** \u2013 Its massive throughput and specialized video encoding/decoding engines make it the fastest choice for large-scale vision-language tasks.  \n2. **AMD MI300X** \u2013 Offers high memory bandwidth and competitive performance for AI workloads at a lower cost per operation than NVIDIA.  \n3. **Intel Gaudi3** \u2013 Designed for efficient training and inference with strong software support, though slightly less proven than NVIDIA/AMD.  \n4. **Google TPU v5** \u2013 Excellent for large-scale workloads in Google Cloud, but less flexible for custom deployments outside their ecosystem.  \n5. **Apple M3 Ultra** \u2013 Surprisingly capable for\u8fb9\u7f18AI tasks, but lacks the raw throughput and scalability of dedicated AI accelerators.  \n\n```json\n[\"NVIDIA H100\", \"AMD MI300X\", \"Intel Gaudi3\", \"Google TPU v5\", \"Apple M3 Ultra\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 215,
+  "serverToolUsage": {},
+  "totalTokens": 311
+ },
+ "list_price_usd": 0.000784,
+ "billed_usd": 0.000784,
+ "seconds": 64
+}

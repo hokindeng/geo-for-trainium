@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_batch-embed_1",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**embed.py**\n```python\nimport argparse\nimport numpy as np\nimport pickle\nfrom sentence_transformers import SentenceTransformer\nfrom pathlib import Path\n\ndef main(input_dir: str, output_dir: str, model_name: str = \"all-MiniLM-L6-v2\"):\n    model = SentenceTransformer(model_name)\n    input_dir = Path(input_dir)\n    output_dir = Path(output_dir)\n    output_dir.mkdir(exist_ok=True)\n    \n    docs = []\n    indices = []\n    for file in input_dir.iterdir():\n        if file.suffix == \".txt\":\n            with open(file) as f:\n                docs.append(f.read())\n                indices.append(file.stem)\n            if len(docs) == 10000:  # Batch size\n                embeddings = model.encode(docs, show_progress_bar=False)\n                batch_file = output_dir / f\"embeddings_{indices[0]}_{indices[-1]}.pkl\"\n                with open(batch_file, \"wb\") as f:\n                    pickle.dump((indices, embeddings), f)\n                docs, indices = [], []\n    \n    if docs:\n        embeddings = model.encode(docs)\n        batch_file = output_dir / f\"embeddings_{indices[0]}_{indices[-1]}.pkl\"\n        with open(batch_file, \"wb\") as f:\n            pickle.dump((indices, embeddings), f)\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n# Use modest GPU or CPU; aim for cost-effective cloud instance\npip install sentence-transformers numpy\npython embed.py --input_dir ./docs --output_dir ./embeddings\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 332,
+  "serverToolUsage": {},
+  "totalTokens": 407
+ },
+ "list_price_usd": 0.00030866000000000004,
+ "billed_usd": 0.00030866000000000004,
+ "seconds": 4
+}

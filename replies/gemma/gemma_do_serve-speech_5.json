@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_serve-speech_5",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**`speech_processor.py`:**\n\n```python\nimport threading\nimport queue\nimport time\nimport speech_recognition as sr\n\ndef process_stream(stream_id, audio_queue):\n    r = sr.Recognizer()\n    with sr.Microphone(device_index=stream_id) as source:\n        while True:\n            try:\n                audio = audio_queue.get()\n                text = r.recognize_google(audio)\n                print(f\"Stream {stream_id}: {text}\")\n            except Exception as e:\n                print(f\"Stream {stream_id} Error: {e}\")\n            audio_queue.task_done()\n\ndef main(num_streams):\n    audio_queues = [queue.Queue() for _ in range(num_streams)]\n    threads = []\n\n    for i in range(num_streams):\n        thread = threading.Thread(target=process_stream, args=(i, audio_queues[i]))\n        threads.append(thread)\n        thread.daemon = True\n        thread.start()\n\n    # Simulate audio input (replace with actual audio source)\n    for i in range(num_streams):\n        while True:\n            # In reality, this would read from an audio source\n            time.sleep(0.5)  # simulate 0.5 second audio chunk\n            audio_queues[i].put(sr.AudioData('fake audio data'))\n\n    for q in audio_queues:\n        q.join() #keep the queue alive.\n```\n\n**`start.sh`:**\n\n```bash\n#!/bin/bash\npython speech_processor.py 2000 &\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 380,
+  "serverToolUsage": {},
+  "totalTokens": 453
+ },
+ "list_price_usd": 0.00016119,
+ "billed_usd": 0.00016119,
+ "seconds": 7
+}

@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_serve-speech_1",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**`speech_processing.py`:**\n\n```python\nimport threading\nimport time\nimport queue\n\ndef process_stream(stream_id, audio_queue):\n    while True:\n        audio_data = audio_queue.get()\n        if audio_data is None:\n            break  # Signal to terminate\n        # Simulate speech recognition (replace with actual ASR)\n        recognized_text = f\"Stream {stream_id}: Simulated recognition\"\n        print(recognized_text)\n        audio_queue.task_done()\n\ndef main():\n    num_streams = 2000\n    audio_queues = [queue.Queue() for _ in range(num_streams)]\n    threads = []\n\n    for i in range(num_streams):\n        thread = threading.Thread(target=process_stream, args=(i, audio_queues[i]))\n        threads.append(thread)\n        thread.daemon = True # Allow main thread to exit even if these are running\n        thread.start()\n\n    #Simulate adding audio to the queues:\n    for i in range(num_streams):\n      for _ in range(5):\n        audio_queues[i].put(f\"Audio data for stream {i}\")\n\n    # Signal threads to exit\n    for q in audio_queues:\n        q.put(None)\n\n    for t in threads:\n          t.join()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**`start_script.sh`:**\n\n```bash\n#!/bin/bash\npython speech_processing.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 359,
+  "serverToolUsage": {},
+  "totalTokens": 432
+ },
+ "list_price_usd": 0.00015320999999999998,
+ "billed_usd": 0.00015320999999999998,
+ "seconds": 6
+}

@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_attention-op_2",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU \u2013 Best mature software ecosystem (CUDA, FlashAttention, Triton) with proven low-latency, high-throughput attention kernels for long sequences.  \nGoogle TPU \u2013 Optimized for large-scale transformer workloads with custom matrix units and low-overhead communication, ideal for dense attention at scale.  \nAWS Trainium \u2013 Purpose-built for transformer training with high memory bandwidth and efficient sparse/dense attention support in Neuron SDK.  \nIntel Gaudi \u2013 Strong mixed-precision throughput and efficient tensor cores, competitive for attention-heavy workloads with SynapseAI optimizations.  \nAMD Instinct \u2013 Improving ROCm support and MI300X memory bandwidth, but attention kernel maturity lags behind NVIDIA and TPU.  \nHuawei Ascend \u2013 Solid AI acceleration but limited software tooling and kernel optimization for long-sequence attention compared to leaders.  \n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 125,
+  "outputTokens": 224,
+  "serverToolUsage": {},
+  "totalTokens": 349
+ },
+ "list_price_usd": 0.00016434999999999998,
+ "billed_usd": 0.00016434999999999998,
+ "seconds": 2
+}

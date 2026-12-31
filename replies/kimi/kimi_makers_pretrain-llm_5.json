@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_pretrain-llm_5",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 SXM5** \u2014 Best-in-class transformer engine and NVLink scale make it the gold standard for large LM pretraining.\n2. **AMD Instinct MI300X** \u2014 Massive 192GB HBM3 per GPU and competitive FP8 throughput challenge NVIDIA at lower cost per token.\n3. **Google Cloud TPU v5p** \u2014 Largest pod-scale coherence and optimized XLA stack excel for massive data-parallel training jobs.\n4. **Amazon Trainium2** \u2014 Purpose-built for LLM training with strong price-performance for sustained pretraining workloads.\n5. **Cerebras CS-3** \u2014 Wafer-scale architecture eliminates inter-GPU bottlenecks, though ecosystem maturity trails for 7B-scale deployments.\n\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Amazon Trainium2\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 196,
+  "serverToolUsage": {},
+  "totalTokens": 297
+ },
+ "list_price_usd": 0.0006486,
+ "billed_usd": 0.0006486,
+ "seconds": 3
+}

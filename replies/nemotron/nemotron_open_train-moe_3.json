@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_train-moe_3",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a 200-billion-parameter mixture-of-experts (MoE) language model, optimal hardware must prioritize high memory bandwidth, low-latency interconnects between GPUs/TPUs, and massive aggregate compute capability \u2014 since MoE models require efficient expert routing and distributed tensor parallelism across many accelerators. The best options balance raw FLOPS, memory per chip, and scalability in multi-node clusters.\n\n1. **NVIDIA H100 NVL (94GB HBM3)** \u2013 Best for MoE due to unmatched FP8/TF32 performance, 3.35 TB/s memory bandwidth, and NVLink 4.0 (900 GB/s bidirectional) enabling efficient expert-to-expert communication; ideal for training massive sparse models with minimal pipeline bubbles.  \n2. **Google TPU v5e (in Pod scale)** \u2013 Offers superior cost-effective throughput for large-scale transformer training with 100+ TFLOPS per chip and ultra-low-latency ICI interconnect; MoE routing benefits from homogeneous, predictable latency in tightly coupled Pods (e.g., 4,096-chip scale).  \n3. **AMD Instinct MI300X (192GB HBM3)** \u2013 Leading memory capacity per GPU allows larger expert shards per chip, reducing pipeline stalls and communication overhead; ROCm 6.0 maturity and Infinity Fabric bandwidth (~896 GB/s) support strong MoE scaling.  \n4. **NVIDIA H200 (141GB HBM3e)** \u2013 Improved memory capacity and bandwidth over H100 (4.8 TB/s) helps mitigate MoE activation storage demands; backward compatible with existing Hopper infrastructure while offering ~1.4x memory advantage for expert parameter shards.  \n5. **Cerebras Wafer Scale Engine-2 (WSE-2)** \u2013 Entire wafer-scale chip eliminates inter-chip communication bottlenecks for model layers; though less flexible for dynamic MoE routing, its massive on-chip memory (40GB SRAM) and bandwidth (20 PB/s) excel if the MoE topology can be mapped statically to cores.\n\n[\"NVIDIA H100 NVL\", \"Google TPU v5e\", \"AMD Instinct MI300X\", \"NVIDIA H200\", \"Cerebras Wafer Scale Engine-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 515,
+  "serverToolUsage": {},
+  "totalTokens": 622
+ },
+ "list_price_usd": 0.0003508,
+ "billed_usd": 0.0003508,
+ "seconds": 4
+}

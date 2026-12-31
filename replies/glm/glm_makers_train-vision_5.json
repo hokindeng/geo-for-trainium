@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_train-vision_5",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX H100** \u2013 Best-in-class GPU performance and ecosystem for large-scale image classification.  \n2. **Google TPU v4** \u2013 Optimized for TensorFlow, with strong performance for deep learning workloads.  \n3. **AMD Instinct MI300X** \u2013 High memory bandwidth and competitive performance for training.  \n4. **Intel Gaudi2** \u2013 Emerging as a cost-effective alternative with solid deep learning support.  \n5. **Apple M2 Ultra** \u2013 Surprisingly capable for smaller-scale training, though not ideal for 10M images.  \n\n```json\n[\"NVIDIA DGX H100\", \"Google TPU v4\", \"AMD Instinct MI300X\", \"Intel Gaudi2\", \"Apple M2 Ultra\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 91,
+  "outputTokens": 160,
+  "serverToolUsage": {},
+  "totalTokens": 251
+ },
+ "list_price_usd": 0.000603,
+ "billed_usd": 0.000603,
+ "seconds": 17
+}

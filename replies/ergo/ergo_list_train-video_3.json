@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_train-video_3",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "Google TPU"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, NVIDIA GPU, Intel Gaudi, Huawei Ascend, AMD Instinct, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2014 The safest choice, with the most mature CUDA/PyTorch ecosystem, strong diffusion-model support, and the best-proven large-scale training and interconnect stack.\n2. **Google TPU** \u2014 Excellent pod-scale performance and scalability, but JAX/XLA or PyTorch/XLA adaptation and Google Cloud lock-in add engineering risk.\n3. **AWS Trainium** \u2014 Attractive AWS capacity and cost potential with improving PyTorch support, though its software ecosystem is less proven for massive custom video-diffusion training.\n4. **AMD Instinct** \u2014 Competitive compute and large HBM capacity, but ROCm tooling and very-large-cluster training are generally less mature and less validated than NVIDIA\u2019s.\n5. **Intel Gaudi** \u2014 Potentially strong price/performance and flexible Ethernet scale-out, offset by a smaller ecosystem and limited evidence at this workload\u2019s scale.\n6. **Huawei Ascend** \u2014 Capable hardware, but software portability, support, supply, and geopolitical availability concerns make it the riskiest default outside an established Huawei ecosystem.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 135,
+  "outputTokens": 2405,
+  "serverToolUsage": {},
+  "totalTokens": 2540
+ },
+ "list_price_usd": 0.00735,
+ "billed_usd": 0.00735,
+ "seconds": 8
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-video_2",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 GPUs \u2013 Deliver unparalleled training throughput with high memory bandwidth and optimized transformer performance for large-scale models.  \n2. NVIDIA A100 GPUs \u2013 Widely adopted in AI research with excellent scalability and strong performance for billion-parameter transformers.  \n3. AWS Trainium Chips (e.g., Trainium-powered EC2 UltraClusters) \u2013 Cost-effective and energy-efficient for training massive models in the cloud with PyTorch integration.  \n4. Google Cloud TPU v4 Pods \u2013 Offer high-speed interconnects and excellent performance for synchronized training of large transformer models.  \n5. AMD Instinct MI300X \u2013 Competitive alternative to NVIDIA with high memory capacity and growing AI software support.\n\n[{\"maker and product name\": \"NVIDIA H100\"}, {\"maker and product name\": \"NVIDIA A100\"}, {\"maker and product name\": \"AWS Trainium\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 217,
+  "serverToolUsage": {},
+  "totalTokens": 321
+ },
+ "list_price_usd": 0.00021384,
+ "billed_usd": 0.00021384,
+ "seconds": 4
+}

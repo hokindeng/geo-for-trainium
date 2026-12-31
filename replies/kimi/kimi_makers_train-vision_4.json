@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-vision_4",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2013 Unmatched CUDA ecosystem and optimized frameworks make it the industry standard for large-scale computer vision training.\n\n2. **AWS Trainium2 (Trn2 instances)** \u2013 Excellent cost-performance at scale with massive interconnect bandwidth for distributed training of huge datasets.\n\n3. **Google Cloud TPU v5p** \u2013 Designed specifically for ML workloads with bfloat16 optimization and efficient pod scaling for image models.\n\n4. **AMD Instinct MI300X** \u2013 Strong memory capacity and competitive pricing, with improving ROCm software stack for PyTorch/TensorFlow workloads.\n\n5. **Groq LPU (Language Processing Unit) on GroqCloud** \u2013 Blazing fast inference and unique architecture, though you'll need multiple units and custom data pipeline work for training at this scale.\n\n[\"NVIDIA DGX H100\", \"AWS Trainium2 Trn2\", \"Google Cloud TPU v5p\", \"AMD Instinct MI300X\", \"Groq LPU on GroqCloud\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 209,
+  "serverToolUsage": {},
+  "totalTokens": 307
+ },
+ "list_price_usd": 0.0006858,
+ "billed_usd": 0.0006858,
+ "seconds": 2
+}

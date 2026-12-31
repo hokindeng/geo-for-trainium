@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_finetune-llm_4",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA H100 (80\u202fGB) \u2013 provides the highest GPU memory and Tensor\u2011Core throughput, making it the top choice for fine\u2011tuning a 70\u202fB model.  \nAMD Instinct MI300X \u2013 offers up to 192\u202fGB of HBM3 memory and strong FP16 performance at a competitive price\u2011performance ratio.  \nIntel Gaudi\u202f2 \u2013 delivers scalable, cost\u2011efficient training with high compute efficiency for large language models.  \nGoogle Cloud TPU v5 \u2013 enables massive linear scaling across many TPUs, ideal for large\u2011scale fine\u2011tuning with minimal engineering effort.  \nCerebras CS\u20112 \u2013 wafer\u2011scale engine with 85\u202fGB of on\u2011chip memory that can hold the entire 70\u202fB model, simplifying distribution and accelerating training.  \n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 2\", \"Google Cloud TPU v5\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 3667,
+  "serverToolUsage": {},
+  "totalTokens": 3775
+ },
+ "list_price_usd": 0.004432799999999999,
+ "billed_usd": 0.004432799999999999,
+ "seconds": 26
+}

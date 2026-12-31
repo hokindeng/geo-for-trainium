@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_serve-speech_4",
+ "model": "glm",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX H100** \u2013 This system offers unmatched parallel processing power to handle 2,000 concurrent streams with massive overhead for neural network inference.  \n2. **Google Cloud TPU v5 Pod** \u2013 TPUs are highly efficient for large-scale speech recognition tasks, with seamless integration into Google's AI ecosystem.  \n3. **AWS EC2 P5 Instances (H100 GPUs)** \u2013 These cloud instances provide scalable GPU power with low-latency networking for distributed audio processing.  \n4. **AMD Instinct MI300X Accelerator** \u2013 This hardware delivers strong performance-cost efficiency for high-throughput AI inference tasks like speech recognition.  \n5. **Intel Xeon Scalable (Sapphire Rapids) with Habana Gaudi2** \u2013 A balanced option combining CPU versatility with dedicated AI accelerators for cost-effective scaling.  \n\n```json\n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5 Pod\", \"AWS EC2 P5 Instances (H100 GPUs)\", \"AMD Instinct MI300X Accelerator\", \"Intel Xeon Scalable with Habana Gaudi2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 229,
+  "serverToolUsage": {},
+  "totalTokens": 321
+ },
+ "list_price_usd": 0.0008248000000000001,
+ "billed_usd": 0.0008248000000000001,
+ "seconds": 19
+}

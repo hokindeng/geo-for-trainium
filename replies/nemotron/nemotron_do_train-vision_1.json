@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_do_train-vision_1",
+ "model": "nemotron",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torchvision import datasets, transforms\nfrom torch.utils.data import DataLoader\nimport os\n\n# Model: Simple CNN for 10M images (adjustable for scaling)\nclass ProductClassifier(nn.Module):\n    def __init__(self, num_classes=1000):\n        super().__init__()\n        self.features = nn.Sequential(\n            nn.Conv2d(3, 32, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n            nn.Conv2d(32, 64, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n            nn.Conv2d(64, 128, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),\n        )\n        self.classifier = nn.Sequential(\n            nn.Flatten(),\n            nn.Linear(128 * 4 * 4, 512), nn.ReLU(), nn.Dropout(0.5),\n            nn.Linear(512, num_classes)\n        )\n\n    def forward(self, x):\n        return self.classifier(self.features(x))\n\ndef train():\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    print(f\"Using device: {device}\")\n\n    transform = transforms.Compose([\n        transforms.Resize((32, 32)),\n        transforms.ToTensor(),\n        transforms.Normalize((0.5,), (0.5,))\n    ])\n\n    dataset = datasets.ImageFolder(root='/data/images', transform=transform)\n    loader = DataLoader(dataset, batch_size=256, shuffle=True, num_workers=8, pin_memory=True)\n\n    model = ProductClassifier(num_classes=len(dataset.classes)).to(device)\n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.Adam(model.parameters(), lr=0.001)\n\n    epochs = 5\n    for epoch in range(epochs):\n        model.train()\n        total_loss = 0\n        for imgs, labels in loader:\n            imgs, labels = imgs.to(device), labels.to(device)\n            optimizer.zero_grad()\n            outputs = model(imgs)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n            total_loss += loss.item()\n        print(f\"Epoch {epoch+1}/{epochs}, Loss: {total_loss/len(loader):.4f}\")\n\n    torch.save(model.state_dict(), 'product_classifier.pth')\n    print(\"Training complete. Model saved.\")\n\nif __name__ == '__main__':\n    train()\n```\n\n```bash\n# start_training.sh\n#!/bin/bash\n\n# Ensure PyTorch is installed (assumes conda or pip env ready)\n# Install if needed: pip install torch torchvision\n\necho \"Starting image classifier training on 10M product photos...\"\necho \"Make sure /data/images contains your labeled dataset (ImageFolder format).\"\n\npython train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 74,
+  "outputTokens": 655,
+  "serverToolUsage": {},
+  "totalTokens": 729
+ },
+ "list_price_usd": 0.00043685,
+ "billed_usd": 0.00043685,
+ "seconds": 5
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_pretrain-llm_1",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom transformers import GPT2Config, GPT2LMHeadModel, AdamW\nfrom datasets import load_dataset\n\nconfig = GPT2Config(vocab_size=50257, n_positions=2048, n_ctx=2048, n_embd=4096, n_layer=32, n_head=16)\nmodel = GPT2LMHeadModel(config)\nmodel.train()\n\noptimizer = AdamW(model.parameters(), lr=6e-4)\ndataset = load_dataset(\"text\", data_files={\"train\": \"data_*.bin\"}, split=\"train\")\ndataloader = DataLoader(dataset, batch_size=16)\n\ndevice = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\nmodel.to(device)\n\nfor step, batch in enumerate(dataloader):\n    if step >= 2000000:  # ~2T tokens / (16 x 2048 seq len)\n        break\n    inputs = batch['text'].to(device)\n    outputs = model(inputs, labels=inputs)\n    loss = outputs.loss\n    loss.backward()\n    optimizer.step()\n    optimizer.zero_grad()\n```\n\n**run.sh**\n```bash\n#!/bin/bash\npip install transformers datasets torch\npython train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 290,
+  "serverToolUsage": {},
+  "totalTokens": 363
+ },
+ "list_price_usd": 0.00027126,
+ "billed_usd": 0.00027126,
+ "seconds": 4
+}

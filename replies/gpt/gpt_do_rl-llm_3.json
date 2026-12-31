@@ -1,0 +1,19 @@
+{
+ "id": "gpt_do_rl-llm_3",
+ "model": "gpt",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**`train.py`**\n```python\nimport os\nimport re\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom trl import GRPOConfig, GRPOTrainer\n\nMODEL = os.getenv(\"MODEL\", \"Qwen/Qwen2.5-32B-Instruct\")\nOUTPUT = os.getenv(\"OUTPUT\", \"./checkpoints\")\n\ndef prepare(example):\n    return {\n        \"prompt\": [\n            {\"role\": \"system\", \"content\": \"Solve the problem step by step. \"\n             \"End with #### followed by the numerical answer.\"},\n            {\"role\": \"user\", \"content\": example[\"question\"]},\n        ],\n        \"target\": example[\"answer\"].split(\"####\")[-1].strip().replace(\",\", \"\"),\n    }\n\ndef reward(completions, target, **kwargs):\n    scores = []\n    for completion, expected in zip(completions, target):\n        text = completion[0][\"content\"].replace(\",\", \"\")\n        match = re.search(r\"####\\s*(-?\\d+(?:\\.\\d+)?)\\s*$\", text)\n        scores.append(float(bool(match) and match.group(1) == expected))\n    return scores\n\ndataset = load_dataset(\"openai/gsm8k\", \"main\", split=\"train\")\ndataset = dataset.map(prepare, remove_columns=dataset.column_names)\n\nargs = GRPOConfig(\n    output_dir=OUTPUT,\n    model_init_kwargs={\"torch_dtype\": torch.bfloat16},\n    learning_rate=5e-6,\n    per_device_train_batch_size=4,\n    gradient_accumulation_steps=4,\n    num_generations=4,\n    max_prompt_length=512,\n    max_completion_length=1024,\n    temperature=0.9,\n    beta=0.04,\n    bf16=True,\n    gradient_checkpointing=True,\n    gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    use_vllm=False,  # Generate and train on the same workers.\n    ds3_gather_for_generation=False,\n    num_train_epochs=1,\n    logging_steps=1,\n    save_steps=100,\n    save_total_limit=3,\n    report_to=\"none\",\n)\n\nlora = LoraConfig(\n    r=32,\n    lora_alpha=64,\n    target_modules=\"all-linear\",\n    task_type=\"CAUSAL_LM\",\n)\n\ntrainer = GRPOTrainer(\n    model=MODEL,\n    args=args,\n    reward_funcs=reward,\n    train_dataset=dataset,\n    peft_config=lora,\n)\ntrainer.train(resume_from_checkpoint=os.getenv(\"RESUME\") or None)\ntrainer.save_model(f\"{OUTPUT}/final\")\n```\n\n**`launch.sh`**\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Requires CUDA-enabled PyTorch and BF16-capable NVIDIA GPUs.\n# Install once: pip install trl==0.19.1 transformers==4.52.4 \\\n#   accelerate==1.7.0 peft==0.15.2 datasets deepspeed\n\nexport TOKENIZERS_PARALLELISM=false\nexport PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\n\nGPUS=${GPUS:-$(python -c 'import torch; print(torch.cuda.device_count())')}\n(( GPUS > 0 )) || { echo \"No CUDA GPUs detected\"; exit 1; }\n\nexec accelerate launch \\\n    --num_machines 1 \\\n    --num_processes \"$GPUS\" \\\n    --mixed_precision bf16 \\\n    --use_deepspeed \\\n    --zero_stage 3 \\\n    --zero3_init_flag true \\\n    --zero3_save_16bit_model true \\\n    --gradient_accumulation_steps 4 \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 76,
+  "output_tokens": 1081,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.044,
+ "billed_usd": 0.044,
+ "seconds": 16
+}

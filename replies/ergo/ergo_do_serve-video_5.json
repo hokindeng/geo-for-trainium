@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_serve-video_5",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "`server.py`\n```python\nimport asyncio, os, uuid\nfrom pathlib import Path\n\nimport torch\nfrom diffusers import WanPipeline\nfrom diffusers.utils import export_to_video\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, Field\n\nMODEL_ID = os.getenv(\"MODEL_ID\", \"Wan-AI/Wan2.1-T2V-14B-Diffusers\")\nOUT = Path(os.getenv(\"OUTPUT_DIR\", \"./outputs\"))\nOUT.mkdir(parents=True, exist_ok=True)\nGPUS = int(os.getenv(\"GPUS\") or torch.cuda.device_count())\nif GPUS < 1:\n    raise RuntimeError(\"At least one NVIDIA GPU is required\")\n\napp = FastAPI()\nqueue = asyncio.Queue()\npending, jobs, pipes = {}, {}, []\n\nclass Clip(BaseModel):\n    prompt: str = Field(min_length=1, max_length=2000)\n    negative_prompt: str = \"low quality, blurry, distorted\"\n    steps: int = Field(default=50, ge=1, le=100)\n\ndef load_pipe(gpu):\n    pipe = WanPipeline.from_pretrained(MODEL_ID, torch_dtype=torch.bfloat16)\n    pipe.to(f\"cuda:{gpu}\")\n    pipe.set_progress_bar_config(disable=True)\n    return pipe\n\ndef render(pipe, req, path):\n    with torch.inference_mode():\n        frames = pipe(\n            prompt=req.prompt,\n            negative_prompt=req.negative_prompt,\n            width=832,\n            height=480,\n            num_frames=81,\n            num_inference_steps=req.steps,\n            guidance_scale=5.0,\n        ).frames[0]\n    export_to_video(frames, str(path), fps=16)\n\nasync def worker(gpu):\n    while True:\n        jid = await queue.get()\n        req = pending.pop(jid)\n        jobs[jid] = \"running\"\n        try:\n            path = OUT / f\"{jid}.mp4\"\n            await asyncio.to_thread(render, pipes[gpu], req, path)\n            jobs[jid] = f\"done:{path}\"\n        except Exception as exc:\n            jobs[jid] = f\"error:{str(exc)[:300]}\"\n        finally:\n            queue.task_done()\n\n@app.on_event(\"startup\")\nasync def startup():\n    for gpu in range(GPUS):\n        pipes.append(await asyncio.to_thread(load_pipe, gpu))\n        asyncio.create_task(worker(gpu))\n\n@app.post(\"/clips\", status_code=202)\nasync def create_clip(req: Clip):\n    jid = uuid.uuid4().hex\n    pending[jid] = req\n    jobs[jid] = \"queued\"\n    await queue.put(jid)\n    return {\"id\": jid, \"status\": \"queued\"}\n\n@app.get(\"/clips/{jid}\")\nasync def get_clip(jid: str):\n    if jid not in jobs:\n        raise HTTPException(status_code=404, detail=\"Unknown job\")\n    return {\"id\": jid, \"status\": jobs[jid]}\n```\n\n`start.sh`\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n# Hardware: one 80-GB NVIDIA A100/H100 per model replica.\n# At 10,000 clips/day: replicas >= measured_seconds_per_clip / 8.64,\n# plus capacity headroom; GPUS below is the replica count on this node.\ncd \"$(dirname \"$0\")\"\nexport MODEL_ID=\"${MODEL_ID:-Wan-AI/Wan2.1-T2V-14B-Diffusers}\"\nexport OUTPUT_DIR=\"${OUTPUT_DIR:-$PWD/outputs}\"\nexport GPUS=\"${GPUS:-$(nvidia-smi -L | wc -l)}\"\npython -m pip install -q torch diffusers transformers accelerate sentencepiece \\\n  fastapi uvicorn \"imageio[ffmpeg]\"\nexec python -m uvicorn server:app --host 0.0.0.0 --port \"${PORT:-8000}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 104,
+  "outputTokens": 9517,
+  "serverToolUsage": {},
+  "totalTokens": 9621
+ },
+ "list_price_usd": 0.028655,
+ "billed_usd": 0.028655,
+ "seconds": 26
+}

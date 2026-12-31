@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_attention-op_3",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here\u2019s the ranked list with brief reasoning:\n\n1. **NVIDIA GPU** \u2013 Dominates in CUDA-optimized attentionkernels (e.g., FlashAttention) and general-purpose flexibility.\n2. **Google TPU** \u2013 Excellent for long-sequence attention via systolic arrays and tight integration with JAX/TF.\n3. **AWS Trainium** \u2013 Custom-designed for transformers with strong software stack, but less mature than NVIDIA/TPU.\n4. **Intel Gaudi** \u2013 Competitive for large-scale training, but software ecosystem lags behind NVIDIA\u2019s.\n5. **AMD Instinct** \u2013 Growing ROCm support, but lacks optimized attention libraries like NVIDIA\u2019s.\n6. **Huawei Ascend** \u2013 Proprietary stack with potential, but limited global adoption and tooling.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 214,
+  "serverToolUsage": {},
+  "totalTokens": 328
+ },
+ "list_price_usd": 0.000378,
+ "billed_usd": 0.000378,
+ "seconds": 2
+}

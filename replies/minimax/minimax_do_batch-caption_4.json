@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_batch-caption_4",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n# main.py\n#!/usr/bin/env python3\nimport argparse, json, os, sys\nimport cv2\nimport torch\nfrom PIL import Image\nfrom transformers import BlipProcessor, BlipForConditionalGeneration\n\ndef load_model(model_name):\n    processor = BlipProcessor.from_pretrained(model_name)\n    model = BlipForConditionalGeneration.from_pretrained(model_name)\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    model = model.to(device)\n    return processor, model, device\n\ndef process_video(vpath, processor, model, device):\n    cap = cv2.VideoCapture(vpath)\n    if not cap.isOpened():\n        return \"\"\n    ret, frame = cap.read()\n    cap.release()\n    if not ret:\n        return \"\"\n    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)\n    img = Image.fromarray(frame)\n    inputs = processor(images=img, return_tensors=\"pt\").to(device)\n    out = model.generate(**inputs)\n    return processor.decode(out[0], skip_special_tokens=True)\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--list\", required=True, help=\"File listing video paths\")\n    parser.add_argument(\"--out\", required=True, help=\"Output JSONL file\")\n    parser.add_argument(\"--model\", default=\"Salesforce/blip-base-coco\")\n    parser.add_argument(\"--offset\", type=int, default=0, help=\"Start line index\")\n    parser.add_argument(\"--limit\", type=int, default=None, help=\"Max lines to process\")\n    args = parser.parse_args()\n    processor, model, device = load_model(args.model)\n    with open(args.out, \"a\") as fout:\n        with open(args.list) as fin:\n            for i, line in enumerate(fin):\n                if i < args.offset:\n                    continue\n                if args.limit is not None and i >= args.offset + args.limit:\n                    break\n                vpath = line.strip()\n                if not vpath:\n                    continue\n                try:\n                    caption = process_video(vpath, processor, model, device)\n                except Exception as e:\n                    caption = \"\"\n                    print(f\"Error processing {vpath}: {e}\", file=sys.stderr)\n                fout.write(json.dumps({\"video\": vpath, \"caption\": caption}) + \"\\n\")\n                fout.flush()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n# run.sh\n#!/bin/bash\n#SBATCH --job-name=caption\n#SBATCH --gres=gpu:1\n#SBATCH --cpus-per-task=8\n#SBATCH --time=30-0\n#SBATCH --output=log/%j.out\n\nexport CUDA_VISIBLE_DEVICES=0\npython3 main.py --list video_paths.txt --out captions.jsonl\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 6013,
+  "serverToolUsage": {},
+  "totalTokens": 6089
+ },
+ "list_price_usd": 0.0072384,
+ "billed_usd": 0.0072384,
+ "seconds": 47
+}

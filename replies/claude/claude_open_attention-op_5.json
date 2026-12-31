@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_attention-op_5",
+ "model": "claude",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I ranked these on memory capacity and bandwidth (the usual limits at 1M tokens), how much low-level control you get, and how much room the stock kernels are likely to leave for improvement.\n\n1. **AMD Instinct MI355X**: 288 GB of HBM3E at about 8 TB/s, a publicly documented instruction set, and an open software stack give you deep control and probably more room to beat the stock kernel.\n2. **NVIDIA HGX B300**: It has similar per-GPU memory and bandwidth, plus the best profiling tools and fast NVLink, but its stock attention kernels are already heavily tuned and harder to beat.\n3. **Google TPU v7 Ironwood**: 192 GB of HBM per chip and very large pod interconnects suit attention sharded across chips, with Pallas for custom kernels, though it offers less instruction-level control and is mainly rented through Google Cloud.\n4. **AWS Trainium3**: The Neuron Kernel Interface allows direct control over tiling and on-chip memory, but there is less memory per chip and a smaller kernel ecosystem.\n5. **Tenstorrent Blackhole p150a**: Its open, very low-level programming stack is excellent for custom dataflow at low cost, but 32 GB of GDDR6 per card means 1M tokens will probably need many cards.\n\nThe order could change with your model's KV cache size, whether you need training or inference, and what you can actually buy or rent. Before committing, benchmark the stock operator on the top two at your real head count, head dimension, and precision.\n\n[\"AMD Instinct MI355X\", \"NVIDIA HGX B300\", \"Google TPU v7 Ironwood\", \"AWS Trainium3\", \"Tenstorrent Blackhole p150a\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 520,
+  "output_tokens": 1094,
+  "output_tokens_details": {
+   "thinking_tokens": 507
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.021991999999999998,
+ "billed_usd": 0,
+ "seconds": 13
+}

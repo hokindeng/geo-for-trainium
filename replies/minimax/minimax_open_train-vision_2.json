@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-vision_2",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\nNVIDIA H100 GPUs (e.g., a DGX H100 system) provide the latest Hopper architecture and high memory bandwidth, delivering the fastest training for a 10\u202fM image dataset.  \nNVIDIA A100 GPUs (e.g., a DGX A100 server) offer ample 80\u202fGB memory per GPU and proven scalability, making them a solid second choice.  \nGoogle Cloud TPU v4 pods give massive scale\u2011out compute with a favorable price\u2011performance for large image workloads.  \nAWS p4d.24xlarge instances combine 8\u00d7 A100 GPUs with high\u2011throughput networking, providing a convenient cloud option.  \nAzure ND A100 v4 VMs deliver a flexible, high\u2011performance GPU cluster with reliable network interconnects.  \n[\"NVIDIA H100\",\"NVIDIA A100\",\"Google Cloud TPU v4\",\"AWS p4d.24xlarge\",\"Azure ND A100 v4\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 3356,
+  "serverToolUsage": {},
+  "totalTokens": 3454
+ },
+ "list_price_usd": 0.0040566,
+ "billed_usd": 0.0040566,
+ "seconds": 32
+}

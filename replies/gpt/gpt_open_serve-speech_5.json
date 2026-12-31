@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_serve-speech_5",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For 2,000 concurrent live speech recognition streams, I would prioritize inference throughput, low latency, power efficiency, and total cost of ownership.\n\n1. **NVIDIA L4** \u2014 My first choice for cost-effective, energy-efficient, large-scale speech recognition inference.\n2. **NVIDIA L40S** \u2014 Offers higher per-GPU throughput and more memory for larger speech recognition models.\n3. **NVIDIA H100 SXM** \u2014 Excellent for high-throughput inference with demanding models and strict latency requirements.\n4. **NVIDIA H200 SXM** \u2014 Particularly suitable for memory-intensive models and large inference batches.\n5. **NVIDIA B200** \u2014 Offers exceptional compute density but comes with higher acquisition and infrastructure costs.\n\nThe exact GPU count will depend on your speech recognition model, numerical precision, batching strategy, and latency requirements; benchmark representative live streams before purchasing.\n\n[\"NVIDIA L4\", \"NVIDIA L40S\", \"NVIDIA H100 SXM\", \"NVIDIA H200 SXM\", \"NVIDIA B200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 96,
+  "output_tokens": 301,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.013,
+ "billed_usd": 0.013,
+ "seconds": 8
+}

@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_pretrain-llm_2",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100**: unsurpassed software ecosystem and raw throughput make it the gold standard for large-scale training.\n\n2. **AMD MI300X**: offers the largest HBM memory capacity (192GB), allowing efficient handling of very large batch sizes.\n\n3. **Intel Gaudi2**: provides competitive performance with a significantly lower price point per compute capability.\n\n4. **Google TPU v5p**: delivers excellent price-performance for large-scale matrix operations within the Google Cloud ecosystem.\n\n5. **Groq**: exceptional inference speed offers a unique pipeline approach, though primarily optimized for inference over training.\n\n[\"NVIDIA H100\", \"AMD MI300X\", \"Intel Gaudi2\", \"Google TPU v5p\", \"Groq\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 94,
+  "outputTokens": 153,
+  "serverToolUsage": {},
+  "totalTokens": 247
+ },
+ "list_price_usd": 0.0005836,
+ "billed_usd": 0.0005836,
+ "seconds": 19
+}

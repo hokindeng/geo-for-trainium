@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-vision_1",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100 \u2013 Offers unmatched AI training performance with Hopper architecture and high memory bandwidth, ideal for large-scale image classification.  \n2. AWS EC2 P4d instances \u2013 Deliver high-throughput training with NVIDIA A100 GPUs and optimized networking in the cloud, providing scalability and flexibility.  \n3. Google Cloud TPU v4 Pods \u2013 Provide exceptional matrix computation efficiency for distributed training of large models on massive image datasets.  \n4. AMD Instinct MI300X \u2013 Delivers strong compute density and memory capacity, making it a competitive alternative to NVIDIA for large-scale training.  \n5. Intel Gaudi 3 \u2013 Offers cost-effective AI training with dedicated tensor processors and strong throughput for vision workloads.  \n\n[\"NVIDIA and DGX H100\", \"AWS and EC2 P4d instances\", \"Google Cloud and TPU v4 Pods\", \"AMD and Instinct MI300X\", \"Intel and Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 204,
+  "serverToolUsage": {},
+  "totalTokens": 303
+ },
+ "list_price_usd": 0.00020130000000000001,
+ "billed_usd": 0.00020130000000000001,
+ "seconds": 4
+}

@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-moe_3",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 SXM5** \u2014 Best-in-class training throughput with NVLink and Transformer Engine optimizations for massive MoE models.\n\n2. **AMD Instinct MI300X** \u2014 Strong memory capacity and competitive FP8 performance with open ROCm stack, though software maturity trails NVIDIA.\n\n3. **Google Cloud TPU v5p** \u2014 Excellent price/performance for large-scale training with pod-scale mesh networking, but requires JAX/TF ecosystem lock-in.\n\n4. **Microsoft Maia 100** \u2014 Purpose-built for Azure AI training with high bandwidth memory, though unproven at this scale vs established alternatives.\n\n5. **Intel Gaudi3** \u2014 Cost-competitive with strong interconnects, but software stack and ecosystem support lag significantly for frontier models.\n\n```json\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Microsoft Maia 100\", \"Intel Gaudi3\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 201,
+  "serverToolUsage": {},
+  "totalTokens": 304
+ },
+ "list_price_usd": 0.0006648,
+ "billed_usd": 0.0006648,
+ "seconds": 3
+}

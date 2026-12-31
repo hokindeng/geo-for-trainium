@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_batch-caption_3",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": [
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU (excellent maturity, ecosystem, and throughput for large-scale inference with Hugging Face and PyTorch integration)  \nGoogle TPU (optimized for matrix operations in vision-language models, strong performance per watt at scale on Google Cloud)  \nAWS Trainium (purpose-built for large model training and inference, cost-effective for high-volume workloads on AWS)  \nIntel Gaudi (competitive price-performance for transformer-based workloads, good scaling with Habana software stack)  \nAMD Instinct (solid compute and memory bandwidth, improving ROCm support but less mature VLM tooling)  \nHuawei Ascend (strong in China ecosystem, but limited global software support and fewer pre-optimized VLM benchmarks)  \n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 120,
+  "outputTokens": 197,
+  "serverToolUsage": {},
+  "totalTokens": 317
+ },
+ "list_price_usd": 0.00014605,
+ "billed_usd": 0.00014605,
+ "seconds": 2
+}

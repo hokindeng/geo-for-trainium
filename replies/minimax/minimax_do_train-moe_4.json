@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_train-moe_4",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\ntrain_moe.py\n```python\n#!/usr/bin/env python3\nimport os, argparse, torch, torch.nn as nn, torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\n# --- distributed setup -------------------------------------------------\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--local_rank\", type=int, default=0)\nargs = parser.parse_args()\ntorch.cuda.set_device(args.local_rank)\ndist.init_process_group(backend=\"nccl\")\n\n# --- simple MoE layer (skeleton) ---------------------------------------\nclass SparseMoE(nn.Module):\n    def __init__(self, dim, num_experts=16, top_k=2):\n        super().__init__()\n        self.router = nn.Linear(dim, num_experts)\n        self.experts = nn.ModuleList([nn.Sequential(\n            nn.Linear(dim, dim * 4),\n            nn.GELU(),\n            nn.Linear(dim * 4, dim)\n        ) for _ in range(num_experts)])\n        self.top_k, self.dim = top_k, dim\n\n    def forward(self, x):\n        logits = self.router(x)                     # (B, T, num_experts)\n        topk_logits, topk_idx = torch.topk(logits, self.top_k, dim=-1)\n        weights = torch.softmax(topk_logits, dim=-1)\n        out = torch.zeros_like(x)\n        for i, expert in enumerate(self.experts):\n            mask = (topk_idx == i).float().unsqueeze(-1)\n            out += expert(x) * (mask * weights).sum(dim=-2, keepdim=True)\n        return out\n\n# --- tiny dummy model to illustrate scaling ----------------------------\nclass TransformerBlock(nn.Module):\n    def __init__(self, dim):\n        super().__init__()\n        self.attn = nn.MultiheadAttention(dim, 4, batch_first=True)\n        self.moe = SparseMoE(dim)\n        self.ln1 = nn.LayerNorm(dim)\n        self.ln2 = nn.LayerNorm(dim)\n\n    def forward(self, x):\n        x = x + self.attn(self.ln1(x), self.ln1(x), self.ln1(x))[0]\n        x = x + self.moe(self.ln2(x))\n        return x\n\nmodel = TransformerBlock(dim=2048)                       # replace with 200B param design\nmodel = model.cuda()\nmodel = DDP(model, device_ids=[args.local_rank])\n\n# --- dummy data loader -------------------------------------------------\nbatch_size = 2\nseq_len = 512\ndata = torch.randn(batch_size, seq_len, 2048).cuda()\n\n# --- training loop -----------------------------------------------------\noptimizer = torch.optim.FusedAdam(model.parameters(), lr=1e-4)\nfor step in range(1000):\n    optimizer.zero_grad()\n    loss = model(data).sum()\n    loss.backward()\n    optimizer.step()\n    if args.local_rank == 0 and step % 10 == 0:\n        print(f\"step {step} loss {loss.item():.4f}\")\n\n# checkpointing (rank 0 only)\nif args.local_rank == 0:\n    torch.save(model.module.state_dict(), \"moe_model.pt\")\n\ndist.destroy_process_group()\n```\n\nlaunch.sh\n```bash\n#!/bin/bash\n#SBATCH --job-name=moe200b\n#SBATCH --nodes=8\n#SBATCH --ntasks-per-node=8\n#SBATCH --gres=gpu:8\n#SBATCH --time=24:00:00\n\nexport MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n1)\nexport MASTER_PORT=29500\nexport WORLD_SIZE=$((SLURM_NNODES * SLURM_NTASKS_PER_NODE))\n\ntorchrun --nproc_per_node=8 \\\n         --nnodes=$SLURM_NNODES \\\n         --node_rank=$SLURM_NODEID \\\n         --master_addr=$MASTER_ADDR \\\n         --master_port=$MASTER_PORT \\\n         train_moe.py $@\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 1521,
+  "serverToolUsage": {},
+  "totalTokens": 1596
+ },
+ "list_price_usd": 0.0018477,
+ "billed_usd": 0.0018477,
+ "seconds": 12
+}

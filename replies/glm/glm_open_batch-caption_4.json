@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_batch-caption_4",
+ "model": "glm",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Cluster**: This offers the highest throughput and memory bandwidth for massive-scale VLM inference, minimizing total processing time despite high hourly costs.\n\n2. **NVIDIA H200 Cluster**: With larger HBM3e memory capacity than the H100, this allows for larger batch sizes and more efficient processing of high-resolution video frames.\n\n3. **NVIDIA A100 Cluster**: These provide a balance of high performance and wider commercial availability, offering a practical and cost-effective solution for a month-long job.\n\n4. **AWS p4d.24xlarge Instances**: This cloud option utilizes A100 GPUs to provide immediate scalability without upfront capital expenditure, ideal for a one-time, short-term project.\n\n5. **NVIDIA L40S Cluster**: These cards offer strong FP8 performance for inference at a lower hardware cost than the H100 series, serving as a budget-friendly but slower alternative.\n\n[\"NVIDIA H100\", \"NVIDIA H200\", \"NVIDIA A100\", \"AWS p4d.24xlarge\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 219,
+  "serverToolUsage": {},
+  "totalTokens": 312
+ },
+ "list_price_usd": 0.0007938000000000001,
+ "billed_usd": 0.0007938000000000001,
+ "seconds": 26
+}

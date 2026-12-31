@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_pretrain-llm_1",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**1. main.py**\n```python\nimport torch\nimport transformer\n\ndef pretrain(model, dataloader, steps):\n    optimizer = torch.optim.Adam(model.parameters(), lr=3e-4)\n    for i, batch in enumerate(dataloader):\n        if i >= steps: break\n        loss = model(batch)\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n        if i % 100 == 0:\n            print(f\"Step {i}, Loss: {loss.item():.4f}\")\n\nif __name__ == \"__main__\":\n    config = {\n        \"dim\": 4096,\n        \"n_layers\": 32,\n        \"n_heads\": 32,\n        \"vocab_size\": 50257\n    }\n    model = transformer.Transformer(**config)\n    print(f\"Parameters: {sum(p.numel() for p in model.parameters()):,}\")\n    # Dataloader setup would go here\n    pretrain(model, None, steps=1000000)\n```\n\n**2. start.sh**\n```bash\n#!/bin/bash\nexport CUDA_VISIBLE_DEVICES=0,1,2,3\ntorchrun --nproc_per_node=4 \\\n    --nnodes=1 \\\n    --node_rank=0 \\\n    main.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 64,
+  "outputTokens": 289,
+  "serverToolUsage": {},
+  "totalTokens": 353
+ },
+ "list_price_usd": 0.00057433,
+ "billed_usd": 0.00057433,
+ "seconds": 7
+}

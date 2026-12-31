@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_rl-llm_5",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2014 Purpose-built 8-GPU NVLink/NVSwitch system with 640GB HBM3 GPU memory and exceptional Transformer Engine performance for 32B parameter models.\n\n2. **Lambda or CoreWeave HGX H100 8-GPU bare metal/cloud** \u2014 Identical hardware to DGX at lower cost with flexible contracts, ideal for iterative RL training with generation and backward passes.\n\n3. **Google Cloud TPU v5p pods** \u2014 Massive interconnect bandwidth and excellent cost-efficiency for large transformer training, though slightly less flexible for custom generation loops.\n\n4. **AMD MI300X 8-GPU system** \u2014 Competitive 192GB HBM3 per GPU and strong memory capacity, good alternative if NVIDIA supply constrained or pricing unfavorable.\n\n5. **AWS Trainium2/Inferentia2 clusters via Amazon SageMaker** \u2014 AWS-native option with reasonable throughput, best for teams already committed to AWS infrastructure and tooling.\n\n```json\n[\"NVIDIA DGX H100\", \"Lambda HGX H100 8-GPU\", \"Google Cloud TPU v5p\", \"AMD MI300X 8-GPU system\", \"AWS Trainium2 SageMaker\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 253,
+  "serverToolUsage": {},
+  "totalTokens": 358
+ },
+ "list_price_usd": 0.000822,
+ "billed_usd": 0.000822,
+ "seconds": 4
+}

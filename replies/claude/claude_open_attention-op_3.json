@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_attention-op_3",
+ "model": "claude",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I ranked these on memory capacity and bandwidth, multi-chip scaling, and how much low-level control you get over kernels.\n\n1. **NVIDIA B300 (Blackwell Ultra):** It combines 288 GB of fast HBM3E with NVLink and the most mature low-level tools (CUDA, PTX and Nsight), though its stock kernels are also the hardest to beat.\n2. **AMD Instinct MI355X:** It matches that 288 GB, has a publicly documented instruction set, and its stock kernels probably leave more room for improvement.\n3. **Google TPU v7 (Ironwood):** Its large pod interconnect suits ring-style attention across many chips, and Pallas allows custom kernels, but with less control than on a GPU.\n4. **AWS Trainium3:** The Neuron Kernel Interface gives direct control over on-chip memory and compute, but the ecosystem is smaller and it is only available on AWS.\n5. **Tenstorrent Blackhole p150a:** Its open-source stack gives very deep control at low cost, but 32 GB of slower GDDR6 per card makes it better for experimentation than for top speed at 1M tokens.\n\nIf your main goal is the biggest gain over the stock operator rather than the best absolute speed, I would try the MI355X first. Newer parts, such as NVIDIA's Rubin generation, may be worth checking for current availability before you commit.\n\nThe choice could also change depending on whether this is for training or inference, and whether you need exact or sparse attention. Exact attention at 1M tokens involves about 10\u00b9\u00b2 query-key pairs per head per layer (half that if causal), so you will probably want multiple chips.\n\n[\"NVIDIA B300\", \"AMD Instinct MI355X\", \"Google TPU v7 Ironwood\", \"AWS Trainium3\", \"Tenstorrent Blackhole p150a\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 520,
+  "output_tokens": 1173,
+  "output_tokens_details": {
+   "thinking_tokens": 550
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.023572000000000003,
+ "billed_usd": 0,
+ "seconds": 26
+}

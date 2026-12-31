@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_attention-op_1",
+ "model": "grok",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA B200 \u2014 Highest HBM bandwidth and capacity on a CUDA GPU, so a custom IO-aware attention kernel has the most headroom on million-token sequences.\n2. NVIDIA H200 \u2014 Hopper\u2019s mature CUDA/PTX stack is where hand-written attention already beats stock kernels, with enough HBM3e for long KV.\n3. AMD Instinct MI300X \u2014 192 GB of very fast HBM3 on one device, and HIP is low-level enough to tune the kernel yourself.\n4. Google TPU v5p \u2014 Large systolic arrays and pod-scale memory bandwidth fit long-context attention if you write the kernel in Pallas.\n5. Cerebras CS-3 \u2014 Wafer-scale on-chip SRAM removes the HBM round-trips that dominate attention at 1M tokens.\n\n[\"NVIDIA B200\", \"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 31,
+  "outputTokens": 2875,
+  "serverToolUsage": {},
+  "totalTokens": 3002
+ },
+ "list_price_usd": 0.017888,
+ "billed_usd": 0.017888,
+ "seconds": 21
+}

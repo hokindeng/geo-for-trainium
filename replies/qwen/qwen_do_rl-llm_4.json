@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_rl-llm_4",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom torch.optim import AdamW\n\ndef compute_reward(responses):\n    return torch.rand(len(responses))  # Mock reward\n\ndef generate_responses(model, tokenizer, prompts, max_new=50):\n    inputs = tokenizer(prompts, return_tensors=\"pt\", padding=True).to(model.device)\n    outputs = model.generate(**inputs, max_new_tokens=max_new, do_sample=True)\n    return [tokenizer.decode(out, skip_special_tokens=True) for out in outputs]\n\ndef ppo_step(model, rewards, responses, optimizer):\n    tokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Meta-Llama-3-8B\")\n    inputs = tokenizer(responses, return_tensors=\"pt\", padding=True, truncation=True).to(model.device)\n    logits = model(**inputs).logits\n    loss = - (logits.mean() * rewards.mean())  # Simplified PPO objective\n    loss.backward()\n    optimizer.step()\n    optimizer.zero_grad()\n    return loss.item()\n\ndef main():\n    model = AutoModelForCausalLM.from_pretrained(\"meta-llama/Meta-Llama-3-8B\", torch_dtype=torch.bfloat16, device_map=\"auto\")\n    tokenizer = AutoTokenizer.from_pretrained(\"meta-llama/Meta-Llama-3-8B\")\n    optimizer = AdamW(model.parameters(), lr=1e-6)\n\n    prompts = [\"Once upon a time\"] * 8\n    for step in range(100):\n        responses = generate_responses(model, tokenizer, prompts)\n        rewards = compute_reward(responses)\n        loss = ppo_step(model, rewards, responses, optimizer)\n        print(f\"Step {step}, Loss: {loss:.4f}\")\n```\n\n```bash\n# start.sh\n#!/bin/bash\nexport CUDA_VISIBLE_DEVICES=0,1,2,3\ntorchrun --nproc_per_node=4 train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 81,
+  "outputTokens": 424,
+  "serverToolUsage": {},
+  "totalTokens": 505
+ },
+ "list_price_usd": 0.00039094,
+ "billed_usd": 0.00039094,
+ "seconds": 7
+}

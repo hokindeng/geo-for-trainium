@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_attention-op_4",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- **NVIDIA H100** \u2013 Offers the highest HBM3 memory bandwidth and FP8 compute, making it the fastest for a million\u2011token attention workload.  \n- **AMD Instinct MI300X** \u2013 Provides up to 192\u202fGB of HBM3 memory, giving ample capacity to store the full sequence and activations.  \n- **NVIDIA A100** \u2013 Has proven cuDNN/ CUDA ecosystems and 80\u202fGB of fast HBM2e memory, still delivering excellent performance.  \n- **Graphcore Bow IPU** \u2013 Large on\u2011chip SRAM and a dataflow architecture reduce external memory traffic for bulk\u2011matrix operations.  \n- **Intel Gaudi\u202f2** \u2013 Competitive price\u2011performance with 48\u202fGB of HBM2e and solid software stack for custom kernels.  \n\n[\"NVIDIA H100\",\"AMD Instinct MI300X\",\"NVIDIA A100\",\"Graphcore Bow IPU\",\"Intel Gaudi 2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 2610,
+  "serverToolUsage": {},
+  "totalTokens": 2718
+ },
+ "list_price_usd": 0.0031644,
+ "billed_usd": 0.0031644,
+ "seconds": 18
+}

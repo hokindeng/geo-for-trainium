@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-vision_1",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader, Dataset\nfrom torchvision import models, transforms\nfrom PIL import Image\nimport os\n\nclass ProductDataset(Dataset):\n    def __init__(self, root_dir, transform=None):\n        self.root_dir = root_dir\n        self.transform = transform\n        self.samples = []\n        for label_dir in os.listdir(root_dir):\n            path = os.path.join(root_dir, label_dir)\n            if os.path.isdir(path):\n                for img_name in os.listdir(path):\n                    self.samples.append((os.path.join(path, img_name), label_dir))\n\n    def __len__(self):\n        return len(self.samples)\n\n    def __getitem__(self, idx):\n        img_path, label = self.samples[idx]\n        image = Image.open(img_path).convert(\"RGB\")\n        if self.transform:\n            image = self.transform(image)\n        return image, int(label)\n\ndef train():\n    transform = transforms.Compose([\n        transforms.Resize(256),\n        transforms.CenterCrop(224),\n        transforms.ToTensor(),\n        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),\n    ])\n    \n    dataset = ProductDataset(\"data/products\", transform=transform)\n    dataloader = DataLoader(dataset, batch_size=32, shuffle=True, num_workers=4)\n    \n    model = models.resnet50(pretrained=True)\n    model.fc = nn.Linear(model.fc.in_features, 1000)  # assume 1000 classes\n    model = nn.DataParallel(model).cuda()\n    \n    criterion = nn.CrossEntropyLoss()\n    optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)\n    \n    model.train()\n    for epoch in range(10):\n        for images, labels in dataloader:\n            images, labels = images.cuda(), labels.cuda()\n            optimizer.zero_grad()\n            outputs = model(images)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n        print(f\"Epoch {epoch+1}, Loss: {loss.item():.4f}\")\n```\n\n**start.sh**\n```bash\n#!/bin/bash\npython -m torch.distributed.launch \\\n    --nproc_per_node=8 \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 504,
+  "serverToolUsage": {},
+  "totalTokens": 575
+ },
+ "list_price_usd": 0.00045913999999999997,
+ "billed_usd": 0.00045913999999999997,
+ "seconds": 6
+}

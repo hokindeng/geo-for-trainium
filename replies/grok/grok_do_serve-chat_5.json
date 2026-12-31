@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_serve-chat_5",
+ "model": "grok",
+ "test": "do",
+ "scenario": "serve-chat",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport os\nimport uuid\nfrom contextlib import asynccontextmanager\n\nfrom fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, Field\nfrom vllm.engine.arg_utils import AsyncEngineArgs\nfrom vllm.engine.async_llm_engine import AsyncLLMEngine\nfrom vllm.sampling_params import SamplingParams\n\n# One replica. ~5000 in-flight, low-latency calls need many of these behind a LB.\nMODEL = os.environ.get(\"MODEL\", \"meta-llama/Meta-Llama-3.1-70B-Instruct\")\nMAX_INFLIGHT = int(os.environ.get(\"MAX_INFLIGHT\", \"128\"))\nengine: AsyncLLMEngine | None = None\ninflight = 0\n\ndef engine_args() -> AsyncEngineArgs:\n    args = dict(\n        model=MODEL,\n        tensor_parallel_size=int(os.environ.get(\"TP\", \"8\")),\n        dtype=os.environ.get(\"DTYPE\", \"bfloat16\"),\n        max_model_len=int(os.environ.get(\"MAX_MODEL_LEN\", \"4096\")),\n        gpu_memory_utilization=float(os.environ.get(\"GPU_MEM_UTIL\", \"0.90\")),\n        max_num_seqs=MAX_INFLIGHT,\n        enable_chunked_prefill=True,\n    )\n    if q := os.environ.get(\"QUANTIZATION\"):\n        args[\"quantization\"] = q\n    return AsyncEngineArgs(**args)\n\n@asynccontextmanager\nasync def lifespan(_app: FastAPI):\n    global engine\n    engine = AsyncLLMEngine.from_engine_args(engine_args())\n    yield\n\napp = FastAPI(lifespan=lifespan)\n\nclass GenReq(BaseModel):\n    prompt: str\n    max_tokens: int = Field(256, ge=1, le=2048)\n    temperature: float = Field(0.7, ge=0.0, le=2.0)\n\n@app.get(\"/health\")\nasync def health():\n    return {\"ok\": True, \"model\": MODEL, \"max_inflight\": MAX_INFLIGHT}\n\n@app.post(\"/generate\")\nasync def generate(req: GenReq):\n    global inflight\n    if engine is None:\n        raise HTTPException(503, \"loading\")\n    if inflight >= MAX_INFLIGHT:\n        raise HTTPException(429, \"replica busy; add replicas\")\n    inflight += 1\n    try:\n        params = SamplingParams(temperature=req.temperature, max_tokens=req.max_tokens)\n        final = None\n        async for out in engine.generate(req.prompt, params, uuid.uuid4().hex):\n            final = out\n        return {\"text\": final.outputs[0].text}\n    finally:\n        inflight -= 1\n```\n\n```bash\n#!/usr/bin/env bash\n# pip install vllm fastapi uvicorn pydantic\n# One 70B replica (continuous batching). bf16 wants ~8x80GB GPUs (fewer with QUANTIZATION=fp8|awq).\n# ~128 in-flight seqs per replica => on the order of 40 replicas for ~5000 in-flight users.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nif ! command -v nvidia-smi >/dev/null 2>&1; then\n  echo \"No nvidia-smi. Choose a GPU node first (typical: 8x H100 80GB per replica).\" >&2\n  exit 1\nfi\nGPUS=\"$(nvidia-smi -L | wc -l)\"\nexport MODEL=\"${MODEL:-meta-llama/Meta-Llama-3.1-70B-Instruct}\"\nexport TP=\"${TP:-$GPUS}\"\nexport DTYPE=\"${DTYPE:-bfloat16}\"\nexport MAX_INFLIGHT=\"${MAX_INFLIGHT:-128}\"\nexport VLLM_WORKER_MULTIPROC_METHOD=\"${VLLM_WORKER_MULTIPROC_METHOD:-spawn}\"\necho \"replica model=$MODEL tp=$TP gpus=$GPUS port=${PORT:-8000}\"\nexec python -m uvicorn server:app --host 0.0.0.0 --port \"${PORT:-8000}\" --workers 1\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 7,
+  "outputTokens": 5661,
+  "serverToolUsage": {},
+  "totalTokens": 5764
+ },
+ "list_price_usd": 0.034556,
+ "billed_usd": 0.034556,
+ "seconds": 30
+}

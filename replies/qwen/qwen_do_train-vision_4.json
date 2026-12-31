@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_train-vision_4",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# model.py\nimport torch\nimport torch.nn as nn\nfrom torchvision import models\n\nclass ProductClassifier(nn.Module):\n    def __init__(self, num_classes=1000):\n        super().__init__()\n        self.backbone = models.efficientnet_b0(pretrained=True)\n        self.backbone.classifier[1] = nn.Linear(1280, num_classes)\n        \n    def forward(self, x):\n        return self.backbone(x)\n```\n\n```bash\n# train.sh\n#!/bin/bash\npython -m torch.distributed.launch \\\n    --nproc_per_node=4 \\\n    train.py \\\n    --data_path /data/products \\\n    --batch_size 256 \\\n    --epochs 50 \\\n    --lr 1e-4\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 168,
+  "serverToolUsage": {},
+  "totalTokens": 239
+ },
+ "list_price_usd": 0.00016346,
+ "billed_usd": 0.00016346,
+ "seconds": 3
+}

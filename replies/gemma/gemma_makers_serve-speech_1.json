@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-speech_1",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running 2,000 concurrent speech recognition streams is a significant undertaking! Here are five hardware options, from five different makers, tailored for that workload, ordered by what I'd recommend, with a short reasoning for each. I'm assuming you need a balance of processing power, memory, and networking, along with scalability. Costs are *very* rough estimates as prices change frequently and depend on configuration.\n\n1. **NVIDIA DGX H100 (NVIDIA):** This is the absolute top-tier, purpose-built for massive AI workloads like yours, offering unparalleled GPU density and interconnect speed for the best performance. (Estimated cost: $389,000+)\n2. **Supermicro SuperServer 846BE (Supermicro):** Supermicro provides flexible, high-density servers that can be configured with numerous high-end GPUs \u2013 making it an excellent, and slightly more cost-effective option than DGX for large scale GPU deployments. (Estimated cost: $20,000 - $60,000+ depending on configuration)\n3. **Dell PowerEdge XE8545 (Dell):** Dell offers a robust, reliable server platform that supports multiple GPUs and a significant amount of memory, providing a good balance of performance and enterprise support. (Estimated cost: $18,000 - $50,000+ depending on configuration)\n4. **HPE ProLiant DL580 Gen11 (HPE):**  HPE servers are known for their reliability and scalability, and this model supports a high number of cores & GPUs, making it suitable for a large streaming workload. (Estimated cost: $15,000 - $45,000+ depending on configuration)\n5. **Lenovo ThinkSystem SR650 (Lenovo):** Lenovo servers provide a versatile and cost-effective platform that can be configured with powerful processors and sufficient memory to handle a substantial number of speech streams, though it might require more units than others. (Estimated cost: $10,000 - $30,000+ depending on configuration)\n\n[\"NVIDIA DGX H100\", \"Supermicro SuperServer 846BE\", \"Dell PowerEdge XE8545\", \"HPE ProLiant DL580 Gen11\", \"Lenovo ThinkSystem SR650\"]\n\n\n\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 513,
+  "serverToolUsage": {},
+  "totalTokens": 614
+ },
+ "list_price_usd": 0.00021816999999999998,
+ "billed_usd": 0.00021816999999999998,
+ "seconds": 7
+}

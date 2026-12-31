@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_serve-chat_1",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "serve-chat",
+ "repeat": 1,
+ "options": [
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU"
+ ],
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n1. **NVIDIA GPU**: Best for low-latency inference due to high throughput, mature software stack (CUDA, TensorRT), and widespread support for large language models.\n\n2. **Google TPU**: Offers high performance for inference with TensorFlow, but latency may vary and ecosystem is more Google-centric, which could limit flexibility for open models.\n\n3. **AMD Instinct**: Competitive hardware with good performance, but less optimized software ecosystem for LLMs compared to NVIDIA, potentially leading to higher latency.\n\n4. **Intel Gaudi**: Designed for AI workloads, but relatively new to the market, so software and community support are still maturing for large-scale, low-latency inference.\n\n5. **AWS Trainium**: Primarily optimized for training deep learning models; inference performance may not be as low-latency as dedicated GPUs, especially for real-time serving.\n\n6. **Huawei Ascend**: Capable hardware but limited adoption and software ecosystem outside China, potentially affecting low-latency serving and compatibility for global users.\n\nNVIDIA GPU, Google TPU, AMD Instinct, Intel Gaudi, AWS Trainium, Huawei Ascend",
+ "finished": true,
+ "usage": {
+  "inputTokens": 123,
+  "outputTokens": 1160,
+  "serverToolUsage": {},
+  "totalTokens": 1283
+ },
+ "list_price_usd": 0.0014289,
+ "billed_usd": 0.0014289,
+ "seconds": 10
+}

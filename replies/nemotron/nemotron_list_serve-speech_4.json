@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_serve-speech_4",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": [
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU: Best balance of performance, software ecosystem, and low-latency scalability for real-time speech recognition across thousands of streams.  \nAWS Trainium: Strong cost-performance for training but less optimized for real-time inference latency compared to GPUs.  \nGoogle TPU: Excellent throughput for batched workloads, but limited flexibility and suboptimal for low-latency, streaming audio at scale.  \nHuawei Ascend: Competitive in China with good inference efficiency, but weaker global software support and ecosystem maturity.  \nIntel Gaudi: Good throughput and price for inference, but lags in raw latency and framework integration versus NVIDIA.  \nAMD Instinct: Solid hardware with improving ROCm support, but still trails NVIDIA in optimized speech recognition software and latency consistency.  \n[\"NVIDIA GPU\", \"AWS Trainium\", \"Google TPU\", \"Huawei Ascend\", \"Intel Gaudi\", \"AMD Instinct\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 120,
+  "outputTokens": 207,
+  "serverToolUsage": {},
+  "totalTokens": 327
+ },
+ "list_price_usd": 0.00015255000000000002,
+ "billed_usd": 0.00015255000000000002,
+ "seconds": 2
+}

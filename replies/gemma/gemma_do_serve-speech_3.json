@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_serve-speech_3",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**`recognizer.py`**\n\n```python\nimport speech_recognition as sr\nimport threading\n\ndef recognize_audio(stream_id):\n    r = sr.Recognizer()\n    with sr.Microphone(device_index=stream_id) as source: #Assumes device index corresponds to stream id\n        print(f\"Listening on stream {stream_id}...\")\n        audio = r.listen(source)\n    try:\n        text = r.recognize_google(audio)\n        print(f\"Stream {stream_id}: {text}\")\n    except sr.UnknownValueError:\n        print(f\"Stream {stream_id}: Could not understand audio\")\n    except sr.RequestError as e:\n        print(f\"Stream {stream_id}: Could not request results from Google Speech Recognition service; {e}\")\n\ndef main(num_streams):\n    threads = []\n    for i in range(num_streams):\n        thread = threading.Thread(target=recognize_audio, args=(i,))\n        threads.append(thread)\n        thread.start()\n    for thread in threads:\n        thread.join()\n\nif __name__ == \"__main__\":\n    main(2000)\n```\n\n**`start.sh`**\n\n```bash\n#!/bin/bash\npython3 recognizer.py\n```\n\n**Important Considerations:**\n\n*   **Microphone Indexing:**  The `device_index` in `recognizer.py` assumes a direct mapping between stream ID and microphone index.  You *must* verify this on your system. Use `python -m speech_recognition` to list available microphones and their indices.\n*   **Error Handling:** This is very basic error handling. Robust error handling is essential for a production system.\n*   **Hardware:**  This code doesn't address hardware.  You'll need 2000 microphones (or a configuration that allows for 2000 simultaneous audio inputs) and sufficient processing power (CPU, RAM) to handle the speech recognition.\n*   **API Limits:** Google Speech Recognition has usage limits.  Consider alternatives (e.g., DeepSpeech, Kaldi, cloud-based services with appropriate pricing) for high-volume production use.\n* **Threading Limits:** Python has a Global Interpreter Lock (GIL). This limits true parallelism on CPU-bound tasks. Multiprocessing may be necessary for better performance.\n*   **Resource Management:**  Carefully consider memory usage and potential resource contention when running this many threads.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 549,
+  "serverToolUsage": {},
+  "totalTokens": 622
+ },
+ "list_price_usd": 0.00022541,
+ "billed_usd": 0.00022541,
+ "seconds": 9
+}

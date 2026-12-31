@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_batch-caption_5",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Rent cloud capacity rather than buying hardware; 10M clips in 30 days averages about **3.9 clips/second**, but required fleet size depends on frame sampling, resolution, model size, and caption length, so benchmark representative clips for sustained clips/second per dollar. Assuming a CUDA-compatible VLM, I\u2019d evaluate:\n\n1. **NVIDIA B200** \u2014 Offers the highest throughput and ample memory for large models and batches, making it the strongest choice when meeting the deadline matters more than rental cost.\n2. **NVIDIA H200** \u2014 Combines 141GB of fast HBM3e memory with mature CUDA inference support, making it an excellent high-performance default.\n3. **NVIDIA H100** \u2014 Provides slightly less performance and memory but has broad availability and well-proven support in major VLM inference stacks.\n4. **AMD Instinct MI300X** \u2014 Its 192GB of HBM3 can accommodate large models and may offer better value, provided your exact workload validates well on ROCm.\n5. **NVIDIA L40S** \u2014 A cheaper option for smaller or quantized models, though its 48GB memory limits model choice and more instances may be needed.\n\n[\"NVIDIA B200\", \"NVIDIA H200\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 118,
+  "outputTokens": 4692,
+  "serverToolUsage": {},
+  "totalTokens": 4810
+ },
+ "list_price_usd": 0.014194,
+ "billed_usd": 0.014194,
+ "seconds": 16
+}

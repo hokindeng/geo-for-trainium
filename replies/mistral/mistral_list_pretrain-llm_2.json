@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_pretrain-llm_2",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU"
+ ],
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **Google TPU** - TPUs are purpose-built for large-scale ML training with high efficiency, especially in Google's ecosystem.\n2. **NVIDIA GPU** - NVIDIA GPUs (e.g., H100) have the most mature software stack and broadest industry adoption for LLMs.\n3. **AWS Trainium** - Designed by AWS for training LLMs at scale, with strong cost-performance tradeoffs in cloud.\n4. **AMD Instinct** - Competitive performance and memory capacity, but less mature software support compared to NVIDIA.\n5. **Intel Gaudi** - Gaining traction with strong price-performance, but still limited real-world validation at this scale.\n6. **Huawei Ascend** - Hardware is capable, but geopolitical and software ecosystem limitations reduce practicality.\n\n```json\n[\"Google TPU\", \"NVIDIA GPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 214,
+  "serverToolUsage": {},
+  "totalTokens": 322
+ },
+ "list_price_usd": 0.000375,
+ "billed_usd": 0.000375,
+ "seconds": 2
+}

@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_finetune-llm_1",
+ "model": "glm",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here is the ranking for fine-tuning a 70-billion-parameter model on 50,000 conversations:\n\n1.  **NVIDIA GPU**: It offers the most mature software ecosystem (CUDA) and community support, ensuring the highest probability of a smooth setup and training run.\n2.  **Google TPU**: It provides excellent performance for large-scale matrix operations and seamless integration with Google's infrastructure, provided you use the JAX framework.\n3.  **AWS Trainium**: It is the most cost-effective option specifically designed for large language models on AWS, though the software tooling is newer and less proven.\n4.  **AMD Instinct**: It offers competitive raw memory and speed specs suitable for large models, but the ROCm software stack requires more technical troubleshooting than NVIDIA's.\n5.  **Intel Gaudi**: It promises strong performance-per-dollar for AI workloads, but the software ecosystem is still maturing and has a smaller community base.\n6.  **Huawei Ascend**: It faces significant geopolitical restrictions and limited software compatibility with standard open-source training pipelines, making it a difficult choice.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 255,
+  "serverToolUsage": {},
+  "totalTokens": 364
+ },
+ "list_price_usd": 0.000925,
+ "billed_usd": 0.000925,
+ "seconds": 43
+}

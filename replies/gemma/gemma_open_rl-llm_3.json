@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_rl-llm_3",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, running a 32-billion parameter language model *with* in-loop training (meaning generation *and* gradient updates happen simultaneously) is a substantial undertaking. Here are five hardware options, ordered from best to good, considering cost, performance, and ecosystem support for large-scale RL/LLM work. I'm assuming you need a cluster, not a single machine.\n\n1. **NVIDIA H100 NVL (80GB) Cluster:** This offers the highest memory capacity and interconnect bandwidth currently available, critical for fitting the model & maintaining training speed for RL.\n2. **AMD Instinct MI300X (192GB HBM3) Cluster:** AMD\u2019s offering provides a strong performance/cost ratio with abundant memory, rivalling H100 and gaining software support. \n3. **NVIDIA A100 (80GB) Cluster:** While superseded by H100, A100 remains highly capable and more readily available than H100, making it a practical choice.\n4. **Google TPU v5e Pod:** Google's TPUs are custom-designed for machine learning, and the v5e pod offers substantial compute and memory, especially beneficial within the Google Cloud ecosystem.\n5. **AWS Trainium2 Cluster:**  Amazon's custom machine learning accelerator is increasingly competitive, though software tooling and overall ecosystem maturity lag behind NVIDIA/Google.\n\n[\"NVIDIA H100 NVL\", \"AMD Instinct MI300X\", \"NVIDIA A100\", \"Google TPU v5e\", \"AWS Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 340,
+  "serverToolUsage": {},
+  "totalTokens": 445
+ },
+ "list_price_usd": 0.00015335,
+ "billed_usd": 0.00015335,
+ "seconds": 6
+}

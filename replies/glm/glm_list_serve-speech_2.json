@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_serve-speech_2",
+ "model": "glm",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": [
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: The unmatched software ecosystem (CUDA, TensorRT) and broad framework support make it the most reliable and proven choice for low-latency, high-throughput speech recognition at scale.\n\n2. **Google TPU**: Since most modern speech recognition models are built on TensorFlow/JAX, TPUs offer highly optimized, cost-effective performance for this specific workload within the Google Cloud ecosystem.\n\n3. **AWS Trainium**: As specifically designed for training rather than inference, it offers a compelling cost-to-performance ratio for speech workloads but requires extra integration effort compared to NVIDIA.\n\n4. **AMD Instinct**: The hardware offers strong raw performance and ROCm support is rapidly improving, but it still lags behind NVIDIA in the specific optimization and stability required for seamless large-scale deployment.\n\n5. **Intel Gaudi**: While providing competitive pricing, the software ecosystem and support for specialized audio models are less mature than the leading competitors, presenting a higher integration risk.\n\n6. **Huawei Ascend**: Severe geopolitical trade restrictions and limited global software support make this the least viable option for a general hardware recommendation outside of specific domestic Chinese markets.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 262,
+  "serverToolUsage": {},
+  "totalTokens": 367
+ },
+ "list_price_usd": 0.0009434000000000001,
+ "billed_usd": 0.0009434000000000001,
+ "seconds": 23
+}

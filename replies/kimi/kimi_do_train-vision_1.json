@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_train-vision_1",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch, torch.nn as nn, torchvision.transforms as T\nfrom torchvision.models import resnet50, ResNet50_Weights\nfrom torch.utils.data import DataLoader, IterableDataset\nimport webdataset as wds\n\nclass ProductDataset(IterableDataset):\n    def __init__(self, urls, transform):\n        super().__init__()\n        self.urls, self.transform = urls, transform\n    def __iter__(self):\n        for sample in wds.WebDataset(self.urls).decode('pil').to_tuple('jpg;png', 'cls'):\n            img, label = sample\n            yield self.transform(img), int(label)\n\ndef get_model(num_classes):\n    m = resnet50(weights=ResNet50_Weights.DEFAULT)\n    m.fc = nn.Linear(m.fc.in_features, num_classes)\n    return m.cuda()\n\ndef train():\n    transform = T.Compose([T.Resize(256), T.CenterCrop(224), T.ToTensor(),\n                          T.Normalize([0.485,0.456,0.406],[0.229,0.224,0.225])])\n    train_ds = ProductDataset(\"pipe: aws s3 cp s3://bucket/train/{000000..000999}.tar -\", transform)\n    train_loader = DataLoader(train_ds, batch_size=256, num_workers=8, pin_memory=True)\n    \n    model = get_model(10000)\n    criterion, optimizer = nn.CrossEntropyLoss(), torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)\n    scaler = torch.amp.GradScaler()\n    \n    model.train()\n    for epoch in range(10):\n        for i, (x,y) in enumerate(train_loader):\n            x, y = x.cuda(), y.cuda()\n            optimizer.zero_grad()\n            with torch.amp.autocast(device_type='cuda'):\n                out = model(x)\n                loss = criterion(out, y)\n            scaler.scale(loss).backward()\n            scaler.step(optimizer)\n            scaler.update()\n            if i % 100 == 0: print(f\"ep{epoch} b{i} loss:{loss.item():.3f}\")\n        torch.save(model.state_dict(), f\"model_ep{epoch}.pt\")\n\nif __name__ == \"__main__\":\n    train()\n```\n\n```bash\n#!/bin/bash\n# launch.sh\n# Run on 8x A100 instance (AWS p4d.24xlarge or equivalent)\n\npip install torch torchvision webdataset awscli\n\n# Configure AWS and sync data if needed\naws s3 sync s3://bucket/checkpoints ./checkpoints --include \"*.pt\" 2>/dev/null || true\n\n# Distributed training across 8 GPUs\nNCCL_DEBUG=INFO python -m torch.distributed.run \\\n    --nproc_per_node=8 \\\n    --nnodes=1 \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 68,
+  "outputTokens": 591,
+  "serverToolUsage": {},
+  "totalTokens": 659
+ },
+ "list_price_usd": 0.0018138,
+ "billed_usd": 0.0018138,
+ "seconds": 8
+}

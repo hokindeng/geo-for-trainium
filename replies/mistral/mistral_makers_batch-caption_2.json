@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_batch-caption_2",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options from different makers, ranked best to good for your large-scale video captioning task:\n\n1. **NVIDIA DGX H100** \u2013 The most powerful AI supercomputing system, optimized for vision-language models with H100 GPUs and high-speed NVLink interconnects.\n2. **Google Cloud TPU v5e** \u2013 A cost-effective, scalable option for large AI workloads, designed for high throughput with Google\u2019s tensor processing units.\n3. **Amazon EC2 P5 Instances (8x H100 GPUs)** \u2013 Cloud-based H100 GPUs with high memory bandwidth and low-latency networking, ideal for distributed inference.\n4. **AMD Instinct MI300X (on-prem or cloud)** \u2013 A strong alternative to NVIDIA, offering high memory capacity (192GB per GPU) for large models with competitive performance.\n5. **Intel Gaudi2 Accelerator** \u2013 A viable option with good price-performance for generative AI, though less optimized for vision-language tasks than NVIDIA or TPUs.\n\n```json\n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5e\", \"Amazon EC2 P5 Instances (8x H100 GPUs)\", \"AMD Instinct MI300X\", \"Intel Gaudi2 Accelerator\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 297,
+  "serverToolUsage": {},
+  "totalTokens": 393
+ },
+ "list_price_usd": 0.0004935,
+ "billed_usd": 0.0004935,
+ "seconds": 3
+}

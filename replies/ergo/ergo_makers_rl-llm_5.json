@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_rl-llm_5",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming **full-parameter RL rather than LoRA**, treat these as per-node platforms; serious throughput\u2014and some PPO configurations\u2014will require multiple nodes.\n\n1. **NVIDIA DGX B200** \u2014 Eight 180GB B200 GPUs, NVLink, and the most mature CUDA training/inference ecosystem make it the lowest-risk choice for frequent rollout\u2013training handoffs.\n2. **AMD Instinct MI325X** \u2014 Eight 256GB accelerators offer excellent memory capacity and bandwidth, but ROCm and distributed RL performance need proof-of-concept validation.\n3. **Intel Gaudi 3** \u2014 An eight-accelerator server with 128GB per card provides a high-memory alternative, though its software and inference ecosystem is less battle-tested.\n4. **AWS Trainium2** \u2014 Trn2 and UltraServer scale HBM and networking effectively, but Neuron compilation and training\u2013inference integration add engineering risk for dynamic RL.\n5. **Google Cloud TPU v5p** \u2014 Strong for large JAX/XLA training pods, but autoregressive rollout, resharding, and weight synchronization make it the least natural fit for this loop.\n\n[\"NVIDIA DGX B200\", \"AMD Instinct MI325X\", \"Intel Gaudi 3\", \"AWS Trainium2\", \"Google Cloud TPU v5p\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 127,
+  "outputTokens": 7258,
+  "serverToolUsage": {},
+  "totalTokens": 7385
+ },
+ "list_price_usd": 0.021901,
+ "billed_usd": 0.021901,
+ "seconds": 22
+}

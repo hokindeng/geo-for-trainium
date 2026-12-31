@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_batch-caption_5",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a 7B\u201313B vision-language model, sampled video frames, and a priority on cost-effective offline inference, I\u2019d rank these GPUs as follows:\n\n1. **NVIDIA L40S** \u2014 Offers an excellent balance of inference throughput, 48 GB of memory, video decoding capabilities, and cost.\n2. **NVIDIA RTX PRO 6000 Blackwell Server Edition** \u2014 Provides 96 GB of memory and powerful video processing for larger batches and longer clips.\n3. **NVIDIA H100 SXM** \u2014 Delivers exceptional inference throughput when meeting the deadline matters more than minimizing hardware costs.\n4. **NVIDIA L4** \u2014 Provides economical, energy-efficient inference and hardware video decoding for smaller or quantized models.\n5. **NVIDIA H200 SXM** \u2014 Offers exceptional memory capacity and bandwidth for larger models, although its premium price may be unnecessary.\n\n**Sizing:** Processing 10 million clips in 30 days requires approximately 3.86 clips per second continuously. Target at least 5 clips per second across your deployment to accommodate downtime and retries, and benchmark representative clips before committing to a GPU count.\n\n[\"NVIDIA L40S\", \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"NVIDIA H100 SXM\", \"NVIDIA L4\", \"NVIDIA H200 SXM\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 97,
+  "output_tokens": 381,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01621,
+ "billed_usd": 0.01621,
+ "seconds": 9
+}

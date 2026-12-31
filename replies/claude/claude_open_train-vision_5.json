@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_train-vision_5",
+ "model": "claude",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For 10 million images, I'd rent one multi-GPU server (4 to 8 GPUs) rather than build a cluster. This ranking assumes a standard model such as a ConvNeXt or ViT, and weighs speed, cost, software support and ease of rental.\n\n1. **NVIDIA H100**: It is fast, widely available to rent, and works with nearly every vision training library without changes.\n2. **NVIDIA RTX PRO 6000 Blackwell Server Edition**: Its 96 GB of memory and strong compute suit image models, which rarely need the fast GPU interconnects you pay for on pricier cards.\n3. **Google Cloud TPU v6e (Trillium)**: It is efficient for large-batch image training, but it ties you to Google Cloud and works best with JAX.\n4. **AMD Instinct MI300X**: Its 192 GB of memory allows very large batches or models, though ROCm may need more setup and testing than CUDA.\n5. **NVIDIA L40S**: It is a sensible budget choice for fine-tuning a small or mid-sized model, but slower than the H100 for training from scratch.\n\nData loading is often the real bottleneck, so resize the photos in advance, store them in sharded files on local NVMe, and choose a server with plenty of CPU cores or use GPU decoding. Start from a pretrained model and benchmark a small sample on your top two choices before committing.\n\n[\"NVIDIA H100\", \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"Google Cloud TPU v6e (Trillium)\", \"AMD Instinct MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 505,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 783,
+  "output_tokens_details": {
+   "thinking_tokens": 232
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.01768,
+ "billed_usd": 0,
+ "seconds": 8
+}

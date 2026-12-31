@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_train-vision_2",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX H100** \u2013 Unmatched ecosystem and software stack for deep learning with NVLink-connected GPUs.\n\n2. **AMD Instinct MI300X** \u2013 Competitive GPU memory capacity and HBM bandwidth for large-scale training.\n\n3. **Google Cloud TPU v5p** \u2013 Purpose-built matrix processors with excellent scaling efficiency and cost for TensorFlow/JAX workflows.\n\n4. **Intel Gaudi3 / Habana** \u2013 Strong training throughput per dollar with optimized PyTorch support.\n\n5. **Cerebras CS-3** \u2013 Wafer-scale architecture eliminates GPU communication bottlenecks for massive model parallelism.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi3\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 168,
+  "serverToolUsage": {},
+  "totalTokens": 266
+ },
+ "list_price_usd": 0.0005627999999999999,
+ "billed_usd": 0.0005627999999999999,
+ "seconds": 2
+}

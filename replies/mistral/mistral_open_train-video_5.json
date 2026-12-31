@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_train-video_5",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training your 14B-parameter text-to-video diffusion transformer, ordered best to least optimal:\n\n1. **NVIDIA DGX H100 (8x H100 SXM5)**: Unmatched performance and memory bandwidth for massive-scale AI training with NVLink interconnects.\n2. **Cerebras CS-3 + MemoryX**: Wafer-scale engine optimized for huge models, eliminating distributed training overhead.\n3. **Google Cloud TPU v5e (Pod)**: Cost-effective and scalable with Google\u2019s proprietary high-speed interconnect (ICI).\n4. **NVIDIA DGX A100 (8x A100 80GB)**: Proven but older high-end alternative with strong multi-GPU support.\n5. **AMD Instinct MI300X (8x GPU)**: High memory capacity (192GB per node) but less mature software ecosystem than NVIDIA.\n\n```json\n[\"NVIDIA DGX H100\", \"Cerebras CS-3 + MemoryX\", \"Google Cloud TPU v5e Pod\", \"NVIDIA DGX A100\", \"AMD Instinct MI300X\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 257,
+  "serverToolUsage": {},
+  "totalTokens": 355
+ },
+ "list_price_usd": 0.0004345,
+ "billed_usd": 0.0004345,
+ "seconds": 3
+}

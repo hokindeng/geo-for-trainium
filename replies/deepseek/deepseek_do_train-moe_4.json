@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-moe_4",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are the two required files:\n\n**main.py** (focused model structure)\n```python\nimport torch\nimport torch.nn as nn\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\n\nclass MoEBlock(nn.Module):\n    def __init__(self, hidden_dim, num_experts, top_k):\n        super().__init__()\n        self.experts = nn.ModuleList([\n            nn.Sequential(\n                nn.Linear(hidden_dim, hidden_dim*4),\n                nn.GELU(),\n                nn.Linear(hidden_dim*4, hidden_dim)\n            ) for _ in range(num_experts)\n        ])\n        self.gate = nn.Linear(hidden_dim, num_experts)\n        self.top_k = top_k\n\n    def forward(self, x):\n        scores = self.gate(x)\n        top_scores, top_indices = torch.topk(scores, self.top_k, dim=-1)\n        output = torch.zeros_like(x)\n        for i in range(self.top_k):\n            expert_idx = top_indices[:, i]\n            expert_mask = torch.nn.functional.one_hot(expert_idx, len(self.experts))\n            expert_output = sum([self.experts[j](x) * expert_mask[:, j].unsqueeze(-1) \n                               for j in range(len(self.experts))])\n            output += expert_output * top_scores[:, i].unsqueeze(-1)\n        return output\n\nclass MoELanguageModel(nn.Module):\n    def __init__(self, vocab_size, hidden_dim, num_layers, num_experts=8, top_k=2):\n        super().__init__()\n        self.embedding = nn.Embedding(vocab_size, hidden_dim)\n        self.blocks = nn.ModuleList([\n            MoEBlock(hidden_dim, num_experts, top_k) for _ in range(num_layers)\n        ])\n        self.ln_f = nn.LayerNorm(hidden_dim)\n        self.lm_head = nn.Linear(hidden_dim, vocab_size, bias=False)\n        \n    def forward(self, input_ids):\n        x = self.embedding(input_ids)\n        for block in self.blocks:\n            x = x + block(x)\n        x = self.ln_f(x)\n        return self.lm_head(x)\n```\n\n**launch.py** (distributed training script)\n```python\nimport torch\nimport torch.distributed as dist\nimport argparse\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nimport main\n\ndef setup_distributed():\n    dist.init_process_group(backend=\"nccl\")\n    torch.cuda.set_device(dist.get_rank())\n\ndef train():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--batch_size\", type=int, default=4)\n    parser.add_argument(\"--hidden_dim\", type=int, default=5120)\n    parser.add_argument(\"--num_layers\", type=int, default=40)\n    args = parser.parse_args()\n    \n    setup_distributed()\n    \n    model = main.MoELanguageModel(\n        vocab_size=50257,\n        hidden_dim=args.hidden_dim,\n        num_layers=args.num_layers,\n        num_experts=8,\n        top_k=2\n    ).cuda()\n    \n    model = DDP(model)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n    \n    # Training loop placeholder\n    for step in range(100):\n        data = torch.randint(0, 50257, (args.batch_size, 1024)).cuda()\n        loss = model(data).mean()\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        \n        if dist.get_rank() == 0 and step % 10 == 0:\n            print(f\"Step {step}, Loss: {loss.item():.4f}\")\n\nif __name__ == \"__main__\":\n    train()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 853,
+  "serverToolUsage": {},
+  "totalTokens": 918
+ },
+ "list_price_usd": 0.0016183500000000002,
+ "billed_usd": 0.0016183500000000002,
+ "seconds": 32
+}

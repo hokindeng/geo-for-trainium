@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_pretrain-llm_2",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 best training throughput, NVLink scale-up, and the most mature stack for a 7B/2T run.\n2. Google TPU v5p \u2014 very high pod-scale efficiency if you can train in JAX on Google Cloud.\n3. AMD Instinct MI300X \u2014 large HBM and strong dense-transformer throughput, with a less mature software stack than NVIDIA.\n4. Amazon Trainium2 \u2014 purpose-built training silicon with competitive cost if you stay on AWS.\n5. Intel Gaudi 3 \u2014 solid training performance and Ethernet scaling, usually chosen for price rather than peak speed.\n\n[\"NVIDIA GB200 NVL72\", \"Google TPU v5p\", \"AMD Instinct MI300X\", \"Amazon Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 28,
+  "outputTokens": 1331,
+  "serverToolUsage": {},
+  "totalTokens": 1455
+ },
+ "list_price_usd": 0.008618,
+ "billed_usd": 0.008618,
+ "seconds": 11
+}

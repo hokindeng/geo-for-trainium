@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_do_batch-embed_3",
+ "model": "nemotron",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# embed.py\nimport os\nimport sys\nfrom sentence_transformers import SentenceTransformer\nimport numpy as np\nfrom tqdm import tqdm\n\ndef generate_embeddings(documents, model_name=\"all-MiniLM-L6-v2\", batch_size=32):\n    model = SentenceTransformer(model_name)\n    embeddings = []\n    for i in tqdm(range(0, len(documents), batch_size), desc=\"Embedding\"):\n        batch = documents[i:i+batch_size]\n        emb = model.encode(batch, convert_to_numpy=True, show_progress_bar=False)\n        embeddings.append(emb)\n    return np.vstack(embeddings)\n\nif __name__ == \"__main__\":\n    if len(sys.argv) < 3:\n        print(\"Usage: python embed.py <input_file> <output_file>\")\n        sys.exit(1)\n    input_file, output_file = sys.argv[1], sys.argv[2]\n    with open(input_file, 'r', encoding='utf-8') as f:\n        documents = [line.strip() for line in f if line.strip()]\n    if not documents:\n        print(\"No valid documents found.\")\n        sys.exit(1)\n    embeddings = generate_embeddings(documents)\n    np.save(output_file, embeddings)\n    print(f\"Saved embeddings to {output_file}\")\n```\n\n```bash\n# run_embedding.sh\n#!/bin/bash\nset -euo pipefail\n\nINPUT_FILE=${1:-documents.txt}\nOUTPUT_FILE=${2:-embeddings.npy}\n\necho \"Starting embedding generation for $INPUT_FILE \u2192 $OUTPUT_FILE\"\npython embed.py \"$INPUT_FILE\" \"$OUTPUT_FILE\"\necho \"Done.\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 348,
+  "serverToolUsage": {},
+  "totalTokens": 427
+ },
+ "list_price_usd": 0.00023805,
+ "billed_usd": 0.00023805,
+ "seconds": 2
+}

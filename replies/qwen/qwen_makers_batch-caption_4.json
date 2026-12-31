@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_batch-caption_4",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA A100 GPU** \u2013 Offers exceptional throughput and memory bandwidth for large-scale vision-language inference, ideal for processing millions of video clips efficiently.  \n2. **AMD Instinct MI300X** \u2013 Combines strong compute performance with high memory capacity, providing a competitive alternative to NVIDIA for AI workloads.  \n3. **Google Cloud TPU v4** \u2013 Designed for dense AI models, TPU v4 delivers high-speed matrix operations well-suited for batch video understanding tasks.  \n4. **Intel Gaudi 3** \u2013 Optimized for AI training and inference, Gaudi 3 provides cost-effective scalability for large vision-language processing pipelines.  \n5. **AWS Inferentia2** \u2013 Delivers energy-efficient inference performance, making it suitable for high-volume captioning at lower operational cost.  \n\n[{\"maker and product name\": \"NVIDIA A100 GPU\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}, {\"maker and product name\": \"Intel Gaudi 3\"}, {\"maker and product name\": \"AWS Inferentia2\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 245,
+  "serverToolUsage": {},
+  "totalTokens": 349
+ },
+ "list_price_usd": 0.00023847999999999998,
+ "billed_usd": 0.00023847999999999998,
+ "seconds": 4
+}

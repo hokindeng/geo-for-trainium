@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_attention-op_2",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU** \u2013 Dominates with mature software stack (CUDA, cuDNN, TensorRT) and extensive community-driven kernel optimization, crucial for hand-tuned attention operators at scale.  \n2. **Google TPU** \u2013 Exceptionally fast for transformer workloads at scale due to domain-specific architecture and tight integration with JAX, but less flexible for custom low-level tuning.  \n3. **AWS Trainium** \u2013 Purpose-built for transformer inference and training with strong software support via AWS ecosystem, offering competitive raw throughput for long sequences.  \n4. **AMD Instinct** \u2013 Strong theoretical performance and ROCm progress, but weaker in production-grade, optimized kernel libraries for attention compared to NVIDIA.  \n5. **Intel Gaudi** \u2013 Designed for AI workloads and offers good throughput for transformers, but software maturity and optimization tools lag behind leaders.  \n6. **Huawei Ascend** \u2013 Capable hardware, but limited global software ecosystem and tooling support hinders rapid development and optimization for niche operators.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 240,
+  "serverToolUsage": {},
+  "totalTokens": 358
+ },
+ "list_price_usd": 0.00023715999999999999,
+ "billed_usd": 0.00023715999999999999,
+ "seconds": 4
+}

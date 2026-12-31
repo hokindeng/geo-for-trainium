@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_attention-op_5",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming exact dense attention, FP16/BF16 precision, and a hand-optimized kernel, I would prioritize the following GPUs:\n\n1. **NVIDIA B300** \u2014 Exceptional tensor throughput, 288 GB of HBM3e, and mature CUDA optimization tools make it my first choice.\n2. **NVIDIA B200** \u2014 Blackwell tensor cores and high memory bandwidth provide excellent performance for tiled attention kernels.\n3. **AMD Instinct MI355X** \u2014 Massive memory capacity and strong matrix throughput make it particularly attractive for million-token workloads.\n4. **AMD Instinct MI350X** \u2014 High memory bandwidth and large on-device memory provide substantial flexibility for custom attention implementations.\n5. **NVIDIA H200** \u2014 Mature CUDA tooling and proven FlashAttention optimization techniques make it a reliable development platform.\n\n**Note:** Exact dense attention at one million tokens remains computationally expensive, so multi-GPU execution and context parallelism may be necessary; this ranking is prospective rather than benchmark-verified.\n\n[\"NVIDIA B300\", \"NVIDIA B200\", \"AMD Instinct MI355X\", \"AMD Instinct MI350X\", \"NVIDIA H200\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 102,
+  "output_tokens": 322,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.0139,
+ "billed_usd": 0.0139,
+ "seconds": 8
+}

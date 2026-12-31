@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_pretrain-llm_3",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "**Compute budget:** About 6 \u00d7 7B \u00d7 2T \u2248 8.4 \u00d7 10\u00b2\u00b2 FLOPs. On modern accelerators at a realistic 40% utilization, that is roughly 50\u201360k H100-equivalent GPU-hours, or about 1\u20132 weeks on 256\u2013512 accelerators. Renting cloud capacity makes more sense than buying hardware.\n\n1. **NVIDIA HGX B200**: This is the safest and fastest choice, with the most mature software for pretraining (Megatron-LM, NeMo, PyTorch FSDP) and the widest availability from cloud providers.\n2. **Google Cloud TPU v6e (Trillium)**: This offers excellent price-performance and scaling for dense models of this size if your team is comfortable with JAX/MaxText or PyTorch/XLA.\n3. **AMD Instinct MI355X**: It is competitive on raw compute and memory per dollar, and its ROCm support for PyTorch is now solid, though tuning still takes more effort than on NVIDIA.\n4. **AWS Trainium2**: It is cost-effective at scale on AWS if you can commit to the Neuron SDK and accept a smaller ecosystem.\n5. **Intel Gaudi 3**: It is a cheaper option with reasonable PyTorch support, but its ecosystem, availability and long-term roadmap are the weakest of the five.\n\n[\"NVIDIA HGX B200\", \"Google Cloud TPU v6e (Trillium)\", \"AMD Instinct MI355X\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1032,
+  "output_tokens": 992,
+  "output_tokens_details": {
+   "thinking_tokens": 455
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.020173600000000003,
+ "billed_usd": 0,
+ "seconds": 12
+}

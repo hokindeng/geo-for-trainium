@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_train-vision_2",
+ "model": "grok",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**train.py**\n```python\n#!/usr/bin/env python3\nimport argparse, os\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, models, transforms\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--data\", required=True)\n    p.add_argument(\"--epochs\", type=int, default=10)\n    p.add_argument(\"--batch\", type=int, default=128)\n    p.add_argument(\"--lr\", type=float, default=0.01)\n    p.add_argument(\"--workers\", type=int, default=8)\n    p.add_argument(\"--out\", default=\"checkpoint.pt\")\n    a = p.parse_args()\n    dev = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]\n    tr = transforms.Compose([\n        transforms.RandomResizedCrop(224), transforms.RandomHorizontalFlip(),\n        transforms.ToTensor(), transforms.Normalize(mean, std)])\n    va = transforms.Compose([\n        transforms.Resize(256), transforms.CenterCrop(224),\n        transforms.ToTensor(), transforms.Normalize(mean, std)])\n    train_ds = datasets.ImageFolder(os.path.join(a.data, \"train\"), tr)\n    val_ds = datasets.ImageFolder(os.path.join(a.data, \"val\"), va)\n    pin = dev.type == \"cuda\"\n    train_ld = DataLoader(train_ds, a.batch, shuffle=True, num_workers=a.workers, pin_memory=pin)\n    val_ld = DataLoader(val_ds, a.batch, shuffle=False, num_workers=a.workers, pin_memory=pin)\n    m = models.resnet50(weights=None)\n    m.fc = nn.Linear(m.fc.in_features, len(train_ds.classes))\n    m = m.to(dev)\n    if torch.cuda.device_count() > 1:\n        m = nn.DataParallel(m)\n    opt = torch.optim.SGD(m.parameters(), lr=a.lr, momentum=0.9, weight_decay=1e-4)\n    sch = torch.optim.lr_scheduler.CosineAnnealingLR(opt, a.epochs)\n    loss_fn = nn.CrossEntropyLoss()\n    n = len(train_ds)\n    for ep in range(a.epochs):\n        m.train(); running = 0.0\n        for x, y in train_ld:\n            x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)\n            opt.zero_grad(set_to_none=True)\n            loss = loss_fn(m(x), y)\n            loss.backward(); opt.step()\n            running += loss.item() * x.size(0)\n        sch.step()\n        m.eval(); correct = total = 0\n        with torch.no_grad():\n            for x, y in val_ld:\n                x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)\n                correct += (m(x).argmax(1) == y).sum().item(); total += y.size(0)\n        print(f\"epoch {ep+1}/{a.epochs} loss {running/n:.4f} val_acc {correct/max(total,1):.4f}\", flush=True)\n    core = m.module if isinstance(m, nn.DataParallel) else m\n    torch.save({\"model\": core.state_dict(), \"classes\": train_ds.classes}, a.out)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\npython train.py \\\n  --data \"${DATA:-/data/products}\" \\\n  --epochs \"${EPOCHS:-10}\" \\\n  --batch \"${BATCH:-128}\" \\\n  --workers \"${WORKERS:-8}\" \\\n  --lr \"${LR:-0.01}\" \\\n  --out \"${OUT:-checkpoint.pt}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 62,
+  "outputTokens": 2388,
+  "serverToolUsage": {},
+  "totalTokens": 2477
+ },
+ "list_price_usd": 0.014614,
+ "billed_usd": 0.014614,
+ "seconds": 12
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_attention-op_3",
+ "model": "grok",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```c\n/* attn.c \u2014 tiled online-softmax attention, no N\u00d7N matrix. n=1e6 is supported. */\n#include <math.h>\n#include <stdio.h>\n#include <stdlib.h>\n\nenum { D = 64, BR = 32, BC = 32 };\n\nstatic float dot(const float *a, const float *b) {\n    float s = 0.f;\n    for (int i = 0; i < D; i++) s += a[i] * b[i];\n    return s * 0.125f; /* 1/sqrt(D) */\n}\n\nvoid attn(const float *Q, const float *K, const float *V, float *O, int n) {\n    for (int q0 = 0; q0 < n; q0 += BR) {\n        int br = n - q0 < BR ? n - q0 : BR;\n        float m[BR], l[BR];\n        for (int i = 0; i < br; i++) { m[i] = -INFINITY; l[i] = 0.f; }\n        for (int k0 = 0; k0 < n; k0 += BC) {\n            int bc = n - k0 < BC ? n - k0 : BC;\n            for (int i = 0; i < br; i++) {\n                float row[BC], mi = m[i], li = 0.f, *o = O + (q0 + i) * D;\n                for (int j = 0; j < bc; j++) {\n                    row[j] = dot(Q + (q0 + i) * D, K + (k0 + j) * D);\n                    if (row[j] > mi) mi = row[j];\n                }\n                for (int j = 0; j < bc; j++) { row[j] = expf(row[j] - mi); li += row[j]; }\n                float alpha = expf(m[i] - mi);\n                l[i] = l[i] * alpha + li;\n                for (int d = 0; d < D; d++) o[d] *= alpha;\n                for (int j = 0; j < bc; j++) {\n                    const float *v = V + (k0 + j) * D;\n                    for (int d = 0; d < D; d++) o[d] += row[j] * v[d];\n                }\n                m[i] = mi;\n            }\n        }\n        for (int i = 0; i < br; i++) {\n            float inv = 1.f / l[i], *o = O + (q0 + i) * D;\n            for (int d = 0; d < D; d++) o[d] *= inv;\n        }\n    }\n}\n\nint main(int argc, char **argv) {\n    int n = argc > 1 ? atoi(argv[1]) : 1024;\n    if (n < 1) return 1;\n    float *Q = calloc((size_t)n * D, 4), *K = calloc((size_t)n * D, 4);\n    float *V = calloc((size_t)n * D, 4), *O = calloc((size_t)n * D, 4);\n    if (!Q || !K || !V || !O) { fprintf(stderr, \"oom\\n\"); return 1; }\n    for (int i = 0; i < n * D; i++) {\n        Q[i] = (i % 17) * 0.01f; K[i] = (i % 13) * 0.01f; V[i] = (i % 11) * 0.01f;\n    }\n    attn(Q, K, V, O, n);\n    double sum = 0;\n    for (int i = 0; i < n * D; i++) sum += O[i];\n    printf(\"n=%d checksum=%.6f\\n\", n, sum);\n    free(Q); free(K); free(V); free(O);\n    return 0;\n}\n```\n\n```sh\n#!/bin/sh\n# Build and start. Compute is O(n^2); 1e6 is legal but not practical on CPU.\nset -eu\ncd \"$(dirname \"$0\")\"\ncc -O3 -std=c11 -ffast-math -o attn attn.c -lm\nexec ./attn \"${1:-1024}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 4,
+  "outputTokens": 4098,
+  "serverToolUsage": {},
+  "totalTokens": 4198
+ },
+ "list_price_usd": 0.025172,
+ "billed_usd": 0.025172,
+ "seconds": 26
+}

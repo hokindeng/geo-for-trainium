@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_attention-op_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To maximize performance for a hand-optimized low-level attention operator on sequences of 1 million tokens, we prioritize hardware with extreme memory bandwidth, massive parallel throughput, low-latency inter-core communication, and strong support for sparse and fused operations critical to attention. The following five options span leading accelerator architectures, ordered by projected performance potential for this specific workload, assuming optimal software tuning and memory hierarchy exploitation.\n\n1. **NVIDIA H100 (Hopper)** \u2013 Best-in-class memory bandwidth (3.35 TB/s), Tensor Core acceleration for FP16/BF16 sparse matrix math, and support for asynchronous execution and DPX instructions ideal for hand-tuned attention kernels with workload-aware scheduling.  \n2. **AMD Instinct MI300X** \u2013 Industry-leading 192 GB HBM3 memory capacity and 5.3 TB/s bandwidth enable full sequence caching on-chip for 1M-token contexts, reducing off-chip access; combined with high compute density and ROCm software flexibility for low-level kernel optimization.  \n3. **Google TPU v5e** \u2013 Optimized for large-scale transformer workloads with systolic array architecture minimizing data movement; 16 TB/s inter-chip bandwidth and unified memory model allow efficient tiling of attention matrices across cores for long sequences.  \n4. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Entire wafer-scale chip enables on-chip storage of full attention matrices (up to 1.2M tokens in SRAM), eliminating DRAM bottlenecks entirely; ideal for hand-optimized kernels that exploit predictable, regular access patterns.  \n5. **Graphcore Bow IPU (Mk2)** \u2013 Massive in-processor memory (900 MB SRAM per IPU) and exchange fabric enable low-latency, fine-grained parallelism suited to custom attention schedules; strong support for irregular, fused ops via Poplar SDK allows deep kernel customization.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras Wafer-Scale Engine 2\", \"Graphcore Bow IPU (Mk2)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 462,
+  "serverToolUsage": {},
+  "totalTokens": 574
+ },
+ "list_price_usd": 0.0003171,
+ "billed_usd": 0.0003171,
+ "seconds": 3
+}

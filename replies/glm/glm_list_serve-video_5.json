@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_serve-video_5",
+ "model": "glm",
+ "test": "list",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Massive ecosystem and mature software stack provide the fastest deployment path for high-throughput video generation workloads.\n2. **Google TPU**: Custom-designed for high-speed matrix multiplications and fully integrated with JAX, offering excellent scalability for inference pipelines on Google Cloud.\n3. **AMD Instinct:** Offers competitive raw performance and memory bandwidth, with a rapidly improving ROCm software stack that challenges the market leader.\n4. **AWS Trainium:** Provides a highly cost-effective solution specifically optimized for dense matrix operations, though it operates within a strict proprietary ecosystem.\n5. **Intel Gaudi:** Delivers strong performance-per-dollar for specific transformer workloads, but the software ecosystem is still maturing compared to the market leaders.\n6. **Huawei Ascend:** Faces significant geopolitical hurdles and software compatibility limitations that currently restrict its practical viability for global commercial deployment.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 209,
+  "serverToolUsage": {},
+  "totalTokens": 320
+ },
+ "list_price_usd": 0.0007798000000000001,
+ "billed_usd": 0.0007798000000000001,
+ "seconds": 19
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_rl-llm_2",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "rl-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "`train.py`\n```python\nimport os\nimport re\n\nfrom datasets import load_dataset\nfrom trl import GRPOConfig, GRPOTrainer\n\nMODEL = os.getenv(\"MODEL\", \"Qwen/Qwen2.5-32B-Instruct\")\n\ndef prepare(example):\n    return {\n        \"prompt\": [\n            {\"role\": \"system\", \"content\": \"Solve the problem. End with: #### <number>.\"},\n            {\"role\": \"user\", \"content\": example[\"question\"]},\n        ],\n        \"gold\": example[\"answer\"].rsplit(\"####\", 1)[-1].strip().replace(\",\", \"\"),\n    }\n\ndef reward(prompts, completions, gold, **kwargs):\n    rewards = []\n    for completion, expected in zip(completions, gold):\n        text = completion[0][\"content\"] if isinstance(completion, list) else completion\n        matches = re.findall(r\"####\\s*(-?[\\d,]+(?:\\.\\d+)?)\", text)\n        predicted = matches[-1].replace(\",\", \"\") if matches else \"\"\n        rewards.append(float(predicted == expected))\n    return rewards\n\ndataset = load_dataset(\"openai/gsm8k\", \"main\", split=\"train\")\ndataset = dataset.map(prepare, remove_columns=dataset.column_names)\n\nconfig = GRPOConfig(\n    output_dir=os.getenv(\"OUTPUT\", \"./grpo-32b\"),\n    model_init_kwargs={\"torch_dtype\": \"bfloat16\"},\n    learning_rate=1e-6,\n    max_steps=1000,\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=16,\n    num_generations=8,\n    max_prompt_length=512,\n    max_completion_length=512,\n    beta=0.0,\n    bf16=True,\n    gradient_checkpointing=True,\n    gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    logging_steps=1,\n    save_steps=250,\n    save_total_limit=1,\n    report_to=[],\n    seed=0,\n)\n\ntrainer = GRPOTrainer(\n    model=MODEL,\n    reward_funcs=reward,\n    args=",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 99,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10099
+ },
+ "list_price_usd": 0.030099,
+ "billed_usd": 0.030099,
+ "seconds": 27
+}

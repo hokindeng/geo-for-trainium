@@ -1,0 +1,27 @@
+{
+ "id": "mistral_list_attention-op_5",
+ "model": "mistral",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: Dominates attention optimization with mature CUDA/cuDNN, tensor cores, and libraries (e.g., FlashAttention) for extreme throughput at large sequence lengths.\n2. **Google TPU**: Tailor-made for transformer workloads with high-bandwidth HBM and systolic arrays, offering strong scaling for long sequences if compiler optimizations align.\n3. **AMD Instinct**: Catching up fast with MI300X\u2019s massive HBM3 and ROCm support for attention kernels, though software maturity lags NVIDIA.\n4. **Intel Gaudi**: Built-in matrix engines and competitive HBM could accelerate attention, but its compiler stack is less battle-tested for ~1M-token sequences.\n5. **AWS Trainium**: Custom silicon for training with attention-friendly architecture, but limited by AWS-specific tooling and less open ecosystem.\n6. **Huawei Ascend**: Ascend 910\u2019s DaVinci cores are powerful on paper, but US sanctions and niche adoption hinder hand-optimization of bleeding-edge kernels.\n\n```json\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 263,
+  "serverToolUsage": {},
+  "totalTokens": 377
+ },
+ "list_price_usd": 0.0004515,
+ "billed_usd": 0.0004515,
+ "seconds": 3
+}

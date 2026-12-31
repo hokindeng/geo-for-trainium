@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-video_4",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To train a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips, you\u2019ll need high-performance, scalable GPU clusters with sufficient VRAM, memory bandwidth, and interconnect bandwidth to handle massive model parameters, long sequence lengths (temporal + spatial), and large batch sizes. Below are five hardware options from different manufacturers, ranked by suitability for this scale of training, with one-sentence reasoning each.\n\n1. **NVIDIA DGX H100** \u2013 Best overall choice: 8x H100 GPUs with 80GB HBM3 each, NVLink interconnect, and Hopper architecture deliver unmatched tensor core performance and memory capacity for large diffusion transformers.  \n2. **AMD Instinct MI300X** \u2013 Strong alternative: 192GB HBM3 per GPU and superior memory bandwidth excel for massive parameter loads, though software maturity for diffusion training lags slightly behind NVIDIA.  \n3. **Google TPU v5e** \u2013 Optimized for large-scale transformer workloads: homogeneous pod architecture with high interconnect bandwidth and TPU-specific compiler optimizations reduce latency in attention-heavy diffusion models.  \n4. **Intel Habana Gaudi 3** \u2013 Cost-effective scaling: high memory bandwidth (up to 3.7TB/s) and efficient matrix math engines make it viable for large models, especially when power efficiency and TCO are priorities.  \n5. **Cerebras WS-2 (WSE-2)** \u2013 Novel wafer-scale approach: single-chip design eliminates inter-chip communication bottlenecks, ideal for uniform model layers like diffusion transformers, though ecosystem and tooling are less mature.  \n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Intel Habana Gaudi 3\", \"Cerebras WS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 112,
+  "outputTokens": 405,
+  "serverToolUsage": {},
+  "totalTokens": 517
+ },
+ "list_price_usd": 0.00028005,
+ "billed_usd": 0.00028005,
+ "seconds": 4
+}

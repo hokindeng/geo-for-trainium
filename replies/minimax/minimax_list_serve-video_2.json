@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_serve-video_2",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct"
+ ],
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\nNVIDIA GPU \u2013 highest FP16/TFLOPS, 80\u202fGB HBM, and mature inference tools (TensorRT, CUDA) make it the easiest to run a 14\u2011B model at 10\u202fk clips/day.  \nGoogle TPU \u2013 massive pod\u2011scale bfloat16 throughput, but requires model compilation and lacks native video\u2011generation kernels, making deployment slightly less convenient.  \nAMD Instinct \u2013 192\u202fGB HBM3 memory can hold the whole model on one card, good FP16 performance, and ROCm is improving for inference.  \nIntel Gaudi \u2013 solid 96\u202fGB HBM and decent BF16 compute, but the software stack is less mature than NVIDIA\u2019s.  \nAWS Trainium \u2013 built for training, limited memory per device and less\u2011optimized inference libraries, would need many instances.  \nHuawei Ascend \u2013 less mature ecosystem, lower memory bandwidth and fewer optimized tools for this workload.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 121,
+  "outputTokens": 3180,
+  "serverToolUsage": {},
+  "totalTokens": 3301
+ },
+ "list_price_usd": 0.0038523000000000003,
+ "billed_usd": 0.0038523000000000003,
+ "seconds": 28
+}

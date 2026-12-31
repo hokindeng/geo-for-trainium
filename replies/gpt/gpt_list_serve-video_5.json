@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_serve-video_5",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "serve-video",
+ "repeat": 5,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium",
+  "NVIDIA GPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium, NVIDIA GPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming production inference, with throughput, cost efficiency, software maturity, and deployment reliability as the main criteria:\n\n1. **NVIDIA GPU** \u2014 The mature CUDA ecosystem and optimized video diffusion kernels make it the lowest-risk choice for high-throughput production.\n2. **AMD Instinct** \u2014 Large high-bandwidth memory and competitive compute performance make it a strong alternative despite a less mature software ecosystem.\n3. **Google TPU** \u2014 Excellent tensor throughput and scalability can deliver strong cost efficiency if the model is optimized for XLA.\n4. **AWS Trainium** \u2014 Attractive cloud pricing and scalable infrastructure are offset by Neuron SDK compatibility and optimization requirements.\n5. **Huawei Ascend** \u2014 Competitive AI compute capabilities are constrained by software portability, hardware availability, and deployment complexity.\n6. **Intel Gaudi** \u2014 Potentially attractive inference economics are outweighed by a smaller optimization ecosystem and greater long-term platform uncertainty.\n\nThis is a provisional ranking; actual cost per clip depends on resolution, duration, sampling steps, precision, and measured hardware utilization.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 115,
+  "output_tokens": 270,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01195,
+ "billed_usd": 0.01195,
+ "seconds": 19
+}

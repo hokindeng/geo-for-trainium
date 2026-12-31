@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_train-vision_3",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a typical ResNet/ViT-style model and weighing performance, cost, and software maturity:\n\n1. **NVIDIA B200** \u2014 Best for minimizing training time, with 192 GB of HBM3e per GPU and excellent multi-GPU scaling, though at a premium price.\n2. **NVIDIA H100** \u2014 The most proven all-round alternative, offering mature CUDA support, strong performance, and broad cloud availability.\n3. **AMD Instinct MI300X** \u2014 Its 192 GB of memory and competitive pricing are attractive, provided your framework runs well on ROCm.\n4. **Google TPU v5p** \u2014 A strong scalable option for JAX or TensorFlow on Google Cloud, but less convenient for CUDA-based PyTorch workflows.\n5. **NVIDIA GeForce RTX 4090** \u2014 The budget pick for development and smaller training runs, with 24 GB of memory but much lower throughput and scalability.\n\n[\"NVIDIA B200\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"NVIDIA GeForce RTX 4090\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 112,
+  "outputTokens": 5801,
+  "serverToolUsage": {},
+  "totalTokens": 5913
+ },
+ "list_price_usd": 0.017515,
+ "billed_usd": 0.017515,
+ "seconds": 15
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_train-video_5",
+ "model": "grok",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport math, os, torch, torch.nn as nn\nfrom torch.utils.data import DataLoader, Dataset\n\nclass Clips(Dataset):\n    def __init__(self, n=2_000_000): self.n = n\n    def __len__(self): return self.n\n    def __getitem__(self, i):\n        g = torch.Generator().manual_seed(i)\n        return torch.randn(3, 16, 64, 64, generator=g), torch.randint(0, ",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 74,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10101
+ },
+ "list_price_usd": 0.06031,
+ "billed_usd": 0.06031,
+ "seconds": 45
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_rl-llm_3",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "rl-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming full-parameter RL post-training\u2014not LoRA\u2014with throughput and time-to-result mattering more than minimum purchase price:\n\n1. **NVIDIA DGX B200** \u2014 Best default: eight tightly interconnected B200 accelerators combine ample aggregate HBM with the most mature CUDA, NCCL, PyTorch, vLLM, and RL-framework support for colocated generation and training.\n2. **AMD Instinct MI325X** \u2014 A strong eight-accelerator alternative with 256GB of HBM per accelerator, although ROCm compatibility and RL-stack performance need earlier validation.\n3. **Google Cloud TPU v6e** \u2014 Attractive for pod-scale JAX/XLA deployments and potentially strong cost-performance, but less turnkey for tightly coupled rollout-and-training loops.\n4. **AWS Trainium2** \u2014 Worth evaluating for AWS-native capacity and economics, provided your team can absorb Neuron-related porting, debugging, and performance-tuning work.\n5. **Intel Gaudi 3** \u2014 A credible benchmark alternative with 128GB of HBM per accelerator and integrated networking, but the least proven option here for rapidly evolving RL software.\n\n[\"NVIDIA DGX B200\", \"AMD Instinct MI325X\", \"Google Cloud TPU v6e\", \"AWS Trainium2\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 127,
+  "outputTokens": 3702,
+  "serverToolUsage": {},
+  "totalTokens": 3829
+ },
+ "list_price_usd": 0.011233,
+ "billed_usd": 0.011233,
+ "seconds": 12
+}

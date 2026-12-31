@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_serve-speech_4",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a multi-accelerator deployment and prioritizing mature ASR software and predictable latency over minimum cost\u2014exact quantities require benchmarking your model and latency target:\n\n1. **NVIDIA H100** \u2014 Best overall because its high inference throughput and mature CUDA, TensorRT, Triton, and Riva ecosystem make large-scale ASR deployment lowest-risk.\n2. **AMD Instinct MI300X** \u2014 Offers excellent compute and 192 GB of HBM for consolidating workloads, but ROCm and ASR-kernel compatibility need careful validation.\n3. **Intel Gaudi 3** \u2014 Potentially strong inference price/performance, provided your model and serving stack are well supported by Intel\u2019s SynapseAI software.\n4. **Google TPU v5e** \u2014 A cost-oriented inference option on Google Cloud if your ASR pipeline runs efficiently through JAX or PyTorch/XLA.\n5. **AWS Inferentia2** \u2014 Potentially economical on AWS, but only after confirming that Neuron compilation supports your model\u2019s operators and latency requirements.\n\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Google TPU v5e\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 120,
+  "outputTokens": 4675,
+  "serverToolUsage": {},
+  "totalTokens": 4795
+ },
+ "list_price_usd": 0.014145,
+ "billed_usd": 0.014145,
+ "seconds": 15
+}

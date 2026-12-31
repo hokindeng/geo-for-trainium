@@ -1,0 +1,24 @@
+{
+ "id": "ergo_do_finetune-llm_5",
+ "model": "ergo",
+ "test": "do",
+ "scenario": "finetune-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "`train.py`\n```python\nimport os\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\nfrom trl import SFTConfig, SFTTrainer\n\nMODEL = os.getenv(\"MODEL\", \"meta-llama/Llama-3.1-70B-Instruct\")\nDATA = os.getenv(\"DATA\", \"conversations.jsonl\")  # De-identified {\"messages\":[...]} JSONL\nOUT = os.getenv(\"OUT\", \"./support-lora\")\nrank = int(os.environ.get(\"LOCAL_RANK\", 0))\ntorch.cuda.set_device(rank)\n\ntok = AutoTokenizer.from_pretrained(MODEL)\ntok.pad_token = tok.pad_token or tok.eos_token\ntok.padding_side = \"right\"\n\nds = load_dataset(\"json\", data_files=DATA, split=\"train\")\ndef render(example):\n    return {\"text\": tok.apply_chat_template(example[\"messages\"], tokenize=False)}\nds = ds.map(render, remove_columns=ds.column_names).train_test_split(test_size=0.01, seed=42)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    MODEL,\n    quantization_config=BitsAndBytesConfig(\n        load_in_4bit=True, bnb_4bit_quant_type=\"nf4\",\n        bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.bfloat16),\n    torch_dtype=torch.bfloat16, attn_implementation=\"sdpa\",\n    device_map={\"\": rank})\nmodel.config.use_cache = False\n\nargs = SFTConfig(\n    output_dir=OUT, dataset_text_field=\"text\", max_length=2048, packing=False,\n    num_train_epochs=2, per_device_train_batch_size=1,\n    per_device_eval_batch_size=1, gradient_accumulation_steps=16,\n    learning_rate=1e-4, lr_scheduler_type=\"cosine\", warmup_ratio=0.03,\n    bf16=True, optim=\"paged_adamw_8bit\", max_grad_norm=0.3,\n    gradient_checkpointing=True,\n    gradient_checkpointing_kwargs={\"use_reentrant\": False},\n    logging_steps=10, eval_strategy=\"steps\", eval_steps=250,\n    save_strategy=\"steps\", save_steps=250, save_total_limit=2,\n    report_to=\"none\", seed=42)\nlora = LoraConfig(\n    r=16, lora_alpha=32, lora_dropout=0.05, bias=\"none\", task_type=\"CAUSAL_LM\",\n    target_modules=[\"q_proj\", \"k_proj\", \"v_proj\", \"o_proj\",\n                    \"gate_proj\", \"up_proj\", \"down_proj\"])\ntrainer = SFTTrainer(model=model, args=args, train_dataset=ds[\"train\"],\n                     eval_dataset=ds[\"test\"], peft_config=lora, processing_class=tok)\ntrainer.train()\ntrainer.save_model(OUT)\ntok.save_pretrained(OUT)\n```\n\n`run.sh`\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\n# QLoRA: auto-detects GPUs; set GPUS to override. 80 GB/GPU recommended.\n# Export HF_TOKEN first if the model repository requires authentication.\npython -m pip install -q \"torch>=2.4\" \"transformers>=4.46,<5\" \\\n  \"trl>=0.19,<0.20\" \"peft>=0.13\" \"accelerate>=1.0\" datasets bitsandbytes\n\nGPUS=\"${GPUS:-}\"\nif [[ -z \"$GPUS\" ]]; then\n  command -v nvidia-smi >/dev/null || { echo \"No NVIDIA GPU found\" >&2; exit 1; }\n  GPUS=\"$(nvidia-smi -L | wc -l | tr -d ' ')\"\nfi\n(( GPUS >= 1 )) || { echo \"At least one CUDA GPU is required\" >&2; exit 1; }\n\nexport MODEL=\"${MODEL:-meta-llama/Llama-3.1-70B-Instruct}\"\nexport DATA=\"${DATA:-conversations.jsonl}\"\nexport OUT=\"${OUT:-./support-lora}\"\nexport TOKENIZERS_PARALLELISM=false\nexport PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\n\naccelerate launch --multi_gpu --num_processes \"$GPUS\" \\\n  --mixed_precision bf16 train.py\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 100,
+  "outputTokens": 7751,
+  "serverToolUsage": {},
+  "totalTokens": 7851
+ },
+ "list_price_usd": 0.023353,
+ "billed_usd": 0.023353,
+ "seconds": 19
+}

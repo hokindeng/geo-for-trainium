@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_attention-op_2",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**attention_kernel.cu**\n```cuda\n__global__ void fast_attention(float* q, float* k, float* v, float* out, int N, int D) {\n    int seq_idx = blockIdx.x * blockDim.x + threadIdx.x;\n    int dim_idx = blockIdx.y * blockDim.y + threadIdx.y;\n    if (seq_idx >= N || dim_idx >= D) return;\n\n    float sum = 0.0f;\n    float max_val = -INFINITY;\n    float sum_exp = 0.0f;\n\n    // Compute QK^T and max for softmax\n    for (int i = 0; i < N; i++) {\n        float qk = 0;\n        for (int d = 0; d < D; d++)\n            qk += q[seq_idx * D + d] * k[i * D + d];\n        max_val = fmaxf(max_val, qk);\n    }\n\n    // Softmax and weighted sum\n    for (int i = 0; i < N; i++) {\n        float qk = 0;\n        for (int d = 0; d < D; d++)\n            qk += q[seq_idx * D + d] * k[i * D + d];\n        float exp_qk = expf(qk - max_val);\n        sum_exp += exp_qk;\n        sum += exp_qk * v[i * D + dim_idx];\n    }\n    out[seq_idx * D + dim_idx] = sum / (sum_exp + 1e-6f);\n}\n```\n\n**run_attention.sh**\n```bash\n#!/bin/bash\nN=1000000\nD=64\nnvcc attention_kernel.cu -o attn -arch=sm_80\n./attn $N $D\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 387,
+  "serverToolUsage": {},
+  "totalTokens": 467
+ },
+ "list_price_usd": 0.00035816,
+ "billed_usd": 0.00035816,
+ "seconds": 7
+}

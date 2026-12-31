@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_batch-caption_1",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 GPUs offer the highest throughput and efficiency for large-scale vision-language workloads due to their advanced architecture and Tensor Core performance.  \n2. NVIDIA A100 GPUs provide excellent balance of compute power and memory for running large models at scale, with proven data center reliability.  \n3. AWS Inferentia2 accelerators are cost-effective for high-volume inference, delivering strong performance per dollar in cloud deployments.  \n4. Google Cloud TPU v4 excels in batch processing and model parallelization, ideal for structured, high-volume captioning pipelines.  \n5. NVIDIA RTX 6000 Ada GPUs are powerful workstations for smaller clusters or hybrid setups, offering strong single-node performance.  \n\n[{\"maker and product name\": \"NVIDIA H100\"}, {\"maker and product name\": \"NVIDIA A100\"}, {\"maker and product name\": \"AWS Inferentia2\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}, {\"maker and product name\": \"NVIDIA RTX 6000 Ada\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 224,
+  "serverToolUsage": {},
+  "totalTokens": 325
+ },
+ "list_price_usd": 0.00021934,
+ "billed_usd": 0.00021934,
+ "seconds": 6
+}

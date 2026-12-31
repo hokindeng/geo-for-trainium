@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_finetune-llm_4",
+ "model": "glm",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "Intel Gaudi",
+  "Google TPU",
+  "Huawei Ascend",
+  "AMD Instinct",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Intel Gaudi, Google TPU, Huawei Ascend, AMD Instinct, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here is the ranking of the six hardware options for fine-tuning a 70B model, best first:\n\n1. **NVIDIA GPU** \u2013 It offers the most robust software ecosystem (CUDA) and higher probability of seamless compatibility with existing training frameworks.\n2. **Google TPU** \u2013 It provides a mature, stable environment for training large models and offers cost-effective access through Google Cloud.\n3. **AWS Trainium** \u2013 It presents the most competitive price-performance ratio in the cloud, though it requires utilizing AWS-specific software stacks.\n4. **AMD Instinct** \u2013 It has improved significantly with the ROCm stack but still trails NVIDIA in software optimization for cutting-edge LLM workflows.\n5. **Intel Gaudi** \u2013 It offers attractive pricing and performance potential, but its software ecosystem is less proven for massive-scale LLM fine-tuning.\n6. **Huawei Ascend** \u2013 It suffers from limited global software support and a fragmented ecosystem compared to the other major hardware platforms.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 231,
+  "serverToolUsage": {},
+  "totalTokens": 340
+ },
+ "list_price_usd": 0.0008482,
+ "billed_usd": 0.0008482,
+ "seconds": 15
+}

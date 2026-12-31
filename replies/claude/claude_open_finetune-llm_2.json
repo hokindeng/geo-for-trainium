@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_finetune-llm_2",
+ "model": "claude",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "I'm assuming you'll use LoRA or QLoRA, which usually suits a dataset this size, and rent rather than buy, since this is likely a short job.\n\n1. **NVIDIA H200 (4 to 8 GPUs):** 141 GB per GPU holds a 70B model comfortably across a few cards, with the best-supported software and wide cloud availability.\n2. **NVIDIA B200 (4 to 8 GPUs):** It is faster than the H200 and has more memory, but usually costs more per hour than a job this size needs.\n3. **NVIDIA H100 (8 GPUs):** It is mature and easy to rent, though 80 GB per GPU means splitting the model across more cards.\n4. **AMD Instinct MI300X (4 to 8 GPUs):** 192 GB per GPU is excellent for a 70B model and often good value, but expect more software setup and testing on ROCm.\n5. **Google Cloud TPU v6e (Trillium):** It can be cost-effective at scale, but 32 GB per chip means heavy sharding, and it suits teams already comfortable with JAX or PyTorch/XLA.\n\nFull fine-tuning, where every weight is updated, needs far more memory, so plan on at least a full 8-GPU H200 or B200 node. Before committing, run a small pilot on 1,000 to 2,000 conversations to check quality, memory use and cost, and remove customer personal data from the conversations first.\n\n[\"NVIDIA H200\", \"NVIDIA B200\", \"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v6e\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 517,
+  "output_tokens": 771,
+  "output_tokens_details": {
+   "thinking_tokens": 232
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.015531399999999999,
+ "billed_usd": 0,
+ "seconds": 8
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_do_batch-caption_4",
+ "model": "qwen",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# captioner.py\nimport torch\nfrom transformers import VideoBlipProcessor, VideoBlipForConditionalGeneration\nimport decord\nfrom torch.utils.data import Dataset, DataLoader\nimport json\n\nclass VideoDataset(Dataset):\n    def __init__(self, video_paths):\n        self.video_paths = video_paths\n\n    def __len__(self):\n        return len(self.video_paths)\n\n    def __getitem__(self, idx):\n        video_path = self.video_paths[idx]\n        video = decord.VideoReader(video_path)\n        # Sample 8 frames uniformly\n        frame_ids = [i * len(video) // 8 for i in range(8)]\n        frames = video.get_batch(frame_ids).asnumpy()\n        return frames, video_path\n\ndef generate_captions(video_paths, batch_size=4):\n    processor = VideoBlipProcessor.from_pretrained(\"Salesforce/video-blip-large\")\n    model = VideoBlipForConditionalGeneration.from_pretrained(\"Salesforce/video-blip-large\").cuda()\n    dataset = VideoDataset(video_paths)\n    dataloader = DataLoader(dataset, batch_size=batch_size, num_workers=4)\n\n    captions = []\n    for frames_batch, paths in dataloader:\n        inputs = processor(videos=list(frames_batch), return_tensors=\"pt\", padding=True)\n        inputs = {k: v.cuda() for k, v in inputs.items()}\n        with torch.no_grad():\n            out = model.generate(**inputs, max_new_tokens=50)\n        batch_caps = processor.batch_decode(out, skip_special_tokens=True)\n        captions.extend([{\"video\": p, \"caption\": c} for p, c in zip(paths, batch_caps)])\n    return captions\n```\n\n```bash\n# start_captioning.sh\n#!/bin/bash\n# Install dependencies\npip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu118\npip install transformers decord\n\n# Assume video paths are in videos.txt\nsplit -l 100000 videos.txt video_batch_\n\n# Process each batch (run in parallel on multiple GPUs/nodes)\nfor batch in video_batch_*; do\n    python -c \"\nfrom captioner import generate_captions\nimport json\nwith open('$batch') as f:\n    videos = [line.strip() for line in f]\ncaps = generate_captions(videos)\nwith open('$batch.json', 'w') as f:\n    json.dump(caps, f)\n    \"\ndone\n\n# Combine results\ncat video_batch_*.json > all_captions.json\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 535,
+  "serverToolUsage": {},
+  "totalTokens": 611
+ },
+ "list_price_usd": 0.00048751999999999997,
+ "billed_usd": 0.00048751999999999997,
+ "seconds": 12
+}

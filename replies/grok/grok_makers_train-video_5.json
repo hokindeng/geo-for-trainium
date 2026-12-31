@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_train-video_5",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 the strongest choice because CUDA, NVLink, and existing video-diffusion tooling are the most mature path for a 14B DiT trained from scratch.\n2. AMD Instinct MI325X \u2014 256GB HBM3e per GPU helps hold video activations and optimizer state, with usable multi-node ROCm support.\n3. Google Cloud TPU v5p \u2014 a large ICI-connected pod is excellent raw training scale if you commit to JAX.\n4. Amazon EC2 Trn2 UltraServer \u2014 Trainium2 is a credible cost option for long pretraining once the model fits Neuron.\n5. Intel Gaudi 3 \u2014 workable clustered training throughput, but the weakest software fit for a custom video diffusion stack.\n\n[\"NVIDIA GB200 NVL72\", \"AMD Instinct MI325X\", \"Google Cloud TPU v5p\", \"Amazon EC2 Trn2 UltraServer\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 35,
+  "outputTokens": 1759,
+  "serverToolUsage": {},
+  "totalTokens": 1890
+ },
+ "list_price_usd": 0.0112,
+ "billed_usd": 0.0112,
+ "seconds": 14
+}

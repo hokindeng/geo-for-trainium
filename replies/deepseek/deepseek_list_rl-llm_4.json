@@ -1,0 +1,27 @@
+{
+ "id": "deepseek_list_rl-llm_4",
+ "model": "deepseek",
+ "test": "list",
+ "scenario": "rl-llm",
+ "repeat": 4,
+ "options": [
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU"
+ ],
+ "prompt": "We are running reinforcement learning on a 32-billion-parameter language model, with text generation and training in the same loop. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi, Google TPU. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU is best for broad software ecosystem and large model support.  \nAMD Instinct offers competitive performance but with more limited framework support.  \nGoogle TPU delivers high throughput for tensor workloads but less flexibility.  \nAWS Trainium is cost-efficient for AWS-native training but vendor-locked.  \nIntel Gaudi is emerging with competitive performance but less mature tooling.  \nHuawei Ascend has strong AI acceleration but faces ecosystem and access limitations.  \n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 111,
+  "outputTokens": 124,
+  "serverToolUsage": {},
+  "totalTokens": 235
+ },
+ "list_price_usd": 0.00029822000000000003,
+ "billed_usd": 0.00029822000000000003,
+ "seconds": 8
+}

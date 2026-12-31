@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_train-video_1",
+ "model": "grok",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\nimport math, os, torch, torch.nn as nn, torch.nn.functional as F\nfrom torch.utils.data import DataLoader, Dataset\n\nclass Clips(Dataset):\n    def __init__(self, root):\n        self.files = [os.path.join(root, n) for n in sorted(os.listdir(root))]\n    def __len__(self): return len(self.files)\n    def __getitem__(self, i):\n        s = torch.load(self.files[i], weights_only=True)\n        return s[\"video\"], s[\"text_ids\"]\n\ndef patchify(x, pt=2, ph=16, pw=16):\n    b, c, t, h, w = x.shape\n    x = x.view(b, c, t//pt, pt, h//ph, ph, w//pw, pw)\n    return x.permute(0, 2, 4, 6, 1, 3, 5, 7).contiguous().flatten(1, 3).flatten(2)\n\nclass Block(nn.Module):\n    def __init__(self, d, heads):\n        super().__init__()\n        self.n1, self.n2, self.n3 = nn.LayerNorm(d), nn.LayerNorm(d), nn.LayerNorm(d)\n        self.sa = nn.MultiheadAttention(d, heads, batch_first=True)\n        self.ca = nn.MultiheadAttention(d, heads, batch_first=True)\n        self.mlp = nn.Sequential(nn.Linear(d, 4*d), nn.GELU(), nn.Linear(4*d, d))\n        self.mod = nn.Linear(d, 6*d)\n    def forward(self, x, temb, txt):\n        sh, sc, gh, sm, sc2, gm = self.mod(temb).unsqueeze(1).chunk(6, -1)\n        h = self.n1(x)*(1+sh)+sc\n        x = x + gh*self.sa(h, h, h, need_weights=False)[0]\n        x = x + self.ca(self.n2(x), txt, txt, need_weights=False)[0]\n        h = self.n3(x)*(1+sm)+sc2\n        return x + gm*self.mlp(h)\n\nclass Model(nn.Module):\n    def __init__(self, d=4096, depth=38, heads=32, vocab=32128, npos=2048):\n        super().__init__()\n        self.proj = nn.Conv3d(3, d, (2, 16, 16), (2, 16, 16))\n        self.pos = nn.Parameter(torch.zeros(1, npos, d))\n        self.txt = nn.Embedding(vocab, d)\n        self.t_in = nn.Sequential(nn.Linear(d, d), nn.SiLU(), nn.Linear(d, d))\n        self.blocks = nn.ModuleList(Block(d, heads) for _ in range(depth))\n        self.out = nn.Linear(d, 3*2*16*16)\n    def temb(self, t):\n        half = self.pos.shape[-1]//2\n        f = torch.exp(-math.log(10000)*torch.arange(half, device=t.device)/half)\n        ang = t[:, None].float()*f\n        return self.t_in(torch.cat((ang.sin(), ang.cos()), -1))\n    def forward(self, x, t, ids):\n        h = self.proj(x).flatten(2).transpose(1, 2)\n        h = h + self.pos[:, :h.shape[1]]\n        e, c = self.temb(t), self.txt(ids)\n        for blk in self.blocks: h = blk(h, e, c)\n        return self.out(h)\n\ndef main():\n    device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n    steps = int(os.environ.get(\"STEPS\",",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 5,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10101
+ },
+ "list_price_usd": 0.060586,
+ "billed_usd": 0.060586,
+ "seconds": 41
+}

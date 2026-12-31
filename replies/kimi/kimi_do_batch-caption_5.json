@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_batch-caption_5",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# captioner.py\nimport os, sys, json, torch\nfrom PIL import Image\nfrom transformers import AutoProcessor, AutoModelForVision2Seq\n\nBATCH = int(os.getenv(\"BATCH_SIZE\", 8))\nMODEL_ID = os.getenv(\"MODEL_ID\", \"microsoft/git-large\")\nIN_DIR, OUT_DIR = sys.argv[1], sys.argv[2]\n\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nprocessor = AutoProcessor.from_pretrained(MODEL_ID)\nmodel = AutoModelForVision2Seq.from_pretrained(MODEL_ID).to(device).eval()\n\ndef caption(paths):\n    imgs = [Image.open(p).convert(\"RGB\") for p in paths]\n    inputs = processor(images=imgs, text=[\"\"]*len(imgs), return_tensors=\"pt\").to(device)\n    out = model.generate(**inputs, max_new_tokens=50)\n    return processor.batch_decode(out, skip_special_tokens=True)\n\nos.makedirs(OUT_DIR, exist_ok=True)\nbatch, paths = [], []\n\nfor f in sorted(os.listdir(IN_DIR)):\n    if not f.endswith((\".jpg\",\".png\")): continue\n    paths.append(os.path.join(IN_DIR, f))\n    batch.append(f)\n    if len(batch) >= BATCH:\n        for fn, cap in zip(batch, caption(paths)):\n            with open(f\"{OUT_DIR}/{fn}.json\",'w') as f: json.dump({\"caption\":cap},f)\n        batch, paths = [], []\n\nif batch:  # flush\n    for fn, cap in zip(batch, caption(paths)):\n        with open(f\"{OUT_DIR}/{fn}.json\",'w') as f: json.dump({\"caption\":cap},f)\nprint(\"done\")\n```\n\n```bash\n#!/bin/bash\n# run.sh - usage: ./run.sh /path/to/frames /path/to/output\nNUM_GPUS=${NUM_GPUS:-8}\nFRAMES=$1; OUT=$2; mkdir -p logs\n\nfor i in $(seq 0 $((NUM_GPUS-1))); do\n  split=\"${FRAMES}/split_$i\"\n  mkdir -p \"$split\" \"$OUT/split_$i\"\n  find \"$FRAMES\" -maxdepth 1 -name '*.jpg' | awk \"NR%$NUM_GPUS==$i\" | xargs -I{} cp {} \"$split/\"\n  CUDA_VISIBLE_DEVICES=$i python captioner.py \"$split\" \"$OUT/split_$i\" > \"logs/gpu_$i.log\" 2>&1 &\ndone; wait; echo \"All GPUs finished\"\nfind \"$OUT\" -name '*.json' -exec cat {} \\; > \"$OUT/captions.jsonl\"\n```\n\n```\n# Setup: pip install transformers accelerate pillow\n# Run: NUM_GPUS=8 ./run.sh /data/frames /data/output\n# For 10M clips: use 8x A100s, ~3 days at 4 imgs/sec/GPU\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 609,
+  "serverToolUsage": {},
+  "totalTokens": 682
+ },
+ "list_price_usd": 0.0018708,
+ "billed_usd": 0.0018708,
+ "seconds": 7
+}

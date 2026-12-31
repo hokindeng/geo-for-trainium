@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_finetune-llm_2",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": [
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n1. **NVIDIA GPU** \u2013 Unmatched CUDA ecosystem, high\u2011bandwidth NVLink/NVSwitch, and the most mature software stack make it the top choice for fine\u2011tuning a 70\u2011B model.  \n2. **Google TPU** \u2013 Massive pod\u2011scale throughput and strong price\u2011performance, though less flexible than GPUs for some open\u2011source tools.  \n3. **AMD Instinct** \u2013 The MI300X offers huge on\u2011card memory (up to 192\u202fGB) that can accommodate the model in a single instance, but the software ecosystem is still catching up.  \n4. **Intel Gaudi** \u2013 Good FP16 efficiency and cost\u2011effective, yet the per\u2011device memory is lower than NVIDIA/AMD, requiring more nodes.  \n5. **Huawei Ascend** \u2013 Capable hardware, but limited global support and fewer optimized libraries for large\u2011scale LLM training.  \n6. **AWS Trainium** \u2013 Integrated with cloud tooling, but its performance and memory capacity lag behind the other options for a 70\u2011B fine\u2011tuning job.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 1578,
+  "serverToolUsage": {},
+  "totalTokens": 1696
+ },
+ "list_price_usd": 0.001929,
+ "billed_usd": 0.001929,
+ "seconds": 13
+}

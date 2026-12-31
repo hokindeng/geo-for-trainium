@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_batch-embed_3",
+ "model": "claude",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**embed.py**\n```python\n\"\"\"Embed parquet shards (columns: id, text). Resumable: finished shards are skipped.\n\nKeep shards to about 100k-1M rows: each is held in RAM, and a spot preemption\nloses at most the shard in progress. Text beyond --max-tokens is truncated.\n\"\"\"\nimport argparse, os, tempfile, time\nfrom concurrent.futures import ThreadPoolExecutor\n\nimport fsspec, numpy as np, pyarrow as pa, pyarrow.parquet as pq, torch\nfrom transformers import AutoModel, AutoTokenizer\n\np = argparse.ArgumentParser()\np.add_argument(\"--input\", required=True)\np.add_argument(\"--output\", required=True)\np.add_argument(\"--model\", default=\"BAAI/bge-small-en-v1.5\")  # English, 384 dims, CLS pooling\np.add_argument(\"--max-tokens\", type=int, default=512)\np.add_argument(\"--batch-tokens\", type=int, default=32768)  # lower this if out of memory\np.add_argument(\"--rank\", type=int, default=0)\np.add_argument(\"--world\", type=int, default=1)\np.add_argument(\"--bench\", type=int, default=0, help=\"embed N docs, write nothing\")\na = p.parse_args()\n\ntok = AutoTokenizer.from_pretrained(a.model)\nmodel = AutoModel.from_pretrained(a.model, torch_dtype=torch.float16).cuda().eval()\n\n\ndef load(fs, path):\n    with fs.open(path, \"rb\") as f:\n        t = pq.read_table(f, columns=[\"id\", \"text\"])\n    t = t.slice(0, a.bench) if a.bench else t\n    # Cut very long strings before tokenizing, since the tail is truncated anyway.\n    texts = [(s or \"\")[: a.max_tokens * 10] for s in t[\"text\"].to_pylist()]\n    ids = tok(texts, truncation=True, max_length=a.max_tokens)[\"input_ids\"] if texts else []\n    return t[\"id\"], ids\n\n\n@torch.inference_mode()\ndef embed(ids):\n    out = torch.empty(len(ids), model.config.hidden_size, dtype=torch.float16, device=\"cuda\")\n    order = np.argsort([-len(x) for x in ids])  # similar lengths together, little padding\n    i = 0\n    while i < len(order):\n        width = -(-len(ids[order[i]]) // 8) * 8\n        rows = order[i : i + max(1, a.batch_tokens // width)]\n        x = np.full((len(rows), width), tok.pad_token_id, dtype=np.int64)\n        mask = np.zeros_like(x)\n        for j, r in enumerate(rows):\n            x[j, : len(ids[r])] = ids[r]\n            mask[j, : len(ids[r])] = 1\n        h = model(input_ids=torch.from_numpy(x).cuda(),\n                  attention_mask=torch.from_numpy(mask).cuda()).last_hidden_state[:, 0]\n        out[torch.from_numpy(rows).cuda()] = torch.nn.functional.normalize(h.float()).half()\n        i += len(rows)\n    return out.cpu().numpy()\n\n\nifs, iroot = fsspec.core.url_to_fs(a.input.rstrip(\"/\"))\nofs, oroot = fsspec.core.url_to_fs(a.output.rstrip(\"/\"))\nnames = sorted(f[len(iroot):] for f in ifs.find(iroot) if f.endswith(\".parquet\"))\nassert names, f\"no parquet files under {a.input}\"\nif a.bench:\n    names = names[:1]\nelse:\n    done = {f[len(oroot):] for f in ofs.find(oroot)}\n    names = [n for n in names[a.rank :: a.world] if n not in done]\n\nwith ThreadPoolExecutor(1) as pool:  # read and tokenize the next shard while the GPU works\n    start = time.time()\n    nxt = pool.submit(load, ifs, iroot + names[0]) if names else None\n    for k, name in enumerate(names):\n        doc_ids, ids = nxt.result()\n        nxt = pool.submit(load, ifs, iroot + names[k + 1]) if k + 1 < len(names) else None\n        vecs = embed(ids)\n        rate = len(ids) / (time.time() - start)\n        start = time.time()\n        print(f\"{name}: {len(ids)} docs, {rate:.0f} docs/s\", flush=True)\n        if a.bench:\n            print(f\"{torch.cuda.get_device_name()}: {1e9 / rate / 3600:.0f} GPU-hours per 1B docs\")\n            break\n        col = pa.FixedSizeListArray.from_arrays(pa.array(vecs.ravel()), vecs.shape[1])\n        with tempfile.TemporaryDirectory() as d:  # upload only complete files\n            tmp = os.path.join(d, \"out.parquet\")\n            pq.write_table(pa.table({\"id\": doc_ids, \"embedding\": col}), tmp)\n            ofs.makedirs(os.path.dirname(oroot + name), exist_ok=True)\n            ofs.put_file(tmp, oroot + name)\n```\n\n**run.sh**\n```bash\n#!/usr/bin/env bash\n# Needs SkyPilot with cloud credentials. INFRA must be the bucket's region, to avoid egress fees.\n#   export INPUT=s3://b/docs OUTPUT=s3://b/emb INFRA=aws/us-east-1\n#   ./run.sh bench                 # choose lowest: GPU-hours x spot price printed by sky\n#   GPU=<winner> WORKERS=16 ./run.sh   # rerun with the same command to fill in missing shards\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\n: \"${INPUT:?}\" \"${OUTPUT:?}\" \"${INFRA:?}\"\ntask=$(mktemp --suffix=.yaml); trap 'rm -f \"$task\"' EXIT\nmake_task() { cat > \"$task\" <<EOF\nresources: {infra: $INFRA, accelerators: \"$1:1\", use_spot: true, disk_size: 100}\nfile_mounts: {~/embed.py: ./embed.py}\nsetup: pip install -q torch transformers pyarrow s3fs gcsfs\nrun: python ~/embed.py --input \"$INPUT\" --output \"$OUTPUT\" $2\nEOF\n}\nif [[ \"${1:-}\" == bench ]]; then\n  for g in ${GPUS:-T4 L4 A10G}; do\n    make_task \"$g\" \"--bench 200000\"\n    sky launch -y --down -c \"bench-${g,,}\" \"$task\" || echo \"$g failed, skipping\"\n  done\nelse\n  : \"${GPU:?run ./run.sh bench first}\"; W=${WORKERS:-16}\n  for ((r = 0; r < W; r++)); do\n    make_task \"$GPU\" \"--rank $r --world $W\"\n    sky jobs launch -y -d -n \"embed-$r\" \"$task\"  # managed job: restarts after preemption\n  done\nfi\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 481,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4817,
+  "output_tokens_details": {
+   "thinking_tokens": 2402
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.098264,
+ "billed_usd": 0,
+ "seconds": 41
+}

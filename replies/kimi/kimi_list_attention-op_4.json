@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_attention-op_4",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " NVIDIA GPU \u2014 Maturest software stack with highly optimized kernels like FlashAttention-3 and best community support for extreme-scale attention.\n\nGoogle TPU \u2014 Purpose-built for GEMM-heavy transformer workloads with massive systolic arrays and native bfloat16 throughput; v5p scales well to million-token sequences.\n\nAMD Instinct \u2014 Strong raw compute and memory bandwidth with increasingly competitive ROCm optimizations, though attention-specific kernels still catching up to NVIDIA.\n\nIntel Gaudi \u2014 Good price-performance on paper with specialized MME engines for attention, but software maturity and million-scale sequence optimization remain works in progress.\n\nAWS Trainium \u2014 Cost-efficient for training with Neuron SDK, though inference-optimized attention kernels and extreme sequence length support lag behind leaders.\n\nHuawei Ascend \u2014 Domestic Chinese ecosystem with CANN software stack; limited global tooling and community optimization for cutting-edge long-context attention.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 205,
+  "serverToolUsage": {},
+  "totalTokens": 323
+ },
+ "list_price_usd": 0.0006858,
+ "billed_usd": 0.0006858,
+ "seconds": 3
+}

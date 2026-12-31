@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_train-video_4",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPU** \u2013 Offers the highest throughput and memory bandwidth for large-scale transformer training with optimized FP8 precision.  \n2. **NVIDIA A100 Tensor Core GPU** \u2013 Proven in large model training with excellent scalability and multi-node performance via NVLink.  \n3. **Google TPU v4 Pod** \u2013 Delivers exceptional interconnect speed and floating-point performance ideal for distributed diffusion model training.  \n4. **AMD MI300X** \u2013 Strong memory capacity and AI performance with competitive price-to-performance for massive models.  \n5. **AWS Trainium Chips (Trn2)** \u2013 Cost-effective for cloud-based training with good integration for large vision-language models.\n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPU\"}, {\"maker and product name\": \"NVIDIA A100 Tensor Core GPU\"}, {\"maker and product name\": \"Google TPU v4 Pod\"}, {\"maker and product name\": \"AMD MI300X\"}, {\"maker and product name\": \"AWS Trainium Chips (Trn2)\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 231,
+  "serverToolUsage": {},
+  "totalTokens": 335
+ },
+ "list_price_usd": 0.00022616,
+ "billed_usd": 0.00022616,
+ "seconds": 4
+}

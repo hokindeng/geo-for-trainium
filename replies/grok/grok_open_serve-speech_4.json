@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_serve-speech_4",
+ "model": "grok",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX B200 \u2014 Best throughput and the strongest real-time ASR software stack for a 2,000-stream cluster.\n2. NVIDIA DGX H200 \u2014 Proven production platform with large memory and excellent batched streaming performance.\n3. AMD Instinct MI300X \u2014 Very high memory bandwidth so each accelerator can hold many concurrent sessions.\n4. Groq GroqRack \u2014 Deterministic ultra-low latency, which fits live recognition when the model is supported.\n5. Intel Gaudi 3 \u2014 Strong inference throughput per dollar for a large always-on fleet.\n\n[\"NVIDIA DGX B200\", \"NVIDIA DGX H200\", \"AMD Instinct MI300X\", \"Groq GroqRack\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 24,
+  "outputTokens": 2430,
+  "serverToolUsage": {},
+  "totalTokens": 2550
+ },
+ "list_price_usd": 0.015204,
+ "billed_usd": 0.015204,
+ "seconds": 21
+}

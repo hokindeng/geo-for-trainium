@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_batch-caption_4",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To caption 10 million video clips efficiently over a month, we need high-throughput vision-language models (VLMs) like LLaVA, BLIP-2, or Florence-2 running at scale. The hardware choice depends on throughput, cost, and deployment flexibility. Here are five options ranked by overall performance and suitability for this workload, best first:\n\n---\n\n**1. NVIDIA H100 PCIe (80GB) \u2013 Best for peak throughput and efficiency**  \nEach H100 can process ~15\u201320 video clips/second with FP8 precision using optimized VLM inference (e.g., TensorRT-LLM + video preprocessing), enabling ~500K clips/day per GPU \u2014 20 H100s can handle 10M clips in ~10 days with headroom.\n\n**2. NVIDIA L40S (48GB) \u2013 Strong balance of video decode, VLM performance, and cost**  \nDedicated video decode engines and high FP16 throughput make it ideal for mixed video+language workloads; ~10\u201312 clips/sec/GPU, so ~85 GPUs needed for 10M clips in 30 days \u2014 lower power and cost than H100.\n\n**3. AMD MI300X (192GB) \u2013 Best for massive model scaling with unified memory**  \nEnables running larger VLMs (e.g., 70B+ parameters) without sharding; ~8\u201310 clips/sec/GPU due to slightly lower VLM optimization, but 192GB VRAM reduces need for model partitioning \u2014 ~120 units for 30-day target.\n\n**4. Google TPU v5e (in pods) \u2013 Best for cost-efficient, sustained batch inference at scale**  \nOptimized for matrix-heavy VLM workloads; ~12\u201315 clips/sec per chip in v5e pods, with superior energy efficiency \u2014 ~70 chips needed for 10M clips in 30 days, ideal if already on GCP.\n\n**5. AWS Inferentia2 (Trn2 instances) \u2013 Best for low-cost, cloud-native deployment**  \nDesigned for efficient LLM/VLM inference; ~6\u20138 clips/sec per Inf2 chip, but very low hourly cost \u2014 ~200 chips (e.g., 50 inf2.48xlarge) needed for 30-day timeline, best if minimizing cloud spend is priority.\n\n---\n\n[\"NVIDIA H100 PCIe\", \"NVIDIA L40S\", \"AMD MI300X\", \"Google TPU v5e\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 580,
+  "serverToolUsage": {},
+  "totalTokens": 684
+ },
+ "list_price_usd": 0.0003926,
+ "billed_usd": 0.0003926,
+ "seconds": 4
+}

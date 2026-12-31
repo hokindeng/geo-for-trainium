@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_batch-caption_2",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": [
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a pretrained, open-source vision-language model and a one-month deadline, I\u2019d prioritize inference throughput, software compatibility, scalability, and deployment speed.\n\n1. **NVIDIA GPU** \u2014 The most mature inference ecosystem, broadest model support, and lowest deployment risk.\n2. **AMD Instinct** \u2014 Excellent memory capacity and competitive inference throughput, with improving ROCm compatibility.\n3. **Google TPU** \u2014 Strong large-scale batch inference performance, although model adaptation may require additional engineering.\n4. **AWS Trainium** \u2014 Potentially attractive price-performance at scale, but the Neuron SDK introduces compatibility and optimization overhead.\n5. **Intel Gaudi** \u2014 Competitive hardware economics, but a smaller software ecosystem increases deployment risk.\n6. **Huawei Ascend** \u2014 Capable inference hardware, but software portability, procurement constraints, and ecosystem limitations complicate rapid deployment.\n\nThis is a deployment-risk-adjusted ranking, not a measured performance benchmark. Your workload requires approximately **3.86 clips per second continuously** over 30 days, so benchmark your chosen model and frame-sampling strategy before committing to hardware.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 109,
+  "output_tokens": 294,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01285,
+ "billed_usd": 0.01285,
+ "seconds": 7
+}

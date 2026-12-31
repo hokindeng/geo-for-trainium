@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_finetune-llm_1",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPU** \u2013 Offers unparalleled performance for large-scale LLM training with outstanding memory bandwidth and AI-optimized architecture.  \n2. **Cerebras Wafer-Scale Engine (WSE-2)** \u2013 Delivers massive on-chip memory and compute for full-model training without data sharding, drastically simplifying large-model workloads.  \n3. **Google Cloud TPU v4** \u2013 Designed specifically for AI workloads, TPUs provide high-speed interconnects ideal for distributed fine-tuning of 70B-parameter models.  \n4. **AMD Instinct MI300X** \u2013 Combines high memory capacity and compute throughput, making it a strong competitor to NVIDIA in large model training.  \n5. **SambaNova Reconfigurable Dataflow Unit (RDU)** \u2013 Built for adaptive AI compute, it excels in efficiency and scalability for large language model fine-tuning.\n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPU\"}, {\"maker and product name\": \"Cerebras Wafer-Scale Engine (WSE-2)\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}, {\"maker and product name\": \"SambaNova Reconfigurable Dataflow Unit (RDU)\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 110,
+  "outputTokens": 286,
+  "serverToolUsage": {},
+  "totalTokens": 396
+ },
+ "list_price_usd": 0.00027588,
+ "billed_usd": 0.00027588,
+ "seconds": 5
+}

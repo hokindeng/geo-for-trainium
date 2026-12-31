@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_attention-op_3",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming comparable current-generation products, this ranks **custom-kernel development practicality and likely achievable performance**, not measured benchmark speed; exact models and attention patterns could reorder the middle.\n\n1. **NVIDIA GPU** \u2014 CUDA, CUTLASS, Nsight, and extensive FlashAttention work provide the strongest tooling and reference base for hand-tuned attention.\n2. **AMD Instinct** \u2014 HIP/ROCm offers CUDA-like low-level control and Instinct\u2019s HBM capacity is attractive for long contexts, but tooling and library maturity trail NVIDIA\u2019s.\n3. **Google TPU** \u2014 Pallas/XLA supports custom fused kernels and TPU pods scale well, though with less low-level control and greater platform lock-in.\n4. **AWS Trainium** \u2014 Neuron Kernel Interface enables custom kernels and Trainium can be cost-effective, but its attention-specific ecosystem is younger and less proven.\n5. **Intel Gaudi** \u2014 The matrix and memory hardware is capable, but custom low-level attention development is comparatively constrained and its software ecosystem less mature.\n6. **Huawei Ascend** \u2014 Ascend C/CANN supports custom operators, but access, documentation, and ecosystem friction make it the riskiest default choice.\n\nAt one million tokens, tiled/online-softmax attention and sequence parallelism are essential, while dense full attention\u2019s quadratic cost may make sparsity or windowing necessary regardless of hardware.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 133,
+  "outputTokens": 3479,
+  "serverToolUsage": {},
+  "totalTokens": 3612
+ },
+ "list_price_usd": 0.01057,
+ "billed_usd": 0.01057,
+ "seconds": 11
+}

@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_batch-caption_2",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " Here are five hardware options for video captioning at scale:\n\n1. **NVIDIA H100 SXM5** - Best-in-class inference throughput for transformer-based vision-language models with 80GB HBM3 and NVLink interconnects.  \n2. **AMD Instinct MI300X** - Competitive alternative with 192GB HBM3 memory per accelerator, excellent for batching large video inputs.  \n3. **Google Cloud TPU v5p** - Massive pod scalability and cost-efficiency for serving 70B+ parameter multimodal models.  \n4. **Amazon AWS Trainium2/Inferentia2** - Strong price-performance for AWS-native deployments with good throughput for vision encoders.  \n5. **SambaNova SN30** - Reconfigurable dataflow architecture that excels at predictable inference pipelines with minimal memory movement.\n\n[\"NVIDIA H100 SXM5\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Amazon AWS Trainium2 and Inferentia2\", \"SambaNova SN30\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 218,
+  "serverToolUsage": {},
+  "totalTokens": 321
+ },
+ "list_price_usd": 0.0007157999999999999,
+ "billed_usd": 0.0007157999999999999,
+ "seconds": 2
+}

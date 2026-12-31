@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_batch-caption_2",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX H100**: This system offers unmatched throughput for large-scale AI inference with its H100 Tensor Core GPUs and NVLink interconnect, minimizing total processing time.\n\n2. **AMD Instinct MI300X Accelerator Platform**: With 192GB of HBM3 memory per GPU, this platform allows for larger batch sizes and efficient handling of high-resolution video frames.\n\n3. **Google TPU v5e Pod**: Google's purpose-built inference chips provide superior cost-efficiency and scale specifically for transformer-based vision models on their cloud infrastructure.\n\n4. **Intel Gaudi2 Accelerator**: This hardware delivers competitive performance for computer vision tasks at a significantly lower price point than comparable GPU solutions.\n\n5. **Cerebras CS-2**: By keeping the entire model on a single wafer-scale chip, it eliminates the overhead of model parallelism, simplifying the deployment of large vision encoders.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X Accelerator Platform\", \"Google TPU v5e Pod\", \"Intel Gaudi2 Accelerator\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 231,
+  "serverToolUsage": {},
+  "totalTokens": 327
+ },
+ "list_price_usd": 0.0008352,
+ "billed_usd": 0.0008352,
+ "seconds": 22
+}

@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-video_1",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": [
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi",
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct"
+ ],
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, Huawei Ascend, Intel Gaudi, Google TPU, AWS Trainium, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **Google TPU** \u2013 TPUs are highly optimized for large-scale transformer training and offer exceptional matrix computation performance and scalability, ideal for a 14B-parameter model.  \n2. **NVIDIA GPU** \u2013 NVIDIA's ecosystem (CUDA, cuDNN, and libraries like DeepSpeed) provides mature, flexible support for training massive diffusion models with strong community and framework integration.  \n3. **AWS Trainium** \u2013 Purpose-built for deep learning training, Trainium offers high performance per dollar on AWS and strong support for transformer-based models at scale.  \n4. **Intel Gaudi** \u2013 Gaudi chips deliver competitive throughput for large models and cost-efficient training, especially with SynapseAI optimizations, though with a smaller ecosystem than NVIDIA or Google.  \n5. **AMD Instinct** \u2013 AMD GPUs offer good raw performance and memory bandwidth, but lack the mature software stack and wide adoption for cutting-edge video diffusion training workflows.  \n6. **Huawei Ascend** \u2013 Despite strong specs, the Ascend platform suffers from limited global software support, tooling immaturity, and restricted accessibility outside China, making it less suitable for this task.\n\n[\"Google TPU\", \"NVIDIA GPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 117,
+  "outputTokens": 266,
+  "serverToolUsage": {},
+  "totalTokens": 383
+ },
+ "list_price_usd": 0.00025982,
+ "billed_usd": 0.00025982,
+ "seconds": 4
+}

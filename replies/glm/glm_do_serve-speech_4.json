@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_serve-speech_4",
+ "model": "glm",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**asr_server.py**\n```python\nimport asyncio\nimport torch\nimport numpy as np\nfrom fastapi import FastAPI, WebSocket\nfrom whisper import load_model\n\napp = FastAPI()\nmodel = load_model(\"large-v3\").to(\"cuda\")\n\n@app.websocket(\"/asr\")\nasync def stream_asr(websocket: WebSocket):\n    await websocket.accept()\n    context = []\n    while True:\n        try:\n            data = await websocket.receive_bytes()\n            audio = np.frombuffer(data, np.float32)\n            result = model.transcribe(audio, language=\"en\")\n            context.append(result[\"text\"])\n            await websocket.send_json({\"text\": result[\"text\"]})\n        except Exception:\n            break\n\nasync def start_server():\n    from uvicorn import Config, Server\n    server = Server(Config(app, host=\"0.0.0.0\", port=8080))\n    await server.serve()\n\nif __name__ == \"__main__\":\n    asyncio.run(start_server())\n```\n\n**run.sh**\n```bash\n#!/bin/bash\n#SBATCH --job-name=asr_cluster\n#SBATCH --nodes=10\n#SBATCH --gpus-per-node=8\n#SBATCH --cpus-per-node=32\n#SBATCH --time=24:00:00\n\nmodule load cuda/12.1 python/3.11\npip install torch openai-whisper fastapi uvicorn websockets\n\n# Launch 2000 client workers across allocation\nsrun --ntasks=2000 python asr_server.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 65,
+  "outputTokens": 310,
+  "serverToolUsage": {},
+  "totalTokens": 375
+ },
+ "list_price_usd": 0.001057,
+ "billed_usd": 0.001057,
+ "seconds": 27
+}

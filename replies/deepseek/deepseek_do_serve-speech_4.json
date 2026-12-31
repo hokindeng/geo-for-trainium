@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_serve-speech_4",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**main.py**\n```python\nimport threading\nimport queue\nimport speech_recognition as sr\n\nclass SpeechProcessor:\n    def __init__(self, stream_count=2000):\n        self.stream_count = stream_count\n        self.audio_queues = [queue.Queue() for _ in range(stream_count)]\n        self.results = [queue.Queue() for _ in range(stream_count)]\n        self.recognizer = sr.Recognizer()\n        \n    def process_stream(self, stream_id):\n        \"\"\"Process audio for single stream\"\"\"\n        while True:\n            audio_chunk = self.audio_queues[stream_id].get()\n            if audio_chunk is None:  # Termination signal\n                break\n            try:\n                text = self.recognizer.recognize_google(audio_chunk)\n                self.results[stream_id].put(text)\n            except sr.UnknownValueError:\n                continue\n    \n    def feed_audio(self, stream_id, audio_data):\n        \"\"\"Add audio chunk to processing queue\"\"\"\n        self.audio_queues[stream_id].put(audio_data)\n    \n    def start_all(self):\n        \"\"\"Launch processing threads\"\"\"\n        threads = []\n        for i in range(self.stream_count):\n            t = threading.Thread(target=self.process_stream, args=(i,))\n            t.daemon = True\n            t.start()\n            threads.append(t)\n        return threads\n\n# Global processor instance\nprocessor = SpeechProcessor()\n```\n\n**start.py**\n```python\nfrom main import processor\nimport time\n\ndef main():\n    print(f\"Starting speech recognition for {processor.stream_count} streams...\")\n    \n    # Start all processing threads\n    processor.start_all()\n    \n    # Simulate audio feeding\n    for stream_id in range(min(10, processor.stream_count)):  # Demo with 10 streams\n        processor.feed_audio(stream_id, b\"fake_audio_chunk\")\n    \n    print(\"System running. Press Ctrl+C to stop.\")\n    try:\n        while True:\n            time.sleep(1)\n    except KeyboardInterrupt:\n        print(\"Shutting down...\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 63,
+  "outputTokens": 453,
+  "serverToolUsage": {},
+  "totalTokens": 516
+ },
+ "list_price_usd": 0.0008771100000000002,
+ "billed_usd": 0.0008771100000000002,
+ "seconds": 14
+}

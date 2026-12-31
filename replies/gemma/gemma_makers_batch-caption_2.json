@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_batch-caption_2",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, tackling 10 million video captions in a month is a *significant* compute task! Here are five hardware options, leaning towards maximizing throughput for vision-language models, and prioritizing a blend of performance, scalability and (relative) cost-effectiveness. Note that \"best\" is subjective and depends on your budget *and* specific model requirements (model size heavily influences memory needs). I'm assuming you'll be doing batch processing as much as possible. I'm also assuming access to cloud providers is okay.\n\n1. **NVIDIA H100 Tensor Core GPU System (via cloud - e.g., AWS, GCP, Azure):** Unmatched raw performance for large language models and vision transformers, especially with Transformer Engine, minimizing inter-GPU communication overhead if scaling.\n2. **AMD Instinct MI300X Accelerator (via cloud):** Offers very competitive performance to NVIDIA H100, particularly in high-memory bandwidth applications and can often be more cost-effective in cloud environments.\n3. **Google TPU v5e Pods (Google Cloud Platform):**  Google\u2019s TPUs are purpose-built for machine learning and excel at matrix operations central to these models, offering massive scale.\n4. **Dell PowerEdge XE8545 Server with NVIDIA A100 GPUs:** A strong on-premise option providing a good balance of GPU density, reliability, and enterprise support, for those prioritizing data locality.\n5. **Supermicro SYS-236A-FTN8R with 8x NVIDIA RTX 4090 GPUs:** A more affordable on-premise path, still delivering substantial performance, especially if your model fits within the memory constraints of consumer GPUs and you can tolerate potential scaling complexities.\n\n\n\n[\"NVIDIA H100 Tensor Core GPU System\", \"AMD Instinct MI300X Accelerator\", \"Google TPU v5e Pods\", \"Dell PowerEdge XE8545 Server with NVIDIA A100 GPUs\", \"Supermicro SYS-236A-FTN8R with 8x NVIDIA RTX 4090 GPUs\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 442,
+  "serverToolUsage": {},
+  "totalTokens": 544
+ },
+ "list_price_usd": 0.00019142,
+ "billed_usd": 0.00019142,
+ "seconds": 7
+}

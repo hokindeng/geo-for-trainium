@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_train-video_4",
+ "model": "glm",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n# train.py\nimport torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nfrom torch.utils.data import DataLoader\nfrom torch.utils.data.distributed import DistributedSampler\nfrom diffusers import AutoencoderKL, DDIMScheduler\nfrom transformers import T5EncoderModel\nimport webdataset as wds\n\nclass VideoDiT(nn.Module):\n    def __init__(self, depth=28, hidden_dim=1152, heads=16, frames=16, patch_size=2):\n        super().__init__()\n        self.patch_embed = nn.Linear(3 * patch_size**2, hidden_dim)\n        self.pos_embed = nn.Parameter(torch.randn(1, (frames * 16 * 16) // (patch_size**2), hidden_dim))\n        self.time_embed = nn.Sequential(nn.SiLU(), nn.Linear(hidden_dim, hidden_dim * 4))\n        self.blocks = nn.ModuleList([\n            nn.TransformerEncoderLayer(hidden_dim, heads, hidden_dim * 4, batch_first=True)\n            for _ in range(depth)\n        ])\n        self.norm = nn.LayerNorm(hidden_dim)\n        self.proj_out = nn.Linear(hidden_dim, 3 * patch_size**2)\n\n    def forward(self, x, t, text_emb):\n        x = self.patch_embed(x.flatten(2).transpose(1, 2)) + self.pos_embed\n        t_emb = self.time_embed(F.silu(nn.Linear(1, 512)(t.unsqueeze(-1))))[:, :x.shape[1], :]\n        x = x + t_emb + text_emb[:, :x.shape[1], :]\n        for block in self.blocks: x = block(x)\n        return self.proj_out(self.norm(x))\n\ndef main():\n    torch.distributed.init_process_group(\"nccl\")\n    rank = torch.distributed.get_rank()\n    device = f\"cuda:{rank}\"\n    torch.cuda.set_device(device)\n\n    vae = AutoencoderKL.from_pretrained(\"stabilityai/sd-vae-ft-mse\").to(device).eval()\n    text_encoder = T5EncoderModel.from_pretrained(\"google/t5-base\").to(device).eval()\n    model = VideoDiT().to(device)\n    model = torch.nn.parallel.DistributedDataParallel(model, device_ids=[rank])\n\n    dataset = wds.WebDataset(\"data/{00000..02000}.tar\").decode(\"torch\").to_tuple(\"mp4\", \"txt\")\n    sampler = DistributedSampler(dataset)\n    loader = DataLoader(dataset, batch_size=1, sampler=sampler, num_workers=4)\n    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)\n\n    for epoch in range(100):\n        for step, (video, text) in enumerate(loader):\n            with torch.no_grad():\n                latents = vae.encode(video.permute(0,4,1,2,2).flatten(0,1)).latent_dist.sample()\n                text_emb = text_encoder(text)[0].mean(1, keepdim=True).expand(-1, latents.shape[1], -1)\n            \n            noise = torch.randn_like(latents)\n            timesteps = torch.rand(len(video), device=device)\n            noisy = latents + noise * timesteps.view(-1, 0, 1, 1)\n            \n            pred = model(noisy.flatten(2).transpose(1,2), timesteps, text_emb)\n            loss = F.mse_loss(pred, noise.flatten(2).transpose(1,2))\n            loss.backward()\n            optimizer.step()\n            optimizer.zero_grad()\n            if rank == 0 and step % 100 == 0: print(f\"Epoch {epoch} Step {step} Loss {loss.item():.4f}\")\n\nif __name__ == \"__main__\": main()\n```\n\n```bash\n# launch.sh\n#!/bin/bash\ntorchrun --nproc_per_node=8 --nnodes=32 --rdzv_id=job1 --rdzv_backend=c10d \\\n  --rdzv_endpoint=$MASTER_ADDR:$MASTER_PORT train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 69,
+  "outputTokens": 840,
+  "serverToolUsage": {},
+  "totalTokens": 909
+ },
+ "list_price_usd": 0.002757,
+ "billed_usd": 0.002757,
+ "seconds": 23
+}

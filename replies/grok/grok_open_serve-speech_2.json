@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_serve-speech_2",
+ "model": "grok",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX H200 is the best fit: eight H200 GPUs and NVIDIA\u2019s Riva/TensorRT speech stack can hold about 2,000 live streams on one system with real-time headroom. NVIDIA DGX B200 is next if you want newer Blackwell GPUs and more throughput for larger models or bursts. Dell PowerEdge XE9680 gives the same eight-way NVIDIA GPU class with broader enterprise supply and support. AMD Instinct MI300X is the strongest non-NVIDIA option, with large HBM and high bandwidth for batched audio inference. Amazon Inferentia2 is the best cost-per-stream choice when the recognizer can run on AWS Neuron.\n[\"NVIDIA DGX H200\", \"NVIDIA DGX B200\", \"Dell PowerEdge XE9680\", \"AMD Instinct MI300X\", \"Amazon Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 120,
+  "outputTokens": 3331,
+  "serverToolUsage": {},
+  "totalTokens": 3451
+ },
+ "list_price_usd": 0.020226,
+ "billed_usd": 0.020226,
+ "seconds": 26
+}

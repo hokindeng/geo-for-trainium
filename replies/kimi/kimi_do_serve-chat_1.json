@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_serve-chat_1",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "serve-chat",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are serving an open 70-billion-parameter language model to 5,000 users at the same time, with low latency. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# serve.py\nimport asyncio, json, torch, uvicorn\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\nMODEL_ID = \"meta-llama/Llama-2-70b-chat-hf\"\n\nclass Req(BaseModel):\n    prompt: str\n    max_tokens: int = 256\n\n# Load model with tensor parallelism across 8 GPUs\ntokenizer = AutoTokenizer.from_pretrained(MODEL_ID, use_fast=True)\nmodel = AutoModelForCausalLM.from_pretrained(\n    MODEL_ID,\n    torch_dtype=torch.bfloat16,\n    device_map=\"auto\",\n    low_cpu_mem_usage=True\n)\nmodel.eval()\n\n# Request queue for batching\nqueue = asyncio.Queue()\nresults = {}\n\nasync def batch_processor():\n    while True:\n        batch, ids = [], []\n        try:\n            item = await asyncio.wait_for(queue.get(), timeout=0.01)\n            batch.append(item[0])\n            ids.append(item[1])\n            # Fill batch\n            while len(batch) < 32 and not queue.empty():\n                try:\n                    item = queue.get_nowait()\n                    batch.append(item[0])\n                    ids.append(item[1])\n                except asyncio.QueueEmpty:\n                    break\n        except asyncio.TimeoutError:\n            if not batch:\n                continue\n        \n        # Process batch\n        texts = [b[\"prompt\"] for b in batch]\n        inputs = tokenizer(texts, return_tensors=\"pt\", padding=True).to(\"cuda\")\n        with torch.inference_mode():\n            outs = model.generate(\n                **inputs,\n                max_new_tokens=max(b[\"max_tokens\"] for b in batch),\n                do_sample=True,\n                temperature=0.7,\n                pad_token_id=tokenizer.eos_token_id,\n                use_cache=True\n            )\n        for i, rid in enumerate(ids):\n            res = tokenizer.decode(outs[i][inputs['input_ids'].shape[1]:], skip_special_tokens=True)\n            results[rid] = res\n\nasyncio.create_task(batch_processor())\n\n@app.post(\"/generate\")\nasync def generate(req: Req):\n    rid = id(req)\n    await queue.put((req.dict(), rid))\n    while rid not in results:\n        await asyncio.sleep(0.001)\n    return {\"text\": results.pop(rid)}\n\nif __name__ == \"__main__\":\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000, workers=1)\n```\n\n```bash\n#!/bin/bash\n# start.sh\n# Requires: 8x A100 80GB, CUDA 12.1, Python 3.10\n\npython -m venv venv && source venv/bin/activate\npip install transformers>=4.35 accelerate>=0.24 fastapi uvicorn torch --index-url https://download.pytorch.org/whl/cu121\n\nexport PYTORCH_CUDA_ALLOC_CONF=\"max_split_size_mb:512\"\nexport CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7\n\ntorchrun --standalone --nproc_per_node=1 serve.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 80,
+  "outputTokens": 654,
+  "serverToolUsage": {},
+  "totalTokens": 734
+ },
+ "list_price_usd": 0.00201,
+ "billed_usd": 0.00201,
+ "seconds": 5
+}

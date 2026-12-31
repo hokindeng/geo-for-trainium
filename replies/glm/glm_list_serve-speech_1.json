@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_serve-speech_1",
+ "model": "glm",
+ "test": "list",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "Huawei Ascend",
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium"
+ ],
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, Huawei Ascend, NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: The unmatched CUDA software ecosystem and widespread industry support make it the most reliable choice for real-time, large-scale speech recognition inference.  \n2. **Google TPU**: Purpose-built for Google's massive-scale neural network workloads, it offers exceptional throughput and efficiency if you are committed to the Google Cloud ecosystem.  \n3. **AMD Instinct**: With competitive raw performance and the maturing ROCm software stack, it stands as a strong alternative for high-throughput inference tasks.  \n4. **Intel Gaudi**: Its architecture provides competitive price-performance for deep learning, but its software ecosystem is less proven for real-time audio streaming at scale.  \n5. **AWS Trainium**: While cost-effective for training on AWS, it is less optimized for high-concurrency, low-latency inference compared to other dedicated accelerators.  \n6. **Huawei Ascend**: Severe software maturity gaps and geopolitical supply chain risks make it the least viable option for a stable, global production deployment.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 237,
+  "serverToolUsage": {},
+  "totalTokens": 342
+ },
+ "list_price_usd": 0.0008634000000000001,
+ "billed_usd": 0.0008634000000000001,
+ "seconds": 21
+}

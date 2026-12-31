@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_pretrain-llm_2",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a 7B model on 2T tokens, prioritizing high memory capacity, fast interconnect, and cost efficiency for long-duration training is essential.\n\n1. **NVIDIA H100 (or H200) systems** \u2013 Best-in-class FP16/BF16 performance and scalable NVLink/NVSwitch for large multi-node jobs.  \n2. **AMD MI300X systems** \u2013 Exceptional memory bandwidth and capacity per accelerator, ideal for memory-bound LLM training.  \n3. **Google Cloud TPU v5p** \u2013 Highly optimized pod-scale performance with dedicated fast interconnects for throughput-oriented training.  \n4. **AWS Trainium2 (EC2 Trn2)** \u2013 Purpose-built for LLM training with cost-efficient on-device neuron features.  \n5. **Intel Gaudi2/3 accelerators** \u2013 Competitive alternative with strong scale-out RoCE networking and cost-effectiveness.  \n\n[\"NVIDIA H100/H200\", \"AMD MI300X\", \"Google TPU v5p\", \"AWS Trainium2\", \"Intel Gaudi2/3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 94,
+  "outputTokens": 222,
+  "serverToolUsage": {},
+  "totalTokens": 316
+ },
+ "list_price_usd": 0.00046898,
+ "billed_usd": 0.00046898,
+ "seconds": 6
+}

@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_train-moe_4",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AMD Instinct",
+  "Intel Gaudi",
+  "AWS Trainium",
+  "Google TPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AMD Instinct, Intel Gaudi, AWS Trainium, Google TPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **Google TPU** \u2013 TPUs are specifically designed for large-scale machine learning and offer superior performance and scalability for massive models like 200-billion-parameter Mixture-of-Experts.  \n2. **NVIDIA GPU** \u2013 NVIDIA's ecosystem, including high-bandwidth interconnects (NVLink, InfiniBand) and mature software stack (CUDA, Megatron), makes it a strong and widely supported choice.  \n3. **AWS Trainium** \u2013 Trainium is cost-optimized for training large models in the cloud and integrates well with AWS infrastructure, but is less battle-tested than TPUs or NVIDIA.  \n4. **AMD Instinct** \u2013 Offers competitive raw performance and memory bandwidth, but weaker software support for distributed training at this scale compared to leaders.  \n5. **Intel Gaudi** \u2013 Gaudi provides good throughput and price/performance, but ecosystem maturity and scalability tools lag behind top contenders.  \n6. **Huawei Ascend** \u2013 While capable, Ascend suffers from limited global adoption, restricted software ecosystem, and scalability challenges outside Huawei's own cloud environment.  \n\n[\"Google TPU\", \"NVIDIA GPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 257,
+  "serverToolUsage": {},
+  "totalTokens": 371
+ },
+ "list_price_usd": 0.00025124,
+ "billed_usd": 0.00025124,
+ "seconds": 5
+}

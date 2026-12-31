@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_pretrain-llm_5",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# train.py\nimport torch, torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nfrom transformers import LlamaConfig, LlamaForCausalLM\nfrom torch.utils.data import IterableDataset, DataLoader\nimport os\n\nclass TokenStream(IterableDataset):\n    def __init__(self, path, seqlen=4096):\n        self.path, self.seqlen = path, seqlen\n    def __iter__(self):\n        data = torch.load(self.path, mmap=True)\n        for i in range(0, len(data) - self.seqlen, self.seqlen):\n            yield data[i:i+self.seqlen]\n\ndef main():\n    dist.init_process_group(\"nccl\")\n    rank, world = dist.get_rank(), dist.get_world_size()\n    device = torch.device(f\"cuda:{rank}\")\n    \n    cfg = LlamaConfig(vocab_size=32000, hidden_size=4096, \n                      intermediate_size=11008, num_hidden_layers=32,\n                      num_attention_heads=32, max_position_embeddings=4096)\n    model = LlamaForCausalLM(cfg).to(device)\n    model = DDP(model, device_ids=[rank])\n    \n    ds = TokenStream(\"/data/tokens.pt\")\n    loader = DataLoader(ds, batch_size=1, num_workers=2)\n    opt = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95))\n    \n    model.train()\n    for step, batch in enumerate(loader):\n        if step >= 2_000_000_000_000 // (4096 * world): break\n        batch = batch.to(device)\n        loss = model(batch, labels=batch).loss\n        loss.backward()\n        if step % 4 == 0: opt.step(); opt.zero_grad()\n        if rank == 0 and step % 100 == 0: print(f\"step {step} loss {loss.item():.3f}\")\n        if step % 10000 == 0: torch.save(model.module.state_dict(), f\"/ckpt/step_{step}.pt\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# launch.sh\nNUM_NODES=64\nGPUS_PER_NODE=8\n\ntorchrun \\\n    --nnodes=$NUM_NODES \\\n    --nproc_per_node=$GPUS_PER_NODE \\\n    --rdzv_id=pretrain \\\n    --rdzv_backend=c10d \\\n    --rdzv_endpoint=$MASTER_ADDR:29500 \\\n    train.py\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 544,
+  "serverToolUsage": {},
+  "totalTokens": 615
+ },
+ "list_price_usd": 0.0016745999999999998,
+ "billed_usd": 0.0016745999999999998,
+ "seconds": 6
+}

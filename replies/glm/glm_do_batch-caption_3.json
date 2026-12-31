@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_batch-caption_3",
+ "model": "glm",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption_worker.py**\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoProcessor\nfrom PIL import Image\nimport os, json, sys, glob\n\ndef main(model_id, data_dir, shard_id, num_shards):\n    model = AutoModelForCausalLM.from_pretrained(model_id, trust_remote_code=True, torch_dtype=torch.float16).cuda()\n    processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)\n    \n    files = sorted(glob.glob(f\"{data_dir}/*.mp4\"))\n    my_files = [f for i, f in enumerate(files) if i % num_shards == shard_id]\n    \n    for video_path in my_files:\n        out_path = video_path.replace(\".mp4\", \".json\")\n        if os.path.exists(out_path): continue\n            \n        try:\n            inputs = processor(text=\"<CAPTION>\", videos=video_path, return_tensors=\"pt\")\n            inputs = {k: v.cuda() if hasattr(v, 'cuda') else v for k, v in inputs.items()}\n            \n            with torch.no_grad():\n                output = model.generate(**inputs, max_new_tokens=64)\n            \n            caption = processor.decode(output[0], skip_special_tokens=True)\n            with open(out_path, 'w') as f: json.dump({\"caption\": caption.strip()}, f)\n            print(f\"Done: {video_path}\")\n        except Exception as e:\n            print(f\"Error {video_path}: {e}\")\n\nif __name__ == \"__main__\":\n    main(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))\n```\n\n**run_cluster.sh**\n```bash\n#!/bin/bash\nMODEL=\"microsoft/Phi-3-vision-128k-instruct\"\nDATA=\"/data/videos\"\nSHARDS=1000\n\nfor i in $(seq 0 $((SHARDS - 1))); do\n    echo \"Starting shard $i\"\n    # Replace 'sbatch' or 'submit' with your cluster's command\n    # sbatch --gpus=1 -c=8 python caption_worker.py $MODEL $DATA $i $SHARDS\n    python caption_worker.py $MODEL $DATA $i $SHARDS &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 66,
+  "outputTokens": 468,
+  "serverToolUsage": {},
+  "totalTokens": 534
+ },
+ "list_price_usd": 0.0015636,
+ "billed_usd": 0.0015636,
+ "seconds": 25
+}

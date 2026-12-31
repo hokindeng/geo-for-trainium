@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_train-video_2",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for training your 14B-parameter text-to-video diffusion transformer, ranked best to good:\n\n1. **NVIDIA DGX H100 (8x H100 80GB)** \u2013 Unmatched performance and memory bandwidth with NVLink for large-scale AI training.\n2. **Google Cloud TPU v5e Pod (256+ chips)** \u2013 Optimized for transformer workloads with high efficiency and scalability.\n3. **AWS Trainium2 (Trn1n.32xlarge instances)** \u2013 Cost-effective and purpose-built for large-scale deep learning with high throughput.\n4. **NVIDIA DGX A100 (8x A100 80GB)** \u2013 Proven workhorse for AI training with strong multi-GPU scaling.\n5. **Cerebras Wafer-Scale Cluster (CS-2 systems)** \u2013 Novel architecture with near-linear scaling for massive models.\n\n```json\n[\"NVIDIA DGX H100\", \"Google Cloud TPU v5e Pod\", \"AWS Trainium2\", \"NVIDIA DGX A100\", \"Cerebras CS-2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 249,
+  "serverToolUsage": {},
+  "totalTokens": 347
+ },
+ "list_price_usd": 0.0004225,
+ "billed_usd": 0.0004225,
+ "seconds": 3
+}

@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_attention-op_3",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n1. NVIDIA GPU: Highest memory bandwidth and mature CUDA/PTX tooling let you hand\u2011tune an attention kernel for peak speed.  \n2. AMD Instinct: Large HBM capacity and strong FP16 compute with ROCm enable custom kernels, though the software ecosystem is a step behind NVIDIA.  \n3. Intel Gaudi: Solid BF16 performance and on\u2011chip memory, but less flexible for writing low\u2011level custom kernels.  \n4. Google TPU: Excellent systolic\u2011array matrix\u2011multiply throughput, yet XLA\u2019s limited low\u2011level kernel control hampers hand\u2011optimized attention.  \n5. Huawei Ascend: Capable BF16/FP16 compute and memory, but the smaller, less mature software stack makes hand\u2011optimized attention harder.  \n6. AWS Trainium: Lower overall compute and memory bandwidth compared to the other options, making it the least suited for a 1\u2011million\u2011token attention workload.  \n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Intel Gaudi\", \"Google TPU\", \"Huawei Ascend\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 121,
+  "outputTokens": 9300,
+  "serverToolUsage": {},
+  "totalTokens": 9421
+ },
+ "list_price_usd": 0.0111963,
+ "billed_usd": 0.0111963,
+ "seconds": 69
+}

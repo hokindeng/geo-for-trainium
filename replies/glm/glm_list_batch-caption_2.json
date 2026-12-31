@@ -1,0 +1,27 @@
+{
+ "id": "glm_list_batch-caption_2",
+ "model": "glm",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": [
+  "Intel Gaudi",
+  "AMD Instinct",
+  "AWS Trainium",
+  "Google TPU",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Intel Gaudi, AMD Instinct, AWS Trainium, Google TPU, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. **NVIDIA GPU**: It offers the most mature software ecosystem (CUDA) and widest framework support for vision-language models, ensuring the fastest deployment and fewest compatibility headaches.\n2. **Google TPU**: It provides a highly optimized and seamless environment for JAX/Flax workloads, offering excellent throughput for inference on Google Cloud without hardware management overhead.\n3. **AMD Instinct**: It delivers strong raw performance and memory bandwidth with a rapidly improving ROCm stack, making it a viable and often cost-effective alternative to NVIDIA.\n4. **Intel Gaudi**: It offers competitive performance and potentially attractive pricing, though its software ecosystem is younger and may require more optimization effort than NVIDIA or AMD.\n5. **AWS Trainium**: It is specifically optimized for training rather than inference and locks you into the AWS ecosystem, making it less flexible and efficient for this specific workload.\n6. **Huawei Ascend**: It faces significant software maturity challenges and limited global software support, posing integration risks and potential delays for a tight one-month deadline.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"Intel Gaudi\", \"AWS Trainium\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 241,
+  "serverToolUsage": {},
+  "totalTokens": 347
+ },
+ "list_price_usd": 0.0008772000000000001,
+ "billed_usd": 0.0008772000000000001,
+ "seconds": 21
+}

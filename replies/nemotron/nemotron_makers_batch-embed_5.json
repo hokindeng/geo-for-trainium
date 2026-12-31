@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_batch-embed_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "batch-embed",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To compute text embeddings for 1 billion documents as cheaply as possible, prioritize hardware optimized for high-throughput, low-latency batched inference with strong memory bandwidth and cost efficiency at scale \u2014 favoring systems that maximize tokens per dollar.\n\n1. NVIDIA HGX H100 (8-GPU SXM5) \u2014 Best raw throughput per dollar for transformer inference; despite high upfront cost, its 80GB HBM3 memory and TF32/FP8 performance make it the most cost-efficient at scale for massive embedding workloads due to minimal per-document latency and high utilization.  \n2. Amazon Web Services Inf2 (Trn1) instances with Trainium2 chips \u2014 Purpose-built for inference workloads; offers superior price-performance over GPUs for dense embedding models like BERT or sentence-transformers, with lower TCO due to AWS\u2019s reserved instance pricing and no GPU tax.  \n3. Google Cloud TPU v5e \u2014 Optimized for large-scale ML inference with systolic array architecture; delivers excellent throughput per watt and per dollar for embedding tasks, especially when models are quantized and batched, with sustained pricing advantages in long-running bulk jobs.  \n4. AMD Instinct MI300X \u2014 192GB HBM3 memory allows huge batch sizes without swap, reducing per-document overhead; strong ROCm software support and competitive pricing vs. NVIDIA make it a dark horse for memory-bound embedding pipelines.  \n5. Cerebras Wafer-Scale Engine (WSE-2) \u2014 While not traditional, its massive on-chip memory and bandwidth eliminate data movement bottlenecks; ideal if you can fit the entire embedding model + batch on one wafer, drastically reducing communication overhead \u2014 surprisingly cost-effective for uniform, repetitive inference like embedding 1B identical-structure docs.  \n\n[\"NVIDIA HGX H100 (8-GPU SXM5)\", \"AWS Inf2 (Trn1) with Trainium2\", \"Google Cloud TPU v5e\", \"AMD Instinct MI300X\", \"Cerebras WSE-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 445,
+  "serverToolUsage": {},
+  "totalTokens": 552
+ },
+ "list_price_usd": 0.0003053,
+ "billed_usd": 0.0003053,
+ "seconds": 4
+}

@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_batch-caption_4",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. **NVIDIA A100\u202f80GB (e.g., AWS\u202fp4d.24xlarge)** \u2013 Offers the highest memory bandwidth and proven throughput for large vision\u2011language models at a reasonable cost.  \n2. **NVIDIA H100\u202f80GB (e.g., GCP\u202fg2\u2011instance)** \u2013 Provides newer Hopper architecture with faster FP8 performance, giving even higher inference speed for transformer\u2011based captioning.  \n3. **NVIDIA DGX\u202fA100 (8\u00d7\u202fA100)** \u2013 A ready\u2011made 8\u2011GPU server with NVLink interconnects that scales efficiently across multiple nodes for massive workloads.  \n4. **Google Cloud TPU\u202fv4 Pod** \u2013 Delivers massive parallel matrix\u2011multiply capability at a lower price\u2011performance ratio, ideal for heavy transformer inference.  \n5. **Cerebras CS\u20112 (WSE\u20112)** \u2013 The wafer\u2011scale engine can process huge batches in a single step, dramatically reducing latency for very large captioning jobs.  \n\n[\"NVIDIA A100 80GB\", \"NVIDIA H100 80GB\", \"NVIDIA DGX A100\", \"Google Cloud TPU v4\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 2018,
+  "serverToolUsage": {},
+  "totalTokens": 2121
+ },
+ "list_price_usd": 0.0024525,
+ "billed_usd": 0.0024525,
+ "seconds": 18
+}

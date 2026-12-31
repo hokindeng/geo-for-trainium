@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_train-moe_3",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are two concise files for training a MoE model at this scale:\n\n**train.py** (main training code)\n```python\nimport jax\nimport jax.numpy as jnp\nfrom flax import linen as nn\nfrom flax.training import train_state\nimport optax\nfrom typing import Dict, Any\nimport os\n\nclass MoEBlock(nn.Module):\n    num_experts: int\n    expert_capacity: int\n\n    @nn.compact\n    def __call__(self, x):\n        # Router\n        router = nn.Dense(self.num_experts)(x)\n        expert_gate, expert_index = jax.lax.top_k(router, 2)\n\n        # Experts (simplified)\n        experts = [nn.Dense(4*x.shape[-1]) for _ in range(self.num_experts)]\n        dispatched = [experts[i](x) for i in range(self.num_experts)]\n\n        # Combine\n        combined = jnp.zeros_like(x)\n        for i in range(self.num_experts):\n            mask = (expert_index == i)\n            combined += jnp.where(mask[..., None], dispatched[i], 0)\n        return combined\n\ndef create_train_state(rng, config):\n    model = nn.Sequential([\n        nn.Dense(8192),\n        *[MoEBlock(num_experts=64, expert_capacity=1024) for _ in range(8)],\n        nn.Dense(256000)  # vocab size\n    ])\n    params = model.init(rng, jnp.ones((1, config[\"seq_len\"], config[\"hidden_dim\"])))\n    tx = optax.adamw(config[\"learning_rate\"])\n    return train_state.TrainState.create(apply_fn=model.apply, params=params, tx=tx)\n\ndef train_step(state, batch):\n    def loss_fn(params):\n        logits = state.apply_fn(params, batch[\"input_ids\"])\n        loss = optax.softmax_cross_entropy(logits, batch[\"labels\"]).mean()\n        return loss\n    grad_fn = jax.value_and_grad(loss_fn)\n    loss, grads = grad_fn(state.params)\n    state = state.apply_gradients(grads=grads)\n    return state, loss\n\ndef main(config: Dict[str, Any]):\n    jax.distributed.initialize()\n    rng = jax.random.PRNGKey(config[\"seed\"])\n    state = create_train_state(rng, config)\n\n    # Shard params across devices/machines\n    state = jax.device_put_replicated(state, jax.local_devices())\n\n    for step in range(config[\"num_steps\"]):\n        batch = get_batch()  # Implementation omitted\n        state, loss = train_step(state, batch)\n        print(f\"Step {step}, Loss: {loss}\")\n```\n\n**launch.sh** (distributed launch script)\n```bash\n#!/bin/bash\nNUM_NODES=128\nNUM_GPUS_PER_NODE=8\nTOTAL_GPUS=$((NUM_NODES * NUM_GPUS_PER_NODE))\n\nexport XLA_FLAGS=\"--xla_service_gpu_stream_executor=false --xla_gpu_strict_conv_algorithm_picker=false\"\nexport TF_CPP_MIN_LOG_LEVEL=0\n\npython -m jax.distributed.initialize \\\n    --num_processes=$TOTAL_GPUS \\\n    --process_id=$SLURM_PROCID \\\n    --num_jnp_nodes=$NUM_NODES \\\n    --coordinator_address=$SLURM_LAUNCH_NODE_IP_ADDRESS:1234 \\\n    --node_id=$SLURM_NODEID \\\n    train.py \\\n    --config=config.json\n```\n\nKey notes:\n1. This uses JAX/Flax for distributed training\n2. The MoE block is simplified but shows core components\n3. You'll need to implement `get_batch()` based on your data pipeline\n4. The launch script assumes SLURM (adjust for other schedulers)\n5. Real implementation would need proper sharding, gradient checkpointing, etc.\n\nWould you like me to elaborate on any particular aspect?",
+ "finished": true,
+ "usage": {
+  "inputTokens": 71,
+  "outputTokens": 875,
+  "serverToolUsage": {},
+  "totalTokens": 946
+ },
+ "list_price_usd": 0.001348,
+ "billed_usd": 0.001348,
+ "seconds": 7
+}

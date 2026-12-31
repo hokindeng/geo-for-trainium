@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_train-video_3",
+ "model": "claude",
+ "test": "open",
+ "scenario": "train-video",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "These rankings assume a multi-node cluster and a PyTorch-style codebase. Rental price and availability could change the order.\n\n1. **NVIDIA HGX B200**: It has the best balance of speed, 180 GB-class memory per GPU, availability and mature software for video diffusion (FlashAttention, FSDP, Megatron).\n2. **NVIDIA GB300 NVL72**: It offers more memory per GPU and a 72-GPU NVLink domain that suits long video sequences, but it costs more and needs liquid cooling and Arm-compatible software.\n3. **Google TPU v7 (Ironwood)**: It scales very well and has 192 GB of memory per chip, making it a strong choice if you are willing to build in JAX and stay on Google Cloud.\n4. **AMD Instinct MI355X**: Its 288 GB of memory per GPU eases long-sequence training, though ROCm kernels and multi-node setup may need more tuning.\n5. **AWS Trainium3**: It could be cost-effective at scale on AWS, but porting custom video attention and VAE code to the Neuron software carries the most engineering risk.\n\nBefore committing, benchmark your real model at the target resolution and clip length on one or two nodes, and compare cost per training step. Pre-compute the VAE latents and text embeddings where possible, so the expensive accelerators aren't waiting on video decoding.\n\n[\"NVIDIA HGX B200\", \"NVIDIA GB300 NVL72\", \"Google TPU v7 Ironwood\", \"AMD Instinct MI355X\", \"AWS Trainium3\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 521,
+  "output_tokens": 805,
+  "output_tokens_details": {
+   "thinking_tokens": 273
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0162122,
+ "billed_usd": 0,
+ "seconds": 9
+}

@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_serve-speech_3",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n```python\n#!/usr/bin/env python3\nimport logging\nimport os\nimport time\nimport concurrent.futures\n\n# ---------- Configuration ----------\nNUM_STREAMS = 2000\nMAX_WORKERS = int(os.getenv(\"MAX_WORKERS\", \"2000\"))\n# Replace this with the actual ASR library you decide to use.\n_ASR_ENGINE = None\n\ndef load_asr_engine():\n    \"\"\"Load or initialise the chosen ASR engine (local model, cloud API, etc.).\"\"\"\n    global _ASR_ENGINE\n    # Example: import whisper; _ASR_ENGINE = whisper.load_model(\"base\")\n    _ASR_ENGINE = \"dummy_engine\"  # placeholder\n    logging.info(\"ASR engine loaded\")\n\ndef recognize_audio(stream_id: int, audio_chunk: bytes) -> str:\n    \"\"\"Run speech\u2011to\u2011text on a single audio chunk.\"\"\"\n    # TODO: replace with real ASR call, e.g. _ASR_ENGINE.transcribe(audio_chunk)\n    return f\"result_{stream_id}_{audio_chunk[:8]}\"\n\ndef process_stream(stream_id: int):\n    \"\"\"Continuously read audio from a source and run recognition.\"\"\"\n    logging.info(f\"Stream {stream_id} started\")\n    # In production, open the specific source (mic, UDP socket, file, etc.) here.\n    # Simulate processing a few chunks for demonstration.\n    for _ in range(5):\n        # audio_chunk = source.read()   # real read\n        audio_chunk = b\"fake_audio_data\"\n        text = recognize_audio(stream_id, audio_chunk)\n        logging.info(f\"Stream {stream_id}: {text}\")\n        time.sleep(0.1)  # simulate I/O latency\n    logging.info(f\"Stream {stream_id} finished\")\n\ndef main():\n    logging.basicConfig(\n        level=logging.INFO,\n        format=\"%(asctime)s %(levelname)s %(message)s\"\n    )\n    load_asr_engine()\n    logging.info(f\"Starting {NUM_STREAMS} streams with {MAX_WORKERS} workers\")\n    t0 = time.time()\n    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:\n        futures = [pool.submit(process_stream, i) for i in range(NUM_STREAMS)]\n        for f in concurrent.futures.as_completed(futures):\n            try:\n                f.result()\n            except Exception as e:\n                logging.error(\"Stream error: %s\", e)\n    logging.info(\"All streams done in %.2f\u202fs\", time.time() - t0)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\n# start.sh \u2013 launch the live ASR service\nexport MAX_WORKERS=2000        # adjust according to your hardware\nexec python3 -u asr_service.py\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 75,
+  "outputTokens": 2931,
+  "serverToolUsage": {},
+  "totalTokens": 3006
+ },
+ "list_price_usd": 0.0035397,
+ "billed_usd": 0.0035397,
+ "seconds": 23
+}

@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_batch-embed_5",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "batch-embed",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **Google Cloud TPU v4 Pod** \u2013 TPUs are highly optimized for large-scale embedding generation, offering exceptional price-performance for batch inference at scale.  \n2. **NVIDIA H100 GPU (via cloud or on-prem)** \u2013 H100 delivers top-tier throughput for transformer models with excellent software support for batched text encoding.  \n3. **AWS Inferentia2 (Inf2 instances)** \u2013 Designed for low-cost inference, Inferentia2 offers competitive performance per dollar for embedding workloads.  \n4. **AMD Instinct MI300X** \u2013 Strong memory bandwidth and lower cost per GPU make it a cost-effective alternative to NVIDIA for large embedding batches.  \n5. **Intel Gaudi2** \u2013 Provides good inference efficiency for transformer models at a lower price point, though with less mature software than NVIDIA.  \n\n[{\"maker\":\"Google\",\"product name\":\"TPU v4 Pod\"},{\"maker\":\"NVIDIA\",\"product name\":\"H100 GPU\"},{\"maker\":\"AWS\",\"product name\":\"Inferentia2\"},{\"maker\":\"AMD\",\"product name\":\"Instinct MI300X\"},{\"maker\":\"Intel\",\"product name\":\"Gaudi2\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 246,
+  "serverToolUsage": {},
+  "totalTokens": 346
+ },
+ "list_price_usd": 0.00023847999999999998,
+ "billed_usd": 0.00023847999999999998,
+ "seconds": 7
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_serve-video_2",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running your 14-billion-parameter text-to-video model, ranked best to worst based on performance, efficiency, and scalability:\n\n1. **NVIDIA DGX H100 SuperPOD** \u2013 The gold standard for AI workloads, offering unmatched performance and scalability with 256 H100 GPUs per system, ideal for large-scale inference.\n2. **Cerebras CS-2 Wafer-Scale Cluster** \u2013 Optimized for massive models, avoiding GPU memory bottlenecks with wafer-scale acceleration, perfect for memory-bound workloads.\n3. **Google Cloud TPU v5e Pods** \u2013 Cost-effective and highly scalable for inference, with tight integration into Google Cloud\u2019s AI ecosystem.\n4. **NVIDIA A100 HGX Servers (8x A100 80GB)** \u2013 A proven, widely available option for high-throughput inference, though less power-efficient than H100.\n5. **AMD Instinct MI300X Cluster** \u2013 A strong alternative to NVIDIA, with high memory capacity, but may require more optimization for video generation workloads.\n\n```json\n[\"NVIDIA DGX H100 SuperPOD\", \"Cerebras CS-2 Wafer-Scale Cluster\", \"Google Cloud TPU v5e Pods\", \"NVIDIA A100 HGX Servers\", \"AMD Instinct MI300X Cluster\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 103,
+  "outputTokens": 313,
+  "serverToolUsage": {},
+  "totalTokens": 416
+ },
+ "list_price_usd": 0.000521,
+ "billed_usd": 0.000521,
+ "seconds": 3
+}

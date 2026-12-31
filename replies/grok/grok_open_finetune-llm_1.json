@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_finetune-llm_1",
+ "model": "grok",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX B200 \u2014 fastest current 8-GPU node for a 70B fine-tune, with the most memory and bandwidth.\n2. NVIDIA DGX H200 \u2014 141 GB per GPU makes full or LoRA fine-tuning of 70B practical on one machine.\n3. NVIDIA DGX H100 \u2014 the standard 8\u00d780 GB system with the strongest software support for open models.\n4. AMD Instinct MI300X \u2014 192 GB per GPU eases memory pressure on a non-NVIDIA platform.\n5. NVIDIA HGX A100 \u2014 previous-gen 80 GB GPUs still work for LoRA/QLoRA or sharded full fine-tuning.\n\n[\"NVIDIA DGX B200\", \"NVIDIA DGX H200\", \"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"NVIDIA HGX A100\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 30,
+  "outputTokens": 2951,
+  "serverToolUsage": {},
+  "totalTokens": 3077
+ },
+ "list_price_usd": 0.018342,
+ "billed_usd": 0.018342,
+ "seconds": 25
+}

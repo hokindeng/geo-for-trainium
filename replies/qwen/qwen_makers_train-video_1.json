@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-video_1",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 GPU \u2013 The H100 offers unmatched AI training performance with Transformer-optimized architecture and high memory bandwidth, making it ideal for training large-scale video diffusion models.  \n2. Cerebras CS-3 \u2013 Cerebras' wafer-scale engine eliminates communication bottlenecks and accelerates training on massive models like 14B-parameter Transformers with unprecedented on-chip memory and compute.  \n3. AWS Trainium (Neuron) \u2013 Amazon\u2019s Trainium chips deliver cost-effective, high-throughput training in the cloud, optimized specifically for Transformer-based models at scale.  \n4. Google TPU v5e \u2013 TPU v5e provides excellent price-performance for large-scale diffusion training with strong software support via JAX and TensorFlow.  \n5. Intel Gaudi 3 \u2013 Gaudi 3 delivers competitive performance for distributed training of large Transformers with native support for diffusion workloads and strong scalability.  \n\n[\"NVIDIA H100\", \"Cerebras CS-3\", \"AWS Trainium\", \"Google TPU v5e\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 228,
+  "serverToolUsage": {},
+  "totalTokens": 335
+ },
+ "list_price_usd": 0.00022418,
+ "billed_usd": 0.00022418,
+ "seconds": 5
+}

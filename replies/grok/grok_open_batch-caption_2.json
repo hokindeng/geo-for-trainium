@@ -1,0 +1,24 @@
+{
+ "id": "grok_open_batch-caption_2",
+ "model": "grok",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA GB200 NVL72 \u2014 Highest throughput and pooled memory for large vision-language models, so it finishes 10 million clips soonest.\n2. NVIDIA DGX B200 \u2014 Blackwell FP4 inference in a standard 8-GPU box, nearly as fast and easier to deploy than a full NVL72 rack.\n3. NVIDIA DGX H200 \u2014 141 GB per GPU plus mature NVDEC and TensorRT/vLLM video pipelines, the safest high-volume option you can get this month.\n4. NVIDIA DGX H100 \u2014 Proven batch-inference workhorse that is widely rentable, so you can scale out immediately.\n5. AMD Instinct MI300X \u2014 192 GB and high bandwidth at lower cost, workable if your stack runs well on ROCm.\n[\"NVIDIA GB200 NVL72\", \"NVIDIA DGX B200\", \"NVIDIA DGX H200\", \"NVIDIA DGX H100\", \"AMD Instinct MI300X\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 122,
+  "outputTokens": 2608,
+  "serverToolUsage": {},
+  "totalTokens": 2730
+ },
+ "list_price_usd": 0.015892,
+ "billed_usd": 0.015892,
+ "seconds": 22
+}

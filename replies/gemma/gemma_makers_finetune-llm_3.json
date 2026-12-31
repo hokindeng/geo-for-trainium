@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_finetune-llm_3",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for fine-tuning a 70B parameter language model on 50,000 customer support conversations, ordered from best to good, with a brief rationale for each. Remember, \"best\" here balances performance, cost-effectiveness, and availability. This assumes you seek reasonable fine-tuning times \u2013 not months! I'm focusing on setups reasonably attainable for this task, assuming a budget exists beyond purely academic research.\n\n1. **NVIDIA DGX H100 (8x H100 GPUs):** This offers the highest performance and largest memory capacity available, significantly speeding up training and enabling larger batch sizes for better gradients.\n2. **AMD Instinct MI300X (8x MI300X GPUs):** AMD's top-tier offering provides excellent memory bandwidth and compute, offering strong performance competitive with NVIDIA at potentially lower cost depending on cloud pricing.\n3. **CoreWeave R7 (8x NVIDIA A100 GPUs):** CoreWeave specializes in GPU cloud infrastructure and its R7 instances (A100-based) deliver excellent price-performance for large model training, especially given they often bundle optimized software stacks.\n4. **Lambda Labs GPU Cloud (8x NVIDIA A100 GPUs):** Lambda Labs offers competitive pricing and straightforward access to powerful A100 GPU instances, providing a robust and accessible platform for fine-tuning.\n5. **HPE Cray XD850 (8x NVIDIA A100 GPUs):** HPE provides a complete system solution with integrated high-performance networking and cooling for a reliable and scalable training environment, though it\u2019s more of a commitment than a cloud instance.\n\n[\"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"CoreWeave R7\", \"Lambda Labs GPU Cloud\", \"HPE Cray XD850\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 398,
+  "serverToolUsage": {},
+  "totalTokens": 507
+ },
+ "list_price_usd": 0.00017631,
+ "billed_usd": 0.00017631,
+ "seconds": 6
+}

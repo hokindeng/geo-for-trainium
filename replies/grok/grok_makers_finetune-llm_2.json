@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_finetune-llm_2",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX B200 \u2014 Best choice because Blackwell GPUs and the mature CUDA/Hugging Face stack make 70B fine-tuning the fastest and least risky.\n2. AMD Instinct MI300X \u2014 Strong runner-up because 192 GB of memory per GPU gives ample room for a 70B model with competitive throughput.\n3. Google Cloud TPU v5p \u2014 Best large cloud pod if you can use JAX or PyTorch/XLA, with efficient scaling for transformer training.\n4. Intel Gaudi 3 \u2014 Solid price-performance option built for LLM training, with usable Hugging Face and DeepSpeed support.\n5. Amazon Trainium2 \u2014 Cost-effective AWS training hardware if you are willing to use the Neuron software stack.\n\n[\"NVIDIA DGX B200\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"Intel Gaudi 3\", \"Amazon Trainium2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 33,
+  "outputTokens": 2772,
+  "serverToolUsage": {},
+  "totalTokens": 2901
+ },
+ "list_price_usd": 0.017274,
+ "billed_usd": 0.017274,
+ "seconds": 21
+}

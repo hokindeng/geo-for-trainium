@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-vision_3",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- NVIDIA DGX\u202fH100 \u2013 Provides 8\u00d7 H100 GPUs with NVLink for maximum throughput and memory bandwidth to handle 10\u202fM images efficiently.  \n- NVIDIA DGX\u202fA100 \u2013 Offers 8\u00d7 A100 GPUs with high FP16 performance and large GPU memory, suitable for large\u2011batch training.  \n- Google\u202fCloud\u202fTPU\u202fv4 \u2013 Delivers massive scalable AI accelerators with high throughput at a lower cost per FLOP for large image datasets.  \n- AWS\u202fEC2\u202fp4d.24xlarge \u2013 Features 8\u00d7 A100 GPUs in a cloud instance, providing flexible, on\u2011demand scaling for deep\u2011learning training.  \n- AMD\u202fInstinct\u202fMI250X \u2013 Supplies high memory capacity and strong FP16 compute as a cost\u2011effective alternative to NVIDIA GPUs.  \n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"Google Cloud TPU v4\", \"AWS EC2 p4d.24xlarge\", \"AMD Instinct MI250X\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 98,
+  "outputTokens": 2602,
+  "serverToolUsage": {},
+  "totalTokens": 2700
+ },
+ "list_price_usd": 0.0031518,
+ "billed_usd": 0.0031518,
+ "seconds": 20
+}

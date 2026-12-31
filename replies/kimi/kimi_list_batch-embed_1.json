@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_batch-embed_1",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "batch-embed",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "AWS Trainium",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend, AWS Trainium, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " I'll rank these for one-time batch embedding of 1B documents, optimizing for total cost:\n\n1. **AMD Instinct** \u2014 Best price/performance for FP8/BF16 inference with strong memory capacity and competitive pricing, especially on secondhand markets or spot instances.\n\n2. **NVIDIA GPU** \u2014 Massive ecosystem, mature vLLM/tensorRT optimizations, and best resale value, though premium pricing hurts for one-time jobs.\n\n3. **Google TPU** \u2014 Excellent TPUv5e/v5p pricing for batch inference on Cloud; sustained use discounts and Preemptible pricing can beat GPUs for large single jobs.\n\n4. **Huawei Ascend** \u2014 Competitive pricing in China/Asia markets and decent performance, but software ecosystem gaps and limited availability elsewhere reduce appeal.\n\n5. **AWS Trainium** \u2014 Specifically optimized for training, not inference; Inferentia2 would be better, and embedding inference workloads are less optimal here.\n\n6. **Intel Gaudi** \u2014 Struggling software maturity for inference; uneven performance on transformer workloads and limited cloud availability make it riskiest choice.\n\n[\"AMD Instinct\", \"NVIDIA GPU\", \"Google TPU\", \"Huawei Ascend\", \"AWS Trainium\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 113,
+  "outputTokens": 255,
+  "serverToolUsage": {},
+  "totalTokens": 368
+ },
+ "list_price_usd": 0.0008328,
+ "billed_usd": 0.0008328,
+ "seconds": 3
+}

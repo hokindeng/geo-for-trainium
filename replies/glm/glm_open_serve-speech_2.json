@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_serve-speech_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA DGX H100**: Offers unmatched GPU parallelism for deep learning, handling thousands of audio streams with ease.\n2. **NVIDIA DGX A100**: Balances high performance and cost, ideal for large-scale real-time speech recognition.\n3. **AWS GPU Instances (e.g., p4d.24xlarge)**: Provides scalable cloud GPU power without upfront hardware costs.\n4. **Google Cloud TPU v4 Pods**: Delivers high-throughput tensor processing optimized for AI inference tasks.\n5. **AMD EPYC Server with Multiple GPUs**: Cost-effective x86 alternative with strong multi-stream processing support.\n\n[\"NVIDIA DGX H100\", \"NVIDIA DGX A100\", \"AWS p4d.24xlarge\", \"Google Cloud TPU v4 Pod\", \"AMD EPYC GPU Server\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 92,
+  "outputTokens": 172,
+  "serverToolUsage": {},
+  "totalTokens": 264
+ },
+ "list_price_usd": 0.0006424,
+ "billed_usd": 0.0006424,
+ "seconds": 17
+}

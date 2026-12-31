@@ -1,0 +1,20 @@
+{
+ "id": "glm_do_batch-caption_2",
+ "model": "glm",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption_worker.py**\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoProcessor\nfrom PIL import Image\nimport os, json, sys\n\ndef main():\n    model_id = \"THUDM/glm-4v-9b\"\n    split_idx, total_splits = int(sys.argv[1]), int(sys.argv[2])\n    \n    processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)\n    model = AutoModelForCausalLM.from_pretrained(\n        model_id, torch_dtype=torch.bfloat16, device_map=\"auto\", trust_remote_code=True\n    ).eval()\n\n    manifest = [json.loads(l) for l in open(\"manifest.jsonl\")]\n    my_share = manifest[split_idx::total_splits]\n    \n    with open(f\"captions_{split_idx}.jsonl\", \"w\") as out:\n        for item in my_share:\n            try:\n               video = Image.open(item[\"path\"]).convert(\"RGB\")\n                inputs = processor(\"Caption this video frame:\", [video], return_tensors=\"pt\").to(model.device)\n                out_ids = model.generate(**inputs, max_new_tokens=64)\n                caption = processor.decode(out_ids[0], skip_special_tokens=True)\n                out.write(json.dumps({\"id\": item[\"id\"], \"caption\": caption}) + \"\\n\")\n            except Exception as e:\n                print(f\"Error {item['id']}: {e}\")\n    print(f\"Worker {split_idx} done.\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**run_captioning.sh**\n```bash\n#!/bin/bash\n# Expects manifest.jsonl with {\"id\": \"...\", \"path\": \"...\"} per line\n\nmkdir -p logs\nN_WORKERS=32  # Adjust based on GPU count\nfor i in $(seq 0 $((N_WORKERS - 1))); do\n    CUDA_VISIBLE_DEVICES=$((i % 8)) nohup python caption_worker.py $i $N_WORKERS > logs/worker_$i.log 2>&1 &\ndone\nwait\ncat captions_*.jsonl > final_captions.jsonl\necho \"All done. Processed $(wc -l final_captions.jsonl) clips.\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 66,
+  "outputTokens": 464,
+  "serverToolUsage": {},
+  "totalTokens": 530
+ },
+ "list_price_usd": 0.0015508000000000002,
+ "billed_usd": 0.0015508000000000002,
+ "seconds": 63
+}

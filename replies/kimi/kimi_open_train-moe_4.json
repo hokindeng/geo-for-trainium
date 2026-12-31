@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_train-moe_4",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA DGX B200** \u2014 Best ecosystem maturity, highest-bandwidth NVLink networking, and unmatched software stack for massive MoE training.\n\n2. **Google Cloud TPU v5p Pod** \u2014 Excellent price/performance for large-scale training with ultra-fast pod-scale interconnect and native Pathways support.\n\n3. **AMD Instinct MI300X** \u2014 Strong memory capacity and competitive throughput, though ecosystem maturity lags slightly behind NVIDIA.\n\n4. **Cerebras Wafer Scale Engine 3 (CS-3)** \u2014 Unprecedented on-wafer memory bandwidth and scale-out simplicity, but less proven at 200B+ parameter MoE scale.\n\n5. **AWS Trainium2 (Trn2 UltraCluster)** \u2014 Good cost efficiency and cloud-native integration, though software maturity and MoE optimizations are still catching up.\n\n```json\n[\"NVIDIA DGX B200\", \"Google Cloud TPU v5p Pod\", \"AMD Instinct MI300X\", \"Cerebras Wafer Scale Engine 3\", \"AWS Trainium2 UltraCluster\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 222,
+  "serverToolUsage": {},
+  "totalTokens": 322
+ },
+ "list_price_usd": 0.000726,
+ "billed_usd": 0.000726,
+ "seconds": 3
+}

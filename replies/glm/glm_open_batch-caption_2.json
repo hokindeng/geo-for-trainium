@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_batch-caption_2",
+ "model": "glm",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 GPU cluster**: Highest throughput and memory bandwidth for large-scale batch processing of video frames.\n\n2. **NVIDIA A100 GPU cluster**: Excellent balance of high performance and market availability for sustained inference workloads.\n\n3. **Google Cloud TPU v5p**: Cost-effective high-speed matrix operations specifically designed for large-scale AI inference.\n\n4. **AWS Inferentia2 instances**: Significantly lower cost per inference compared to general-purpose GPUs for production model serving.\n\n5. **NVIDIA RTX 4090 cluster**: Lowest capital expenditure option offering massive aggregate memory for uncompressed video processing.\n\n[\"NVIDIA H100\", \"NVIDIA A100\", \"Google Cloud TPU v5p\", \"AWS Inferentia2\", \"NVIDIA RTX 4090\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 164,
+  "serverToolUsage": {},
+  "totalTokens": 257
+ },
+ "list_price_usd": 0.0006178000000000001,
+ "billed_usd": 0.0006178000000000001,
+ "seconds": 10
+}

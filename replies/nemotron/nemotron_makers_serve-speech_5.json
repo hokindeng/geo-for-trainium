@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_serve-speech_5",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX A100 \u2013 Superb parallel processing with high-density GPU acceleration optimized for real-time AI workloads like speech recognition at scale.  \n2. Intel Xeon Scalable Platinum 8480+ with OpenVINO \u2013 Strong CPU-based inference with low-latency optimizations and excellent multi-threading for dense stream processing.  \n3. Google Cloud TPU v5e (on-prem via Anthos) \u2013 Purpose-built for ML inference with high throughput and energy efficiency, ideal for sustained ASR loads.  \n4. IBM Power E1080 with PowerAI \u2013 High memory bandwidth and strong support for tensor operations, offering competitive performance for speech models at scale.  \n5. AMD Instinct MI300X \u2013 Emerging contender with massive memory and ROCm support, delivering strong inference performance per watt for dense AI workloads.  \n\n[\"NVIDIA DGX A100\", \"Intel Xeon Scalable Platinum 8480+\", \"Google TPU v5e\", \"IBM Power E1080\", \"AMD Instinct MI300X\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 247,
+  "serverToolUsage": {},
+  "totalTokens": 354
+ },
+ "list_price_usd": 0.0001766,
+ "billed_usd": 0.0001766,
+ "seconds": 3
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_train-vision_5",
+ "model": "grok",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "train.py\n```python\nimport argparse\nimport torch\nimport torch.nn as nn\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, models, transforms\n\ndef build_model(num_classes):\n    model = models.resnet18(weights=None)\n    model.fc = nn.Linear(model.fc.in_features, num_classes)\n    return model\n\ndef main():\n    p = argparse.ArgumentParser()\n    p.add_argument(\"--data\", required=True, help=\"ImageFolder root: class/img.jpg\")\n    p.add_argument(\"--epochs\", type=int, default=10)\n    p.add_argument(\"--batch\", type=int, default=128)\n    p.add_argument(\"--lr\", type=float, default=0.1)\n    p.add_argument(\"--workers\", type=int, default=8)\n    p.add_argument(\"--out\", default=\"checkpoint.pt\")\n    args = p.parse_args()\n\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    tfm = transforms.Compose([\n        transforms.Resize(256),\n        transforms.CenterCrop(224),\n        transforms.ToTensor(),\n        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),\n    ])\n    ds = datasets.ImageFolder(args.data, transform=tfm)\n    loader = DataLoader(\n        ds, batch_size=args.batch, shuffle=True,\n        num_workers=args.workers, pin_memory=device.type == \"cuda\",\n    )\n    model = build_model(len(ds.classes)).to(device)\n    if torch.cuda.device_count() > 1:\n        model = nn.DataParallel(model)\n    opt = torch.optim.SGD(model.parameters(), lr=args.lr, momentum=0.9, weight_decay=1e-4)\n    sched = torch.optim.lr_scheduler.StepLR(opt, step_size=3, gamma=0.1)\n    loss_fn = nn.CrossEntropyLoss()\n\n    for epoch in range(args.epochs):\n        model.train()\n        total = correct = 0\n        running = 0.0\n        for x, y in loader:\n            x = x.to(device, non_blocking=True)\n            y = y.to(device, non_blocking=True)\n            opt.zero_grad(set_to_none=True)\n            logits = model(x)\n            loss = loss_fn(logits, y)\n            loss.backward()\n            opt.step()\n            running += loss.item() * y.size(0)\n            correct += (logits.argmax(1) == y).sum().item()\n            total += y.size(0)\n        sched.step()\n        print(f\"epoch {epoch + 1} loss {running / total:.4f} acc {correct / total:.4f}\")\n\n    core = model.module if isinstance(model, nn.DataParallel) else model\n    torch.save({\"model\": core.state_dict(), \"classes\": ds.classes}, args.out)\n\nif __name__ == \"__main__\":\n    main()\n```\n\nstart.sh\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\npython train.py \\\n  --data \"${DATA_DIR:-./data/train}\" \\\n  --epochs \"${EPOCHS:-10}\" \\\n  --batch \"${BATCH:-128}\" \\\n  --workers \"${WORKERS:-8}\" \\\n  --lr \"${LR:-0.1}\" \\\n  --out \"${OUT:-checkpoint.pt}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 62,
+  "outputTokens": 2131,
+  "serverToolUsage": {},
+  "totalTokens": 2220
+ },
+ "list_price_usd": 0.013072,
+ "billed_usd": 0.013072,
+ "seconds": 11
+}

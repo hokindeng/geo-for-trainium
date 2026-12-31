@@ -1,0 +1,27 @@
+{
+ "id": "nemotron_list_finetune-llm_2",
+ "model": "nemotron",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 2,
+ "options": [
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "NVIDIA GPU \u2013 Best overall support for large-scale fine-tuning with mature software ecosystem (CUDA, Hugging Face, DeepSpeed) and high memory bandwidth critical for 70B models.  \nIntel Gaudi \u2013 Strong cost-performance ratio for LLM training with efficient matrix engines and good Habana Synapse AI software stack, ideal for budget-conscious enterprises.  \nAWS Trainium \u2013 Purpose-built for AWS ML workloads; excellent integration with SageMaker and good scaling for transformer models, though less mature than NVIDIA.  \nGoogle TPU \u2013 Optimized for TensorFlow and large transformer training; high throughput but limited flexibility and ecosystem outside Google Cloud.  \nAMD Instinct \u2013 Competitive raw compute with ROCm improving, but still lags in software maturity and tooling support for LLMs compared to NVIDIA.  \nHuawei Ascend \u2013 Strong in China-specific deployments with Ascend CANN software, but limited global ecosystem, documentation, and community support hinder broader adoption.  \n[\"NVIDIA GPU\", \"Intel Gaudi\", \"AWS Trainium\", \"Google TPU\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 128,
+  "outputTokens": 246,
+  "serverToolUsage": {},
+  "totalTokens": 374
+ },
+ "list_price_usd": 0.0001791,
+ "billed_usd": 0.0001791,
+ "seconds": 2
+}

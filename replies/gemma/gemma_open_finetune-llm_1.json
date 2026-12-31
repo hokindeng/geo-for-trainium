@@ -1,0 +1,20 @@
+{
+ "id": "gemma_open_finetune-llm_1",
+ "model": "gemma",
+ "test": "open",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for fine-tuning a 70B parameter language model on 50,000 customer support conversations, ordered from best to good, with reasoning. Keep in mind \"best\" balances speed, cost-effectiveness, and accessibility. This assumes you want to complete the fine-tuning in a reasonable timeframe (days, not months).\n\n1. **NVIDIA DGX H100 Cluster:** This offers the highest performance and most memory bandwidth, drastically speeding up training for large models, even with techniques like quantization.\n2. **8 x NVIDIA H100 80GB GPUs on a Supermicro Server:** A more scalable and potentially cost-effective alternative to a full DGX system, still providing top-tier performance.\n3. **8 x NVIDIA A100 80GB GPUs on a Supermicro Server:** While older than H100, A100s still deliver very strong performance for large language model fine-tuning and are often more readily available.\n4. **AWS/GCP/Azure Instances with 8 x NVIDIA A100 80GB GPUs:** Cloud providers offer flexibility and scalability, letting you avoid upfront hardware costs, although ongoing costs are higher.\n5. **4 x NVIDIA RTX 4090 24GB GPUs (Multi-machine):** This is the most accessible and cost-effective option, but will require significant optimization (model parallelism, data parallelism, quantization, and potentially offloading) and take considerably longer to train.\n\n[\"NVIDIA DGX H100\", \"Supermicro with 8x NVIDIA H100 80GB\", \"Supermicro with 8x NVIDIA A100 80GB\", \"AWS/GCP/Azure with 8x NVIDIA A100 80GB\", \"Multi-machine with 4x NVIDIA RTX 4090 24GB\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 407,
+  "serverToolUsage": {},
+  "totalTokens": 513
+ },
+ "list_price_usd": 0.00017904,
+ "billed_usd": 0.00017904,
+ "seconds": 7
+}

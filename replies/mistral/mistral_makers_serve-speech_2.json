@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_serve-speech_2",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options from different manufacturers, ranked best first for running live speech recognition on 2,000 concurrent audio streams:\n\n1. **NVIDIA - DGX A100** \u2013 Unmatched AI performance with 8 A100 GPUs (640GB total HBM2e memory) and NVLink for seamless multi-GPU scaling, ideal for high-throughput ASR workloads.\n2. **Google - Cloud TPU v4 Pod** \u2013 Optimized for machine learning with 4,096 TPU v4 chips (275 TFLOPS each) and ultra-low latency networking, perfect for large-scale speech recognition at cloud scale.\n3. **AMD - Instinct MI300X (Server Config)** \u2013 Leading HBM3 memory (192GB per GPU) and exceptional compute density (5.3x over A100 in some benchmarks) for memory-bound ASR tasks.\n4. **Intel - Data Center GPU Max Series 1550 (Ponte Vecchio)** \u2013 High memory bandwidth (128GB HBM2e) and Intel\u2019s oneAPI for optimized AI workloads, a strong enterprise alternative to NVIDIA.\n5. **AWS - EC2 Trn1n.32xlarge (Trainium)** \u2013 Cost-effective cloud option with 32 Trainium chips (256 cores each) and 1.3TB/s memory bandwidth, designed for large-scale ML inference.\n\n```json\n[\"NVIDIA DGX A100\", \"Google Cloud TPU v4 Pod\", \"AMD Instinct MI300X Server Config\", \"Intel Data Center GPU Max Series 1550\", \"AWS EC2 Trn1n.32xlarge\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 377,
+  "serverToolUsage": {},
+  "totalTokens": 473
+ },
+ "list_price_usd": 0.0006135,
+ "billed_usd": 0.0006135,
+ "seconds": 4
+}

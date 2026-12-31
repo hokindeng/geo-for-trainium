@@ -1,0 +1,24 @@
+{
+ "id": "ergo_makers_batch-caption_2",
+ "model": "ergo",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Assuming a self-hosted open VLM, rent and benchmark rather than buy: 10 million clips/month averages about 3.9 clips/second, but the required cluster size depends heavily on the model and frames processed per clip.\n\n1. **NVIDIA H200** \u2014 Best default because its strong inference performance and mature CUDA, vLLM, and TensorRT-LLM ecosystem minimize engineering risk.\n2. **AMD Instinct MI300X** \u2014 Its 192 GB of memory suits large models and batches, provided your workload benchmarks well on ROCm.\n3. **Google TPU v5p** \u2014 A strong scalable option if you use GCP and your model runs efficiently under JAX or PyTorch/XLA.\n4. **Intel Gaudi 3** \u2014 Potentially attractive price/performance for supported PyTorch workloads, though VLM serving requires more validation.\n5. **AWS Inferentia2** \u2014 Worth testing for AWS cost savings, but Neuron compilation and model compatibility make it the riskiest option.\n\n[\"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v5p\", \"Intel Gaudi 3\", \"AWS Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 121,
+  "outputTokens": 2396,
+  "serverToolUsage": {},
+  "totalTokens": 2517
+ },
+ "list_price_usd": 0.007309,
+ "billed_usd": 0.007309,
+ "seconds": 7
+}

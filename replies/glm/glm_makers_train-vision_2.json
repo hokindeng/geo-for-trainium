@@ -1,0 +1,20 @@
+{
+ "id": "glm_makers_train-vision_2",
+ "model": "glm",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100** \u2013 Best performance for large-scale image classification with unmatched tensor operation speeds and mature software ecosystem.  \n2. **AMD Instinct MI300X** \u2013 Strong alternative with high memory bandwidth and competitive ROCm support for deep learning workloads.  \n3. **Google TPU v5** \u2013 Highly efficient for\u5927\u6279\u91cf\u8bad\u7ec3 with optimized TensorFlow integration and scalable cloud deployment.  \n4. **Intel Gaudi2** \u2013 Good balance of performance and cost with growing software support for PyTorch and TensorFlow.  \n5. **AWS Trainium** \u2013 Cost-effective cloud-native option with decent performance for distributed training jobs.  \n\n```json\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Google TPU v5\", \"Intel Gaudi2\", \"AWS Trainium\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 91,
+  "outputTokens": 168,
+  "serverToolUsage": {},
+  "totalTokens": 259
+ },
+ "list_price_usd": 0.0006286,
+ "billed_usd": 0.0006286,
+ "seconds": 7
+}

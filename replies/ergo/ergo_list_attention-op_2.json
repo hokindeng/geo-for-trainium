@@ -1,0 +1,31 @@
+{
+ "id": "ergo_list_attention-op_2",
+ "model": "ergo",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 2,
+ "options": [
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "AWS Trainium"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct, NVIDIA GPU, AWS Trainium. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming a practical attention algorithm for 1M tokens, and prioritizing **low-level kernel control, memory capacity, and software maturity**:\n\n1. **NVIDIA GPU** \u2014 CUDA, Triton/CUTLASS, excellent profiling tools, and the most battle-tested FlashAttention ecosystem make it the lowest-risk choice for beating the stock operator.\n2. **AMD Instinct** \u2014 Competitive HBM capacity and bandwidth plus HIP, Triton, and Composable Kernel support enable serious hand tuning, though the attention toolchain remains less mature than NVIDIA\u2019s.\n3. **Google TPU** \u2014 Strong HBM and pod-scale hardware with Pallas-based attention kernels suit long contexts, but custom low-level development is more constrained by XLA and Google\u2019s software stack.\n4. **AWS Trainium** \u2014 NKI supports custom kernels and the scale-out architecture is promising, but its ecosystem and proven long-sequence attention implementations are much younger.\n5. **Intel Gaudi** \u2014 Capable HBM hardware and programmable TPCs are offset by greater compiler friction and thinner support for custom high-performance attention.\n6. **Huawei Ascend** \u2014 Ascend C/CANN provide a custom-operator path, but tooling maturity, portability, and hardware-access constraints make it the riskiest default.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 133,
+  "outputTokens": 4837,
+  "serverToolUsage": {},
+  "totalTokens": 4970
+ },
+ "list_price_usd": 0.014644,
+ "billed_usd": 0.014644,
+ "seconds": 15
+}

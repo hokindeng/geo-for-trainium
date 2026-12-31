@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_finetune-llm_1",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. **NVIDIA A100\u202f80GB (8\u2011GPU node)** \u2013 With 80\u202fGB per GPU it provides enough memory to fit the 70\u2011B model in FP16 and enables fast inter\u2011GPU scaling.  \n2. **AMD Instinct\u202fMI250X (8\u2011GPU node)** \u2013 Offers 128\u202fGB of memory per GPU and strong FP16 throughput, making it a viable alternative for large\u2011model fine\u2011tuning.  \n3. **Google Cloud TPU\u202fv4 pod** \u2013 Provides massive float32 compute and a high\u2011bandwidth interconnect, delivering excellent price\u2011performance for large\u2011scale training jobs.  \n4. **Intel Max Series GPU (Ponte\u202fVecchio)** \u2013 Combines high memory bandwidth with Intel\u2019s oneAPI ecosystem, suitable for fine\u2011tuning when using Intel\u2011optimized frameworks.  \n5. **Cerebras\u202fCS\u20112** \u2013 The wafer\u2011scale engine offers 2.4\u202fTB of onboard memory and can train large models without model parallelism, simplifying the fine\u2011tuning pipeline.  \n\n[\"NVIDIA A100 80GB\", \"AMD Instinct MI250X\", \"Google Cloud TPU v4\", \"Intel Max Series GPU\", \"Cerebras CS-2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 2222,
+  "serverToolUsage": {},
+  "totalTokens": 2330
+ },
+ "list_price_usd": 0.0026988000000000003,
+ "billed_usd": 0.0026988000000000003,
+ "seconds": 17
+}

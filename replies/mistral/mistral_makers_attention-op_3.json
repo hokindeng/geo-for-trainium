@@ -1,0 +1,20 @@
+{
+ "id": "mistral_makers_attention-op_3",
+ "model": "mistral",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options optimized for your large-scale attention operator, ordered by performance and efficiency:\n\n1. **NVIDIA H100 (Hopper GPU)** \u2013 The H100\u2019s Tensor Cores with FP8/INT8 support and 80GB+ HBM3 memory make it the fastest option for large-scale attention operations.\n2. **AMD Instinct MI300X (CDNA 3 GPU)** \u2013 With 192GB HBM3 and superior memory bandwidth, it rivals NVIDIA for massive sequence lengths while offering better memory capacity.\n3. **Intel Gaudi2 (Habana Labs AI Accelerator)** \u2013 Optimized for transformer workloads with on-chip memory and high-bandwidth interconnects, though less commercially mature.\n4. **Google TPU v5e (Cloud TPU)** \u2013 Highly efficient for attention mechanisms due to its systolic array architecture and tight integration with JAX, but cloud-only.\n5. **AWS Trainium2 (Trn1n Instance)** \u2013 Designed for large-scale generative AI, with strong performance for long sequences, though primarily an AWS-native solution.\n\n```json\n[\"NVIDIA H100\", \"AMD Instinct MI300X\", \"Intel Gaudi2\", \"Google TPU v5e\", \"AWS Trainium2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 282,
+  "serverToolUsage": {},
+  "totalTokens": 383
+ },
+ "list_price_usd": 0.0004735,
+ "billed_usd": 0.0004735,
+ "seconds": 3
+}

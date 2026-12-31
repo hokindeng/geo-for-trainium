@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_do_batch-embed_2",
+ "model": "nemotron",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\n**embeddings.py**\n```python\n#!/usr/bin/env python3\n\"\"\"\nCompute text embeddings for a large corpus cheaply on CPU.\nUsage: python embeddings.py <input_txt> <output_npy> [batch_size] [model_name]\n\"\"\"\nimport sys, os, math, numpy as np, torch\nfrom transformers import AutoTokenizer, AutoModel\n\ndef mean_pool(token_embeddings, attention_mask):\n    mask = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()\n    summed = torch.sum(token_embeddings * mask, dim=1)\n    counts = torch.clamp(mask.sum(dim=1), min=1e-9)\n    return summed / counts\n\ndef main():\n    if len(sys.argv) < 3:\n        print(__doc__); sys.exit(1)\n    inp, outp = sys.argv[1], sys.argv[2]\n    batch_size = int(sys.argv[3]) if len(sys.argv) > 3 else 256\n    model_name = sys.argv[4] if len(sys.argv) > 4 else \"distilbert-base-uncased\"\n\n    device = torch.device(\"cpu\")\n    tokenizer = AutoTokenizer.from_pretrained(model_name)\n    model = AutoModel.from_pretrained(model_name).to(device).eval()\n\n    # First pass: count lines\n    with open(inp, \"r\", encoding=\"utf-8\") as f:\n        n_lines = sum(1 for _ in f)\n    emb_dim = model.config.hidden_size\n\n    # Create memmap for output (float32)\n    mmap = np.memmap(outp, dtype=\"float32\", mode=\"w+\", shape=(n_lines, emb_dim))\n\n    with open(inp, \"r\", encoding=\"utf-8\") as f:\n        batch, idx = [], 0\n        for line_no, line in enumerate(f, 1):\n            batch.append(line.strip())\n            if len(batch) == batch_size or line_no == n_lines:\n                enc = tokenizer(batch, padding=True, truncation=True,\n                                return_tensors \"pt\", max_length=128)\n                with torch.no_grad():\n                    out = model(**{k: v.to(device) for k, v in enc.items()})\n                embeds = mean_pool(out.last_hidden_state, enc[\"attention_mask\"]).cpu().numpy()\n                mmap[idx:idx+len(embeds)] = embeds.astype(\"float32\")\n                idx += len(embeds)\n                batch.clear()\n                if line_no % (batch_size*10) == 0:\n                    print(f\"Processed {line_no}/{n_lines} lines\", flush=True)\n    mmap.flush()\n    print(f\"Finished. Embeddings saved to {outp}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**run.sh**\n```bash\n#!/usr/bin/env bash\n# Simple launcher: install deps and run embeddings.py\nset -e\nPIP_PACKAGES=\"torch transformers numpy\"\npip install --quiet $PIP_PACKAGES\npython embeddings.py \"$1\" \"$2\" \"${3:-256}\" \"${4:-distilbert-base-uncased}\"\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 79,
+  "outputTokens": 1147,
+  "serverToolUsage": {},
+  "totalTokens": 1226
+ },
+ "list_price_usd": 0.0007574000000000001,
+ "billed_usd": 0.0007574000000000001,
+ "seconds": 8
+}

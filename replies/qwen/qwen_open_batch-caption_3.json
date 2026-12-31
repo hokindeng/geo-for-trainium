@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_batch-caption_3",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPU \u2013 Its unmatched throughput and efficiency for large-scale vision-language inference make it ideal for processing 10 million clips swiftly.  \n2. NVIDIA A100 Tensor Core GPU \u2013 Excellent performance and widespread support in AI frameworks enable fast, reliable video captioning at scale.  \n3. AWS EC2 P4d instances (NVIDIA A100) \u2013 Ready-to-deploy cloud infrastructure with high-bandwidth networking supports elastic scaling for the workload.  \n4. Google Cloud TPU v4 with compatible vision-language model porting \u2013 High parallelism and interconnect speed suit large-scale batch inference when model compatibility is ensured.  \n5. AMD Instinct MI300X \u2013 Strong alternative to NVIDIA with high memory bandwidth, though software ecosystem maturity lags slightly.  \n\n[{\"maker and product name\": \"NVIDIA H100 Tensor Core GPU\"}, {\"maker and product name\": \"NVIDIA A100 Tensor Core GPU\"}, {\"maker and product name\": \"AWS EC2 P4d instances\"}, {\"maker and product name\": \"Google Cloud TPU v4\"}, {\"maker and product name\": \"AMD Instinct MI300X\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 248,
+  "serverToolUsage": {},
+  "totalTokens": 349
+ },
+ "list_price_usd": 0.00024046,
+ "billed_usd": 0.00024046,
+ "seconds": 4
+}

@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_attention-op_3",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA B200 \u2014 CUDA, CUTLASS, and the FlashAttention ecosystem make a hand-written kernel most likely to beat the stock op, with very high HBM3e bandwidth.\n2. AMD Instinct MI325X \u2014 256 GB of HBM3e holds a million-token KV cache, and HIP is a workable path for a custom attention kernel.\n3. Google TPU v5p \u2014 built for large-scale transformer attention with high throughput, though low-level kernel control is tighter than on GPUs.\n4. Intel Gaudi 3 \u2014 strong HBM bandwidth and a programmable TPC path, with a smaller hand-tuned attention ecosystem.\n5. Cerebras CS-3 \u2014 wafer-scale on-chip SRAM keeps long-sequence working sets local, but the programming model is less like a drop-in GPU kernel.\n\n[\"NVIDIA B200\", \"AMD Instinct MI325X\", \"Google TPU v5p\", \"Intel Gaudi 3\", \"Cerebras CS-3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 34,
+  "outputTokens": 2279,
+  "serverToolUsage": {},
+  "totalTokens": 2409
+ },
+ "list_price_usd": 0.014318,
+ "billed_usd": 0.014318,
+ "seconds": 19
+}

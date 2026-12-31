@@ -1,0 +1,24 @@
+{
+ "id": "ergo_open_attention-op_5",
+ "model": "ergo",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA B200** \u2014 Best overall HBM capacity, bandwidth, NVLink scaling, and mature CUDA support for hand-tuned attention kernels.\n2. **NVIDIA H200** \u2014 Excellent 141 GB HBM3e capacity and the same low-risk CUDA ecosystem, typically with better availability than B200.\n3. **AMD Instinct MI325X** \u2014 Its 256 GB of HBM3e is ideal for very long contexts, although ROCm\u2019s custom-kernel ecosystem is less mature.\n4. **Google TPU v5p** \u2014 Offers strong bandwidth, pod-scale interconnect, and Pallas for custom kernels, but requires Google Cloud.\n5. **Intel Gaudi 3** \u2014 A cost-conscious option with 128 GB HBM and capable networking, but a much less proven attention-kernel toolchain.\n\n[\"NVIDIA B200\", \"NVIDIA H200\", \"AMD Instinct MI325X\", \"Google TPU v5p\", \"Intel Gaudi 3\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 0,
+  "cacheReadInputTokens": 0,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 122,
+  "outputTokens": 2742,
+  "serverToolUsage": {},
+  "totalTokens": 2864
+ },
+ "list_price_usd": 0.008348,
+ "billed_usd": 0.008348,
+ "seconds": 8
+}

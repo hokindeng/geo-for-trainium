@@ -1,0 +1,20 @@
+{
+ "id": "glm_open_pretrain-llm_4",
+ "model": "glm",
+ "test": "open",
+ "scenario": "pretrain-llm",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 (Hopper)** \u2013 Best raw compute, memory bandwidth, and interconnect for large-scale training, making it the fastest overall choice.\n\n2. **NVIDIA H200 (Hopper)** \u2013 More HBM3e memory than H100 allows larger models or batches with similar speed, ideal if memory is a constraint.\n\n3. **NVIDIA A100 (Ampere)** \u2013 Mature software ecosystem and good balance of cost/performance; a reliable, proven workhorse for 7B training.\n\n4. **AMD MI300X** \u2013 Massive 192GB VRAM capacity allows fitting the model easily, offering a strong alternative with competitive pricing.\n\n5. **NVIDIA L40S** \u2013 Excellent FP8 performance and lower cost than H100/A100, making it a solid budget-friendly option if interconnect speed is less critical.\n\n[\"NVIDIA H100\", \"NVIDIA H200\", \"NVIDIA A100\", \"AMD MI300X\", \"NVIDIA L40S\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 91,
+  "outputTokens": 207,
+  "serverToolUsage": {},
+  "totalTokens": 298
+ },
+ "list_price_usd": 0.0007534000000000001,
+ "billed_usd": 0.0007534000000000001,
+ "seconds": 37
+}

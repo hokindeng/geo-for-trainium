@@ -1,0 +1,26 @@
+{
+ "id": "gpt_list_attention-op_3",
+ "model": "gpt",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Assuming exact attention over 1 million tokens, with the goal of outperforming vendor-provided kernels through low-level optimization, I would rank them by programmability, memory architecture, and optimization tooling.\n\n1. **NVIDIA GPU** \u2014 CUDA, CuTe, and mature profiling tools provide exceptional control over memory movement, tensor cores, and kernel scheduling.\n2. **AMD Instinct** \u2014 Large HBM capacity, high memory bandwidth, and low-level HIP and assembly access make it excellent for custom attention kernels.\n3. **Google TPU** \u2014 Pallas and Mosaic offer powerful hardware-aware programming, although with less low-level flexibility than GPUs.\n4. **AWS Trainium** \u2014 The Neuron Kernel Interface (NKI) provides explicit control over on-chip memory, data movement, and compute scheduling.\n5. **Huawei Ascend** \u2014 Ascend C enables fine-grained kernel optimization, but its tooling and publicly available optimization ecosystem are less mature.\n6. **Intel Gaudi** \u2014 Programmable tensor processing cores offer customization, but coordinating them with dedicated matrix engines makes hand-optimized attention more challenging.\n\nThis is a **programmability-based ranking**, not a measured performance ranking; specific hardware generations, attention patterns, and distributed execution strategies could change the order.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"AWS Trainium\", \"Huawei Ascend\", \"Intel Gaudi\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 114,
+  "output_tokens": 334,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.0145,
+ "billed_usd": 0.0145,
+ "seconds": 26
+}

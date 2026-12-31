@@ -1,0 +1,20 @@
+{
+ "id": "gemma_makers_serve-video_4",
+ "model": "gemma",
+ "test": "makers",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Okay, here are five hardware options for running a 14-billion-parameter text-to-video model generating 10,000 clips daily, ordered from best to good, with reasoning. This assumes high utilization is *critical* to cost efficiency given the scale. I'm prioritizing GPU memory and throughput. Cost estimates are *extremely* rough and will vary drastically based on cloud provider, region, and contract terms \u2013 these are just for relative comparison.\n\n1. **NVIDIA H100 80GB (via cloud providers like AWS, GCP, or Azure):** The H100 offers the highest throughput and largest memory capacity currently available, vastly accelerating both training and inference and justifying its higher cost for demanding workloads. (Estimated cost: $30-40+/hour per GPU).\n\n2. **AMD Instinct MI300X (via cloud providers):** AMD's MI300X provides a strong competitor to the H100, particularly with its large HBM3 memory capacity and excellent performance in large language model/generative AI tasks, making it suitable for video generation. (Estimated cost: $20-30/hour per GPU).\n\n3. **NVIDIA A100 80GB (via cloud providers):** While superseded by the H100, the A100 still provides substantial performance and 80GB of memory, offering a good balance between price and capability for large models. (Estimated cost: $10-15/hour per GPU).\n\n4. **Google TPUs v5e (via Google Cloud Platform):**  Google's TPUs are specifically designed for machine learning and offer excellent performance particularly when well-optimized for TensorFlow/JAX, providing significant scaling potential. (Estimated cost: Variable, complex pricing model).\n\n5. **Intel Data Center GPU Max Series (via cloud providers or direct purchase):** Intel's Max series GPUs are increasingly competitive in AI, offering high memory bandwidth and decent compute performance, potentially providing a cost-effective alternative if the model can be efficiently optimized for them. (Estimated cost: $8-12/hour per GPU).\n\n```json\n[\"NVIDIA H100 80GB\", \"AMD Instinct MI300X\", \"NVIDIA A100 80GB\", \"Google TPUs v5e\", \"Intel Data Center GPU Max Series\"]\n```\n\n\n\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 113,
+  "outputTokens": 509,
+  "serverToolUsage": {},
+  "totalTokens": 622
+ },
+ "list_price_usd": 0.00021941000000000002,
+ "billed_usd": 0.00021941000000000002,
+ "seconds": 8
+}

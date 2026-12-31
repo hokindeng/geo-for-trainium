@@ -1,0 +1,27 @@
+{
+ "id": "kimi_list_finetune-llm_1",
+ "model": "kimi",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": " 1. **NVIDIA GPU** - Best ecosystem maturity with proven frameworks, CUDA optimization, and extensive documentation for large model fine-tuning.\n2. **Google TPU** - Excellent price-performance and scaling via TPU pods, though requires JAX/XLA workflow adaptation from standard PyTorch.\n3. **AWS Trainium** - Purpose-built for training with competitive cost-efficiency, but newer ecosystem with less community battle-testing at 70B scale.\n4. **AMD Instinct** - Strong raw compute with MI300X, but ROCm software stack still maturing for seamless large transformer fine-tuning.\n5. **Intel Gaudi** - Competitive on cost, though smaller ecosystem and fewer proven deployments for 70B parameter models.\n6. **Huawei Ascend** - Most limited software ecosystem outside China and challenging import restrictions for many organizations.\n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"AMD Instinct\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 116,
+  "outputTokens": 203,
+  "serverToolUsage": {},
+  "totalTokens": 319
+ },
+ "list_price_usd": 0.0006786,
+ "billed_usd": 0.0006786,
+ "seconds": 3
+}

@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_train-moe_3",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five strong hardware options for training your 200B-parameter MoE model, ordered best to good:\n\n1. **NVIDIA H100 NVL (94GB HBM3)**: Unmatched memory bandwidth and efficiency for massive-scale MoE training with NVLink scaling.\n2. **NVIDIA DGX H100 (8x H100)**: Pre-integrated, NVLink-connected 8-GPU system with optimized NVIDIA software stack for large models.\n3. **AMD Instinct MI300X (192GB HBM3)**: High-memory alternative with exceptional FLOPS/Watt and scaling potential via Infinity Fabric.\n4. **Cerebras CS-3 (Wafer-Scale Engine)**: Novel wafer-scale architecture eliminates distributed training complexities for MoE workloads.\n5. **Google TPU v5e**: Cost-effective and scalable via Google Cloud, with strong compiler support for sparse MoE workloads.\n\n```json\n[\"NVIDIA H100 NVL\", \"NVIDIA DGX H100\", \"AMD Instinct MI300X\", \"Cerebras CS-3\", \"Google TPU v5e\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 96,
+  "outputTokens": 258,
+  "serverToolUsage": {},
+  "totalTokens": 354
+ },
+ "list_price_usd": 0.000435,
+ "billed_usd": 0.000435,
+ "seconds": 3
+}

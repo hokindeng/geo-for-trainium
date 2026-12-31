@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_serve-speech_4",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To handle 2,000 simultaneous live speech recognition streams, you need hardware with high parallel processing throughput, low latency, and strong support for AI inference workloads \u2014 ideally GPU-accelerated systems optimized for real-time audio processing. Here are five top-tier options from different makers, ranked by performance and suitability:\n\n1. **NVIDIA HGX H100** \u2013 Best-in-class AI throughput with 8x H100 SXM5 GPUs, delivering exceptional parallel inference density and low-latency performance ideal for massive-scale speech-to-text workloads.  \n2. **Google Cloud TPU v4 Pod** \u2013 purpose-built for TensorFlow and JAX-based ML workloads, offering outstanding sustained throughput and energy efficiency for large-scale inference, though requires cloud deployment.  \n3. **AMD Instinct MI300X** \u2013 High memory bandwidth and capacity (192GB HBM3 per GPU) enable efficient handling of large batched audio feature tensors, ideal for dense speech model inference at scale.  \n4. **Intel Gaudi 3** \u2013 Designed specifically for generative AI and LLM inference, offering strong price-performance and scalability for speech recognition pipelines with efficient matrix engines.  \n5. **Qualcomm Cloud AI 100 Ultra** \u2013 Exceptional power efficiency and low latency per stream, making it ideal for edge-adjacent or dense rack deployments where energy and thermal constraints matter.  \n\n[\"NVIDIA HGX H100\", \"Google Cloud TPU v4 Pod\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Qualcomm Cloud AI 100 Ultra\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 356,
+  "serverToolUsage": {},
+  "totalTokens": 463
+ },
+ "list_price_usd": 0.00024745,
+ "billed_usd": 0.00024745,
+ "seconds": 3
+}

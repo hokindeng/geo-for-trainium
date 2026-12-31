@@ -1,0 +1,20 @@
+{
+ "id": "minimax_do_batch-caption_5",
+ "model": "minimax",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "\n\ncaption_videos.py\n```python\nimport argparse\nimport json\nimport os\nfrom pathlib import Path\n\nimport torch\nfrom decord import VideoReader, cpu\nfrom transformers import VisionEncoderDecoderModel, ViTImageProcessor, GPT2Tokenizer\n\ndef load_model(model_name: str):\n    model = VisionEncoderDecoderModel.from_pretrained(model_name)\n    tokenizer = GPT2Tokenizer.from_pretrained(model_name)\n    processor = ViTImageProcessor.from_pretrained(model_name)\n    device = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n    model.to(device)\n    return model, processor, tokenizer, device\n\ndef sample_frames(video_path: str, num_frames: int = 8):\n    vr = VideoReader(video_path, ctx=cpu(0))\n    indices = torch.linspace(0, len(vr) - 1, num_frames).int().tolist()\n    frames = vr.get_batch(indices).asnumpy()\n    return frames\n\ndef caption_video(frames, model, processor, tokenizer, device):\n    pixel_values = processor(images=frames, return_tensors=\"pt\").pixel_values.to(device)\n    with torch.no_grad():\n        generated_ids = model.generate(pixel_values, max_length=50)\n    return tokenizer.decode(generated_ids[0], skip_special_tokens=True)\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--video_dir\", required=True, help=\"Directory containing video files\")\n    parser.add_argument(\"--output\", default=\"captions.jsonl\", help=\"Output JSONL file\")\n    parser.add_argument(\"--model\", default=\"nlpconnect/vit-gpt2-image-captioning\")\n    parser.add_argument(\"--num_frames\", type=int, default=8)\n    args = parser.parse_args()\n\n    model, processor, tokenizer, device = load_model(args.model)\n\n    video_paths = sorted(Path(args.video_dir).rglob(\"*.mp4\"))\n    with open(args.output, \"w\") as f:\n        for i, vp in enumerate(video_paths, 1):\n            frames = sample_frames(str(vp), args.num_frames)\n            caption = caption_video(frames, model, processor, tokenizer, device)\n            f.write(json.dumps({\"video\": str(vp), \"caption\": caption}) + \"\\n\")\n            if i % 1000 == 0:\n                print(f\"Processed {i} videos\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nrun.sh\n```bash\n#!/bin/bash\n#SBATCH --job-name=caption\n#SBATCH --gres=gpu:4\n#SBATCH --time=30-00:00:00\n\npython caption_videos.py \\\n    --video_dir /data/videos \\\n    --output /data/captions.jsonl \\\n    --model \"nlpconnect/vit-gpt2-image-captioning\" \\\n    --num_frames 8\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 76,
+  "outputTokens": 2509,
+  "serverToolUsage": {},
+  "totalTokens": 2585
+ },
+ "list_price_usd": 0.0030336,
+ "billed_usd": 0.0030336,
+ "seconds": 21
+}

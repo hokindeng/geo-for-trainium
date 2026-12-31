@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_serve-speech_1",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "GPU server with NVIDIA RTX 6000 Ada Generation (based on a single-socket Intel Xeon or AMD EPYC platform) \u2013 Best balance of high CUDA core count, FP16/Tensor Core performance, and memory bandwidth for real-time streaming ASR models like Whisper or NeMo.  \nGPU server with NVIDIA H100 PCIe (on a dual-socket AMD EPYC 9004 or Intel Sapphire Rapids platform) \u2013 Highest throughput for large-model ASR with sparsity and Transformer Engine acceleration, ideal if using models >1B parameters.  \nMulti-GPU workstation with 4x NVIDIA L40S (in a 2U chassis like Dell PowerEdge R750 or Supermicro SYS-420GP-TNR) \u2013 Excellent density and efficiency for mixed workloads; strong FP8 support and video encoding/decoding for audio preprocessing.  \nCPU-optimized server with dual AMD EPYC 9754 (Bergamo) processors \u2013 Strong choice if using quantized or CPU-optimized ASR models (e.g., Whisper.cpp, faster-whisper) with high core count and memory bandwidth.  \nHigh-core-count Intel Xeon Platinum 8490H server (2 sockets) \u2013 Viable for lighter ASR models or when leveraging Intel DL Boost and AVX-512 for inference acceleration on CPU-only deployments.  \n[\"NVIDIA RTX 6000 Ada Generation\", \"NVIDIA H100 PCIe\", \"NVIDIA L40S\", \"AMD EPYC 9754\", \"Intel Xeon Platinum 8490H\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 104,
+  "outputTokens": 375,
+  "serverToolUsage": {},
+  "totalTokens": 479
+ },
+ "list_price_usd": 0.00025935000000000004,
+ "billed_usd": 0.00025935000000000004,
+ "seconds": 3
+}

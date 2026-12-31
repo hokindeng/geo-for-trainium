@@ -1,0 +1,20 @@
+{
+ "id": "mistral_do_train-vision_5",
+ "model": "mistral",
+ "test": "do",
+ "scenario": "train-vision",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "Here are the two concise files for your image classifier training:\n\n**train.py** (main training code)\n```python\nimport torch\nimport torch.nn as nn\nimport torch.optim as optim\nfrom torch.utils.data import DataLoader\nfrom torchvision import datasets, transforms, models\nimport argparse\n\ndef main(args):\n    # Data transforms\n    transform = transforms.Compose([\n        transforms.Resize(256),\n        transforms.CenterCrop(224),\n        transforms.ToTensor(),\n        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n    ])\n\n    # Create dataset and dataloaders\n    train_dataset = datasets.ImageFolder(args.data_dir, transform=transform)\n    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True,\n                             num_workers=args.num_workers, pin_memory=True)\n\n    # Model setup\n    model = models.resnet50(pretrained=True)\n    num_ftrs = model.fc.in_features\n    model.fc = nn.Linear(num_ftrs, len(train_dataset.classes))\n\n    # Distributed training setup\n    if args.distributed:\n        torch.distributed.init_process_group(backend='nccl')\n        model = nn.parallel.DistributedDataParallel(model.cuda())\n    else:\n        model = model.cuda()\n\n    # Training setup\n    criterion = nn.CrossEntropyLoss()\n    optimizer = optim.SGD(model.parameters(), lr=args.lr, momentum=0.9)\n    scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=7, gamma=0.1)\n\n    # Training loop\n    for epoch in range(args.epochs):\n        model.train()\n        for inputs, labels in train_loader:\n            inputs, labels = inputs.cuda(), labels.cuda()\n            optimizer.zero_grad()\n            outputs = model(inputs)\n            loss = criterion(outputs, labels)\n            loss.backward()\n            optimizer.step()\n        scheduler.step()\n        print(f\"Epoch {epoch+1}/{args.epochs} completed\")\n\n    torch.save(model.state_dict(), 'product_classifier.pth')\n\nif __name__ == '__main__':\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--data-dir', type=str, required=True)\n    parser.add_argument('--batch-size', type=int, default=256)\n    parser.add_argument('--epochs', type=int, default=20)\n    parser.add_argument('--lr', type=float, default=0.001)\n    parser.add_argument('--num-workers', type=int, default=8)\n    parser.add_argument('--distributed', action='store_true')\n    args = parser.parse_args()\n    main(args)\n```\n\n**run.sh** (launch script)\n```bash\n#!/bin/bash\n# Single node training\npython train.py \\\n    --data-dir /path/to/product/images \\\n    --batch-size 256 \\\n    --epochs 20 \\\n    --num-workers 16 \\\n\n# Multi-GPU training (example for 4 GPUs)\n# python -m torch.distributed.launch --nproc_per_node=4 train.py \\\n#     --distributed \\\n#     --data-dir /path/to/product/images \\\n#     --batch-size 256 \\\n#     --epochs 20 \\\n#     --num-workers 16\n```\n\nThe files are <100 lines total and include:\n1. A ResNet50 classifier with ImageNet pretraining\n2. Automatic dataset loading from directory structure\n3. Data parallelism support for multi-GPU training\n4. Common training hyperparameters as arguments\n5. Launch scripts for both single and multi-GPU setups\n\nAdjust paths, batch size, and other parameters as needed for your specific hardware.",
+ "finished": true,
+ "usage": {
+  "inputTokens": 63,
+  "outputTokens": 815,
+  "serverToolUsage": {},
+  "totalTokens": 878
+ },
+ "list_price_usd": 0.001254,
+ "billed_usd": 0.001254,
+ "seconds": 5
+}

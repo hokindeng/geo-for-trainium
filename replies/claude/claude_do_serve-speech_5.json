@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_serve-speech_5",
+ "model": "claude",
+ "test": "do",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**server.py**\n```python\n\"\"\"Live ASR worker: many WebSocket streams, one model, batched decoding.\n\nClient sends 16 kHz mono PCM16 binary frames, then the text \"EOF\" to finish.\nServer sends JSON {\"text\", \"final\"}. Close code 1013 = worker full: reconnect.\nNeeds: pip install numpy websockets sherpa-onnx (CUDA build for PROVIDER=cuda)\n\"\"\"\nimport asyncio, json, logging, os, time\nfrom concurrent.futures import ThreadPoolExecutor\nimport numpy as np\nimport sherpa_onnx\nfrom websockets.asyncio.server import serve\n\nenv = os.environ.get\nMODEL, RATE = env(\"MODEL_DIR\", \"model\"), 16000\nMAX_STREAMS, BATCH = int(env(\"MAX_STREAMS\", \"100\")), int(env(\"BATCH\", \"64\"))\nMAX_BUF = RATE * 2 * 5  # stop reading a socket once 5 s of audio is waiting\nsessions = set()\n\nclass Session:\n    def __init__(self, rec):\n        self.stream, self.buf, self.last = rec.create_stream(), bytearray(), \"\"\n        self.eof, self.since = False, None\n        self.out = asyncio.Queue()\n\ndef decode(rec, work):\n    \"\"\"Runs in the only decoder thread, so streams are never touched twice at once.\"\"\"\n    for s, pcm, eof in work:\n        s.stream.accept_waveform(RATE, np.frombuffer(pcm, np.int16).astype(np.float32) / 32768)\n        if eof:\n            s.stream.accept_waveform(RATE, np.zeros(RATE, np.float32))\n            s.stream.input_finished()\n    while ready := [s.stream for s, _, _ in work if rec.is_ready(s.stream)]:\n        for i in range(0, len(ready), BATCH):\n            rec.decode_streams(ready[i:i + BATCH])\n    results = []\n    for s, _, eof in work:\n        text, final = rec.get_result(s.stream), eof or rec.is_endpoint(s.stream)\n        if final and not eof:\n            rec.reset(s.stream)\n        results.append((s, text, final, eof))\n    return results\n\nasync def decode_loop(rec):\n    loop, pool, worst, logged = asyncio.get_running_loop(), ThreadPoolExecutor(1), 0.0, time.monotonic()\n    while True:\n        work, waits = [], []\n        for s in list(sessions):\n            if s.since is not None:\n                n = len(s.buf) & ~1  # keep any half sample for next time\n                work.append((s, bytes(s.buf[:n]), s.eof))\n                waits.append(s.since)\n                del s.buf[:n]\n                s.since = None\n        if work:\n            for s, text, final, eof in await loop.run_in_executor(pool, decode, rec, work):\n                if text and (final or text != s.last):\n                    s.out.put_nowait(json.dumps({\"text\": text, \"final\": final}))\n                s.last = \"\" if final else text\n                if eof:\n                    s.out.put_nowait(None)\n            worst = max(worst, time.monotonic() - min(waits))\n        if time.monotonic() - logged > 10:  # rising lag means this worker is overloaded\n            logging.info(\"streams=%d worst_lag=%.0fms\", len(sessions), worst * 1000)\n            worst, logged = 0.0, time.monotonic()\n        await asyncio.sleep(0.02)  # short wait lets a batch build up\n\nasync def main():\n    f = lambda name: os.path.join(MODEL, name)\n    rec = sherpa_onnx.OnlineRecognizer.from_transducer(\n        tokens=f(\"tokens.txt\"), encoder=f(\"encoder.onnx\"), decoder=f(\"decoder.onnx\"),\n        joiner=f(\"joiner.onnx\"), provider=env(\"PROVIDER\", \"cpu\"),\n        num_threads=int(env(\"THREADS\", \"2\")), enable_endpoint_detection=True)\n\n    async def send(ws, s):\n        while (msg := await s.out.get()) is not None:\n            await asyncio.wait_for(ws.send(msg), 10)\n        await ws.close()\n\n    async def handle(ws):\n        if len(sessions) >= MAX_STREAMS:\n            return await ws.close(1013, \"worker full\")\n        s = Session(rec)\n        sessions.add(s)\n        sender = asyncio.create_task(send(ws, s))\n        sender.add_done_callback(lambda t: t.cancelled() or (t.exception() and ws.transport.abort()))\n        try:\n            async for msg in ws:\n                if isinstance(msg, bytes):\n                    s.buf += msg\n                s.eof, s.since = msg == \"EOF\", s.since or time.monotonic()\n                if s.eof:\n                    await sender\n                    break\n                while len(s.buf) > MAX_BUF:\n                    await asyncio.sleep(0.05)\n        finally:\n            sessions.discard(s)\n            sender.cancel()\n\n    async with serve(handle, \"0.0.0.0\", int(env(\"PORT\", \"8000\")), reuse_port=True, compression=None):\n        await decode_loop(rec)\n\nif __name__ == \"__main__\":\n    logging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(process)d %(message)s\")\n    asyncio.run(main())\n```\n\n**start.sh**\n```bash\n#!/usr/bin/env bash\n# One worker per NVIDIA GPU, else one per THREADS CPU cores. STREAMS is this host's share.\n# 2,000 is a target, not a measured capacity: load test and watch worst_lag to size hardware.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\nGPUS=$( (nvidia-smi -L 2>/dev/null || true) | wc -l)\nexport THREADS=${THREADS:-2} MODEL_DIR=${MODEL_DIR:-model} PORT=${PORT:-8000}\nif ((GPUS)); then export PROVIDER=cuda; N=${WORKERS:-$GPUS}\nelse export PROVIDER=cpu; N=${WORKERS:-$((($(nproc) + THREADS - 1) / THREADS))}; fi\n# 25% headroom, because the kernel spreads connections unevenly between workers\nexport MAX_STREAMS=$(((${STREAMS:-2000} * 5 / 4 + N - 1) / N))\nulimit -n 65536 || echo \"warning: could not raise the open file limit\" >&2\ntrap 'trap - INT TERM; kill 0' INT TERM\nfor ((i = 0; i < N; i++)); do\n  (\n    if ((GPUS)); then export CUDA_VISIBLE_DEVICES=$((i % GPUS)); fi\n    while true; do python3 server.py || true; echo \"worker $i exited, restarting\" >&2; sleep 2; done\n  ) &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 476,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3822,
+  "output_tokens_details": {
+   "thinking_tokens": 1460
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.078344,
+ "billed_usd": 0,
+ "seconds": 31
+}

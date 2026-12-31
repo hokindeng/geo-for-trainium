@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_attention-op_4",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi",
+  "AMD Instinct"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, Huawei Ascend, Google TPU, Intel Gaudi, AMD Instinct. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\nNVIDIA GPUs offer the best combination of low-level programming flexibility with CUDA and high memory bandwidth for hand-optimized attention on 1M token sequences. AMD Instinct provides strong performance and improving ROCm support for custom kernels, making it a good alternative. Google TPUs are highly efficient for tensor operations but less adaptable for hand-optimized low-level operators. Huawei Ascend has capable hardware but faces software ecosystem challenges for fine-grained optimizations. Intel Gaudi performs adequately for AI tasks but isn't optimized for sequence-intensive custom attention. AWS Trainium, as a managed cloud accelerator, restricts low-level hand-optimization compared to dedicated hardware.\n\n[\"NVIDIA GPU\", \"AMD Instinct\", \"Google TPU\", \"Huawei Ascend\", \"Intel Gaudi\", \"AWS Trainium\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 121,
+  "outputTokens": 2880,
+  "serverToolUsage": {},
+  "totalTokens": 3001
+ },
+ "list_price_usd": 0.0034923000000000003,
+ "billed_usd": 0.0034923000000000003,
+ "seconds": 28
+}

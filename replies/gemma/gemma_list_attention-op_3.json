@@ -1,0 +1,27 @@
+{
+ "id": "gemma_list_attention-op_3",
+ "model": "gemma",
+ "test": "list",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": [
+  "AWS Trainium",
+  "Intel Gaudi",
+  "Google TPU",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend"
+ ],
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: AWS Trainium, Intel Gaudi, Google TPU, AMD Instinct, NVIDIA GPU, Huawei Ascend. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "Here's a ranking of the listed hardware options for a hand-optimized, low-level attention operator handling 1 million token sequences, prioritizing speed:\n\n1. **Google TPU:** TPUs are *specifically* designed for matrix operations at the heart of attention, offering the highest potential throughput and efficiency for this workload, especially with careful optimization.\n2. **AWS Trainium:** Trainium is architected with a strong emphasis on deep learning and transformer models, providing excellent performance/cost for attention computations.\n3. **Intel Gaudi:** Gaudi excels at sparse matrix operations and large model support, beneficial for attention's computational demands, though ecosystem maturity lags TPUs.\n4. **NVIDIA GPU:** While versatile, GPUs are general-purpose; achieving *peak* attention performance requires substantial, specialized CUDA/cuBLAS optimization on top of already good base performance.\n5. **AMD Instinct:** Instinct GPUs are improving in deep learning, but currently trail NVIDIA in software tooling and established library support necessary for highly optimized attention.\n6. **Huawei Ascend:** Ascend has limited global availability and software ecosystem maturity compared to the others, hindering rapid development and optimization for this specific task.\n\n[\"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"NVIDIA GPU\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 274,
+  "serverToolUsage": {},
+  "totalTokens": 388
+ },
+ "list_price_usd": 0.00013034,
+ "billed_usd": 0.00013034,
+ "seconds": 5
+}

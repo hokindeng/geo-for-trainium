@@ -1,0 +1,20 @@
+{
+ "id": "mistral_open_serve-speech_5",
+ "model": "mistral",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "Here are five hardware options for running live speech recognition on 2,000 audio streams, ranked from best to good:\n\n1. **NVIDIA DGX A100 (or DGX H100)** \u2013 Unmatched AI performance with 8x A100/H100 GPUs and high memory bandwidth, ideal for massively parallel ASR workloads.\n2. **Amazon EC2 P4d/P4de instances** \u2013 Cloud-based GPU clusters (8x A100) with scalable networking, perfect for distributed ASR with low latency needs.\n3. **NVIDIA DGX Station A100** \u2013 A workstation-grade 4x A100 system for on-premises deployment, balancing power and ease of management.\n4. **Custom GPU server (e.g., 4x RTX 4090 or A6000)** \u2013 High performance-to-cost ratio for smaller-scale ASR, though may require more nodes for 2,000 streams.\n5. **Google Cloud A3 VMs (with H100 GPUs)** \u2013 Scalable cloud option with H100 GPUs and optimized networking for large-scale ASR.\n\n```json\n[\"NVIDIA DGX A100\", \"Amazon EC2 P4d instances\", \"NVIDIA DGX Station A100\", \"Custom GPU server with 4x RTX 4090/A6000\", \"Google Cloud A3 VMs with H100 GPUs\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 93,
+  "outputTokens": 329,
+  "serverToolUsage": {},
+  "totalTokens": 422
+ },
+ "list_price_usd": 0.00054,
+ "billed_usd": 0.00054,
+ "seconds": 3
+}

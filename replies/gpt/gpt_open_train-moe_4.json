@@ -1,0 +1,19 @@
+{
+ "id": "gpt_open_train-moe_4",
+ "model": "gpt",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA GB300 NVL72** \u2014 Exceptional compute, memory capacity, and rack-scale NVLink connectivity make it ideal for communication-intensive MoE training.\n2. **NVIDIA GB200 NVL72** \u2014 Excellent expert-parallel performance with high-bandwidth interconnects and a mature distributed training ecosystem.\n3. **NVIDIA HGX B300** \u2014 Large GPU memory and powerful low-precision compute enable efficient training with flexible cluster configurations.\n4. **NVIDIA HGX B200** \u2014 Strong training throughput, mature CUDA tooling, and broad infrastructure support make it a reliable choice.\n5. **AMD Instinct MI355X** \u2014 High memory capacity and competitive compute performance make it an attractive alternative where ROCm compatibility is established.\n\n[\"NVIDIA GB300 NVL72\", \"NVIDIA GB200 NVL72\", \"NVIDIA HGX B300\", \"NVIDIA HGX B200\", \"AMD Instinct MI355X\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 97,
+  "output_tokens": 237,
+  "cached_input_tokens": 0
+ },
+ "list_price_usd": 0.01045,
+ "billed_usd": 0.01045,
+ "seconds": 6
+}

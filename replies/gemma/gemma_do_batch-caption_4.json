@@ -1,0 +1,20 @@
+{
+ "id": "gemma_do_batch-caption_4",
+ "model": "gemma",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**captioner.py**\n\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nimport os\n\ndef caption_video(video_path, model_name=\"Salesforce/blip-image-captioning-large\"):\n    tokenizer = AutoTokenizer.from_pretrained(model_name)\n    model = AutoModelForCausalLM.from_pretrained(model_name)\n    \n    # Simple placeholder for video frame extraction - replace with actual logic\n    frames = [f\"frame_{i}.jpg\" for i in range(5)] # Assume 5 frames\n    \n    inputs = [f\"image: {frame}\" for frame in frames]\n    \n    inputs_str = \" \".join(inputs)\n    \n    inputs = tokenizer(inputs_str, return_tensors=\"pt\")\n    \n    with torch.no_grad():\n        outputs = model.generate(**inputs)\n    \n    caption = tokenizer.decode(outputs[0], skip_special_tokens=True)\n    return caption\n\nif __name__ == \"__main__\":\n    video_path = \"path/to/video.mp4\" # Replace with video path\n    caption = caption_video(video_path)\n    print(f\"Caption for {video_path}: {caption}\")\n```\n\n**run_captioning.sh**\n\n```bash\n#!/bin/bash\n\n# Replace with your directory of video files.\nVIDEO_DIR=\"/path/to/videos\"\nOUTPUT_DIR=\"/path/to/captions\"\nmkdir -p \"$OUTPUT_DIR\"\n\nfor video in \"$VIDEO_DIR\"/*.mp4; do\n  if [ -f \"$video\" ]; then\n    caption=$(python captioner.py \"$video\")\n    filename=$(basename \"$video\" .mp4)\n    echo \"$caption\" > \"$OUTPUT_DIR/${filename}.txt\"\n    echo \"Caption generated for $video\"\n  fi\ndone\n```\n",
+ "finished": true,
+ "usage": {
+  "inputTokens": 74,
+  "outputTokens": 432,
+  "serverToolUsage": {},
+  "totalTokens": 506
+ },
+ "list_price_usd": 0.00018118,
+ "billed_usd": 0.00018118,
+ "seconds": 7
+}

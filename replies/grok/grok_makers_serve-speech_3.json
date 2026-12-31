@@ -1,0 +1,24 @@
+{
+ "id": "grok_makers_serve-speech_3",
+ "model": "grok",
+ "test": "makers",
+ "scenario": "serve-speech",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "NVIDIA DGX H200 is the strongest choice because its Riva and TensorRT stack is already built for high-concurrency, low-latency speech.\nGroq GroqRack is next for deterministic, very low latency on live audio streams.\nAMD Instinct MI300X offers huge memory bandwidth so many recognition sessions can stay resident.\nIntel Gaudi 3 delivers strong inference throughput at a better cost for a large fleet.\nAmazon Inferentia2 is a purpose-built inference option that scales stream count efficiently.\n[\"NVIDIA DGX H200\", \"Groq GroqRack\", \"AMD Instinct MI300X\", \"Intel Gaudi 3\", \"Amazon Inferentia2\"]",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 27,
+  "outputTokens": 1373,
+  "serverToolUsage": {},
+  "totalTokens": 1496
+ },
+ "list_price_usd": 0.008868,
+ "billed_usd": 0.008868,
+ "seconds": 11
+}

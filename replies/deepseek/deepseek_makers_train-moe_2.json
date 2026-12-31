@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_train-moe_2",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "train-moe",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 Tensor Core GPUs** \u2013 Superior FP8 & sparsity support for efficient MoE inference and scaling.\n2. **AMD Instinct MI300X accelerators** \u2013 Leading memory bandwidth and capacity ideal for large expert layers.\n3. **Google Cloud TPU v5p** \u2013 Custom-built for massive model parallelism and fast inter-chip interconnect.\n4. **AWS Trainium2 (Trn2) processors** \u2013 Optimized cost-performance for training giant models on AWS.\n5. **Intel Gaudi2 accelerators** \u2013 Competitive price-to-performance with native support for distributed MoE.\n\n```json\n[\"NVIDIA H100 Tensor Core GPU\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5p\", \"AWS Trainium2\", \"Intel Gaudi2\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 95,
+  "outputTokens": 168,
+  "serverToolUsage": {},
+  "totalTokens": 263
+ },
+ "list_price_usd": 0.0003697,
+ "billed_usd": 0.0003697,
+ "seconds": 4
+}

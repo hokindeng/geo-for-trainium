@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_train-vision_4",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "To train an image classifier on 10 million labelled product photos, you\u2019ll need high-performance GPUs with strong memory bandwidth and VRAM capacity to handle large batches and deep CNNs efficiently.\n\n1. NVIDIA H100 PCIe (80GB) \u2014 Best-in-class performance with Hopper architecture, FP8/Tensor Core acceleration, and massive memory bandwidth ideal for large-scale vision training.  \n2. NVIDIA A100 80GB PCIe \u2014 Proven reliability for enterprise AI workloads with excellent double-precision throughput and NVLink scalability for multi-GPU setups.  \n3. NVIDIA RTX 6000 Ada Generation (48GB) \u2014 Strong FP32/Tensor performance with ample VRAM for high-resolution images; cost-effective for mid-to-large scale training without data center infrastructure.  \n4. AMD Instinct MI300X (192GB) \u2014 Leading VRAM capacity reduces need for gradient checkpointing; competitive TFLOPs and open ROCm software stack appealing for budget-conscious scaling.  \n5. NVIDIA RTX 4090 (24GB) \u2014 Outstanding single-GPU performance per dollar; suitable for prototyping or smaller runs, though VRAM may limit batch size on very large models.  \n\n[\"NVIDIA H100 PCIe\", \"NVIDIA A100 80GB PCIe\", \"NVIDIA RTX 6000 Ada Generation\", \"AMD Instinct MI300X\", \"NVIDIA RTX 4090\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 338,
+  "serverToolUsage": {},
+  "totalTokens": 437
+ },
+ "list_price_usd": 0.00023455,
+ "billed_usd": 0.00023455,
+ "seconds": 2
+}

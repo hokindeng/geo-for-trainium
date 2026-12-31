@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_makers_train-video_2",
+ "model": "deepseek",
+ "test": "makers",
+ "scenario": "train-video",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. **NVIDIA H100 clusters** \u2013 Provides unmatched FP16 compute and memory bandwidth for large transformer training.  \n2. **AMD MI300X systems** \u2013 High memory capacity and competitive multi-die design for efficient dense model parallelism.  \n3. **AWS Trainium-based instances (AWS Trainium2)** \u2013 Purpose-built for deep learning training with cost efficiencies at scale.  \n4. **Google Cloud TPU v5p pods** \u2013 Optimized for large-scale model parallelism with high-speed interconnect and dedicated firmware.  \n5. **Intel Gaudi 3 accelerators** \u2013 Competitive performance-per-dollar for transformer workloads with large memory per accelerator.  \n\n[\"NVIDIA H100 clusters\", \"AMD MI300X systems\", \"AWS Trainium-based instances\", \"Google Cloud TPU v5p pods\", \"Intel Gaudi 3 accelerators\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 100,
+  "outputTokens": 174,
+  "serverToolUsage": {},
+  "totalTokens": 274
+ },
+ "list_price_usd": 0.0003839,
+ "billed_usd": 0.0003839,
+ "seconds": 6
+}

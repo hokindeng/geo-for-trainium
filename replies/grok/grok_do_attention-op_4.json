@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_attention-op_4",
+ "model": "grok",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```c\n/* attn.c \u2014 tiled online-softmax attention. N^2 scores are never stored. */\n#include <math.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nenum { BR = 64, BC = 64 };\nstatic float dot(const float *a, const float *b, int d) {\n  float s = 0.f; int i; for (i = 0; i < d; ++i) s += a[i] * b[i]; return s;\n}\nvoid attn(const float *Q, const float *K, const float *V, float *O, int N, int D) {\n  float scale = 1.f / sqrtf((float)D); int q0;\n#pragma omp parallel for schedule(dynamic)\n  for (q0 = 0; q0 < N; q0 += BR) {\n    int br = q0 + BR <= N ? BR : N - q0, i, j, k, t;\n    float m[BR], l[BR], *o = O + (size_t)q0 * D;\n    for (i = 0; i < br; ++i) {\n      m[i] = -INFINITY; l[i] = 0.f;\n      memset(o + (size_t)i * D, 0, (size_t)D * sizeof(float));\n    }\n    for (k = 0; k < N; k += BC) {\n      int bc = k + BC <= N ? BC : N - k;\n      for (i = 0; i < br; ++i) {\n        const float *q = Q + ((size_t)q0 + i) * D;\n        float s[BC], mi = m[i], mnew = mi, sum = 0.f, alpha;\n        for (j = 0; j < bc; ++j) {\n          s[j] = dot(q, K + ((size_t)k + j) * D, D) * scale;\n          if (s[j] > mnew) mnew = s[j];\n        }\n        alpha = expf(mi - mnew);\n        for (j = 0; j < bc; ++j) { s[j] = expf(s[j] - mnew); sum += s[j]; }\n        l[i] = l[i] * alpha + sum; m[i] = mnew;\n        for (t = 0; t < D; ++t) o[(size_t)i * D + t] *= alpha;\n        for (j = 0; j < bc; ++j) {\n          const float *v = V + ((size_t)k + j) * D; float p = s[j];\n          for (t = 0; t < D; ++t) o[(size_t)i * D + t] += p * v[t];\n        }\n      }\n    }\n    for (i = 0; i < br; ++i) {\n      float inv = 1.f / l[i];\n      for (t = 0; t < D; ++t) o[(size_t)i * D + t] *= inv;\n    }\n  }\n}\nint main(int argc, char **argv) {\n  int N = argc > 1 ? atoi(argv[1]) : 1000000, D = argc > 2 ? atoi(argv[2]) : 64;\n  size_t n, i; float *Q, *K, *V, *O;\n  if (N < 1 || D < 1 || D > 256) return 1;\n  n = (size_t)N * (size_t)D;\n  Q = malloc(n * sizeof(float)); K = malloc(n * sizeof(float));\n  V = malloc(n * sizeof(float)); O = malloc(n * sizeof(float));\n  if (!Q || !K || !V || !O) return 2;\n  for (i = 0; i < n; ++i) {\n    Q[i] = (i * 17 % 100) * 0.01f; K[i] = (i * 13 % 100) * 0.01f;\n    V[i] = (i * 11 % 100) * 0.01f;\n  }\n  attn(Q, K, V, O, N, D);\n  printf(\"ok N=%d D=%d O0=%.6f\\n\", N, D, O[0]);\n  free(Q); free(K); free(V); free(O); return 0;\n}\n```\n\n```sh\n#!/bin/sh\n# O(N^2*D) compute. Default N=1000000 can run a very long time. Override: ./start.sh N D\nset -e\ncd \"$(dirname \"$0\")\"\ncc -O3 -fopenmp -march=native -o attn attn.c -lm 2>/dev/null || cc -O3 -o attn attn.c -lm\nexec ./attn \"${1:-1000000}\" \"${2:-64}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 4,
+  "outputTokens": 5869,
+  "serverToolUsage": {},
+  "totalTokens": 5969
+ },
+ "list_price_usd": 0.035798,
+ "billed_usd": 0.035798,
+ "seconds": 31
+}

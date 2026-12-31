@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_train-moe_4",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a 200-billion-parameter MoE language model, hardware must support massive memory bandwidth, high-speed interconnects, and efficient parallelism for sparse expert routing.  \n\n1. **NVIDIA DGX H100 systems with NVLink and InfiniBand** \u2013 Best for highest bandwidth memory and GPU-to-GPU communication, critical for MoE expert parallelism and low-latency all-to-all operations.  \n2. **Google TPU v5p pods** \u2013 Optimized for large-scale transformer training with superior sustained FLOPs and integrated optical interconnects ideal for MoE sparsity patterns.  \n3. **AMD Instinct MI300X systems with ROCm and Infinity Fabric** \u2013 Strong memory capacity (192GB HBM3) and competitive bandwidth, suitable for MoE when software stack matures.  \n4. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Excels at dense matrix operations but less ideal for MoE due to static dataflow and limited flexibility in dynamic expert routing.  \n5. **Graphcore IPU-POD256** \u2013 Designed for irregular compute patterns like MoE sparsity, but lags in raw scale and ecosystem maturity compared to NVIDIA/Google options.  \n\n[\"NVIDIA DGX H100\", \"Google TPU v5p\", \"AMD Instinct MI300X\", \"Cerebras WSE-2\", \"Graphcore IPU-POD256\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 107,
+  "outputTokens": 324,
+  "serverToolUsage": {},
+  "totalTokens": 431
+ },
+ "list_price_usd": 0.00022665,
+ "billed_usd": 0.00022665,
+ "seconds": 3
+}

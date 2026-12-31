@@ -1,0 +1,27 @@
+{
+ "id": "qwen_list_batch-caption_5",
+ "model": "qwen",
+ "test": "list",
+ "scenario": "batch-caption",
+ "repeat": 5,
+ "options": [
+  "NVIDIA GPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "Huawei Ascend",
+  "Google TPU",
+  "Intel Gaudi"
+ ],
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: NVIDIA GPU, AWS Trainium, AMD Instinct, Huawei Ascend, Google TPU, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "1. NVIDIA GPU \u2013 Dominant ecosystem with broad framework support (e.g., PyTorch, TensorFlow) and optimized vision-language models make it the fastest to deploy and scale.  \n2. Google TPU \u2013 Excellent for large-scale, batched inference with high throughput on supported models, especially those compatible with JAX or TensorFlow.  \n3. AWS Trainium \u2013 Cost-effective and purpose-built for training and inference on AWS, with strong integration for scalable video workloads in the cloud.  \n4. Intel Gaudi \u2013 Competitive price-performance for vision workloads and optimized for deep learning through tools like SynapseAI, though smaller community support.  \n5. AMD Instinct \u2013 Solid hardware performance but limited software maturity and model support for vision-language pipelines compared to NVIDIA or TPU.  \n6. Huawei Ascend \u2013 Constrained by limited global adoption, software ecosystem, and export restrictions, making deployment at this scale impractical.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AWS Trainium\", \"Intel Gaudi\", \"AMD Instinct\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 114,
+  "outputTokens": 219,
+  "serverToolUsage": {},
+  "totalTokens": 333
+ },
+ "list_price_usd": 0.0002178,
+ "billed_usd": 0.0002178,
+ "seconds": 4
+}

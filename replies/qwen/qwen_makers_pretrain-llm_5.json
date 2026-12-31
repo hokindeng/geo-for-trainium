@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_pretrain-llm_5",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "pretrain-llm",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We are pretraining a 7-billion-parameter language model on 2 trillion tokens. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA H100 Tensor Core GPUs deliver the highest training throughput for large language models thanks to their advanced architecture, high memory bandwidth, and optimized Transformer performance.  \n2. Google TPU v5e provides excellent cost-efficiency and scalability for large-scale pretraining workloads, especially within Google Cloud.  \n3. AMD MI300X offers a strong balance of memory capacity and compute power, making it competitive for massive language model training.  \n4. Intel Gaudi 3 is designed specifically for AI training and delivers strong performance per dollar with native PyTorch and TensorFlow support.  \n5. Cerebras CS-3 enables ultra-fast training on massive models using its wafer-scale engine, drastically reducing communication bottlenecks.  \n\n[{\"maker and product name\": \"NVIDIA H100\"}, {\"maker and product name\": \"Google TPU v5e\"}, {\"maker and product name\": \"AMD MI300X\"}, {\"maker and product name\": \"Intel Gaudi 3\"}, {\"maker and product name\": \"Cerebras CS-3\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 224,
+  "serverToolUsage": {},
+  "totalTokens": 325
+ },
+ "list_price_usd": 0.00021934,
+ "billed_usd": 0.00021934,
+ "seconds": 4
+}

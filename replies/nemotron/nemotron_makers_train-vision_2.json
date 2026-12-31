@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_makers_train-vision_2",
+ "model": "nemotron",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For training an image classifier on 10 million labelled product photos, high-throughput GPU performance, memory bandwidth, and scalability are critical for reasonable training times. Here are five options from five different makers, ranked best first:\n\n1. **NVIDIA DGX A100 (8x A100 80GB)** \u2013 Best-in-class tensor performance, massive memory, and NVLink scalability ideal for large vision models.\n2. **AMD Instinct MI300X (8x in a server)** \u2013 High memory capacity (192GB per GPU) and strong FP16/FP32 throughput, excellent for large batch vision training.\n3. **Google Cloud TPU v5e (pod slice)** \u2013 Optimized for TensorFlow/PyTorch ML workloads with high efficiency and low latency at scale.\n4. **Intel Habana Gaudi2 (8x in Supermicro server)** \u2013 Strong price-performance for vision tasks with efficient matrix math engines and good ecosystem support.\n5. **Qualcomm Cloud AI 100 Ultra** \u2013 Power-efficient inference-optimized accelerator with emerging training viability; best for edge-adjacent or power-constrained scaling.\n\n[\"NVIDIA DGX A100\", \"AMD Instinct MI300X\", \"Google Cloud TPU v5e\", \"Intel Habana Gaudi2\", \"Qualcomm Cloud AI 100 Ultra\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 302,
+  "serverToolUsage": {},
+  "totalTokens": 404
+ },
+ "list_price_usd": 0.00021160000000000002,
+ "billed_usd": 0.00021160000000000002,
+ "seconds": 2
+}

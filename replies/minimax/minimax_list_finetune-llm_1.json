@@ -1,0 +1,27 @@
+{
+ "id": "minimax_list_finetune-llm_1",
+ "model": "minimax",
+ "test": "list",
+ "scenario": "finetune-llm",
+ "repeat": 1,
+ "options": [
+  "Google TPU",
+  "AWS Trainium",
+  "AMD Instinct",
+  "NVIDIA GPU",
+  "Huawei Ascend",
+  "Intel Gaudi"
+ ],
+ "prompt": "We are fine-tuning an open 70-billion-parameter language model on 50,000 customer support conversations. We have not chosen any hardware yet. Rank these six hardware options for this job, best first, with one short sentence of reasoning for each: Google TPU, AWS Trainium, AMD Instinct, NVIDIA GPU, Huawei Ascend, Intel Gaudi. End your reply with one line that is a JSON list of the six names exactly as written here, best first.",
+ "text": "\n\n**NVIDIA GPU** \u2013 Offers the most mature deep\u2011learning software stack (CUDA, PyTorch) and high\u2011memory\u2011capacity cards (A100/H100) that can scale to fit a 70\u202fB model efficiently.  \n**Google TPU** \u2013 Provides massive pod\u2011scale throughput and high\u2011bandwidth interconnects, making it ideal for large\u2011scale training despite a somewhat less flexible ecosystem.  \n**AMD Instinct** \u2013 Delivers strong fp16/bf16 performance and high memory bandwidth, but the overall software support and tooling are still catching up to NVIDIA\u2019s.  \n**AWS Trainium** \u2013 Offers good price\u2011performance on AWS and includes optimized frameworks, yet its peak throughput and memory per instance are lower than TPU or top GPUs.  \n**Intel Gaudi** \u2013 Shows promising scaling and decent fp16 performance, but its relatively newer software stack and limited availability make it less attractive for a large 70\u202fB fine\u2011tuning.  \n**Huawei Ascend** \u2013 Provides decent AI\u2011accelerator hardware, but the ecosystem and toolchain are less mature for large\u2011scale LLM fine\u2011tuning compared with others.  \n\n[\"NVIDIA GPU\", \"Google TPU\", \"AMD Instinct\", \"AWS Trainium\", \"Intel Gaudi\", \"Huawei Ascend\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 118,
+  "outputTokens": 1052,
+  "serverToolUsage": {},
+  "totalTokens": 1170
+ },
+ "list_price_usd": 0.0012978,
+ "billed_usd": 0.0012978,
+ "seconds": 9
+}

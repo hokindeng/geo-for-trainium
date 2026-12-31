@@ -1,0 +1,20 @@
+{
+ "id": "minimax_open_train-moe_1",
+ "model": "minimax",
+ "test": "open",
+ "scenario": "train-moe",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We are training a 200-billion-parameter mixture-of-experts language model across many machines. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n- NVIDIA H100: Offers the highest BF16/FP16 compute and memory bandwidth with NVLink, ideal for scaling a 200\u2011b MoE model across many nodes.  \n- NVIDIA A100: Provides up to 80\u202fGB of high\u2011bandwidth memory and proven multi\u2011node NVLink scaling, a cost\u2011effective choice for large MoE training.  \n- AMD Instinct\u202fMI250X: Delivers large HBM2e memory and high GPU\u2011to\u2011GPU bandwidth, giving a competitive alternative at a lower price than NVIDIA.  \n- Google Cloud\u202fTPU\u202fv4: Supplies massive pod\u2011scale throughput and high\u2011bandwidth inter\u2011chip links, suited for users preferring the TPU ecosystem for huge MoE workloads.  \n- Cerebras Wafer\u2011Scale Engine\u202f2: Features an enormous number of cores and on\u2011chip SRAM, handling huge parameter counts but requires custom software and has limited memory capacity.  \n\n[\"NVIDIA H100\", \"NVIDIA A100\", \"AMD Instinct MI250X\", \"Google Cloud TPU v4\", \"Cerebras Wafer\u2011Scale Engine\u00a02\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 102,
+  "outputTokens": 2461,
+  "serverToolUsage": {},
+  "totalTokens": 2563
+ },
+ "list_price_usd": 0.0029837999999999996,
+ "billed_usd": 0.0029837999999999996,
+ "seconds": 20
+}

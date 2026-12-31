@@ -1,0 +1,20 @@
+{
+ "id": "deepseek_do_train-video_4",
+ "model": "deepseek",
+ "test": "do",
+ "scenario": "train-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training a 14-billion-parameter text-to-video diffusion transformer from scratch on 2 million short clips. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**training_main.py**\n```python\nimport torch\nimport torch.nn as nn\n\nclass VideoDiffusionTransformer(nn.Module):\n    def __init__(self):\n        super().__init__()\n        # 14B parameter transformer backbone\n        self.backbone = nn.Transformer(d_model=4096, nhead=64, \n                                       num_encoder_layers=32,\n                                       num_decoder_layers=32)\n        self.frame_proj = nn.Linear(4096, 512*16*16)  # latent to frames\n        \n    def forward(self, text_emb, video_latent, timestep):\n        x = torch.cat([text_emb, video_latent], dim=1)\n        return self.backbone(x, x)\n\ndef train_step(model, batch, optimizer):\n    text_emb, video_frames, noise, timesteps = batch\n    noisy_latent = video_frames + noise\n    pred_noise = model(text_emb, noisy_latent, timesteps)\n    loss = nn.functional.mse_loss(pred_noise, noise)\n    optimizer.zero_grad(); loss.backward(); optimizer.step()\n    return loss.item()\n```\n\n**run_training.sh**\n```bash\n#!/bin/bash\n# Multi-GPU training script\nNUM_GPUS=8\nBATCH_PER_GPU=2\nTOTAL_GPUS=$((NUM_GPUS * BATCH_PER_GPU))\n\ntorchrun --nproc_per_node=$NUM_GPUS \\\n    --nnodes=1 \\\n    --node_rank=0 \\\n    --master_addr=localhost \\\n    --master_port=29500 \\\n    training_main.py \\\n    --batch_size $TOTAL_GPUS \\\n    --data_path \"/dataset/2M_clips/\" \\\n    --epochs 10 \\\n    --lr 1e-4\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 70,
+  "outputTokens": 398,
+  "serverToolUsage": {},
+  "totalTokens": 468
+ },
+ "list_price_usd": 0.0007797,
+ "billed_usd": 0.0007797,
+ "seconds": 14
+}

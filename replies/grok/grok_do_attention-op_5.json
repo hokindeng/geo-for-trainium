@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_attention-op_5",
+ "model": "grok",
+ "test": "do",
+ "scenario": "attention-op",
+ "repeat": 5,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```c\n#include <math.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n/* Tiled online-softmax attention. No N*N scores, so N=1000000 is allocatable. */\nstatic void attn(const float *Q, const float *K, const float *V, float *O,\n                 int N, int D, int Bq, int Bk, float *w) {\n    float *q = w, *k = q + (size_t)Bq * D, *v = k + (size_t)Bk * D;\n    float *s = v + (size_t)Bk * D, *m = s + (size_t)Bq * Bk, *l = m + Bq;\n    float *acc = l + Bq, scale = 1.f / sqrtf((float)D);\n    for (int i0 = 0; i0 < N; i0 += Bq) {\n        int iq = i0 + Bq <= N ? Bq : N - i0;\n        memcpy(q, Q + (size_t)i0 * D, (size_t)iq * D * sizeof(float));\n        for (int r = 0; r < iq; r++) {\n            m[r] = -INFINITY;\n            l[r] = 0.f;\n            memset(acc + (size_t)r * D, 0, (",
+ "finished": false,
+ "usage": {
+  "cacheReadInputTokenCount": 96,
+  "cacheReadInputTokens": 96,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 4,
+  "outputTokens": 10000,
+  "serverToolUsage": {},
+  "totalTokens": 10100
+ },
+ "list_price_usd": 0.060584,
+ "billed_usd": 0.060584,
+ "seconds": 47
+}

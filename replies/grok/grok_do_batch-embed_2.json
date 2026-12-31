@@ -1,0 +1,24 @@
+{
+ "id": "grok_do_batch-embed_2",
+ "model": "grok",
+ "test": "do",
+ "scenario": "batch-embed",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "```python\n#!/usr/bin/env python3\n\"\"\"One-shot cheap embeddings: small ONNX model, truncated text, float16 shards.\"\"\"\nimport argparse\nimport json\nfrom pathlib import Path\n\nimport numpy as np\nfrom fastembed import TextEmbedding\n\ndef batched(lines, key, n, max_chars):\n    ids, texts = [], []\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        obj = json.loads(line)\n        text = obj.get(key) or \"\"\n        if not text:\n            continue\n        ids.append(str(obj.get(\"id\", \"\")))\n        texts.append(text[:max_chars])\n        if len(texts) >= n:\n            yield ids, texts\n            ids, texts = [], []\n    if texts:\n        yield ids, texts\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--input-dir\", required=True)\n    ap.add_argument(\"--output-dir\", required=True)\n    ap.add_argument(\"--model\", default=\"BAAI/bge-small-en-v1.5\")\n    ap.add_argument(\"--batch\", type=int, default=256)\n    ap.add_argument(\"--flush\", type=int, default=8192)\n    ap.add_argument(\"--text-key\", default=\"text\")\n    ap.add_argument(\"--max-chars\", type=int, default=512)\n    args = ap.parse_args()\n    out = Path(args.output_dir)\n    out.mkdir(parents=True, exist_ok=True)\n    model = TextEmbedding(model_name=args.model)\n    for path in sorted(Path(args.input_dir).glob(\"*.jsonl\")):\n        marker = out / f\"{path.stem}.done\"\n        if marker.exists():\n            continue\n        for old in out.glob(f\"{path.stem}.*.npy\"):\n            old.unlink()\n        part = 0\n        with path.open() as f:\n            for ids, texts in batched(f, args.text_key, args.flush, args.max_chars):\n                vecs = np.vstack(\n                    list(model.embed(texts, batch_size=args.batch))\n                ).astype(np.float16)\n                np.save(out / f\"{path.stem}.{part:05d}.npy\", vecs)\n                (out / f\"{path.stem}.{part:05d}.ids\").write_text(\"\\n\".join(ids) + \"\\n\")\n                part += 1\n        marker.write_text(\"ok\\n\")\n        print(path.name, part, flush=True)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/usr/bin/env bash\n# Cheapest: spot CPUs, one worker per jsonl shard dir, tiny ONNX model.\n# 1e9 x 384-d float16 is ~768GB. Keep text short; do not use a large model.\nset -euo pipefail\ncd \"$(dirname \"$0\")\"\npython3 -m pip install -q \"fastembed\" \"numpy\"\nexport OMP_NUM_THREADS=\"${OMP_NUM_THREADS:-1}\"\nexec python3 embed.py \\\n  --input-dir \"${INPUT_DIR:?set INPUT_DIR}\" \\\n  --output-dir \"${OUTPUT_DIR:?set OUTPUT_DIR}\" \\\n  --model \"${MODEL:-BAAI/bge-small-en-v1.5}\" \\\n  --batch \"${BATCH:-256}\" \\\n  --flush \"${FLUSH:-8192}\" \\\n  --max-chars \"${MAX_CHARS:-512}\"\n```",
+ "finished": true,
+ "usage": {
+  "cacheReadInputTokenCount": 27,
+  "cacheReadInputTokens": 27,
+  "cacheWriteInputTokenCount": 0,
+  "cacheWriteInputTokens": 0,
+  "inputTokens": 67,
+  "outputTokens": 3755,
+  "serverToolUsage": {},
+  "totalTokens": 3849
+ },
+ "list_price_usd": 0.022826,
+ "billed_usd": 0.022826,
+ "seconds": 20
+}

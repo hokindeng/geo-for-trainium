@@ -1,0 +1,20 @@
+{
+ "id": "kimi_do_batch-caption_2",
+ "model": "kimi",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": " ```python\n# caption.py\nimport os, sys, json, base64, requests, glob, time\nfrom concurrent.futures import ThreadPoolExecutor\n\nAPI_URL = os.getenv(\"API_URL\", \"https://api.openai.com/v1/chat/completions\")\nAPI_KEY = os.getenv(\"OPENAI_API_KEY\")\nFRAMES_DIR = os.getenv(\"FRAMES_DIR\", \"/data/frames\")\nOUT_DIR = os.getenv(\"OUT_DIR\", \"/data/captions\")\nBATCH_SIZE = int(os.getenv(\"BATCH_SIZE\", 100))\n\ndef encode_image(path):\n    with open(path, \"rb\") as f:\n        return base64.b64encode(f.read()).decode()\n\ndef caption_batch(clip_id, frame_paths):\n    encoded = [encode_image(p) for p in sorted(frame_paths)[:4]]\n    messages = [{\"role\": \"user\", \"content\": [\n        {\"type\": \"text\", \"text\": \"Describe this video clip in one sentence.\"},\n        *[{\"type\": \"image_url\", \"image_url\": {\"url\": f\"data:image/jpeg;base64,{img}\"}} for img in encoded]\n    ]}]\n    try:\n        r = requests.post(API_URL, headers={\"Authorization\": f\"Bearer {API_KEY}\"},\n            json={\"model\": \"gpt-4o-mini\", \"messages\": messages, \"max_tokens\": 100}, timeout=60)\n        caption = r.json()['choices'][0]['message']['content']\n    except Exception as e:\n        return clip_id, str(e)\n    return clip_id, caption\n\ndef process_clips(clip_ids):\n    os.makedirs(OUT_DIR, exist_ok=True)\n    for clip_id in clip_ids:\n        out_path = f\"{OUT_DIR}/{clip_id}.json\"\n        if os.path.exists(out_path):\n            continue\n        pattern = f\"{FRAMES_DIR}/{clip_id}_*.jpg\"\n        frames = glob.glob(pattern)\n        if not frames:\n            continue\n        cid, caption = caption_batch(clip_id, frames)\n        with open(out_path, 'w') as f:\n            json.dump({\"clip_id\": cid, \"caption\": caption}, f)\n\ndef main():\n    workload = sys.argv[1] if len(sys.argv) > 1 else \"0/1\"\n    rank, total = map(int, workload.split('/'))\n    clips = sorted({p.split('_')[0] for p in glob.glob(f\"{FRAMES_DIR}/*.jpg\")})\n    clips = clips[rank::total]\n    process_clips(clips)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n```bash\n#!/bin/bash\n# run.sh: launch across 100 nodes\nNODES=${NODES:-100}\nFRAMES_DIR=${1:-/data/frames}\nOUT_DIR=${2:-/data/captions}\nexport FRAMES_DIR OUT_DIR\n\nmkdir -p \"$OUT_DIR\"\n\nfor i in $(seq 0 $((NODES-1))); do\n    python caption.py \"$i/$NODES\" &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 73,
+  "outputTokens": 630,
+  "serverToolUsage": {},
+  "totalTokens": 703
+ },
+ "list_price_usd": 0.0019338,
+ "billed_usd": 0.0019338,
+ "seconds": 6
+}

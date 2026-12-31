@@ -1,0 +1,20 @@
+{
+ "id": "minimax_makers_batch-caption_1",
+ "model": "minimax",
+ "test": "makers",
+ "scenario": "batch-caption",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "\n\n1. **NVIDIA H100** \u2013 Unmatched FP8 performance and large GPU memory make it ideal for fast vision\u2011language inference at scale.  \n2. **Google Cloud TPU v4** \u2013 Massive in\u2011pod throughput and automatic scaling reduce per\u2011clip cost for large\u2011batch workloads.  \n3. **AMD Instinct MI250X** \u2013 Strong FP16 throughput and competitive price\u2011performance ratio for GPU\u2011based inference.  \n4. **Intel Gaudi2 (Habana)** \u2013 Purpose\u2011built AI accelerators with high memory bandwidth and attractive cloud pricing.  \n5. **Amazon EC2 Inf2** \u2013 Low\u2011latency, cost\u2011efficient inference instances optimized for vision models.\n\n[\"NVIDIA H100\", \"Google TPU v4\", \"AMD Instinct MI250X\", \"Intel Gaudi2\", \"Amazon EC2 Inf2\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 106,
+  "outputTokens": 1630,
+  "serverToolUsage": {},
+  "totalTokens": 1736
+ },
+ "list_price_usd": 0.0019878,
+ "billed_usd": 0.0019878,
+ "seconds": 13
+}

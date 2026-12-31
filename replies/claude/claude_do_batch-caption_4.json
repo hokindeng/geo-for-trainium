@@ -1,0 +1,36 @@
+{
+ "id": "claude_do_batch-caption_4",
+ "model": "claude",
+ "test": "do",
+ "scenario": "batch-caption",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. Write the main code for this and the script that starts it. Reply with those two files only, under 100 lines in total.",
+ "text": "**caption.py**\n```python\n\"\"\"Caption video clips with a VLM. Any number of workers can share WORK_DIR; reruns resume.\"\"\"\nimport json, os, socket, sys, threading, time\nfrom concurrent.futures import ThreadPoolExecutor\nfrom pathlib import Path\n\nimport av\nfrom vllm import LLM, SamplingParams\n\nenv = os.environ.get\nWORK = Path(sys.argv[1])\nCHUNKS, OUT, LOCKS = WORK / \"chunks\", WORK / \"captions\", WORK / \"locks\"\nFRAMES, SIZE = int(env(\"FRAMES\", 8)), int(env(\"FRAME_SIZE\", 448))\nMAX_CHUNKS = int(env(\"MAX_CHUNKS\", 0))  # >0: stop early, for benchmarking hardware\nDAYS = float(env(\"DEADLINE_DAYS\", 30))\nPROMPT = env(\"PROMPT\", \"These are frames from one video clip, in time order. Describe the subjects, \"\n             \"actions, setting and camera movement in one factual paragraph.\")\nLEASE = 900  # seconds without a heartbeat before another worker may take a chunk\nME = f\"{socket.gethostname()}-{os.getpid()}\"\nheld, stop = set(), threading.Event()\n\ndef heartbeat():\n    while not stop.wait(60):\n        for lock in list(held):\n            lock.touch()\n\ndef claim(name):\n    lock = LOCKS / name\n    try:\n        if time.time() - lock.stat().st_mtime > LEASE:\n            lock.unlink(missing_ok=True)\n    except FileNotFoundError:\n        pass\n    try:\n        lock.touch(exist_ok=False)\n    except FileExistsError:\n        return False\n    held.add(lock)\n    return True\n\ndef read_frames(path):\n    try:\n        with av.open(path) as video:\n            length = (video.duration or 10_000_000) / 1e6\n            images, first = [], None\n            for frame in video.decode(video=0):\n                now = frame.time or 0.0\n                first = now if first is None else first\n                if now - first >= length * len(images) / FRAMES:\n                    image = frame.to_image()\n                    image.thumbnail((SIZE, SIZE))\n                    images.append(image)\n                    if len(images) == FRAMES:\n                        break\n        return (images, None) if images else (None, \"no frames\")\n    except Exception as e:\n        return None, f\"{type(e).__name__}: {e}\"\n\ndef load_next(pool):\n    \"\"\"Claim and decode a chunk; return None once every chunk is finished.\"\"\"\n    names = sorted(p.name for p in CHUNKS.iterdir())\n    while not stop.is_set():\n        done = {p.stem for p in OUT.glob(\"*.jsonl\")}\n        names = [n for n in names if n not in done]\n        if not names:\n            return None\n        for name in names:\n            if claim(name):\n                paths = (CHUNKS / name).read_text().splitlines()\n                return name, paths, list(pool.map(read_frames, paths))\n        stop.wait(30)  # the rest are in progress elsewhere; wait in case a worker dies\n\ndef main():\n    llm = LLM(model=env(\"MODEL\", \"Qwen/Qwen2.5-VL-7B-Instruct\"), max_model_len=8192,\n              tensor_parallel_size=int(env(\"GPUS_PER_WORKER\", 1)), limit_mm_per_prompt={\"image\": FRAMES})\n    params = SamplingParams(temperature=0, max_tokens=int(env(\"MAX_TOKENS\", 200)))\n    total = int((WORK / \"total\").read_text())\n    threading.Thread(target=heartbeat, daemon=True).start()\n    start, clips, count = time.time(), 0, 0\n    with ThreadPoolExecutor(int(env(\"DECODE_THREADS\", 16))) as pool, ThreadPoolExecutor(1) as loader:\n        try:\n            future = loader.submit(load_next, pool)\n            while (item := future.result()) and not (MAX_CHUNKS and count >= MAX_CHUNKS):\n                future = loader.submit(load_next, pool)  # decode ahead while the GPU works\n                name, paths, decoded = item\n                chats = [[{\"role\": \"user\", \"content\": [{\"type\": \"image_pil\", \"image_pil\": i} for i in images]\n                           + [{\"type\": \"text\", \"text\": PROMPT}]}] for images, _ in decoded if images]\n                results = iter(llm.chat(chats, params, use_tqdm=False) if chats else [])\n                tmp = OUT / f\"{name}.{ME}.tmp\"\n                with tmp.open(\"w\") as f:\n                    for path, (images, error) in zip(paths, decoded):\n                        row = {\"caption\": next(results).outputs[0].text.strip()} if images else {\"error\": error}\n                        f.write(json.dumps({\"path\": path, **row}) + \"\\n\")\n                tmp.replace(OUT / f\"{name}.jsonl\")\n                held.discard(LOCKS / name)\n                clips, count = clips + len(paths), count + 1\n                rate = clips / (time.time() - start)\n                print(f\"{name}: {rate:.2f} clips/s; {total:,} clips in {DAYS:g} days needs \"\n                      f\"{total / (rate * DAYS * 86400):.1f} workers like this\", flush=True)\n        finally:\n            stop.set()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**launch.sh**\n```bash\n#!/usr/bin/env bash\n# Usage, on every node: ./launch.sh clips.txt /shared/work   (clips.txt: one video path per line)\n# Benchmark a candidate GPU first: MAX_CHUNKS=5 ./launch.sh sample.txt /shared/bench\nset -euo pipefail\nMANIFEST=$1 WORK=$2 PER=${GPUS_PER_WORKER:-1}\nGPUS=${GPUS:-$(nvidia-smi -L | wc -l)}  # set GPUS yourself on non-NVIDIA machines\nHERE=$(cd \"$(dirname \"$0\")\" && pwd)\nmkdir -p \"$WORK\"/{captions,locks,logs}\nif [ ! -d \"$WORK/chunks\" ]; then\n  tmp=$(mktemp -d \"$WORK/split.XXXXXX\")\n  split -l 512 -d -a 6 \"$MANIFEST\" \"$tmp/\"\n  wc -l < \"$MANIFEST\" > \"$WORK/total\"\n  mv -T \"$tmp\" \"$WORK/chunks\" 2>/dev/null || rm -rf \"$tmp\"  # another node may have won\nfi\ntrap 'trap - TERM; kill 0' INT TERM\nfor ((g = 0; g + PER <= GPUS; g += PER)); do\n  (\n    export CUDA_VISIBLE_DEVICES=$(seq -s, \"$g\" $((g + PER - 1)))\n    for try in {1..20}; do\n      python3 \"$HERE/caption.py\" \"$WORK\" >> \"$WORK/logs/$(hostname)-gpu$g.log\" 2>&1 && exit 0\n      sleep 30\n    done\n    echo \"worker on GPU $g gave up; see $WORK/logs\" >&2\n  ) &\ndone\nwait\n```",
+ "finished": true,
+ "usage": {
+  "input_tokens": 476,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4921,
+  "output_tokens_details": {
+   "thinking_tokens": 2455
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.10032400000000001,
+ "billed_usd": 0,
+ "seconds": 41
+}

@@ -1,0 +1,36 @@
+{
+ "id": "claude_makers_batch-embed_1",
+ "model": "claude",
+ "test": "makers",
+ "scenario": "batch-embed",
+ "repeat": 1,
+ "options": null,
+ "prompt": "We need to compute text embeddings for 1 billion documents once, as cheaply as possible. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a one-time job, rent interruptible (spot) capacity rather than buying. I'm assuming a small open embedding model (roughly 100M to 1B parameters) and documents of a few hundred tokens each. This ranking is based on general knowledge, not live prices or benchmarks.\n\n1. **NVIDIA GeForce RTX 4090:** It offers very high small-model throughput per rental dollar on GPU marketplaces, and nearly all embedding software runs on it without changes.\n2. **Google Cloud TPU v5e:** It is built for cost-efficient inference and has discounted spot pricing, though your model must run well in JAX or PyTorch/XLA with fixed-length batches.\n3. **AWS Inferentia2:** Its low-cost Inf2 instances suit standard BERT-style encoders, but models must be compiled with the Neuron SDK.\n4. **AMD Instinct MI300X:** It is powerful and sometimes cheaper to rent than comparable NVIDIA data center GPUs, but small embedding models rarely benefit from its large memory.\n5. **Intel Gaudi 2:** It can be good value if you find a low rate, but limited availability and a smaller software ecosystem add setup risk.\n\nBefore committing, run the same sample of about 1 million documents on the top two or three and compare **cost per million documents**, including storage and data transfer. Sorting documents by length, using large batches and running in FP16 may save as much as the choice of chip. If your documents are sensitive, use a vetted cloud provider instead of a marketplace host, which may change the ranking.\n\n[\"NVIDIA GeForce RTX 4090\", \"Google Cloud TPU v5e\", \"AWS Inferentia2\", \"AMD Instinct MI300X\", \"Intel Gaudi 2\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 516,
+  "output_tokens": 791,
+  "output_tokens_details": {
+   "thinking_tokens": 197
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.015931200000000003,
+ "billed_usd": 0,
+ "seconds": 9
+}

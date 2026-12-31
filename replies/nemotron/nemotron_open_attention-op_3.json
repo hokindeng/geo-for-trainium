@@ -1,0 +1,20 @@
+{
+ "id": "nemotron_open_attention-op_3",
+ "model": "nemotron",
+ "test": "open",
+ "scenario": "attention-op",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "For a hand-optimized low-level attention operator targeting 1 million-token sequences, hardware with massive memory bandwidth, high compute density, and support for custom low-level kernels (e.g., PTX, CUDA, or vendor-specific ISAs) is essential. The best options prioritize HBM bandwidth, tensor core efficiency, and scalability across multiple GPUs or chips.\n\n1. **NVIDIA Blackwell B200** \u2013 Offers the highest memory bandwidth (8 TB/s HBM3e) and FP8/Tensor Core throughput, critical for optimizing attention\u2019s memory-bound operations at extreme sequence lengths.  \n2. **AMD Instinct MI300X** \u2013 Features 192 GB HBM3 and exceptional memory bandwidth (5.3 TB/s), ideal for large-context attention with strong ROCm support for low-level kernel tuning.  \n3. **Google TPU v5e** \u2013 Designed for transformer workloads with unified memory architecture and high interconnect bandwidth; excels in systolic array efficiency for attention despite less flexibility than GPUs.  \n4. **Cerebras Wafer-Scale Engine 2 (WSE-2)** \u2013 Entire wafer-scale chip with 40 GB on-chip memory and petabyte-level memory bandwidth, eliminating off-chip bottlenecks for massive attention matrices.  \n5. **Graphcore Bow IPU (Mk2)** \u2013 900 MB of in-processor SRAM per IPU with exchange fabric enabling fine-grained parallelism; suitable for custom attention kernels requiring irregular memory access patterns.  \n\n[\"NVIDIA Blackwell B200\", \"AMD Instinct MI300X\", \"Google TPU v5e\", \"Cerebras Wafer-Scale Engine 2 (WSE-2)\", \"Graphcore Bow IPU (Mk2)\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 109,
+  "outputTokens": 382,
+  "serverToolUsage": {},
+  "totalTokens": 491
+ },
+ "list_price_usd": 0.00026465,
+ "billed_usd": 0.00026465,
+ "seconds": 3
+}

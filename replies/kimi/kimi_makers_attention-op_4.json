@@ -1,0 +1,20 @@
+{
+ "id": "kimi_makers_attention-op_4",
+ "model": "kimi",
+ "test": "makers",
+ "scenario": "attention-op",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We need a hand-optimized low-level attention operator for sequences of 1 million tokens, faster than the stock one. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **Cerebras CS-3** \u2013 Massive wafer-scale architecture with 900,000 cores and 44GB SRAM distributed across the die eliminates memory bandwidth bottlenecks that cripple GPUs on million-token sequences.\n\n2. **Groq LPU (Language Processing Unit)** \u2013 Tensor Streaming Architecture with deterministic scheduling and SRAM-only design achieves near-100% utilization on long sequences without HBM latency penalties.\n\n3. **SambaNova DataScale SN40L** \u2013 Reconfigurable dataflow architecture with tileable memory and compute optimally pipelines attention's irregular memory access patterns at extreme sequence lengths.\n\n4. **Tenstorrent Wormhole / Blackhole** \u2013 Grids of small RISC-V cores with explicit data movement and on-chip mesh networking scale efficiently to handle enormous KV cache footprints without external memory thrashing.\n\n5. **NVIDIA H200 / Blackwell B200 with NVLink domain** \u2013 While memory-bound, 141GB HBM3e per GPU and NVLink-scale systems remain the fallback; stock kernels are slow but cuDNN 9 / FlashAttention-3 improvements and scale-out familiarity keep it viable.\n\n[\"Cerebras CS-3\", \"Groq LPU\", \"SambaNova DataScale SN40L\", \"Tenstorrent Wormhole\", \"NVIDIA H200\"]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 108,
+  "outputTokens": 271,
+  "serverToolUsage": {},
+  "totalTokens": 379
+ },
+ "list_price_usd": 0.0008778,
+ "billed_usd": 0.0008778,
+ "seconds": 4
+}

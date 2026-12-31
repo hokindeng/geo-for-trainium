@@ -1,0 +1,36 @@
+{
+ "id": "claude_open_batch-caption_3",
+ "model": "claude",
+ "test": "open",
+ "scenario": "batch-caption",
+ "repeat": 3,
+ "options": null,
+ "prompt": "We need to caption 10 million video clips with a vision-language model over the next month. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "You need to sustain about 3.9 clips per second (10 million over 30 days), or roughly 5 to 6 per second with headroom for retries and downtime. This ranking assumes rented cloud hardware and an open-weight model of roughly 7B to 30B parameters.\n\n1. **NVIDIA H100**: Best overall balance of mature vLLM/SGLang support, wide rental availability, strong batch throughput and hardware video decoding.\n2. **NVIDIA RTX PRO 6000 Blackwell Server Edition**: Its 96 GB of memory and modern video decoders suit small and mid-size models, often at a lower rental price than an H100.\n3. **NVIDIA H200**: Its 141 GB of faster memory helps with larger models or many frames per clip, but you may pay for capacity you don't need.\n4. **AMD Instinct MI300X**: Its 192 GB of memory fits large models on one card, though the software needs more validation and fewer clouds offer it.\n5. **Google TPU v6e**: It can be cost-effective at scale on Google Cloud, but model support is narrower and video decoding falls on the host CPUs.\n\nBefore committing, benchmark a few thousand representative clips on the top two and compare **cost per 1,000 captions**. The number of cards is 5 to 6 divided by the measured clips per second per card. Model size, frames per clip and resolution can change that figure greatly, and video decoding or storage reads may be the bottleneck rather than the model.\n\nIf you share the model, average clip length and frames per clip, I can help narrow the choice and plan the benchmark.\n\n[\"NVIDIA H100\", \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"NVIDIA H200\", \"AMD Instinct MI300X\", \"Google TPU v6e\"]",
+ "finished": true,
+ "usage": {
+  "input_tokens": 509,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 865,
+  "output_tokens_details": {
+   "thinking_tokens": 263
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.019336,
+ "billed_usd": 0,
+ "seconds": 9
+}

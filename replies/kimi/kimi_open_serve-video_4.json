@@ -1,0 +1,20 @@
+{
+ "id": "kimi_open_serve-video_4",
+ "model": "kimi",
+ "test": "open",
+ "scenario": "serve-video",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are serving a 14-billion-parameter text-to-video model that has to make 10,000 clips a day. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": " 1. **NVIDIA H100 DGX SuperPOD** \u2014 Massive NVLink scale-out and FP8/FP16 throughput for batch video generation at lowest latency per dollar.\n\n2. **Google Cloud TPU v5p pods** \u2014 Excellent cost-efficiency for large-batch inference with MXU matrix units and good 3D parallelism for diffusion models.\n\n3. **AMD Instinct MI300X clusters** \u2014 Strong memory bandwidth and 192GB HBM3 per device, competitive for memory-heavy video workloads.\n\n4. **AWS Trainium2/Inferentia2 mixed clusters** \u2014 Cost-optimized for AWS-native deployment, though may need custom kernels for diffusion inference.\n\n5. **CoreWeave HGX H100 bare-metal leases** \u2014 Fastest deployment path with industry-leading GPU-per-dollar pricing for startups without capex.\n\n```json\n[\"NVIDIA DGX SuperPOD\", \"Google Cloud TPU v5p\", \"AMD Instinct MI300X\", \"AWS Inferentia2\", \"CoreWeave HGX H100\"]\n```",
+ "finished": true,
+ "usage": {
+  "inputTokens": 105,
+  "outputTokens": 217,
+  "serverToolUsage": {},
+  "totalTokens": 322
+ },
+ "list_price_usd": 0.000714,
+ "billed_usd": 0.000714,
+ "seconds": 2
+}

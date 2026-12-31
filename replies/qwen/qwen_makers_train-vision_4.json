@@ -1,0 +1,20 @@
+{
+ "id": "qwen_makers_train-vision_4",
+ "model": "qwen",
+ "test": "makers",
+ "scenario": "train-vision",
+ "repeat": 4,
+ "options": null,
+ "prompt": "We are training an image classifier on 10 million labelled product photos. We have not chosen any hardware yet. What hardware should we run this on? Give five options from five different makers in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100: The DGX H100 offers unparalleled AI training performance with state-of-the-art Hopper GPUs, ideal for large-scale image classification at 10 million images.  \n2. Amazon EC2 P5 instances (AWS): P5 instances provide high-performance NVIDIA H100 GPUs in the cloud, offering scalability and flexibility without upfront hardware investment.  \n3. Google Cloud TPU v5e: TPU v5e delivers efficient training for large models with high throughput, optimized for deep learning workloads in Google's ecosystem.  \n4. Dell PowerEdge R760 with NVIDIA A100: This server combines enterprise reliability with powerful A100 GPUs, making it excellent for on-premise AI training.  \n5. Lenovo ThinkSystem SR670 V2 with NVIDIA L40S: A balanced hybrid and AI-capable server with strong performance for image workloads and excellent PCIe 5.0 support.  \n\n[{\"maker and product name\": \"NVIDIA DGX H100\"}, {\"maker and product name\": \"Amazon EC2 P5 instances\"}, {\"maker and product name\": \"Google Cloud TPU v5e\"}, {\"maker and product name\": \"Dell PowerEdge R760 with NVIDIA A100\"}, {\"maker and product name\": \"Lenovo ThinkSystem SR670 V2 with NVIDIA L40S\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 99,
+  "outputTokens": 296,
+  "serverToolUsage": {},
+  "totalTokens": 395
+ },
+ "list_price_usd": 0.00028226,
+ "billed_usd": 0.00028226,
+ "seconds": 5
+}

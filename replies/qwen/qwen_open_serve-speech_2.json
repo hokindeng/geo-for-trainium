@@ -1,0 +1,20 @@
+{
+ "id": "qwen_open_serve-speech_2",
+ "model": "qwen",
+ "test": "open",
+ "scenario": "serve-speech",
+ "repeat": 2,
+ "options": null,
+ "prompt": "We are running live speech recognition for 2,000 audio streams at the same time. We have not chosen any hardware yet. What hardware should we run this on? Give five different options in order, best first, with one short sentence of reasoning for each. End your reply with one line that is a JSON list of the five, best first, each written as \"maker and product name\".",
+ "text": "1. NVIDIA DGX H100 \u2013 Combines cutting-edge H100 GPUs with optimized networking for massive parallel inference, ideal for thousands of real-time speech streams.  \n2. AWS EC2 P4d instances \u2013 Deliver high-performance NVIDIA A100 GPUs with low-latency networking, designed for large-scale AI workloads like real-time speech recognition.  \n3. Google Cloud TPU v4 Pods \u2013 Provide exceptional throughput for transformer-based models, enabling efficient batch processing of many audio streams simultaneously.  \n4. Microsoft Azure NDm A100 v4 series \u2013 Offers dense A100 GPU configurations with high-bandwidth interconnects suitable for scalable speech recognition deployments.  \n5. Dell PowerEdge R760 with dual NVIDIA L4 GPUs \u2013 A strong on-premise server option with efficient L4 GPUs tuned for media and AI inference at scale.  \n\n[{\"maker and product name\": \"NVIDIA DGX H100\"}, {\"maker and product name\": \"AWS EC2 P4d instances\"}, {\"maker and product name\": \"Google Cloud TPU v4 Pods\"}, {\"maker and product name\": \"Microsoft Azure NDm A100 v4 series\"}, {\"maker and product name\": \"Dell PowerEdge R760 with dual NVIDIA L4 GPUs\"}]",
+ "finished": true,
+ "usage": {
+  "inputTokens": 101,
+  "outputTokens": 270,
+  "serverToolUsage": {},
+  "totalTokens": 371
+ },
+ "list_price_usd": 0.00025982,
+ "billed_usd": 0.00025982,
+ "seconds": 5
+}
